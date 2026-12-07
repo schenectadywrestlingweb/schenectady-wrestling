@@ -6,3 +6,8 @@
   from = "/api/cny-sync"
   to = "/.netlify/functions/cny-sync"
   status = 200
+
+[[redirects]]
+  from = "/api/news-feed"
+  to = "/.netlify/functions/news-feed"
+  status = 200
