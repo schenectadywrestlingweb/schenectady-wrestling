@@ -1,12 +1,26 @@
 /**
  * Schenectady Patriots Wrestling — Automatic CNY Wrestling Sync (Netlify Function)
  * Fetches Schenectady Boys (#0258) & Niskayuna-Schenectady Girls (#0931) directly
- * from CNY Wrestling, parses live rosters & schedules, and caches for 2 hours.
+ * from CNY Wrestling with safe AbortController timeouts, and caches for 24 hours.
  */
 
 const BOYS_URL = 'https://www.cnywrestling.com/ii/teams/?id=0258';
 const GIRLS_URL = 'https://www.cnywrestling.com/ii/teams/?id=0931';
-const CACHE_TTL_SECONDS = 7200; // 2 hours
+const CACHE_TTL_SECONDS = 86400; // 24 hours
+const FETCH_TIMEOUT_MS = 6500;
+
+async function fetchWithTimeout(url, timeoutMs) {
+  const controller = new AbortController();
+  const timer = setTimeout(function () { controller.abort(); }, timeoutMs || FETCH_TIMEOUT_MS);
+  try {
+    return await fetch(url, {
+      headers: { 'User-Agent': 'SchenectadyWrestlingHub/1.0' },
+      signal: controller.signal
+    });
+  } finally {
+    clearTimeout(timer);
+  }
+}
 
 function decodeEntities(str) {
   return String(str || '')
@@ -130,8 +144,8 @@ exports.handler = async function (event) {
 
   try {
     const [boysRes, girlsRes] = await Promise.all([
-      fetch(BOYS_URL, { headers: { 'User-Agent': 'SchenectadyWrestlingHub/1.0' } }),
-      fetch(GIRLS_URL, { headers: { 'User-Agent': 'SchenectadyWrestlingHub/1.0' } })
+      fetchWithTimeout(BOYS_URL, FETCH_TIMEOUT_MS),
+      fetchWithTimeout(GIRLS_URL, FETCH_TIMEOUT_MS)
     ]);
 
     if (!boysRes.ok || !girlsRes.ok) {
