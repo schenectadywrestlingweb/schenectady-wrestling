@@ -15,3 +15,8 @@
   from = "/api/news-feed"
   to = "/.netlify/functions/news-feed"
   status = 200
+
+[[redirects]]
+  from = "/api/wrestler-history"
+  to = "/.netlify/functions/wrestler-history"
+  status = 200

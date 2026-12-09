@@ -241,12 +241,12 @@
           <button type="button" data-tab="nutrition" onclick="switchTab('nutrition')" class="nav-btn whitespace-nowrap rounded-lg px-2 xl:px-2.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-300 hover:bg-slate-800/80 hover:text-white transition">Fuel</button>
           <button type="button" data-tab="strength" onclick="switchTab('strength')" class="nav-btn whitespace-nowrap rounded-lg px-2 xl:px-2.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-300 hover:bg-slate-800/80 hover:text-white transition">Strength</button>
           <button type="button" data-tab="history" onclick="switchTab('history')" class="nav-btn whitespace-nowrap rounded-lg px-2 xl:px-2.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-300 hover:bg-slate-800/80 hover:text-white transition">Champions</button>
-          <button type="button" data-tab="donate" onclick="openDonate('boys')" class="nav-btn whitespace-nowrap ml-1 rounded-lg bg-gradient-to-r from-red-600 to-amber-500 px-2.5 xl:px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-wider text-white shadow hover:from-red-500 hover:to-amber-400 transition">Donate</button>
+          <button type="button" data-tab="donate" onclick="openDonate('boys')" class="nav-btn whitespace-nowrap ml-1 rounded-lg bg-gradient-to-r from-red-600 to-amber-500 px-2.5 xl:px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-wider text-white shadow hover:from-red-500 hover:to-amber-400 transition">Support</button>
         </nav>
 
         <!-- Mobile Actions -->
         <div class="flex lg:hidden items-center gap-2">
-          <button type="button" onclick="openDonate('boys')" class="rounded-lg bg-gradient-to-r from-red-600 to-amber-500 px-3 py-2 text-xs font-extrabold uppercase text-white shadow">Donate</button>
+          <button type="button" onclick="openDonate('boys')" class="rounded-lg bg-gradient-to-r from-red-600 to-amber-500 px-3 py-2 text-xs font-extrabold uppercase text-white shadow">Support</button>
           <button type="button" onclick="toggleMobileMenu()" aria-label="Toggle navigation menu" class="rounded-lg border border-slate-700 bg-slate-900 p-2 text-slate-200 hover:border-red-500">
             <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
@@ -294,24 +294,24 @@
           <div class="ticker-wrap relative flex-1 overflow-hidden">
             <div class="ticker-track items-center gap-6 whitespace-nowrap">
               <div class="flex items-center gap-6 pr-6">
-                <button type="button" onclick="switchTab('scoreboard')" class="font-bold text-emerald-300 hover:underline">BOYS (4–2): 5th @ Ballston Spa Duals (3–2) • W 51–19 Albany</button>
+                <button type="button" onclick="switchTab('scoreboard')" class="js-ticker-boys font-bold text-emerald-300 hover:underline">BOYS (5–2, 2–0 Lg): W 46–36 @ Christian Brothers Academy • 5th @ Ballston Spa Duals</button>
                 <span class="text-slate-600">&#9670;</span>
                 <button type="button" onclick="switchTab('scoreboard')" class="font-bold text-sky-300 hover:underline">GIRLS (1–0): Niskayuna–Schenectady W 44–15 @ Bethlehem</button>
                 <span class="text-slate-600">&#9670;</span>
                 <button type="button" onclick="switchTab('varsity')" class="font-bold text-amber-300 hover:underline">NEXT HOME DUAL: Thu, Dec 10 vs. Saratoga Springs (6:00 PM)</button>
                 <span class="text-slate-600">&#9670;</span>
-                <button type="button" onclick="switchTab('scoreboard')" class="font-bold text-slate-200 hover:underline">LEADERS: Abdullah Monassar (5–0) • Malek Fittahey (5–1, 0:22 Pin) • Bladge Letlough (5–1, 3 Pins)</button>
+                <button type="button" onclick="switchTab('scoreboard')" class="js-ticker-leaders font-bold text-slate-200 hover:underline">LEADERS: Abdullah Monassar (6–0) • Malek Fittahey (6–1) • Bladge Letlough (6–1)</button>
                 <span class="text-slate-600">&#9670;</span>
                 <button type="button" onclick="switchTab('girls')" class="font-bold text-sky-200 hover:underline">GIRLS UPCOMING: Wed, Dec 16 vs. Shaker • Fri, Dec 18 Holiday Headlocks • Sun, Dec 20 Amsterdam Tourn.</button>
               </div>
               <div class="flex items-center gap-6 pr-6" aria-hidden="true">
-                <button type="button" onclick="switchTab('scoreboard')" class="font-bold text-emerald-300 hover:underline">BOYS (4–2): 5th @ Ballston Spa Duals (3–2) • W 51–19 Albany</button>
+                <button type="button" onclick="switchTab('scoreboard')" class="js-ticker-boys font-bold text-emerald-300 hover:underline">BOYS (5–2, 2–0 Lg): W 46–36 @ Christian Brothers Academy • 5th @ Ballston Spa Duals</button>
                 <span class="text-slate-600">&#9670;</span>
                 <button type="button" onclick="switchTab('scoreboard')" class="font-bold text-sky-300 hover:underline">GIRLS (1–0): Niskayuna–Schenectady W 44–15 @ Bethlehem</button>
                 <span class="text-slate-600">&#9670;</span>
                 <button type="button" onclick="switchTab('varsity')" class="font-bold text-amber-300 hover:underline">NEXT HOME DUAL: Thu, Dec 10 vs. Saratoga Springs (6:00 PM)</button>
                 <span class="text-slate-600">&#9670;</span>
-                <button type="button" onclick="switchTab('scoreboard')" class="font-bold text-slate-200 hover:underline">LEADERS: Abdullah Monassar (5–0) • Malek Fittahey (5–1, 0:22 Pin) • Bladge Letlough (5–1, 3 Pins)</button>
+                <button type="button" onclick="switchTab('scoreboard')" class="js-ticker-leaders font-bold text-slate-200 hover:underline">LEADERS: Abdullah Monassar (6–0) • Malek Fittahey (6–1) • Bladge Letlough (6–1)</button>
                 <span class="text-slate-600">&#9670;</span>
                 <button type="button" onclick="switchTab('girls')" class="font-bold text-sky-200 hover:underline">GIRLS UPCOMING: Wed, Dec 16 vs. Shaker • Fri, Dec 18 Holiday Headlocks • Sun, Dec 20 Amsterdam Tourn.</button>
               </div>
@@ -332,7 +332,7 @@
                   Section II • Class A • Suburban Council
                 </span>
                 <span id="home-record-pill" class="rounded-full border border-emerald-500/40 bg-emerald-500/15 px-3 py-1 text-[11px] font-extrabold uppercase tracking-widest text-emerald-300">
-                  2026–27 Varsity: 4-2 (1-0 League)
+                  2026–27 Varsity: 5-2 (2-0 League)
                 </span>
               </div>
 
@@ -387,9 +387,9 @@
               <!-- Last Dual + Next Dual -->
               <div class="grid grid-cols-2 gap-2.5 text-xs">
                 <div class="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3">
-                  <div class="text-[10px] font-extrabold uppercase text-emerald-300">Dec 5 • Ballston Spa Duals</div>
-                  <div class="font-display text-2xl font-bold text-white leading-tight mt-0.5">5th Place (3–2)</div>
-                  <div class="text-[11px] text-slate-400">Overall: 4–2 (1–0 League)</div>
+                  <div id="hero-last-title" class="text-[10px] font-extrabold uppercase text-emerald-300">Dec 8 • @ Christian Brothers Academy</div>
+                  <div id="hero-last-result" class="font-display text-2xl font-bold text-white leading-tight mt-0.5">W 46–36</div>
+                  <div id="hero-last-overall" class="text-[11px] text-slate-400">Overall: 5–2 (2–0 League)</div>
                 </div>
                 <div class="rounded-xl border border-red-500/30 bg-red-600/10 p-3 flex flex-col justify-between">
                   <div class="flex items-center justify-between gap-1">
@@ -451,7 +451,7 @@
                   <span class="rounded bg-emerald-500/20 px-2 py-0.5 text-[10px] font-extrabold uppercase text-emerald-300">100% Free</span>
                 </div>
                 <h3 class="font-display text-2xl font-bold uppercase text-white leading-tight">Youth (1–6)</h3>
-                <p class="text-xs text-slate-400 leading-relaxed">Zero-cost SCSD foundation. Balance, teamwork, fun &amp; loaner shoes.</p>
+                <p class="text-xs text-slate-400 leading-relaxed">Zero-cost SCSD foundation. Balance, teamwork, grit &amp; fundamentals.</p>
               </div>
               <button type="button" onclick="switchTab('youth')" class="mt-4 w-full rounded-xl bg-emerald-600/25 border border-emerald-500/40 py-2 text-xs font-bold uppercase text-emerald-200 hover:bg-emerald-600 hover:text-white transition">Register Free &rarr;</button>
             </div>
@@ -461,7 +461,7 @@
               <div class="space-y-2">
                 <div class="flex items-center justify-between">
                   <span class="font-display text-2xl font-bold text-red-500/80">02</span>
-                  <span class="rounded bg-emerald-500/20 px-2 py-0.5 text-[10px] font-extrabold uppercase text-emerald-300">4-2 Overall</span>
+                  <span id="home-varsity-rec-badge" class="rounded bg-emerald-500/20 px-2 py-0.5 text-[10px] font-extrabold uppercase text-emerald-300">5-2 Overall</span>
                 </div>
                 <h3 class="font-display text-2xl font-bold uppercase text-white leading-tight">Varsity &amp; JV Hub</h3>
                 <p class="text-xs text-slate-400 leading-relaxed">All 51 Varsity &amp; JV boys, combined stats, duals, tournaments &amp; 20-year history.</p>
@@ -540,7 +540,7 @@
                 <span class="font-display text-lg font-bold text-emerald-400">$0 FREE</span>
               </div>
               <div class="font-display text-xl font-bold uppercase text-white">Free Youth Wrestling</div>
-              <p class="text-slate-400 leading-relaxed">Open to all Schenectady elementary students. Free loaner shoes &amp; headgear—just bring sneakers, shorts, and a water bottle.</p>
+              <p class="text-slate-400 leading-relaxed">Open to all Schenectady elementary students. 100% free community program—just bring clean sneakers, shorts, and a water bottle.</p>
             </button>
             <button type="button" onclick="switchTab('varsity')" class="text-left rounded-xl border border-red-500/30 bg-slate-950/75 p-4 space-y-1.5 hover:border-red-400 hover:bg-slate-900 transition">
               <div class="flex items-center justify-between">
@@ -656,13 +656,13 @@
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
           <div class="glass-card rounded-2xl p-4 border-t-2 border-t-red-500">
             <div class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Varsity Boys Duals</div>
-            <div id="sb-stat-boys-rec" class="font-display text-3xl font-bold text-white mt-1">4–2 (1–0 Lg)</div>
-            <div class="text-[11px] font-semibold text-red-300">5th @ Ballston Spa Duals (3–2) • W 51–19 Albany</div>
+            <div id="sb-stat-boys-rec" class="font-display text-3xl font-bold text-white mt-1">5–2 (2–0 Lg)</div>
+            <div id="sb-stat-boys-sub" class="text-[11px] font-semibold text-red-300">W 46–36 @ CBA • 5th @ Ballston Spa Duals • W 51–19 Albany</div>
           </div>
           <div class="glass-card rounded-2xl p-4 border-t-2 border-t-sky-400">
             <div class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Girls Co-Op Duals</div>
             <div id="sb-stat-girls-rec" class="font-display text-3xl font-bold text-white mt-1">1–0 Overall</div>
-            <div class="text-[11px] font-semibold text-sky-300">W 44–15 @ Bethlehem (12 Bouts Logged)</div>
+            <div id="sb-stat-girls-sub" class="text-[11px] font-semibold text-sky-300">W 44–15 @ Bethlehem (12 Bouts Logged)</div>
           </div>
           <div class="glass-card rounded-2xl p-4 border-t-2 border-t-emerald-400">
             <div class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Completed Events</div>
@@ -689,48 +689,90 @@
           <div id="sb-leaders-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
         </div>
 
-        <!-- Pro Feature: Interactive Bleacher Dual Meet Scorekeeper (Boys 14-Wt & Girls 15-Wt) -->
-        <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-4 border-t-4 border-t-red-600">
+        <!-- Epic Feature: Patriot Tale of the Tape & ESPN-Style Matchday Spotlight Card Studio -->
+        <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-4 border-t-4 border-t-amber-400">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <span class="text-[10px] font-extrabold uppercase tracking-widest text-red-400">Matchday Bleacher Tool • Live Team Points &amp; Clinch Tracker</span>
-              <h2 class="font-display text-2xl sm:text-3xl font-bold uppercase text-white">Interactive Dual Meet Scorekeeper</h2>
-              <p class="text-xs text-slate-400">Track any Boys (103–285) or Girls (95–235) dual meet live from the bleachers—auto-calculates team points and mathematically clinched wins.</p>
+              <span class="text-[10px] font-extrabold uppercase tracking-widest text-amber-400">ESPN-Style Stat Comparison &amp; Social Graphic Generator</span>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold uppercase text-white">Patriot Tale of the Tape &amp; Spotlight Studio</h2>
+              <p class="text-xs text-slate-400">Compare any two Boys Varsity or Girls Co-Op wrestlers head-to-head with live CNY stats—or generate an instant 1080&times;1080 Matchday Spotlight PNG card to share on Instagram &amp; team chats.</p>
             </div>
-            <button id="dual-sim-toggle-btn" type="button" onclick="toggleDualSim()" class="shrink-0 rounded-xl bg-red-600 px-4 py-2.5 text-xs font-extrabold uppercase text-white hover:bg-red-500 transition shadow">Open Live Scorekeeper &darr;</button>
+            <button id="tape-studio-toggle-btn" type="button" onclick="toggleTapeStudio()" class="shrink-0 rounded-xl bg-gradient-to-r from-red-600 to-amber-500 px-4 py-2.5 text-xs font-extrabold uppercase text-white hover:from-red-500 hover:to-amber-400 transition shadow">Open Tale of the Tape &darr;</button>
           </div>
 
-          <div id="dual-sim-body" class="hidden space-y-4 pt-3 border-t border-slate-800">
+          <div id="tape-studio-body" class="hidden space-y-5 pt-4 border-t border-slate-800">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex flex-wrap items-center gap-1.5">
-                <button type="button" id="dsim-mode-boys" onclick="setDualSimMode('boys')" class="rounded-lg bg-red-600 px-3 py-1.5 text-xs font-extrabold uppercase text-white">Boys (14 Weights)</button>
-                <button type="button" id="dsim-mode-girls" onclick="setDualSimMode('girls')" class="rounded-lg bg-slate-800 px-3 py-1.5 text-xs font-bold uppercase text-slate-300 hover:text-white">Girls USA (15 Weights)</button>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" id="tape-tab-vs" onclick="setTapeStudioMode('vs')" class="rounded-lg bg-red-600 px-3 py-1.5 text-xs font-extrabold uppercase text-white">1. Tale of the Tape</button>
+                <button type="button" id="tape-tab-card" onclick="setTapeStudioMode('card')" class="rounded-lg bg-slate-800 px-3 py-1.5 text-xs font-bold uppercase text-slate-300 hover:text-white">2. Spotlight Card (PNG)</button>
+                <button type="button" id="tape-tab-milestones" onclick="setTapeStudioMode('milestones')" class="rounded-lg bg-slate-800 px-3 py-1.5 text-xs font-bold uppercase text-slate-300 hover:text-white">3. Career Milestones</button>
               </div>
-              <div class="flex items-center gap-2">
-                <input id="dsim-opp-name" type="text" value="Saratoga Springs" oninput="renderDualSim()" placeholder="Opponent Name" class="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-bold text-white w-40 focus:border-red-500 focus:outline-none" />
-                <button type="button" onclick="shareDualSimScore()" class="rounded-lg border border-blue-500/40 bg-blue-600/20 px-3 py-1.5 text-[11px] font-extrabold uppercase text-blue-200 hover:bg-blue-600/35 transition">Share</button>
-                <button type="button" onclick="resetDualSim()" class="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-[11px] font-bold uppercase text-slate-300 hover:text-white transition">Reset</button>
+              <button type="button" id="tape-randomize-btn" onclick="randomizeTapeMatchup()" class="rounded-lg border border-amber-400/40 bg-amber-500/15 px-3 py-1.5 text-[11px] font-extrabold uppercase text-amber-200 hover:bg-amber-500/25 transition">&#9889; Randomize Matchup</button>
+            </div>
+
+            <!-- Mode 1: Head-to-Head Comparison -->
+            <div id="tape-panel-vs" class="space-y-4">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                <div class="rounded-xl border border-red-500/35 bg-red-950/20 p-3.5 space-y-1.5">
+                  <label for="tape-select-a" class="block text-[10px] font-extrabold uppercase tracking-wider text-red-300">Corner A (Patriot Red)</label>
+                  <select id="tape-select-a" onchange="renderTapeComparison()" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 font-bold text-white focus:border-red-500 focus:outline-none"></select>
+                </div>
+                <div class="rounded-xl border border-sky-400/35 bg-sky-950/20 p-3.5 space-y-1.5">
+                  <label for="tape-select-b" class="block text-[10px] font-extrabold uppercase tracking-wider text-sky-300">Corner B (Patriot Blue)</label>
+                  <select id="tape-select-b" onchange="renderTapeComparison()" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 font-bold text-white focus:border-sky-400 focus:outline-none"></select>
+                </div>
+              </div>
+              <div id="tape-vs-output" class="rounded-2xl border border-slate-800 bg-slate-950/90 p-4 sm:p-5 space-y-4"></div>
+            </div>
+
+            <!-- Mode 2: Matchday Spotlight Card Studio -->
+            <div id="tape-panel-card" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+              <div class="lg:col-span-5 space-y-3 text-xs">
+                <div>
+                  <label for="spot-wrestler-select" class="block font-bold uppercase text-slate-300 mb-1">Select Wrestler</label>
+                  <select id="spot-wrestler-select" onchange="renderSpotlightCanvas()" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 font-bold text-white focus:border-amber-400 focus:outline-none"></select>
+                </div>
+                <div>
+                  <label for="spot-badge-select" class="block font-bold uppercase text-slate-300 mb-1">Spotlight Headline Badge</label>
+                  <select id="spot-badge-select" onchange="renderSpotlightCanvas()" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 font-bold text-white focus:border-amber-400 focus:outline-none">
+                    <option value="WRESTLER OF THE WEEK">WRESTLER OF THE WEEK</option>
+                    <option value="PIN-A-THON SPOTLIGHT">PIN-A-THON SPOTLIGHT</option>
+                    <option value="BONUS-POINT MACHINE">BONUS-POINT MACHINE</option>
+                    <option value="SECTION II CONTENDER">SECTION II CONTENDER</option>
+                    <option value="MATCHDAY FEATURE">MATCHDAY FEATURE</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="spot-custom-note" class="block font-bold uppercase text-slate-300 mb-1">Optional Custom Shoutout</label>
+                  <input id="spot-custom-note" type="text" maxlength="54" placeholder="e.g., 3 Pins at Ballston Spa Duals!" oninput="renderSpotlightCanvas()" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none" />
+                </div>
+                <div class="flex flex-wrap gap-2 pt-1">
+                  <button type="button" onclick="downloadSpotlightPng()" class="flex-1 rounded-xl bg-gradient-to-r from-red-600 to-amber-500 px-4 py-2.5 text-xs font-extrabold uppercase text-white shadow hover:from-red-500 hover:to-amber-400 transition">Download PNG Card &darr;</button>
+                  <button type="button" onclick="shareSpotlightCard()" class="rounded-xl border border-blue-500/40 bg-blue-600/20 px-4 py-2.5 text-xs font-extrabold uppercase text-blue-200 hover:bg-blue-600/35 transition">Share</button>
+                </div>
+                <p class="text-[11px] text-slate-400">Rendered at crisp 1080&times;1080 resolution directly in your browser—ready for Instagram, Facebook, and parent group texts.</p>
+              </div>
+              <div class="lg:col-span-7 flex justify-center">
+                <canvas id="spotlight-canvas" width="1080" height="1080" class="w-full max-w-sm rounded-2xl border border-slate-700 shadow-2xl bg-slate-950"></canvas>
               </div>
             </div>
 
-            <!-- Live Running Broadcast Scoreboard -->
-            <div class="rounded-2xl border border-slate-800 bg-slate-950/90 p-4 grid grid-cols-[1fr_auto_1fr] items-center gap-3">
-              <div class="text-center min-w-0">
-                <div id="dsim-home-label" class="text-[10px] font-extrabold uppercase tracking-wider text-red-400 truncate">Schenectady Patriots</div>
-                <div id="dsim-home-score" class="font-display text-5xl font-bold tabular-nums text-white leading-none mt-1">0</div>
+            <!-- Mode 3: Active Career Win & 100-Win Club Milestone Tracker -->
+            <div id="tape-panel-milestones" class="hidden space-y-4 text-xs">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <div class="font-extrabold uppercase text-amber-300">Active Multi-Season Career Win &amp; Pin Milestones</div>
+                  <p class="text-[11px] text-slate-400">Combines every verified CNY Wrestling prior season with live 2026–27 wins. Tap any athlete to open their full multi-season career log.</p>
+                </div>
+                <div class="flex gap-1.5">
+                  <button type="button" id="mile-div-all" onclick="setMilestoneDiv('all')" class="rounded-lg bg-amber-500 px-3 py-1 text-[11px] font-extrabold uppercase text-slate-950">All Active</button>
+                  <button type="button" id="mile-div-varsity" onclick="setMilestoneDiv('varsity')" class="rounded-lg bg-slate-800 px-3 py-1 text-[11px] font-bold uppercase text-slate-300">Boys</button>
+                  <button type="button" id="mile-div-girls" onclick="setMilestoneDiv('girls')" class="rounded-lg bg-slate-800 px-3 py-1 text-[11px] font-bold uppercase text-slate-300">Girls</button>
+                </div>
               </div>
-              <div class="text-center px-2 space-y-1">
-                <div id="dsim-status-pill" class="rounded-full border border-slate-700 bg-slate-900 px-3 py-0.5 text-[10px] font-extrabold uppercase text-slate-300 whitespace-nowrap">0 / 14 Bouts</div>
-                <div id="dsim-clinch-note" class="text-[10px] font-bold text-slate-400 whitespace-nowrap">Max 84 pts remaining</div>
-              </div>
-              <div class="text-center min-w-0">
-                <div id="dsim-opp-label" class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 truncate">Saratoga Springs</div>
-                <div id="dsim-opp-score" class="font-display text-5xl font-bold tabular-nums text-slate-200 leading-none mt-1">0</div>
-              </div>
+              <div id="tape-milestones-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
             </div>
 
-            <!-- Weight-by-Weight Tap Grid -->
-            <div id="dsim-weights-grid" class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs"></div>
           </div>
         </div>
 
@@ -763,7 +805,7 @@
           <div class="space-y-2">
             <div class="flex flex-wrap items-center gap-2">
               <span class="rounded-full border border-red-500/50 bg-red-600/20 px-3 py-0.5 text-[11px] font-extrabold uppercase tracking-widest text-red-300">Section II • Class A • Suburban Council</span>
-              <span class="rounded-full border border-emerald-500/40 bg-emerald-500/15 px-3 py-0.5 text-[11px] font-extrabold uppercase text-emerald-300">4-2 Overall (1-0 League) • 5th @ Ballston Spa Duals</span>
+              <span id="varsity-header-rec-pill" class="rounded-full border border-emerald-500/40 bg-emerald-500/15 px-3 py-0.5 text-[11px] font-extrabold uppercase text-emerald-300">5-2 Overall (2-0 League) • W 46–36 @ CBA</span>
             </div>
             <h1 class="font-display text-4xl sm:text-5xl font-bold uppercase text-white">Varsity &amp; JV Hub</h1>
             <p class="text-xs sm:text-sm text-slate-400">Click any wrestler to open their individual <span class="season-label">2026–27</span> stats, bonus-point breakdown, and bout-by-bout match log.</p>
@@ -875,10 +917,17 @@
               <h2 class="font-display text-2xl sm:text-3xl font-bold uppercase text-white">Boys 20-Year Stats Archive (2006–07 to 2026–27)</h2>
               <p class="text-xs text-slate-400">Select any season to view team dual records, top win leaders, and tournament/sectional placements.</p>
             </div>
-            <button id="archive-overview-toggle" type="button" onclick="toggleArchiveOverview()" class="shrink-0 rounded-xl border border-amber-500/40 bg-amber-500/15 px-3.5 py-2 text-xs font-extrabold uppercase text-amber-300 hover:bg-amber-500/25 transition">Compare All 13 Seasons</button>
+            <button id="archive-overview-toggle" type="button" onclick="toggleArchiveOverview()" class="shrink-0 rounded-xl border border-amber-500/40 bg-amber-500/15 px-3.5 py-2 text-xs font-extrabold uppercase text-amber-300 hover:bg-amber-500/25 transition">Compare All 15+ Seasons</button>
           </div>
 
           <!-- Season Pills -->
+                    <div class="rounded-xl border border-slate-800 bg-slate-950/75 p-3.5 space-y-2.5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div class="text-xs font-extrabold uppercase text-amber-300">Search Any Boys or Girls Wrestler (Last 10+ Seasons)</div>
+              <input id="ten-year-roster-search" type="search" oninput="renderTenYearSearch()" placeholder="Search wrestler name, season, or weight..." class="w-full sm:w-72 rounded-xl border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none" />
+            </div>
+            <div id="ten-year-search-results" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs"></div>
+          </div>
           <div id="boys-archive-pills" class="flex flex-nowrap sm:flex-wrap overflow-x-auto no-scrollbar gap-1.5 pb-1"></div>
 
           <!-- Selected Season Detail Panel -->
@@ -903,7 +952,7 @@
               <span class="rounded-full border border-sky-400/50 bg-sky-500/20 px-3 py-0.5 text-[11px] font-extrabold uppercase text-sky-200">NEW: Tuesday Girls’ Night</span>
             </div>
             <h1 class="font-display text-4xl sm:text-5xl font-bold uppercase text-white">Schenectady Youth Wrestling</h1>
-            <p class="text-xs sm:text-sm text-slate-400">Open to all Schenectady City School District elementary students. Build confidence, balance, toughness, and teamwork — loaner wrestling shoes and headgear available at no cost.</p>
+            <p class="text-xs sm:text-sm text-slate-400">Open to all Schenectady City School District elementary students. Build confidence, balance, toughness, and teamwork in a 100% free community youth program.</p>
           </div>
           <button type="button" onclick="openDonate('youth')" class="shrink-0 rounded-xl bg-gradient-to-r from-emerald-600 to-amber-500 px-5 py-2.5 text-xs font-extrabold uppercase text-white shadow hover:from-emerald-500 hover:to-amber-400 transition">Sponsor a Youth Wrestler</button>
         </div>
@@ -1010,8 +1059,8 @@
                 </div>
               </div>
               <div>
-                <label for="yr-notes" class="block font-bold uppercase text-slate-300 mb-1">Loaner Shoe Size / Medical Notes (Optional)</label>
-                <textarea id="yr-notes" rows="2" placeholder="Need loaner wrestling shoes? List youth shoe size or any helpful notes for coaches..." class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2.5 text-white placeholder-slate-500 focus:border-emerald-400 focus:outline-none"></textarea>
+                <label for="yr-notes" class="block font-bold uppercase text-slate-300 mb-1">Medical Notes / Questions for Coaches (Optional)</label>
+                <textarea id="yr-notes" rows="2" placeholder="List any medical notes, experience level, or helpful notes for coaches..." class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2.5 text-white placeholder-slate-500 focus:border-emerald-400 focus:outline-none"></textarea>
               </div>
               <button type="submit" class="w-full rounded-xl bg-emerald-600 py-3 text-xs font-extrabold uppercase tracking-wider text-white shadow-lg hover:bg-emerald-500 transition">
                 Submit Free Youth Registration &rarr;
@@ -1096,7 +1145,7 @@
             </div>
             <div class="rounded-xl border border-slate-800 bg-slate-950/75 p-4 space-y-1.5">
               <div class="font-display text-lg font-bold uppercase text-red-400">100% Free to Start</div>
-              <p class="text-slate-300 leading-relaxed">$0 youth registration and free loaner shoes &amp; headgear so every Schenectady family can join without financial barriers.</p>
+              <p class="text-slate-300 leading-relaxed">$0 youth registration so every Schenectady family can join without financial barriers.</p>
             </div>
           </div>
         </div>
@@ -1977,9 +2026,9 @@
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 space-y-10">
         <div class="border-b border-slate-800 pb-6 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
           <div class="space-y-2">
-            <span class="rounded-full border border-amber-500/40 bg-amber-500/15 px-3 py-0.5 text-[11px] font-extrabold uppercase tracking-widest text-amber-300">Honor the Grind • Fund the Finish</span>
-            <h1 class="font-display text-4xl sm:text-5xl font-bold uppercase text-white">Donate to Schenectady Wrestling</h1>
-            <p class="text-xs sm:text-sm text-slate-400">100% of your gift goes directly to Schenectady Patriots Wrestling—funding our End-of-Season Banquet, Senior Night &amp; awards, postseason travel and meals, and Built in July off-season wrestling camps.</p>
+            <span class="rounded-full border border-amber-500/40 bg-amber-500/15 px-3 py-0.5 text-[11px] font-extrabold uppercase tracking-widest text-amber-300">Stand in Their Corner • Supporting Schenectady Wrestling &amp; Youth</span>
+            <h1 class="font-display text-4xl sm:text-5xl font-bold uppercase text-white">Support Schenectady Wrestling</h1>
+            <p class="text-xs sm:text-sm text-slate-300 max-w-3xl">Every evening, Schenectady kids walk through Door #26 looking for belonging, mentorship, and a safe place to fight for their future. Your donation or business sponsorship covers youth tournament registration costs, team travel, and club wrestling practice opportunities while backing our Boys Varsity/JV &amp; Girls Co-Op athletes all season.</p>
           </div>
         </div>
 
@@ -1997,6 +2046,66 @@
           </div>
         </div>
 
+        <!-- Official Zeffy 100% Fee-Free Giving Banner (auto-activates when Coach pastes Zeffy URL in Coach Setup Tab 2) -->
+        <div class="glass-card rounded-2xl p-5 sm:p-6 border border-emerald-500/40 bg-gradient-to-r from-emerald-950/35 via-slate-950/90 to-slate-950 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <span class="inline-block rounded-full border border-emerald-400/40 bg-emerald-500/15 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-widest text-emerald-300">100% Fee-Free Online Giving via Zeffy</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold uppercase text-white">Every Dollar Goes Straight to Our Wrestlers</h2>
+            <p id="zeffy-status-text" class="text-xs text-slate-300">Zero platform fees—every cent supports Free Youth Wrestling, Boys Varsity &amp; JV, and Girls Co-Op athletes.</p>
+          </div>
+          <div class="shrink-0 flex flex-wrap items-center gap-2">
+            <a id="zeffy-direct-link-btn" href="#donate-pledge-card" class="rounded-xl bg-emerald-600 px-5 py-3 text-xs font-extrabold uppercase tracking-wider text-white shadow-lg hover:bg-emerald-500 transition">Zeffy Link Coming Soon &darr;</a>
+          </div>
+        </div>
+
+        <!-- Option 1: Individual & Local Business Sponsorship Tiers -->
+        <div class="space-y-5">
+          <div class="flex flex-wrap items-end justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-extrabold uppercase tracking-widest text-amber-400">Option 1 • Direct Giving &amp; Business Partnerships</span>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold uppercase text-white">Choose a Giving or Business Sponsorship Level</h2>
+              <p class="text-xs text-slate-400">Tap any level below to pre-fill your pledge, or enter any custom amount. Looking for a fun season-long option? Scroll down for Option 2: Pin-a-Thon.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+            <button type="button" onclick="selectSupportTier(25, 'Youth Tournament Sponsor ($25)', 'youth')" class="glass-card text-left rounded-2xl p-4 border-t-2 border-t-emerald-400 hover:border-amber-400 transition space-y-1.5">
+              <div class="flex items-center justify-between"><span class="font-extrabold uppercase text-emerald-300">Youth Tournament</span><span class="font-display text-2xl font-bold text-white">$25</span></div>
+              <p class="text-[11px] text-slate-400">Covers the registration cost of a youth wrestler tournament.</p>
+            </button>
+            <button type="button" onclick="selectSupportTier(50, 'Club Practice Backer ($50)', 'youth')" class="glass-card text-left rounded-2xl p-4 border-t-2 border-t-sky-400 hover:border-amber-400 transition space-y-1.5">
+              <div class="flex items-center justify-between"><span class="font-extrabold uppercase text-sky-300">Club Practice Backer</span><span class="font-display text-2xl font-bold text-white">$50</span></div>
+              <p class="text-[11px] text-slate-400">Helps fund club wrestling practice fees and extra mat time for a wrestler.</p>
+            </button>
+            <button type="button" onclick="selectSupportTier(100, 'Travel &amp; Tournament Supporter ($100)', 'boys')" class="glass-card text-left rounded-2xl p-4 border-t-2 border-t-red-500 hover:border-amber-400 transition space-y-1.5">
+              <div class="flex items-center justify-between"><span class="font-extrabold uppercase text-red-300">Travel &amp; Tournaments</span><span class="font-display text-2xl font-bold text-white">$100</span></div>
+              <p class="text-[11px] text-slate-400">Covers weekend tournament entry fees and team travel expenses.</p>
+            </button>
+            <button type="button" onclick="selectSupportTier(250, 'Patriot Champion Donor ($250)', 'boys')" class="glass-card text-left rounded-2xl p-4 border-t-2 border-t-amber-400 hover:border-amber-300 transition space-y-1.5">
+              <div class="flex items-center justify-between"><span class="font-extrabold uppercase text-amber-300">Patriot Champion</span><span class="font-display text-2xl font-bold text-white">$250</span></div>
+              <p class="text-[11px] text-slate-400">Funds tournaments, travel, club practice access &amp; season recognition across all teams.</p>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+            <button type="button" onclick="selectSupportTier(250, 'Community Mat Supporter ($250)', 'youth')" class="glass-card text-left rounded-2xl p-4 border border-amber-700/50 bg-amber-950/15 hover:border-amber-400 transition space-y-1.5">
+              <div class="flex items-center justify-between"><span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300">Local Business • Community</span><span class="font-display text-2xl font-bold text-white">$250</span></div>
+              <div class="font-bold text-white">Community Mat Supporter</div>
+              <p class="text-[11px] text-slate-400">Helps cover youth tournament entries &amp; club practice access for local kids, recognized on our Community Sponsors page.</p>
+            </button>
+            <button type="button" onclick="selectSupportTier(500, 'Electric City Team Partner ($500)', 'boys')" class="glass-card text-left rounded-2xl p-4 border border-slate-400/50 bg-slate-900/60 hover:border-amber-400 transition space-y-1.5">
+              <div class="flex items-center justify-between"><span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-200">Local Business • Partner</span><span class="font-display text-2xl font-bold text-white">$500</span></div>
+              <div class="font-bold text-white">Electric City Team Partner</div>
+              <p class="text-[11px] text-slate-400">Funds weekend tournament travel, entry fees &amp; club training for Schenectady wrestlers, featured on our Community Sponsors page.</p>
+            </button>
+            <button type="button" onclick="selectSupportTier(1000, 'Patriot Legacy Sponsor ($1,000)', 'boys')" class="glass-card text-left rounded-2xl p-4 border border-yellow-400/60 bg-yellow-500/10 hover:border-yellow-300 transition space-y-1.5">
+              <div class="flex items-center justify-between"><span class="text-[10px] font-extrabold uppercase tracking-wider text-yellow-300">Local Business • Legacy</span><span class="font-display text-2xl font-bold text-yellow-300">$1,000+</span></div>
+              <div class="font-bold text-white">Patriot Legacy Sponsor</div>
+              <p class="text-[11px] text-slate-300">Invests directly in Schenectady youth &amp; high school wrestlers all year—tournaments, travel &amp; club mat time—with top recognition on our Community Sponsors page.</p>
+            </button>
+          </div>
+        </div>
+
         <!-- Optional Live Zeffy / Givebutter Embed -->
         <div id="live-donation-embed-wrap" class="hidden glass-card rounded-2xl p-4 space-y-2">
           <div class="text-xs font-bold uppercase text-emerald-300">Live Online Donation Checkout</div>
@@ -2005,7 +2114,7 @@
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <!-- Left: Interactive Pledge & Voucher Builder -->
-          <div class="lg:col-span-7 glass-card rounded-2xl p-6 space-y-5 border-t-4 border-t-red-600">
+          <div id="donate-pledge-card" class="lg:col-span-7 glass-card rounded-2xl p-6 space-y-5 border-t-4 border-t-red-600">
             <div class="grid grid-cols-2 gap-2">
               <button id="freq-once" type="button" onclick="setDonateFreq('once')" class="rounded-xl bg-red-600 py-2.5 text-xs font-extrabold uppercase text-white">One-Time Gift</button>
               <button id="freq-monthly" type="button" onclick="setDonateFreq('monthly')" class="rounded-xl border border-slate-700 bg-slate-900 py-2.5 text-xs font-bold uppercase text-slate-300">Monthly Backer</button>
@@ -2239,6 +2348,8 @@
           </div>
           <div id="wp-match-log-wrap" class="overflow-x-auto rounded-xl border border-slate-800"></div>
         </div>
+      
+        <div id="wrestler-live-career-bouts" class="space-y-3"></div>
       </div>
     </section>
 
@@ -2316,14 +2427,46 @@
 
       <!-- Modal Tabs -->
       <div class="flex flex-wrap gap-2">
-        <button type="button" data-ctab="1" onclick="switchCoachTab(1)" class="ctab-btn rounded-lg bg-red-600 px-3.5 py-2 text-xs font-bold uppercase text-white">1. Starter CSV Templates</button>
-        <button type="button" data-ctab="2" onclick="switchCoachTab(2)" class="ctab-btn rounded-lg bg-slate-800 px-3.5 py-2 text-xs font-bold uppercase text-slate-300">2. Connect Live Feeds &amp; Settings</button>
-        <button type="button" data-ctab="3" onclick="switchCoachTab(3)" class="ctab-btn rounded-lg bg-slate-800 px-3.5 py-2 text-xs font-bold uppercase text-slate-300">3. Save &amp; Export Site</button>
-        <button type="button" data-ctab="4" onclick="switchCoachTab(4)" class="ctab-btn rounded-lg bg-slate-800 px-3.5 py-2 text-xs font-bold uppercase text-amber-300">4. Donation Approvals <span id="coach-pending-badge" class="ml-1 rounded-full bg-amber-500/25 px-1.5 py-0.5 text-[10px]">0</span></button>
+        <button type="button" data-ctab="0" onclick="switchCoachTab(0)" class="ctab-btn rounded-lg bg-red-600 px-3 py-2 text-xs font-bold uppercase text-white">0. How to Use (Guide)</button>
+        <button type="button" data-ctab="1" onclick="switchCoachTab(1)" class="ctab-btn rounded-lg bg-slate-800 px-3 py-2 text-xs font-bold uppercase text-slate-300">1. CSV Templates</button>
+        <button type="button" data-ctab="2" onclick="switchCoachTab(2)" class="ctab-btn rounded-lg bg-slate-800 px-3 py-2 text-xs font-bold uppercase text-slate-300">2. Live Feeds &amp; Settings</button>
+        <button type="button" data-ctab="3" onclick="switchCoachTab(3)" class="ctab-btn rounded-lg bg-slate-800 px-3 py-2 text-xs font-bold uppercase text-slate-300">3. Save &amp; Export</button>
+        <button type="button" data-ctab="4" onclick="switchCoachTab(4)" class="ctab-btn rounded-lg bg-slate-800 px-3 py-2 text-xs font-bold uppercase text-amber-300">4. Donations <span id="coach-pending-badge" class="ml-1 rounded-full bg-amber-500/25 px-1.5 py-0.5 text-[10px]">0</span></button>
+        <button type="button" data-ctab="5" onclick="switchCoachTab(5)" class="ctab-btn rounded-lg bg-slate-800 px-3 py-2 text-xs font-bold uppercase text-emerald-300">5. Auto-Maintenance</button>
+      </div>
+
+      <!-- Coach Tab 0: Step-by-Step Coach Instructions -->
+      <div id="coach-tab-0" class="space-y-4 text-xs">
+        <div class="rounded-xl border border-amber-400/40 bg-amber-500/10 p-4 space-y-1">
+          <div class="font-extrabold uppercase text-amber-300">Welcome to the Private Coach Control Panel</div>
+          <p class="text-slate-200 leading-relaxed">Everything on <strong>schenectadywrestling.com</strong> runs automatically on Netlify—rosters, records, schedules, and wrestling news refresh from CNY Wrestling &amp; Section II press every 24 hours with zero coding. Use the 5 steps below whenever you want to approve donations, post custom updates, or run a health check.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div class="rounded-xl border border-slate-800 bg-slate-950/75 p-4 space-y-1.5">
+            <div class="font-extrabold uppercase text-red-400">Step 1 • How to Open Coach Setup Anytime</div>
+            <p class="text-slate-300 leading-relaxed">Visit <code>schenectadywrestling.com/#coach</code> or <strong>triple-click “Schenectady Wrestling”</strong> in the bottom footer, then enter the Coach PIN. Public visitors never see any admin buttons.</p>
+          </div>
+          <div class="rounded-xl border border-slate-800 bg-slate-950/75 p-4 space-y-1.5">
+            <div class="font-extrabold uppercase text-amber-300">Step 2 • Approve Donations &amp; Pin-a-Thon Pledges (Tab 4)</div>
+            <p class="text-slate-300 leading-relaxed">Open <strong>Tab 4 (Donations)</strong> to review every new Booster donation and Pin-a-Thon per-pin pledge. Click <strong>Approve</strong> to publish it to the Supporter Wall, <strong>Decline</strong> to remove spam, or <strong>Export Donations CSV</strong> for end-of-season Pin-a-Thon tallies.</p>
+          </div>
+          <div class="rounded-xl border border-slate-800 bg-slate-950/75 p-4 space-y-1.5">
+            <div class="font-extrabold uppercase text-sky-300">Step 3 • Optional Google Sheets &amp; Contact Info (Tabs 1 &amp; 2)</div>
+            <p class="text-slate-300 leading-relaxed">If you ever want to override rosters, post custom team announcements, or add payment links (Zeffy/Venmo/GoFundMe), download a starter CSV in <strong>Tab 1</strong>, upload to Google Sheets (Share: <em>Anyone with link = Viewer</em>), paste the link in <strong>Tab 2</strong>, and click <strong>Save Settings &amp; Sync Now</strong>.</p>
+          </div>
+          <div class="rounded-xl border border-slate-800 bg-slate-950/75 p-4 space-y-1.5">
+            <div class="font-extrabold uppercase text-emerald-300">Step 4 • Automatic Maintenance &amp; Backups (Tab 5)</div>
+            <p class="text-slate-300 leading-relaxed">Open <strong>Tab 5 (Auto-Maintenance)</strong> to view live green/amber health status for CNY Wrestling Auto-Sync and the Wrestling News Wire, adjust the auto-refresh schedule (6h / 12h / 24h), force a clean resync, or export/restore a full JSON backup.</p>
+          </div>
+        </div>
+        <div class="rounded-xl border border-slate-800 bg-slate-900/70 p-3.5 flex flex-wrap items-center justify-between gap-2">
+          <span class="text-slate-300"><strong>Step 5 • Permanent Changes Across All Devices:</strong> After changing links in Tab 2, go to <strong>Tab 3</strong>, download <code>index.html</code>, and upload it to your GitHub repo—Netlify deploys automatically in ~30 seconds.</span>
+          <button type="button" onclick="switchCoachTab(5)" class="shrink-0 rounded-lg bg-emerald-600 px-3.5 py-2 text-[11px] font-extrabold uppercase text-white hover:bg-emerald-500 transition">Open Auto-Maintenance &rarr;</button>
+        </div>
       </div>
 
       <!-- Coach Tab 1: Starter CSVs -->
-      <div id="coach-tab-1" class="space-y-4">
+      <div id="coach-tab-1" class="hidden space-y-4">
         <p class="text-xs text-slate-300">Download any pre-filled spreadsheet below, import it into <strong>Google Sheets</strong>, set Share to <em>Anyone with the link (Viewer)</em> (or Publish to Web as CSV), and paste the link in Tab 2 so this website auto-updates and auto-syncs every 24 hours.</p>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
           <button type="button" onclick="downloadCsvTemplate('varsity')" class="rounded-xl border border-slate-700 bg-slate-900 p-4 text-left hover:border-red-500 transition">
@@ -2435,6 +2578,47 @@
         </div>
       </div>
 
+      <!-- Coach Tab 5: Automatic Website Maintenance & Self-Health Monitor -->
+      <div id="coach-tab-5" class="hidden space-y-4 text-xs">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="font-extrabold uppercase text-emerald-300">Automatic Website Maintenance &amp; Live Health Monitor</div>
+            <p class="text-[11px] text-slate-400">Monitors your Netlify serverless auto-syncs (/api/cny-sync &amp; /api/news-feed), cache health, and one-click backups so the site stays fresh year-round without manual upkeep.</p>
+          </div>
+          <button type="button" onclick="runMaintenanceHealthCheck()" class="rounded-xl bg-emerald-600 px-4 py-2 text-[11px] font-extrabold uppercase text-white hover:bg-emerald-500 transition shadow">&#9889; Run Live Health Check</button>
+        </div>
+
+        <div id="maint-health-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div class="rounded-xl border border-slate-800 bg-slate-950/75 p-4 space-y-2.5">
+            <div class="font-bold uppercase text-amber-300">Auto-Sync Schedule Cadence</div>
+            <p class="text-[11px] text-slate-400">Choose how often open browsers automatically re-pull live CNY Wrestling rosters, dual scores, and wrestling news.</p>
+            <select id="maint-sync-hours" onchange="saveMaintenanceInterval()" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 font-bold text-white focus:border-emerald-400 focus:outline-none">
+              <option value="24">Every 24 Hours (Recommended • Lowest Bandwidth)</option>
+              <option value="12">Every 12 Hours (Tournament Weekends)</option>
+              <option value="6">Every 6 Hours (Live Postseason / Sectionals)</option>
+            </select>
+          </div>
+
+          <div class="rounded-xl border border-slate-800 bg-slate-950/75 p-4 space-y-2.5">
+            <div class="font-bold uppercase text-sky-300">One-Click Backup, Restore &amp; Cache Reset</div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="exportFullMaintenanceBackup()" class="rounded-lg bg-sky-600 px-3 py-2 text-[11px] font-extrabold uppercase text-white hover:bg-sky-500 transition">Export Full Backup (.json)</button>
+              <label class="cursor-pointer rounded-lg border border-slate-600 bg-slate-800 px-3 py-2 text-[11px] font-bold uppercase text-slate-200 hover:bg-slate-700">
+                Restore Backup
+                <input type="file" accept=".json,application/json" class="hidden" onchange="restoreMaintenanceBackup(event)" />
+              </label>
+              <button type="button" onclick="forceCleanCacheResync()" class="rounded-lg border border-amber-500/40 bg-amber-500/15 px-3 py-2 text-[11px] font-extrabold uppercase text-amber-200 hover:bg-amber-500/25 transition">Clear Cache &amp; Force Resync</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="maint-diag-log" class="rounded-xl border border-slate-800 bg-slate-950/90 p-3.5 font-mono text-[11px] text-slate-300 space-y-1 max-h-40 overflow-y-auto">
+          <div>[Ready] Click “Run Live Health Check” to verify /api/cny-sync, /api/news-feed, and storage health.</div>
+        </div>
+      </div>
+
     </div>
   </div>
 
@@ -2475,7 +2659,7 @@
   <script>
     /* SITE_CONFIG_START */
     window.SITE_CONFIG = {
-      siteUrl: "https://schenectadywrestling.org",
+      siteUrl: "https://schenectadywrestling.com",
       seasonLabel: "2026–27",
       coachName: "Coach Chad Languish",
       coachEmail: "languishc@schenectadyschools.org",
@@ -2606,12 +2790,16 @@
 
     // Authentic Historic Champions & State Qualifiers (1959–2026) Across All 4 Schools
     let championsList = [
-      { year: "2026", name: "Ella Gregg", weight: "145 lbs", record: "101–22 Career", honor: "Section II Champion • 3rd NYSPHSAA States (2x)", school: "Niskayuna–Schenectady Girls", schoolSlug: "girls-coop", tier: "Section II / State Medalist", bio: "Two-time 3rd-place NYSPHSAA State Medalist (2025 & 2026) and 2026 Section II Girls Champion at 145 lbs." },
-      { year: "2026", name: "Amy Erikson", weight: "126 / 140 lbs", record: "106–31 Career", honor: "4th NYSPHSAA States (2026) • 2025 Section II Champion", school: "Niskayuna–Schenectady Girls", schoolSlug: "girls-coop", tier: "Section II / State Medalist", activeDivision: "girls", bio: "2025 Section II Girls Champion and 2026 NYSPHSAA 4th-Place State Medalist leading the 2026–27 Co-Op squad." },
+      { year: "2026", name: "Ella Gregg", weight: "145 lbs", record: "101–22 Career", honor: "2023 NYSPHSAA Qualifier • 2025 & 2026 NYSPHSAA 3rd Place • 2026 Section II Champion", school: "Niskayuna–Schenectady Girls", schoolSlug: "girls-coop", tier: "Section II / State Medalist", bio: "Two-time 3rd-place NYSPHSAA State Medalist (2025 & 2026) and 2026 Section II Girls Champion at 145 lbs." },
+      { year: "2026", name: "Amy Erikson", weight: "126 / 140 lbs", record: "106–31 Career", honor: "2024 NYSPHSAA Qualifier • 2025 Section II Champion • 2026 NYSPHSAA 4th Place", school: "Niskayuna–Schenectady Girls", schoolSlug: "girls-coop", tier: "Section II / State Medalist", activeDivision: "girls", bio: "2025 Section II Girls Champion and 2026 NYSPHSAA 4th-Place State Medalist leading the 2026–27 Co-Op squad." },
       { year: "2026", name: "Jade Hanton", weight: "235 lbs", record: "42–30 Career", honor: "NYSPHSAA State Qualifier", school: "Niskayuna–Schenectady Girls", schoolSlug: "girls-coop", tier: "State Qualifier", activeDivision: "girls", bio: "2026 NYSPHSAA Girls State Tournament qualifier at 235 lbs returning as a senior leader in 2026–27." },
       { year: "2025", name: "Jamel Johnson", weight: "285 lbs", record: "56–12 (2023–25)", honor: "NYSPHSAA State Qualifier (33–3 Sr.)", school: "Schenectady HS", schoolSlug: "schenectady-hs", tier: "State Qualifier", bio: "Earned a 2025 NYSPHSAA Division I State Tournament berth at heavyweight (285 lbs) for the Patriots." },
       { year: "2024", name: "Xavier Vargas", weight: "116 lbs", record: "93–39 Career", honor: "NYSPHSAA State Qualifier", school: "Schenectady HS", schoolSlug: "schenectady-hs", tier: "State Qualifier", bio: "Represented Schenectady High School at the 2024 NYSPHSAA Division I State Championships at 116 lbs." },
       { year: "2023", name: "Brianna Newton", weight: "235 lbs", record: "10–1 (2022–23)", honor: "3rd Place NYSPHSAA Girls Invitational", school: "Niskayuna–Schenectady Girls", schoolSlug: "girls-coop", tier: "State Medalist", bio: "First NYSPHSAA Girls State Medalist in Niskayuna–Schenectady Co-Op history, placing 3rd at 235 lbs in the program's inaugural 2022–23 season (10-1 record)." },
+      { year: "2024", name: "Makayla Matson", weight: "107 lbs", record: "2x State Qualifier", honor: "2023 & 2024 NYSPHSAA State Qualifier", school: "Niskayuna–Schenectady Girls", schoolSlug: "girls-coop", tier: "State Qualifier", bio: "Two-time NYSPHSAA Girls State Qualifier (2023 & 2024) who helped launch and establish the Niskayuna–Schenectady Girls Co-Op program." },
+      { year: "2023", name: "Kalissa Albright", weight: "94 lbs", record: "12–6 (2022–23)", honor: "2023 NYSPHSAA State Qualifier", school: "Niskayuna–Schenectady Girls", schoolSlug: "girls-coop", tier: "State Qualifier", bio: "Inaugural 2023 NYSPHSAA Girls State Qualifier for Niskayuna–Schenectady Girls Wrestling." },
+      { year: "2023", name: "Maryann Persad", weight: "126 lbs", record: "State Qualifier", honor: "2023 NYSPHSAA State Qualifier", school: "Niskayuna–Schenectady Girls", schoolSlug: "girls-coop", tier: "State Qualifier", bio: "Inaugural 2023 NYSPHSAA Girls State Qualifier representing Niskayuna–Schenectady Girls Wrestling." },
+      { year: "2023", name: "Anecia Singh", weight: "145 lbs", record: "7–8 (2022–23)", honor: "2023 NYSPHSAA State Qualifier", school: "Niskayuna–Schenectady Girls", schoolSlug: "girls-coop", tier: "State Qualifier", bio: "Inaugural 2023 NYSPHSAA Girls State Qualifier honored on the official Niskayuna–Schenectady Girls Wrestling State Qualifiers banner." },
       { year: "2024", name: "Dominick Witko", weight: "124 lbs", record: "63–22 (2022–24)", honor: "NYSPHSAA State Qualifier (39–8 Sr.)", school: "Schenectady HS", schoolSlug: "schenectady-hs", tier: "State Qualifier", bio: "Represented Schenectady High School at the 2024 NYSPHSAA Division I State Championships at 124 lbs." },
       { year: "2018", name: "Billal Zamani", weight: "132 lbs", record: "43–11 (2016–18)", honor: "Section II Division I Champion (22–6)", school: "Schenectady HS", schoolSlug: "schenectady-hs", tier: "Section II Champion", bio: "Won the 2018 Section II Division I Championship at 132 lbs for Schenectady High School." },
       { year: "2017", name: "Deyker Edwards", weight: "132 lbs", record: "72–26 (2014–17)", honor: "Section II Division I & Class A Champion (37–4 Sr.)", school: "Schenectady HS", schoolSlug: "schenectady-hs", tier: "Section II Champion", bio: "Swept the 2017 Class A and Section II Division I Championships at 132 lbs for Schenectady HS." },
@@ -2800,7 +2988,7 @@
         tag: "YOUTH FREE SIGN-UP",
         date: "Now Open",
         title: "100% FREE Youth Wrestling for Grades 1–6",
-        body: "Open to all Schenectady City School District boys and girls. Zero cost, loaner shoes available—register directly in the Youth 1–6 tab."
+        body: "Open to all Schenectady City School District boys and girls. Zero cost to join—register directly in the Youth 1–6 tab."
       },
       {
         tag: "HOME SHOWCASE",
@@ -2815,33 +3003,33 @@
       { name: "Baker, Jayvion", grade: 11, weight: "—", record: "0-0" },
       { name: "Briscoe, Javion", grade: 10, weight: "285", record: "3-3" },
       { name: "Brown, Kazier", grade: 11, weight: "—", record: "0-0" },
-      { name: "Brown, Raheem", grade: 12, weight: "144", record: "0-0" },
-      { name: "Chattergoon, Kelvin", grade: 11, weight: "118", record: "4-2" },
+      { name: "Brown, Raheem", grade: 12, weight: "144", record: "0-1" },
+      { name: "Chattergoon, Kelvin", grade: 11, weight: "118", record: "5-2" },
       { name: "Christmas, Kaimar", grade: 10, weight: "—", record: "0-0" },
-      { name: "Clay, Cassius", grade: 11, weight: "150", record: "0-0" },
+      { name: "Clay, Cassius", grade: 11, weight: "150", record: "1-0" },
       { name: "Davi, Mohammad", grade: 11, weight: "103", record: "0-0" },
       { name: "Dearaujo, Syquel", grade: 12, weight: "157", record: "0-0" },
-      { name: "Deere, Ja'son", grade: 12, weight: "175", record: "2-4" },
+      { name: "Deere, Ja'son", grade: 12, weight: "165", record: "3-4", cnyUrl: "https://www.cnywrestling.com/x/results/wrestler.php?id=439023" },
       { name: "Dillard, Calvin", grade: 12, weight: "285", record: "0-0" },
       { name: "Downs, Dakota", grade: 10, weight: "—", record: "0-0" },
       { name: "Drepaul, Javier", grade: 10, weight: "144", record: "0-0" },
-      { name: "Eltayeb, Yazeed", grade: 11, weight: "126", record: "5-1" },
+      { name: "Eltayeb, Yazeed", grade: 11, weight: "126", record: "5-2" },
       { name: "Epperson, Joseph", grade: 10, weight: "132", record: "0-0" },
-      { name: "Fittahey, Malek", grade: 12, weight: "190", record: "5-1", honors: "Fastest 2026–27 Patriot Pin (0:22 @ Albany)" },
+      { name: "Fittahey, Malek", grade: 12, weight: "190", record: "6-1", honors: "Fastest 2026–27 Patriot Pin (0:22 @ Albany)" },
       { name: "Folds, Jahnai", grade: 11, weight: "285", record: "0-0" },
       { name: "Gonzalez, Daniel", grade: 9, weight: "175", record: "0-0" },
       { name: "Gonzalez, Randy", grade: 12, weight: "150", record: "0-0" },
       { name: "Horn, Jonathan", grade: 10, weight: "144", record: "0-0" },
-      { name: "Jenkins, Sean", grade: 11, weight: "285", record: "0-0" },
+      { name: "Jenkins, Sean", grade: 11, weight: "285", record: "1-0" },
       { name: "Jones, Cheyshawn", grade: 11, weight: "—", record: "0-0" },
       { name: "Jones, Xzavion", grade: 11, weight: "—", record: "0-0" },
       { name: "Kinne, Michael", grade: 10, weight: "190", record: "0-0" },
-      { name: "Lalman, Ritesh", grade: 11, weight: "103", record: "1-0" },
+      { name: "Lalman, Ritesh", grade: 11, weight: "103", record: "1-1" },
       { name: "Legreaux, Jhorwan", grade: 11, weight: "—", record: "0-0" },
-      { name: "Letlough, Bladge", grade: 10, weight: "144", record: "5-1", cnyUrl: "https://www.cnywrestling.com/ii/results/wrestler.php?id=445518" },
-      { name: "Mercier, Michael", grade: 12, weight: "165", record: "1-0", cnyUrl: "https://www.cnywrestling.com/ii/results/wrestler.php?id=432826" },
+      { name: "Letlough, Bladge", grade: 10, weight: "144", record: "6-1", cnyUrl: "https://www.cnywrestling.com/ii/results/wrestler.php?id=445518" },
+      { name: "Mercier, Michael", grade: 12, weight: "157", record: "1-0", cnyUrl: "https://www.cnywrestling.com/ii/results/wrestler.php?id=432826" },
       { name: "Mills, Davi", grade: 9, weight: "150", record: "0-0" },
-      { name: "Monassar, Abdullah", grade: 11, weight: "144", record: "5-0", honors: "Undefeated 5–0 Start (2026–27)" },
+      { name: "Monassar, Abdullah", grade: 11, weight: "144", record: "6-0", honors: "Undefeated 5–0 Start (2026–27)" },
       { name: "Moore, Joseph", grade: 12, weight: "285", record: "0-0" },
       { name: "Myers, Kevin", grade: 10, weight: "157", record: "0-0" },
       { name: "Omarao, Sachin", grade: 9, weight: "—", record: "0-0" },
@@ -2850,7 +3038,7 @@
       { name: "Rahman, Modasir", grade: 11, weight: "132", record: "0-0" },
       { name: "Ramkissoon, Vivek", grade: 12, weight: "118", record: "0-0" },
       { name: "Ramos, Leandro", grade: 12, weight: "—", record: "0-0" },
-      { name: "Rowe, Keyshawn", grade: 12, weight: "138", record: "3-2" },
+      { name: "Rowe, Keyshawn", grade: 12, weight: "132", record: "3-2" },
       { name: "Ruise, Ahzamel", grade: 10, weight: "215", record: "0-0" },
       { name: "Secharan, Joshua", grade: 12, weight: "—", record: "0-0" },
       { name: "Sharhan, Gamal", grade: 11, weight: "118", record: "0-0" },
@@ -2858,10 +3046,10 @@
       { name: "Sutherland, Navier", grade: 11, weight: "285", record: "0-0" },
       { name: "Tanner, Ahmari", grade: 11, weight: "285", record: "0-0" },
       { name: "Thompson, Aaron", grade: 9, weight: "118", record: "0-0" },
-      { name: "Tolliver, Immanuel", grade: 11, weight: "175", record: "4-2" },
-      { name: "Ventura, Eliezer", grade: 11, weight: "215", record: "4-2" },
-      { name: "Verret, Oliver", grade: 11, weight: "132", record: "4-2" },
-      { name: "Ward, Jamelle", grade: 11, weight: "157", record: "0-0" },
+      { name: "Tolliver, Immanuel", grade: 11, weight: "175", record: "4-2", cnyUrl: "https://www.cnywrestling.com/x/results/wrestler.php?id=439034" },
+      { name: "Ventura, Eliezer", grade: 11, weight: "215", record: "5-2", cnyUrl: "https://www.cnywrestling.com/x/results/wrestler.php?id=439029" },
+      { name: "Verret, Oliver", grade: 11, weight: "132", record: "4-3" },
+      { name: "Ward, Jamelle", grade: 11, weight: "157", record: "0-1" },
       { name: "White, Darious", grade: 12, weight: "157", record: "0-0" }
     ];
 
@@ -2993,11 +3181,11 @@
       ]
     };
 
-    // Complete 13-Season Boys Wrestling Archive (2014–15 through 2026–27, CNY Wrestling #0258)
+    // Complete 15-Season Boys Wrestling Archive (2014–15 through 2026–27, CNY Wrestling #0258)
     const boysSeasonArchive = [
       {
         season: "2026–27",
-        dualRecord: "4-2",
+        dualRecord: "5-2",
         leagueRecord: "1-0",
         rosterSize: 51,
         highlight: "5th @ Ballston Spa Duals (3-2) • W 51-19 @ Albany",
@@ -3221,14 +3409,64 @@
         ]
       },
       {
-        season: "2006–14",
-        dualRecord: "Archive",
-        leagueRecord: "8 Seasons",
+        season: "2013–14",
+        dualRecord: "Sec II: 52.0 pts",
+        leagueRecord: "Suburban",
         rosterSize: "—",
-        highlight: "CNY Wrestling full team rosters start in 2014–15; verified 2006–14 Section II & tournament records below",
+        highlight: "12th @ Sec 2 Div I (52.0 pts) • 4 Section II Placewinners • 5th @ Rockwood Memorial",
         finishes: [
-          "2013–14 Rockwood Memorial Tourn.: 5th (122.5 pts; Antonio Zamora 2nd @ 152)",
-          "2011–12 NYSPHSAA State Qualifier: Gus Clark (138 lbs)",
+          "Section 2 Div I Championships: 12th (52.0 pts)",
+          "Rockwood Memorial Tournament: 5th (122.5 pts; Antonio Zamora 2nd @ 152)",
+          "4 Section II Div I Consolation Finalists (Douglas 3rd, Leonard 3rd, Reed 4th, Derboghossian 4th)"
+        ],
+        leaders: [
+          { name: "Douglas, Ditaye", grade: 11, weight: "170", record: "3rd Sec II" },
+          { name: "Leonard, Kevin", grade: 12, weight: "220", record: "3rd Sec II" },
+          { name: "Reed, Josh", grade: 10, weight: "120", record: "4th Sec II", legend: true },
+          { name: "Derboghossian, Collin", grade: 10, weight: "182", record: "4th Sec II", legend: true },
+          { name: "Zamora, Antonio", grade: 10, weight: "152", record: "2nd Rockwood", legend: true }
+        ]
+      },
+      {
+        season: "2012–13",
+        dualRecord: "Sec II Archive",
+        leagueRecord: "Suburban",
+        rosterSize: "—",
+        highlight: "Emanuel Zamora 3rd @ Sec 2 Div I (220 lbs) • David Wolanski 2nd @ NY Cadet Freestyle States",
+        finishes: [
+          "Section 2 Div I Championships: Emanuel Zamora 3rd @ 220 lbs (dec. Matt Holton, 4-2)",
+          "NY-USAW Freestyle States: David Wolanski 2nd Place (Cadet FS)",
+          "Varsity Lineup Core: Emanuel Zamora (220), Jerrel White (165), Nick Wagenbaugh (157)"
+        ],
+        leaders: [
+          { name: "Zamora, Emanuel", grade: 12, weight: "220", record: "3rd Sec II" },
+          { name: "Wolanski, David", grade: 9, weight: "Cadet", record: "2nd NY FS" },
+          { name: "White, Jerrel", grade: 12, weight: "165", record: "Varsity" },
+          { name: "Wagenbaugh, Nick", grade: 12, weight: "157", record: "Varsity" }
+        ]
+      },
+      {
+        season: "2011–12",
+        dualRecord: "Sec II Archive",
+        leagueRecord: "Suburban",
+        rosterSize: "—",
+        highlight: "Gus Clark NYSPHSAA State Qualifier (138 lbs) • Suburban Council Varsity",
+        finishes: [
+          "NYSPHSAA State Championships: Gus Clark (138 lbs) State Qualifier",
+          "Note: Full CNY Wrestling team dual logs begin in 2014–15; verified Section II & State honors shown"
+        ],
+        leaders: [
+          { name: "Clark, Gus", grade: 12, weight: "138", record: "State Qual.", legend: true }
+        ]
+      },
+      {
+        season: "2006–11",
+        dualRecord: "Heritage",
+        leagueRecord: "5 Seasons",
+        rosterSize: "—",
+        highlight: "Joe Popolizio (170 W), Scott Harvey (168 W), Gustavo Clark (3rd Sec II 2011), Isaiah Earing, Kyle DiCaprio",
+        finishes: [
+          "2010–11 Section II Div I: Gustavo Clark 3rd @ 135 lbs (pin 2:08)",
           "2009–10 Section II Div I Finalist: Isaiah Earing (215 lbs)",
           "2008–09 Mohonasen Invit. Champion: Kyle DiCaprio (119 lbs)",
           "2006–07 Section II Div I Finalists: Joe Popolizio (152) & Scott Harvey (189) • Jahi Chandler (Class A Champ)"
@@ -3236,8 +3474,8 @@
         leaders: [
           { name: "Popolizio, Joe", grade: 12, weight: "152", record: "170 Career W", legend: true },
           { name: "Harvey, Scott", grade: 12, weight: "189", record: "168 Career W", legend: true },
-          { name: "Chandler, Jahi", grade: 12, weight: "Varsity", record: "07 Class A", legend: true },
-          { name: "Clark, Gus", grade: 12, weight: "138", record: "12 State Q", legend: true }
+          { name: "Clark, Gus", grade: 11, weight: "135", record: "3rd Sec II '11", legend: true },
+          { name: "Chandler, Jahi", grade: 12, weight: "Varsity", record: "07 Class A", legend: true }
         ]
       }
     ];
@@ -3294,11 +3532,24 @@
       "khloe-dalberiste": [
         { season: "2025–26", grade: 10, weight: "138", wins: 9, losses: 11 }
       ],
+      "iliana-cross": [
+        { season: "2025–26", grade: 11, weight: "120", wins: 2, losses: 9 },
+        { season: "2024–25", grade: 10, weight: "114", wins: 5, losses: 13 }
+      ],
+      "santika-patrick": [
+        { season: "2025–26", grade: 9, weight: "185", wins: 5, losses: 3 }
+      ],
       "natalie-neil": [
         { season: "2025–26", grade: 9, weight: "152", wins: 3, losses: 5 }
       ],
       "leilani-baez": [
         { season: "2025–26", grade: 11, weight: "165", wins: 2, losses: 1 }
+      ],
+      "anaya-figueroa": [
+        { season: "2025–26", grade: 9, weight: "120", wins: 1, losses: 12 }
+      ],
+      "blessie-ngoto-waldo": [
+        { season: "2025–26", grade: 10, weight: "145", wins: 1, losses: 5 }
       ],
       "bhavya-pandey": [
         { season: "2025–26", grade: 9, weight: "114", wins: 1, losses: 5 }
@@ -3312,21 +3563,46 @@
         dualRecord: "1-0",
         rosterSize: 33,
         stateTeamFinish: "In Progress",
-        highlight: "W 44–15 @ Bethlehem • Amy Erikson tops 106 career wins",
+        highlight: "W 44–15 @ Bethlehem • 33 Active Wrestlers • Amy Erikson tops 106 career wins",
         statePlacements: [
           "Returning State Medalist: Amy Erikson (140 lbs • 106 career wins)",
           "Returning State Qualifier: Jade Hanton (235 lbs • 42 career wins)"
         ],
         finishes: ["Bethlehem Dual: W 44–15 (12 Bouts)", "17 Upcoming Duals, Classics & MVP Arena States"],
         leaders: [
-          { name: "Erikson, Amy", grade: 12, weight: "140", record: "1-0", active: true },
-          { name: "Pigeon, Aaliyah", grade: 8, weight: "135", record: "1-0", active: true },
-          { name: "Brown, Davia", grade: 12, weight: "155", record: "1-0", active: true },
-          { name: "Pigeon, Annabella", grade: 9, weight: "120", record: "1-0", active: true },
           { name: "Blair, Charlotte", grade: 8, weight: "110", record: "1-0", active: true },
-          { name: "Dalberiste, Khloe", grade: 11, weight: "140", record: "1-0", active: true },
+          { name: "Brown, Davia", grade: 12, weight: "155", record: "1-0", active: true },
+          { name: "Dalberiste, Khloe", grade: 11, weight: "135", record: "1-0", active: true },
+          { name: "Erikson, Amy", grade: 12, weight: "140", record: "1-0", active: true },
+          { name: "Hanton, Jade", grade: 12, weight: "235", record: "1-0", active: true },
           { name: "Neil, Natalie", grade: 10, weight: "145", record: "1-0", active: true },
-          { name: "Hanton, Jade", grade: 12, weight: "235", record: "1-0", active: true }
+          { name: "Pigeon, Aaliyah", grade: 8, weight: "130", record: "1-0", active: true },
+          { name: "Pigeon, Annabella", grade: 9, weight: "120", record: "1-0", active: true },
+          { name: "Riar, Mandeep", grade: 10, weight: "190", record: "1-0", active: true },
+          { name: "Eggert, Hannah", grade: 12, weight: "105", record: "0-1", active: true },
+          { name: "Pandey, Bhavya", grade: 10, weight: "125", record: "0-1", active: true },
+          { name: "Santiago, Natalie", grade: 9, weight: "170", record: "0-1", active: true },
+          { name: "Baez, Leilani", grade: 12, weight: "170", record: "0-0", active: true },
+          { name: "Chisholm, Mia", grade: 10, weight: "155", record: "0-0", active: true },
+          { name: "Cross, Iliana", grade: 12, weight: "125", record: "0-0", active: true },
+          { name: "Cuevas, Emillie", grade: 9, weight: "155", record: "0-0", active: true },
+          { name: "Davila, Josmary", grade: 12, weight: "—", record: "0-0", active: true },
+          { name: "Figueroa, Anaya", grade: 10, weight: "135", record: "0-0", active: true },
+          { name: "Guzewski, Alexa", grade: 9, weight: "140", record: "0-0", active: true },
+          { name: "Guzman, Lydia", grade: 12, weight: "235", record: "0-0", active: true },
+          { name: "Kumar, Akshara", grade: 10, weight: "115", record: "0-0", active: true },
+          { name: "Meshkov, Eva", grade: 12, weight: "135", record: "0-0", active: true },
+          { name: "Montimore, Anaiece", grade: 9, weight: "190", record: "0-0", active: true },
+          { name: "Ngoto Waldo, Blessie", grade: 11, weight: "145", record: "0-0", active: true },
+          { name: "Oppong, Caitlin", grade: 7, weight: "190", record: "0-0", active: true },
+          { name: "Patrick, Santika", grade: 10, weight: "235", record: "0-0", active: true },
+          { name: "Polk, Alexcya", grade: 8, weight: "120", record: "0-0", active: true },
+          { name: "Rawlins, Cheamoni", grade: 8, weight: "235", record: "0-0", active: true },
+          { name: "Salvi, Maddie", grade: 8, weight: "105", record: "0-0", active: true },
+          { name: "Sturdivant, Va'jahnay", grade: 9, weight: "235", record: "0-0", active: true },
+          { name: "Villalongo, Karalyn", grade: 9, weight: "120", record: "0-0", active: true },
+          { name: "West, Aniyah", grade: 9, weight: "—", record: "0-0", active: true },
+          { name: "Woods, Ni'yelli", grade: 9, weight: "135", record: "0-0", active: true }
         ]
       },
       {
@@ -3334,7 +3610,7 @@
         dualRecord: "9-3",
         rosterSize: 34,
         stateTeamFinish: "9th in NY State",
-        highlight: "9th @ NYSPHSAA States • 2nd @ Section II • 3rd @ Journeymen NYS Duals",
+        highlight: "9th @ NYSPHSAA States • 2nd @ Section II • 3rd @ Journeymen NYS Duals • Full 34-Wrestler Roster",
         statePlacements: [
           "Ella Gregg (145 lbs): Section II Champion & 3rd Place NYSPHSAA States",
           "Amy Erikson (126 lbs): 4th Place NYSPHSAA States (40–8 season)",
@@ -3349,20 +3625,46 @@
           { name: "Pigeon, Aaliyah", grade: 7, weight: "114", record: "24-13", active: true },
           { name: "Brown, Davia", grade: 11, weight: "132", record: "23-15", active: true },
           { name: "Hanton, Jade", grade: 11, weight: "185", record: "23-17", active: true },
-          { name: "Palmer, Jahliah", grade: 12, weight: "152", record: "22-15" }
+          { name: "Palmer, Jahliah", grade: 12, weight: "152", record: "22-15" },
+          { name: "Eggert, Hannah", grade: 11, weight: "100", record: "21-17", active: true },
+          { name: "Pigeon, Annabella", grade: 8, weight: "107", record: "19-15", active: true },
+          { name: "Riar, Mandeep", grade: 9, weight: "165", record: "16-20", active: true },
+          { name: "Guzman, Lydia", grade: 11, weight: "235", record: "12-14", active: true },
+          { name: "Blair, Charlotte", grade: 7, weight: "107", record: "11-8", active: true },
+          { name: "Davis, Gabriel", grade: 10, weight: "235", record: "10-1" },
+          { name: "Polk, Alexcya", grade: 7, weight: "114", record: "10-7", active: true },
+          { name: "Dalberiste, Khloe", grade: 10, weight: "138", record: "9-11", active: true },
+          { name: "Albright, Kalissa", grade: 11, weight: "107", record: "8-8", legend: true },
+          { name: "Smith, Marina", grade: 12, weight: "126", record: "7-6" },
+          { name: "Valente, Sarah", grade: 11, weight: "145", record: "7-11" },
+          { name: "Mccormack, Ailey", grade: 12, weight: "165", record: "6-7" },
+          { name: "Patrick, Santika", grade: 9, weight: "185", record: "5-3", active: true },
+          { name: "Howard, Nashauna", grade: 12, weight: "126", record: "5-8" },
+          { name: "Lozovsky, Isabella", grade: 12, weight: "126", record: "4-3" },
+          { name: "Neil, Natalie", grade: 9, weight: "152", record: "3-5", active: true },
+          { name: "Meshkov, Eva", grade: 11, weight: "126", record: "3-7", active: true },
+          { name: "Baez, Leilani", grade: 11, weight: "165", record: "2-1", active: true },
+          { name: "Callaway, Anijah", grade: 11, weight: "185", record: "2-1" },
+          { name: "Cross, Iliana", grade: 11, weight: "120", record: "2-9", active: true },
+          { name: "Win, Tara", grade: 10, weight: "114", record: "2-9" },
+          { name: "Lewis, Sharaii", grade: 12, weight: "152", record: "2-10" },
+          { name: "Mitchell, Juskyla", grade: 11, weight: "165", record: "1-2" },
+          { name: "Ngoto Waldo, Blessie", grade: 10, weight: "145", record: "1-5", active: true },
+          { name: "Pandey, Bhavya", grade: 9, weight: "114", record: "1-5", active: true },
+          { name: "Figueroa, Anaya", grade: 9, weight: "120", record: "1-12", active: true }
         ]
       },
       {
         season: "2024–25",
         dualRecord: "5-3",
         rosterSize: 22,
-        stateTeamFinish: "23rd in NY State",
-        highlight: "Amy Erikson wins Section II Title • Ella Gregg 3rd @ NYSPHSAA States",
+        stateTeamFinish: "13th in NY State",
+        highlight: "Amy Erikson wins Section II Title • Ella Gregg 3rd @ NYSPHSAA States • Full 22-Wrestler Roster",
         statePlacements: [
           "Ella Gregg (145 lbs): 3rd Place NYSPHSAA State Championship",
-          "Amy Erikson (126 lbs): Section II Girls Champion & NYSPHSAA State Qualifier"
+          "Amy Erikson (126 lbs): Section II Champion & NYSPHSAA State Qualifier"
         ],
-        finishes: ["Kristie Stenglein-Davis: 3rd", "Queen Bison Invit.: 3rd", "Section 2 Girls Champs: 4th", "NYSPHSAA Girls States: 23rd", "Eastern States Classic: 38th"],
+        finishes: ["Averill Park W 42–6", "Burnt Hills W 32–29", "Bethlehem W 40–18", "Colonie W 43–16", "Guilderland W 59–5", "NYSPHSAA Girls States: 13th"],
         leaders: [
           { name: "Gregg, Ella", grade: 11, weight: "145", record: "32-6", legend: true },
           { name: "Erikson, Amy", grade: 10, weight: "126", record: "31-10", active: true },
@@ -3371,51 +3673,80 @@
           { name: "Hanton, Jade", grade: 10, weight: "235", record: "18-13", active: true },
           { name: "Davis, Gabriel", grade: 9, weight: "235", record: "17-6" },
           { name: "Brown, Davia", grade: 10, weight: "138", record: "17-8", active: true },
-          { name: "Smith, Marina", grade: 11, weight: "126", record: "14-2" }
+          { name: "Smith, Marina", grade: 11, weight: "126", record: "14-2" },
+          { name: "Valente, Sarah", grade: 10, weight: "145", record: "14-8" },
+          { name: "Eggert, Hannah", grade: 10, weight: "100", record: "14-14", active: true },
+          { name: "Pigeon, Ariella", grade: 11, weight: "138", record: "11-9" },
+          { name: "Albright, Kalissa", grade: 10, weight: "107", record: "11-13", legend: true },
+          { name: "Palmer, Jahliah", grade: 11, weight: "145", record: "10-10" },
+          { name: "Meshkov, Eva", grade: 10, weight: "120", record: "10-11", active: true },
+          { name: "Mccormack, Ailey", grade: 11, weight: "185", record: "8-15" },
+          { name: "Riar, Mandeep", grade: 8, weight: "165", record: "8-16", active: true },
+          { name: "Cross, Iliana", grade: 10, weight: "114", record: "5-13", active: true },
+          { name: "Lewis, Sharaii", grade: 11, weight: "152", record: "4-20" },
+          { name: "Andrews, Anyha", grade: 10, weight: "126", record: "0-4" },
+          { name: "Guzman, Lydia", grade: 10, weight: "235", record: "0-7", active: true },
+          { name: "Valente, Laura", grade: 8, weight: "—", record: "0-0" },
+          { name: "Vargas, Ysabela", grade: 11, weight: "—", record: "0-0" }
         ]
       },
       {
         season: "2023–24",
         dualRecord: "6-1",
         rosterSize: 17,
-        stateTeamFinish: "3rd @ Section II",
-        highlight: "6–1 Dual Record • 1st @ Guilderland RR • 6 Section II Top-4 Placers",
+        stateTeamFinish: "2 State Qualifiers",
+        highlight: "6–1 Dual Record • 2 NYSPHSAA State Qualifiers (Amy Erikson & Makayla Matson) • Full 17-Wrestler Roster",
         statePlacements: [
-          "Section II Qualifier (3rd Team, 120 pts): Makayla Matson 2nd (107), Amy Erikson 3rd (120)",
-          "Section II 4th Place: Hannah Eggert (94), Davia Brown (126), Isabella Lozovsky (132), Ella Gregg (165)",
-          "Competed at 2024 NYSPHSAA Girls Invitational"
+          "2024 NYSPHSAA State Qualifiers: Amy Erikson & Makayla Matson",
+          "Section II 4th Place: Hannah Eggert (94), Davia Brown (126), Isabella Lozovsky (132), Ella Gregg (165)"
         ],
-        finishes: ["Guilderland Round Robin: 1st", "Kristie Stenglein-Davis: 2nd", "Queen Bison Invit.: 2nd", "Niskayuna-Schenectady Tourn.: 3rd", "Section 2 Girls Qualifier: 3rd (120 pts)"],
+        finishes: ["Shaker W 37–36", "Columbia W 21–12", "Guilderland W 42–9", "Colonie W 54–6 & W 48–6", "Burnt Hills W 51–12"],
         leaders: [
           { name: "Lozovsky, Isabella", grade: 10, weight: "132", record: "28-8" },
           { name: "Erikson, Amy", grade: 9, weight: "120", record: "26-6", active: true },
           { name: "Gregg, Ella", grade: 10, weight: "152", record: "22-6", legend: true },
-          { name: "Matson, Makayla", grade: 12, weight: "107", record: "21-7" },
-          { name: "Albright, Kalissa", grade: 9, weight: "107", record: "21-17" },
+          { name: "Matson, Makayla", grade: 12, weight: "107", record: "21-7", legend: true },
+          { name: "Albright, Kalissa", grade: 9, weight: "107", record: "21-17", legend: true },
           { name: "Brown, Davia", grade: 9, weight: "120", record: "20-9", active: true },
           { name: "Hoke, Maya", grade: 10, weight: "120", record: "16-17" },
-          { name: "Eggert, Hannah", grade: 9, weight: "94", record: "14-16", active: true }
+          { name: "Eggert, Hannah", grade: 9, weight: "94", record: "14-16", active: true },
+          { name: "Valente, Sarah", grade: 9, weight: "145", record: "14-20" },
+          { name: "Valente, Laura", grade: 7, weight: "107", record: "13-13" },
+          { name: "Epps, Brook-lynn", grade: 12, weight: "107", record: "12-17" },
+          { name: "Meshkov, Eva", grade: 9, weight: "114", record: "7-20", active: true },
+          { name: "Pigeon, Ariella", grade: 10, weight: "145", record: "6-18" },
+          { name: "Smith, Mariana", grade: 10, weight: "138", record: "3-2" },
+          { name: "Persad, Maryann", grade: 12, weight: "132", record: "2-2", legend: true },
+          { name: "Zhou, Olivia", grade: 9, weight: "132", record: "1-22" },
+          { name: "Mendez, Destiny", grade: 10, weight: "145", record: "0-1" }
         ]
       },
       {
         season: "2022–23",
         dualRecord: "1-0",
         rosterSize: 14,
-        stateTeamFinish: "1 State Medalist",
-        highlight: "Inaugural Co-Op Season • Brianna Newton 3rd @ NYSPHSAA Invitational",
+        stateTeamFinish: "1 State Medalist • 6 Qualifiers",
+        highlight: "Inaugural Co-Op Season • Brianna Newton 3rd @ NYSPHSAA Invitational • Full 14-Wrestler Roster",
         statePlacements: [
-          "Brianna Newton (235 lbs): 3rd Place at 2023 NYSPHSAA Girls Invitational (10–1 season)"
+          "Brianna Newton (235 lbs): 3rd Place at 2023 NYSPHSAA Girls Invitational (10–1 season)",
+          "2023 NYSPHSAA State Qualifiers: Kalissa Albright, Makayla Matson, Maryann Persad, Ella Gregg & Anecia Singh"
         ],
         finishes: ["Guilderland Dual: W 30–15", "Competed in 7 Area Girls Events & 2023 NYSPHSAA Girls Invitational"],
         leaders: [
-          { name: "Matson, Makayla", grade: 11, weight: "107", record: "16-3" },
-          { name: "Albright, Kalissa", grade: 8, weight: "94", record: "12-6" },
+          { name: "Matson, Makayla", grade: 11, weight: "107", record: "16-3", legend: true },
+          { name: "Albright, Kalissa", grade: 8, weight: "94", record: "12-6", legend: true },
           { name: "Newton, Brianna", grade: 12, weight: "185", record: "10-1", legend: true },
           { name: "Gregg, Ella", grade: 9, weight: "145", record: "10-7", legend: true },
           { name: "Hoke, Maya", grade: 9, weight: "114", record: "9-4" },
           { name: "Lozovsky, Isabella", grade: 9, weight: "126", record: "9-10" },
           { name: "Erikson, Amy", grade: 8, weight: "114", record: "8-7", active: true },
-          { name: "Persad, Maryann", grade: 11, weight: "126", record: "8-11" }
+          { name: "Persad, Maryann", grade: 11, weight: "126", record: "8-11", legend: true },
+          { name: "Epps, Brook-lynn", grade: 11, weight: "114", record: "7-8" },
+          { name: "Singh, Anecia", grade: 12, weight: "145", record: "7-8", legend: true },
+          { name: "Brown, Davia", grade: 8, weight: "126", record: "5-10", active: true },
+          { name: "Meshkov, Eva", grade: 8, weight: "132", record: "3-9", active: true },
+          { name: "Pigeon, Ariella", grade: 9, weight: "120", record: "0-3" },
+          { name: "Melendez, Jahaira", grade: 12, weight: "120", record: "0-0" }
         ]
       },
       {
@@ -3534,7 +3865,7 @@
       { eventId: "boys-bspa-r3", date: "Sat, Dec 5", time: "12:00 PM", opponent: "Hudson Falls (Ballston Spa Duals Rd 3)", venue: "Ballston Spa HS • 5th Place (3–2)", type: "tournament", tag: "Ballston Spa Duals", status: "completed", result: "W 60–12", teamScore: "60", oppScore: "12", boxScoreUrl: "https://www.cnywrestling.com/ii/results/dualmeet.php?sid=1111&s=2026" },
       { eventId: "boys-bspa-r4", date: "Sat, Dec 5", time: "1:30 PM", opponent: "Ravena-Coeymans-Selkirk (Ballston Spa Duals Rd 4)", venue: "Ballston Spa HS • 5th Place (3–2)", type: "tournament", tag: "Ballston Spa Duals", status: "completed", result: "W 54–17", teamScore: "54", oppScore: "17", boxScoreUrl: "https://www.cnywrestling.com/ii/results/dualmeet.php?sid=1116&s=2026" },
       { eventId: "boys-bspa-r5", date: "Sat, Dec 5", time: "3:00 PM", opponent: "Fonda-Johnstown (Ballston Spa Duals Rd 5)", venue: "Ballston Spa HS • 5th Place (3–2)", type: "tournament", tag: "Ballston Spa Duals", status: "completed", result: "W 43–29", teamScore: "43", oppScore: "29", boxScoreUrl: "https://www.cnywrestling.com/ii/results/dualmeet.php?sid=1120&s=2026" },
-      { date: "Tue, Dec 8", time: "6:00 PM", opponent: "@ Christian Brothers Academy", venue: "Ned McGraw Gym (CBA)", type: "away", tag: "League Dual" },
+      { eventId: "boys-cba-1208", date: "Tue, Dec 8", time: "6:00 PM", opponent: "@ Christian Brothers Academy", venue: "Ned McGraw Gym (CBA)", type: "away", tag: "League Dual", status: "completed", result: "W 46–36", teamScore: "46", oppScore: "36", boxScoreUrl: "https://www.cnywrestling.com/ii/teams/?id=0258" },
       { date: "Thu, Dec 10", time: "6:00 PM", opponent: "Saratoga Springs High School", venue: "Pat Riley Sports Center — Home", type: "home", tag: "Home League Dual" },
       { date: "Sat, Dec 19", time: "10:00 AM", opponent: "Thomas Chickanis Memorial", venue: "Hudson Falls HS", type: "tournament", tag: "Tournament" },
       { date: "Tue, Dec 29", time: "9:00 AM", opponent: "Joe Bena Schenectady County Duals", venue: "Schenectady HS — Home", type: "home", tag: "Home County Duals" },
@@ -3570,7 +3901,7 @@
       { name: "Dalberiste, Khloe", grade: 11, weight: "140", record: "1-0" },
       { name: "Davila, Josmary", grade: 12, weight: "—", record: "0-0" },
       { name: "Eggert, Hannah", grade: 12, weight: "105", record: "0-1" },
-      { name: "Erikson, Amy", grade: 12, weight: "140", record: "1-0", cnyUrl: "https://www.cnywrestling.com/ii/results/wrestler.php?id=428621", honors: "2025 Section II Champion • 4th Place NYSPHSAA States (2026)" },
+      { name: "Erikson, Amy", grade: 12, weight: "140", record: "1-0", cnyUrl: "https://www.cnywrestling.com/ii/results/wrestler.php?id=428621", honors: "2024 NYSPHSAA State Qualifier • 2025 Section II Champion • 4th Place NYSPHSAA States (2026)" },
       { name: "Figueroa, Anaya", grade: 10, weight: "135", record: "0-0" },
       { name: "Guzewski, Alexa", grade: 9, weight: "140", record: "0-0" },
       { name: "Guzman, Lydia", grade: 12, weight: "235", record: "0-0" },
@@ -3587,7 +3918,7 @@
       { name: "Pigeon, Annabella", grade: 9, weight: "120", record: "1-0" },
       { name: "Polk, Alexcya", grade: 8, weight: "120", record: "0-0" },
       { name: "Rawlins, Cheamoni", grade: 8, weight: "235", record: "0-0" },
-      { name: "Riar, Mandeep", grade: 10, weight: "190", record: "1-0" },
+      { name: "Riar, Mandeep", grade: 10, weight: "190", record: "1-0", cnyUrl: "https://www.cnywrestling.com/x/results/wrestler.php?id=439252" },
       { name: "Salvi, Maddie", grade: 8, weight: "105", record: "0-0" },
       { name: "Santiago, Natalie", grade: 9, weight: "170", record: "0-1" },
       { name: "Sturdivant, Va'jahnay", grade: 9, weight: "235", record: "0-0" },
@@ -3689,6 +4020,22 @@
 
     function applyBrandingAndSettings() {
       const cfg = window.SITE_CONFIG;
+      const zeffyBtn = document.getElementById('zeffy-direct-link-btn');
+      const zeffyTxt = document.getElementById('zeffy-status-text');
+      const liveZeffyUrl = (cfg.embeds && cfg.embeds.donationEmbedUrl || '').trim();
+      if (zeffyBtn) {
+        if (liveZeffyUrl) {
+          zeffyBtn.href = liveZeffyUrl;
+          zeffyBtn.target = '_blank';
+          zeffyBtn.rel = 'noopener noreferrer';
+          zeffyBtn.innerHTML = 'Give 100% Fee-Free on Zeffy &nearr;';
+          if (zeffyTxt) zeffyTxt.textContent = 'Official Zeffy checkout is live—100% of your gift goes straight to Schenectady Wrestling & Youth with zero platform fees.';
+        } else {
+          zeffyBtn.href = '#donate-pledge-card';
+          zeffyBtn.removeAttribute('target');
+          zeffyBtn.innerHTML = 'Zeffy Link Coming Soon • Pledge Below &darr;';
+        }
+      }
       document.querySelectorAll('.season-label').forEach(function (el) {
         el.textContent = cfg.seasonLabel || '2026–27';
       });
@@ -4195,7 +4542,50 @@
       document.body.removeChild(ta);
     }
 
+
+    async function loadFullCareerMatches(cnyUrl, wrestlerName) {
+      const box = document.getElementById('wrestler-live-career-bouts');
+      if (!box) return;
+      if (!cnyUrl) {
+        box.innerHTML = '';
+        return;
+      }
+      const isHttps = window.location && window.location.protocol === 'https:';
+      if (!isHttps) {
+        box.innerHTML = '<div class="rounded-xl border border-slate-800 bg-slate-950/60 p-3.5 text-[11px] text-slate-400 flex flex-wrap items-center justify-between gap-2"><span>Complete multi-season CNY Wrestling bout-by-bout match history loads automatically on your live Netlify site (/api/wrestler-history).</span><a href="' + escapeHtml(cnyUrl) + '" target="_blank" rel="noopener noreferrer" class="font-bold text-blue-400 hover:underline">View Full CNY Career Log &nearr;</a></div>';
+        return;
+      }
+      box.innerHTML = '<div class="rounded-xl border border-slate-800 bg-slate-950/60 p-3.5 text-xs text-slate-400">Loading full multi-season CNY Wrestling match history for ' + escapeHtml(wrestlerName) + '...</div>';
+      try {
+        const res = await fetch(window.location.origin + '/api/wrestler-history?url=' + encodeURIComponent(cnyUrl));
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        if (!data || !data.ok || !Array.isArray(data.seasons) || !data.seasons.length) {
+          box.innerHTML = '';
+          return;
+        }
+        box.innerHTML =
+          '<div class="rounded-2xl border border-slate-800 bg-slate-950/75 p-4 space-y-3">' +
+            '<div class="flex flex-wrap items-center justify-between gap-2">' +
+              '<div><span class="text-[10px] font-extrabold uppercase tracking-widest text-amber-400">Complete Multi-Season CNY Wrestling Career Archive</span>' +
+              '<h3 class="font-display text-xl font-bold uppercase text-white">' + data.totalBouts + ' Career Matches Across ' + data.seasonCount + ' Season' + (data.seasonCount === 1 ? '' : 's') + '</h3></div>' +
+              '<a href="' + escapeHtml(cnyUrl) + '" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-blue-400 hover:underline">CNY Source &nearr;</a>' +
+            '</div>' +
+            data.seasons.map(function (s, idx) {
+              const rows = s.bouts.map(function (b) {
+                const isW = b.result === 'W';
+                return '<tr class="border-t border-slate-800/70 text-[11px]"><td class="py-1.5 pr-2 text-slate-400 tabular-nums">' + escapeHtml(b.date) + '</td><td class="py-1.5 pr-2 font-bold text-slate-300">' + escapeHtml(b.weight) + '</td><td class="py-1.5 pr-2 font-extrabold ' + (isW ? 'text-emerald-400' : 'text-red-400') + '">' + escapeHtml(b.result) + '</td><td class="py-1.5 pr-2 text-white">' + escapeHtml(b.opponent) + (b.school ? ' <span class="text-slate-400">(' + escapeHtml(b.school) + ')</span>' : '') + '</td><td class="py-1.5 pr-2 font-bold text-amber-300">' + escapeHtml(b.method) + ' ' + escapeHtml(b.score) + '</td><td class="py-1.5 text-slate-400">' + escapeHtml(b.event) + '</td></tr>';
+              }).join('');
+              return '<details ' + (idx === 0 ? 'open' : '') + ' class="rounded-xl border border-slate-800 bg-slate-900/60 p-3"><summary class="cursor-pointer font-bold text-xs text-white flex items-center justify-between"><span>' + escapeHtml(s.seasonLabel) + '</span><span class="text-amber-300">' + s.bouts.length + ' bouts</span></summary><div class="overflow-x-auto mt-2"><table class="w-full text-left"><thead><tr class="text-[10px] uppercase text-slate-400"><th class="pb-1 pr-2">Date</th><th class="pb-1 pr-2">Wt</th><th class="pb-1 pr-2">Res</th><th class="pb-1 pr-2">Opponent</th><th class="pb-1 pr-2">Method</th><th class="pb-1">Event</th></tr></thead><tbody>' + rows + '</tbody></table></div></details>';
+            }).join('') +
+          '</div>';
+      } catch (e) {
+        box.innerHTML = '';
+      }
+    }
+
     function renderWrestlerProfile(division, w) {
+      loadFullCareerMatches((w && w.cnyUrl) || '', w ? formatDisplayName(w.name) : '');
       const isGirls = division === 'girls';
       const schoolSlug = isGirls ? 'girls-coop' : 'schenectady-hs';
       const school = getSchoolProfileBySlug(schoolSlug);
@@ -4713,8 +5103,42 @@
       const ov = document.getElementById('boys-archive-overview');
       const btn = document.getElementById('archive-overview-toggle');
       if (ov) ov.classList.toggle('hidden', !showArchiveOverview);
-      if (btn) btn.textContent = showArchiveOverview ? 'Hide 13-Season Table' : 'Compare All 13 Seasons';
+      if (btn) btn.textContent = showArchiveOverview ? 'Hide 15-Season Table' : 'Compare All 15+ Seasons';
       renderBoysArchive();
+    }
+
+
+    function renderTenYearSearch() {
+      const q = (getElVal('ten-year-roster-search', '') || '').trim().toLowerCase();
+      const box = document.getElementById('ten-year-search-results');
+      if (!box) return;
+      if (!q) { box.classList.add('hidden'); box.innerHTML = ''; return; }
+      const rows = [];
+      boysSeasonArchive.forEach(function (s) {
+        (s.leaders || []).forEach(function (l) {
+          rows.push({ team: 'Boys', season: s.season, name: formatDisplayName(l.name), weight: l.weight || '—', grade: l.grade || '', record: l.record || '—' });
+        });
+      });
+      girlsSeasonArchive.forEach(function (s) {
+        (s.leaders || []).forEach(function (l) {
+          rows.push({ team: 'Girls', season: s.season, name: formatDisplayName(l.name), weight: l.weight || '—', grade: l.grade || '', record: l.record || '—' });
+        });
+      });
+      const matches = rows.filter(function (r) {
+        return (r.name + ' ' + r.season + ' ' + r.weight + ' ' + r.team).toLowerCase().indexOf(q) !== -1;
+      }).slice(0, 24);
+      box.classList.remove('hidden');
+      if (!matches.length) {
+        box.innerHTML = '<div class="col-span-full text-slate-400">No archived wrestler matched “' + escapeHtml(q) + '”.</div>';
+        return;
+      }
+      box.innerHTML = matches.map(function (r) {
+        return '<div class="rounded-lg border border-slate-800 bg-slate-900/80 px-3 py-2 flex items-center justify-between gap-2">' +
+          '<div class="min-w-0"><div class="font-bold text-white truncate">' + escapeHtml(r.name) + '</div>' +
+          '<div class="text-[10px] text-slate-400">' + escapeHtml(r.team) + ' • ' + escapeHtml(r.season) + ' • ' + escapeHtml(r.weight) + ' lbs</div></div>' +
+          '<span class="shrink-0 rounded bg-amber-500/15 border border-amber-400/35 px-2 py-0.5 text-[11px] font-extrabold text-amber-300 tabular-nums">' + escapeHtml(r.record) + '</span>' +
+        '</div>';
+      }).join('');
     }
 
     function renderBoysArchive() {
@@ -5144,13 +5568,18 @@
     // =========================================================
     // 5B. UNIFIED LIVE EVENT & MATCH SCOREBOARD + 2-HOUR SYNC
     // =========================================================
-    const AUTO_SYNC_INTERVAL_MS = 24 * 60 * 60 * 1000; // Every 24 hours
+    const DEFAULT_SYNC_HOURS = 2;
     let lastSyncedDate = null;
     let nextSyncDate = null;
     let autoSyncTimerId = null;
     let sbFilterDiv = 'all';
     let sbFilterStatus = 'all';
     let expandedScoreboardIds = {};
+
+    function getConfiguredSyncHours() {
+      const saved = parseInt(safeGet('scsd_sync_hours_v1', DEFAULT_SYNC_HOURS), 10);
+      return (saved && saved >= 1 && saved <= 24) ? saved : DEFAULT_SYNC_HOURS;
+    }
 
     function formatShortTime(d) {
       if (!d) return '—';
@@ -5163,28 +5592,30 @@
 
     function updateSyncMetaUI(connectedCount) {
       const now = new Date();
+      const hrs = getConfiguredSyncHours();
       lastSyncedDate = now;
-      nextSyncDate = new Date(now.getTime() + AUTO_SYNC_INTERVAL_MS);
+      nextSyncDate = new Date(now.getTime() + hrs * 60 * 60 * 1000);
       const statusEl = document.getElementById('live-sync-status');
       if (statusEl) {
-        statusEl.textContent = (connectedCount > 0 ? 'Live Auto-Sync (24h)' : 'Auto-Sync Every 24h') + ' • ' + formatShortTime(lastSyncedDate);
+        statusEl.textContent = (connectedCount > 0 ? 'Live CNY Sync (' + hrs + 'h)' : 'Auto-Sync Every ' + hrs + 'h') + ' • ' + formatShortTime(lastSyncedDate);
       }
       const metaEl = document.getElementById('sb-sync-meta');
       if (metaEl) {
-        metaEl.textContent = 'Last Synced: ' + formatShortTime(lastSyncedDate) + ' • Next Auto-Sync: Tomorrow ' + formatShortTime(nextSyncDate) + ' (24h)';
+        metaEl.textContent = 'Last Synced: ' + formatShortTime(lastSyncedDate) + ' • Next Auto-Sync: ' + formatShortTime(nextSyncDate) + ' (' + hrs + 'h)';
       }
     }
 
     function resetAutoSyncInterval() {
       if (autoSyncTimerId) clearInterval(autoSyncTimerId);
+      const hrs = getConfiguredSyncHours();
       autoSyncTimerId = setInterval(function () {
-        syncAllLiveData(true);
-      }, AUTO_SYNC_INTERVAL_MS);
+        syncAllLiveData(true, false);
+      }, hrs * 60 * 60 * 1000);
     }
 
     function manualSyncNow() {
       resetAutoSyncInterval();
-      syncAllLiveData(false);
+      syncAllLiveData(false, true);
     }
 
     function setScoreboardFilter(kind, value) {
@@ -5546,6 +5977,7 @@
           if (!res.ok) continue;
           const data = await res.json();
           if (data && data.ok) {
+            if (window.__scsdHealth) { window.__scsdHealth.newsOk = true; window.__scsdHealth.newsLastRun = formatShortTime(new Date()); window.__scsdHealth.honorsDetected = data.achievementsByWrestler ? Object.keys(data.achievementsByWrestler).length : 0; }
             if (data.achievementsByWrestler) mergeLiveAchievements(data.achievementsByWrestler);
             if (Array.isArray(data.articles) && data.articles.length) {
               newsArticles = data.articles;
@@ -5821,9 +6253,9 @@
     const gearBagLists = {
       practice: [
         { id: 'p_shirt', label: 'T-shirt & athletic shorts (no zippers, buttons, or pockets)' },
-        { id: 'p_shoes', label: 'Clean indoor sneakers or wrestling shoes (free loaners available!)' },
+        { id: 'p_shoes', label: 'Clean indoor sneakers or wrestling shoes' },
         { id: 'p_water', label: 'Refillable water bottle labeled with your child’s name' },
-        { id: 'p_headgear', label: 'Headgear (optional first night — free loaners at practice)' },
+        { id: 'p_headgear', label: 'Headgear (optional for first practice; recommended for tournaments)' },
         { id: 'p_soap', label: 'Post-practice shower plan (wash up right after practice to keep skin healthy)' }
       ],
       tournament: [
@@ -6131,144 +6563,390 @@
       boys: ['103', '110', '118', '126', '132', '138', '144', '150', '157', '165', '175', '190', '215', '285'],
       girls: ['95', '100', '105', '110', '115', '120', '125', '130', '135', '140', '145', '155', '170', '190', '235']
     };
-    let dualSimOpen = false;
-    let dualSimMode = 'boys';
+    // =========================================================
+    // 5E. PATRIOT TALE OF THE TAPE & SPOTLIGHT CARD STUDIO
+    // =========================================================
+    let tapeStudioOpen = false;
+    let tapeStudioMode = 'vs';
 
-    function toggleDualSim() {
-      dualSimOpen = !dualSimOpen;
-      const body = document.getElementById('dual-sim-body');
-      const btn = document.getElementById('dual-sim-toggle-btn');
-      if (body) body.classList.toggle('hidden', !dualSimOpen);
-      if (btn) btn.innerHTML = dualSimOpen ? 'Hide Scorekeeper &uarr;' : 'Open Live Scorekeeper &darr;';
-      if (dualSimOpen) renderDualSim();
+    function getAllActiveTapeWrestlers() {
+      const list = [];
+      varsityRoster.forEach(function (w) {
+        const st = computeWrestlerStats('varsity', w);
+        list.push({
+          key: 'varsity:' + getWrestlerSlug(w.name),
+          division: 'varsity',
+          teamLabel: 'Boys Varsity',
+          name: formatDisplayName(w.name),
+          weight: w.weight || 'TBD',
+          grade: w.grade || '',
+          honors: w.honors || '',
+          stats: st,
+          raw: w
+        });
+      });
+      girlsRoster.forEach(function (w) {
+        const st = computeWrestlerStats('girls', w);
+        list.push({
+          key: 'girls:' + getWrestlerSlug(w.name),
+          division: 'girls',
+          teamLabel: 'Girls Co-Op',
+          name: formatDisplayName(w.name),
+          weight: w.weight || 'TBD',
+          grade: w.grade || '',
+          honors: w.honors || '',
+          stats: st,
+          raw: w
+        });
+      });
+      return list.sort(function (a, b) {
+        return (b.stats.wins - a.stats.wins) || (b.stats.pins - a.stats.pins) || a.name.localeCompare(b.name);
+      });
     }
 
-    function setDualSimMode(mode) {
-      dualSimMode = mode === 'girls' ? 'girls' : 'boys';
-      const bB = document.getElementById('dsim-mode-boys');
-      const bG = document.getElementById('dsim-mode-girls');
-      if (bB && bG) {
-        bB.className = dualSimMode === 'boys'
-          ? 'rounded-lg bg-red-600 px-3 py-1.5 text-xs font-extrabold uppercase text-white'
-          : 'rounded-lg bg-slate-800 px-3 py-1.5 text-xs font-bold uppercase text-slate-300 hover:text-white';
-        bG.className = dualSimMode === 'girls'
-          ? 'rounded-lg bg-sky-600 px-3 py-1.5 text-xs font-extrabold uppercase text-white'
-          : 'rounded-lg bg-slate-800 px-3 py-1.5 text-xs font-bold uppercase text-slate-300 hover:text-white';
-      }
-      renderDualSim();
-    }
-
-    function setDualSimBout(wt, side, pts, code) {
-      const key = 'scsd_dsim_v1_' + dualSimMode;
-      const state = safeGet(key, {});
-      if (state[wt] && state[wt].side === side && state[wt].code === code) {
-        delete state[wt];
-      } else {
-        state[wt] = { side: side, pts: pts, code: code };
-      }
-      safeSet(key, state);
-      renderDualSim();
-    }
-
-    function resetDualSim() {
-      safeSet('scsd_dsim_v1_' + dualSimMode, {});
-      renderDualSim();
-      showToast('Dual meet scorekeeper reset.');
-    }
-
-    function shareDualSimScore() {
-      const homeLabel = dualSimMode === 'girls' ? 'Niskayuna-Schenectady Girls' : 'Schenectady Patriots';
-      const oppLabel = getElVal('dsim-opp-name', 'Opponent').trim() || 'Opponent';
-      const hScore = (document.getElementById('dsim-home-score') || {}).textContent || '0';
-      const oScore = (document.getElementById('dsim-opp-score') || {}).textContent || '0';
-      const txt = 'LIVE DUAL SCORE: ' + homeLabel + ' ' + hScore + ' – ' + oppLabel + ' ' + oScore + ' (via Schenectady Wrestling Hub)';
-      if (navigator.share) {
-        navigator.share({ title: 'Live Dual Meet Score', text: txt, url: window.location.href }).catch(function () {});
-      } else {
-        copyTextFallback(txt, 'Live dual score copied to clipboard!');
-      }
-    }
-
-    function renderDualSim() {
-      const grid = document.getElementById('dsim-weights-grid');
-      if (!grid) return;
-      const weights = dualSimWeights[dualSimMode] || dualSimWeights.boys;
-      const state = safeGet('scsd_dsim_v1_' + dualSimMode, {});
-      const isG = dualSimMode === 'girls';
-      const oppName = getElVal('dsim-opp-name', 'Opponent').trim() || 'Opponent';
-
-      let homePts = 0, oppPts = 0, logged = 0;
-      weights.forEach(function (wt) {
-        if (state[wt]) {
-          logged++;
-          if (state[wt].side === 'home') homePts += state[wt].pts;
-          else oppPts += state[wt].pts;
+    function populateTapeStudioSelects() {
+      const all = getAllActiveTapeWrestlers();
+      ['tape-select-a', 'tape-select-b', 'spot-wrestler-select'].forEach(function (id, idx) {
+        const sel = document.getElementById(id);
+        if (!sel) return;
+        const prev = sel.value;
+        sel.textContent = '';
+        const grpB = document.createElement('optgroup');
+        grpB.label = 'Schenectady Patriots Boys Varsity';
+        const grpG = document.createElement('optgroup');
+        grpG.label = 'Niskayuna–Schenectady Girls Co-Op';
+        all.forEach(function (item) {
+          const opt = document.createElement('option');
+          opt.value = item.key;
+          opt.textContent = item.name + ' (' + item.weight + ' lbs • ' + item.stats.wins + '-' + item.stats.losses + ')';
+          if (item.division === 'girls') grpG.appendChild(opt);
+          else grpB.appendChild(opt);
+        });
+        sel.appendChild(grpB);
+        sel.appendChild(grpG);
+        if (prev && Array.from(sel.options).some(function (o) { return o.value === prev; })) {
+          sel.value = prev;
+        } else if (sel.options.length > idx) {
+          if (idx === 1) {
+            const firstGirl = all.find(function (x) { return x.division === 'girls'; });
+            sel.value = firstGirl ? firstGirl.key : sel.options[Math.min(1, sel.options.length - 1)].value;
+          } else {
+            sel.value = sel.options[0].value;
+          }
         }
       });
-      const remainingBouts = weights.length - logged;
-      const maxRemPts = remainingBouts * 6;
+    }
 
-      const hLab = document.getElementById('dsim-home-label');
-      const oLab = document.getElementById('dsim-opp-label');
-      const hEl = document.getElementById('dsim-home-score');
-      const oEl = document.getElementById('dsim-opp-score');
-      const stEl = document.getElementById('dsim-status-pill');
-      const clEl = document.getElementById('dsim-clinch-note');
+    function toggleTapeStudio() {
+      tapeStudioOpen = !tapeStudioOpen;
+      const body = document.getElementById('tape-studio-body');
+      const btn = document.getElementById('tape-studio-toggle-btn');
+      if (body) body.classList.toggle('hidden', !tapeStudioOpen);
+      if (btn) btn.innerHTML = tapeStudioOpen ? 'Hide Tale of the Tape &uarr;' : 'Open Tale of the Tape &darr;';
+      if (tapeStudioOpen) {
+        populateTapeStudioSelects();
+        renderTapeComparison();
+        renderSpotlightCanvas();
+      }
+    }
 
-      if (hLab) {
-        hLab.textContent = isG ? 'Niskayuna–Schenectady' : 'Schenectady Patriots';
-        hLab.className = 'text-[10px] font-extrabold uppercase tracking-wider truncate ' + (isG ? 'text-sky-300' : 'text-red-400');
-      }
-      if (oLab) oLab.textContent = oppName;
-      if (hEl) {
-        hEl.textContent = String(homePts);
-        hEl.className = 'font-display text-5xl font-bold tabular-nums leading-none mt-1 ' + (homePts > oppPts ? 'text-emerald-400' : 'text-white');
-      }
-      if (oEl) {
-        oEl.textContent = String(oppPts);
-        oEl.className = 'font-display text-5xl font-bold tabular-nums leading-none mt-1 ' + (oppPts > homePts ? 'text-amber-300' : 'text-slate-200');
-      }
-      if (stEl) stEl.textContent = logged + ' / ' + weights.length + ' Bouts';
-      if (clEl) {
-        if (logged > 0 && homePts > oppPts + maxRemPts) {
-          clEl.textContent = '★ CLINCHED WIN!';
-          clEl.className = 'text-[10px] font-extrabold text-emerald-400 whitespace-nowrap';
-        } else if (logged > 0 && oppPts > homePts + maxRemPts) {
-          clEl.textContent = oppName + ' Clinched';
-          clEl.className = 'text-[10px] font-extrabold text-amber-300 whitespace-nowrap';
+    let milestoneDivFilter = 'all';
+
+    function getCareerTotalsForItem(item) {
+      const slug = getWrestlerSlug(item.raw.name);
+      const prior = item.division === 'girls'
+        ? (activeGirlsCareerHistory[slug] || [])
+        : (activeCareerHistory[slug] || []);
+      let priorW = 0, priorL = 0;
+      prior.forEach(function (s) { priorW += (s.wins || 0); priorL += (s.losses || 0); });
+      return {
+        wins: priorW + item.stats.wins,
+        losses: priorL + item.stats.losses,
+        seasons: prior.length + 1
+      };
+    }
+
+    function setTapeStudioMode(mode) {
+      tapeStudioMode = ['vs', 'card', 'milestones'].indexOf(mode) !== -1 ? mode : 'vs';
+      ['vs', 'card', 'milestones'].forEach(function (m) {
+        const p = document.getElementById('tape-panel-' + m);
+        const b = document.getElementById('tape-tab-' + m);
+        if (p) p.classList.toggle('hidden', tapeStudioMode !== m);
+        if (b) {
+          b.className = tapeStudioMode === m
+            ? 'rounded-lg bg-red-600 px-3 py-1.5 text-xs font-extrabold uppercase text-white'
+            : 'rounded-lg bg-slate-800 px-3 py-1.5 text-xs font-bold uppercase text-slate-300 hover:text-white';
+        }
+      });
+      const rBtn = document.getElementById('tape-randomize-btn');
+      if (rBtn) {
+        if (tapeStudioMode === 'milestones') {
+          rBtn.classList.add('hidden');
         } else {
-          clEl.textContent = 'Max ' + maxRemPts + ' pts left';
-          clEl.className = 'text-[10px] font-bold text-slate-400 whitespace-nowrap';
+          rBtn.classList.remove('hidden');
+          rBtn.innerHTML = tapeStudioMode === 'card' ? '&#9889; Randomize Wrestler' : '&#9889; Randomize Matchup';
         }
       }
+      if (tapeStudioMode === 'card') renderSpotlightCanvas();
+      else if (tapeStudioMode === 'milestones') renderCareerMilestones();
+      else renderTapeComparison();
+    }
 
-      const opts = [
-        { code: 'PIN', pts: 6 },
-        { code: 'TF', pts: 5 },
-        { code: 'MD', pts: 4 },
-        { code: 'DEC', pts: 3 }
-      ];
+    function setMilestoneDiv(div) {
+      milestoneDivFilter = div;
+      ['all', 'varsity', 'girls'].forEach(function (d) {
+        const b = document.getElementById('mile-div-' + d);
+        if (b) b.className = d === div
+          ? 'rounded-lg bg-amber-500 px-3 py-1 text-[11px] font-extrabold uppercase text-slate-950'
+          : 'rounded-lg bg-slate-800 px-3 py-1 text-[11px] font-bold uppercase text-slate-300';
+      });
+      renderCareerMilestones();
+    }
 
-      grid.innerHTML = weights.map(function (wt) {
-        const cur = state[wt] || null;
-        const hBtns = opts.map(function (o) {
-          const active = cur && cur.side === 'home' && cur.code === o.code;
-          return '<button type="button" onclick="setDualSimBout(\'' + wt + '\', \'home\', ' + o.pts + ', \'' + o.code + '\')" class="rounded px-1.5 py-1 text-[10px] font-extrabold transition ' + (active ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-emerald-600/30 hover:text-white') + '">' + o.code + '</button>';
-        }).join('');
-        const oBtns = opts.map(function (o) {
-          const active = cur && cur.side === 'opp' && cur.code === o.code;
-          return '<button type="button" onclick="setDualSimBout(\'' + wt + '\', \'opp\', ' + o.pts + ', \'' + o.code + '\')" class="rounded px-1.5 py-1 text-[10px] font-extrabold transition ' + (active ? 'bg-amber-400 text-slate-950' : 'bg-slate-800 text-slate-400 hover:bg-amber-500/30 hover:text-white') + '">' + o.code + '</button>';
-        }).join('');
+    function renderCareerMilestones() {
+      const box = document.getElementById('tape-milestones-list');
+      if (!box) return;
+      const all = getAllActiveTapeWrestlers()
+        .filter(function (x) { return milestoneDivFilter === 'all' || x.division === milestoneDivFilter; })
+        .map(function (x) { return { item: x, career: getCareerTotalsForItem(x) }; })
+        .filter(function (x) { return x.career.wins > 0; })
+        .sort(function (a, b) { return (b.career.wins - a.career.wins) || (b.item.stats.pins - a.item.stats.pins); })
+        .slice(0, 12);
+
+      box.innerHTML = all.map(function (entry) {
+        const w = entry.item;
+        const c = entry.career;
+        const target = c.wins >= 100 ? 150 : (c.wins >= 50 ? 100 : 50);
+        const pct = Math.min(100, Math.round((c.wins / target) * 100));
+        const badge = c.wins >= 100 ? '★ 100-WIN CLUB' : (c.wins >= 50 ? '50-WIN CLUB' : (target - c.wins) + ' TO ' + target + ' WINS');
         return (
-          '<div class="rounded-xl border border-slate-800 bg-slate-950/75 px-3 py-2 flex items-center justify-between gap-2">' +
-            '<div class="flex items-center gap-1">' + hBtns + '</div>' +
-            '<div class="font-display text-lg font-bold tabular-nums text-white px-2 shrink-0">' + wt + '</div>' +
-            '<div class="flex items-center gap-1">' + oBtns + '</div>' +
-          '</div>'
+          '<button type="button" onclick="openWrestlerProfile(\'' + w.division + '\', \'' + getWrestlerSlug(w.raw.name) + '\')" class="text-left rounded-xl border border-slate-800 bg-slate-950/80 p-3.5 space-y-2 hover:border-amber-400/60 transition">' +
+            '<div class="flex items-center justify-between gap-2">' +
+              '<div class="min-w-0">' +
+                '<div class="font-display text-lg font-bold uppercase text-white truncate">' + escapeHtml(w.name) + '</div>' +
+                '<div class="text-[10px] font-bold uppercase ' + (w.division === 'girls' ? 'text-sky-300' : 'text-red-400') + '">' + escapeHtml(w.teamLabel) + ' • ' + escapeHtml(w.weight) + ' lbs • ' + c.seasons + ' Season' + (c.seasons === 1 ? '' : 's') + '</div>' +
+              '</div>' +
+              '<div class="text-right shrink-0">' +
+                '<div class="font-display text-2xl font-bold tabular-nums text-amber-300">' + c.wins + '–' + c.losses + '</div>' +
+                '<div class="text-[9px] font-extrabold uppercase text-emerald-300">' + badge + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="h-1.5 w-full rounded-full bg-slate-800 overflow-hidden"><div class="h-full bg-gradient-to-r from-red-500 via-amber-400 to-emerald-400" style="width:' + pct + '%"></div></div>' +
+          '</button>'
         );
       }).join('');
     }
 
+    function randomizeTapeMatchup() {
+      const all = getAllActiveTapeWrestlers();
+      if (all.length < 2) return;
+      const topPool = all.filter(function (x) { return x.stats.wins > 0; });
+      const pool = topPool.length >= 2 ? topPool : all;
+      const i1 = Math.floor(Math.random() * pool.length);
+      let i2 = Math.floor(Math.random() * pool.length);
+      if (i2 === i1) i2 = (i1 + 1) % pool.length;
+      const selA = document.getElementById('tape-select-a');
+      const selB = document.getElementById('tape-select-b');
+      const selS = document.getElementById('spot-wrestler-select');
+      if (selA) selA.value = pool[i1].key;
+      if (selB) selB.value = pool[i2].key;
+      if (selS) selS.value = pool[i1].key;
+      renderTapeComparison();
+      renderSpotlightCanvas();
+    }
+
+    function renderTapeComparison() {
+      const out = document.getElementById('tape-vs-output');
+      if (!out) return;
+      const all = getAllActiveTapeWrestlers();
+      const keyA = getElVal('tape-select-a', '');
+      const keyB = getElVal('tape-select-b', '');
+      const a = all.find(function (x) { return x.key === keyA; }) || all[0];
+      const b = all.find(function (x) { return x.key === keyB; }) || all[1] || all[0];
+      if (!a || !b) return;
+
+      const winPctA = (a.stats.wins + a.stats.losses) ? Math.round((a.stats.wins / (a.stats.wins + a.stats.losses)) * 100) : 0;
+      const winPctB = (b.stats.wins + b.stats.losses) ? Math.round((b.stats.wins / (b.stats.wins + b.stats.losses)) * 100) : 0;
+      const bonusA = a.stats.wins ? Math.round(((a.stats.pins + a.stats.techFalls + a.stats.majors) / a.stats.wins) * 100) : 0;
+      const bonusB = b.stats.wins ? Math.round(((b.stats.pins + b.stats.techFalls + b.stats.majors) / b.stats.wins) * 100) : 0;
+
+      const rows = [
+        { label: 'Career Wins (CNY)', valA: getCareerTotalsForItem(a).wins, valB: getCareerTotalsForItem(b).wins, txtA: getCareerTotalsForItem(a).wins + '–' + getCareerTotalsForItem(a).losses, txtB: getCareerTotalsForItem(b).wins + '–' + getCareerTotalsForItem(b).losses },
+        { label: '2026–27 Wins', valA: a.stats.wins, valB: b.stats.wins, txtA: String(a.stats.wins), txtB: String(b.stats.wins) },
+        { label: 'Win Percentage', valA: winPctA, valB: winPctB, txtA: winPctA + '%', txtB: winPctB + '%' },
+        { label: 'Pins (Falls)', valA: a.stats.pins, valB: b.stats.pins, txtA: String(a.stats.pins), txtB: String(b.stats.pins) },
+        { label: 'Bonus-Point Rate', valA: bonusA, valB: bonusB, txtA: bonusA + '%', txtB: bonusB + '%' },
+        { label: 'Team Points', valA: a.stats.teamPts, valB: b.stats.teamPts, txtA: String(a.stats.teamPts), txtB: String(b.stats.teamPts) }
+      ];
+
+      const barsHtml = rows.map(function (r) {
+        const maxV = Math.max(1, r.valA, r.valB);
+        const wA = Math.round((r.valA / maxV) * 100);
+        const wB = Math.round((r.valB / maxV) * 100);
+        return (
+          '<div class="space-y-1">' +
+            '<div class="grid grid-cols-[1fr_auto_1fr] items-center gap-2 text-xs">' +
+              '<span class="font-extrabold tabular-nums text-left ' + (r.valA >= r.valB ? 'text-red-300' : 'text-slate-400') + '">' + r.txtA + '</span>' +
+              '<span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">' + r.label + '</span>' +
+              '<span class="font-extrabold tabular-nums text-right ' + (r.valB >= r.valA ? 'text-sky-300' : 'text-slate-400') + '">' + r.txtB + '</span>' +
+            '</div>' +
+            '<div class="grid grid-cols-2 gap-1.5 h-2">' +
+              '<div class="rounded-l-full bg-slate-800 overflow-hidden flex justify-end"><div class="h-full bg-gradient-to-l from-red-500 to-amber-400" style="width:' + wA + '%"></div></div>' +
+              '<div class="rounded-r-full bg-slate-800 overflow-hidden"><div class="h-full bg-gradient-to-r from-sky-400 to-blue-600" style="width:' + wB + '%"></div></div>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join('');
+
+      out.innerHTML =
+        '<div class="grid grid-cols-[1fr_auto_1fr] items-center gap-3 pb-3 border-b border-slate-800">' +
+          '<div class="min-w-0">' +
+            '<div class="text-[10px] font-extrabold uppercase tracking-wider text-red-400">' + escapeHtml(a.teamLabel) + ' • ' + escapeHtml(a.weight) + ' lbs</div>' +
+            '<button type="button" onclick="openWrestlerProfile(\'' + a.division + '\', \'' + getWrestlerSlug(a.raw.name) + '\')" class="font-display text-xl sm:text-2xl font-bold uppercase text-white hover:text-amber-300 transition text-left truncate block w-full">' + escapeHtml(a.name) + '</button>' +
+            '<div class="text-xs font-bold text-slate-300 tabular-nums">' + a.stats.wins + '–' + a.stats.losses + (a.grade ? ' • Gr. ' + a.grade : '') + '</div>' +
+          '</div>' +
+          '<div class="rounded-full border border-amber-400/50 bg-amber-500/15 px-3 py-1 font-display text-lg font-bold text-amber-300">VS</div>' +
+          '<div class="min-w-0 text-right">' +
+            '<div class="text-[10px] font-extrabold uppercase tracking-wider text-sky-400">' + escapeHtml(b.teamLabel) + ' • ' + escapeHtml(b.weight) + ' lbs</div>' +
+            '<button type="button" onclick="openWrestlerProfile(\'' + b.division + '\', \'' + getWrestlerSlug(b.raw.name) + '\')" class="font-display text-xl sm:text-2xl font-bold uppercase text-white hover:text-sky-300 transition text-right truncate block w-full">' + escapeHtml(b.name) + '</button>' +
+            '<div class="text-xs font-bold text-slate-300 tabular-nums">' + b.stats.wins + '–' + b.stats.losses + (b.grade ? ' • Gr. ' + b.grade : '') + '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="space-y-3">' + barsHtml + '</div>';
+    }
+
+    function renderSpotlightCanvas() {
+      const canvas = document.getElementById('spotlight-canvas');
+      if (!canvas || !canvas.getContext) return;
+      const ctx = canvas.getContext('2d');
+      const all = getAllActiveTapeWrestlers();
+      const key = getElVal('spot-wrestler-select', '');
+      const w = all.find(function (x) { return x.key === key; }) || all[0];
+      if (!w) return;
+
+      const badge = getElVal('spot-badge-select', 'WRESTLER OF THE WEEK');
+      const customNote = getElVal('spot-custom-note', '').trim();
+      const isGirls = w.division === 'girls';
+      const W = 1080, H = 1080;
+
+      // Deep Patriot arena gradient background
+      const bg = ctx.createLinearGradient(0, 0, W, H);
+      bg.addColorStop(0, '#070b18');
+      bg.addColorStop(0.5, isGirls ? '#0c2448' : '#2a0a16');
+      bg.addColorStop(1, '#050811');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      // Diagonal spotlight beams
+      ctx.save();
+      ctx.globalAlpha = 0.14;
+      ctx.fillStyle = isGirls ? '#38bdf8' : '#ef4444';
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(420, 0); ctx.lineTo(780, H); ctx.lineTo(360, H); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#f59e0b';
+      ctx.beginPath(); ctx.moveTo(W, 0); ctx.lineTo(W - 260, 0); ctx.lineTo(420, H); ctx.lineTo(660, H); ctx.closePath(); ctx.fill();
+      ctx.restore();
+
+      // Gold outer frame
+      ctx.strokeStyle = '#eab308';
+      ctx.lineWidth = 10;
+      ctx.strokeRect(28, 28, W - 56, H - 56);
+
+      // Top team header
+      ctx.fillStyle = '#facc15';
+      ctx.font = '800 30px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(isGirls ? 'NISKAYUNA–SCHENECTADY GIRLS CO-OP' : 'SCHENECTADY PATRIOTS WRESTLING', W / 2, 108);
+
+      // Badge pill
+      ctx.fillStyle = isGirls ? '#0284c7' : '#dc2626';
+      ctx.fillRect(210, 140, W - 420, 64);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '900 32px sans-serif';
+      ctx.fillText(badge, W / 2, 184);
+
+      // Wrestler Name
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '900 84px sans-serif';
+      const displayNm = w.name.toUpperCase();
+      if (displayNm.length > 16) ctx.font = '900 66px sans-serif';
+      ctx.fillText(displayNm, W / 2, 330);
+
+      // Weight & Grade subtitle
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '700 34px sans-serif';
+      ctx.fillText((w.weight || 'TBD') + ' LBS  •  GRADE ' + (w.grade || '—') + '  •  2026–27 SEASON', W / 2, 392);
+
+      // 4 Stat Boxes
+      const winPct = (w.stats.wins + w.stats.losses) ? Math.round((w.stats.wins / (w.stats.wins + w.stats.losses)) * 100) : 0;
+      const cards = [
+        { k: 'RECORD', v: w.stats.wins + '–' + w.stats.losses, c: '#ffffff' },
+        { k: 'PINS', v: String(w.stats.pins), c: '#facc15' },
+        { k: 'WIN %', v: winPct + '%', c: '#34d399' },
+        { k: 'TEAM PTS', v: String(w.stats.teamPts), c: isGirls ? '#38bdf8' : '#f87171' }
+      ];
+      cards.forEach(function (c, i) {
+        const bx = 76 + i * 238;
+        const by = 465;
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.9)';
+        ctx.fillRect(bx, by, 214, 210);
+        ctx.strokeStyle = 'rgba(234, 179, 8, 0.45)';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(bx, by, 214, 210);
+        ctx.fillStyle = c.c;
+        ctx.font = '900 64px sans-serif';
+        ctx.fillText(c.v, bx + 107, by + 115);
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '800 22px sans-serif';
+        ctx.fillText(c.k, bx + 107, by + 168);
+      });
+
+      // Honors or Custom Shoutout
+      const bannerTxt = customNote || (w.honors ? w.honors.slice(0, 56) : 'BELIEVE • GRIT • DISCIPLINE • PATRIOT PRIDE');
+      ctx.fillStyle = 'rgba(234, 179, 8, 0.16)';
+      ctx.fillRect(76, 735, W - 152, 92);
+      ctx.strokeStyle = '#eab308';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(76, 735, W - 152, 92);
+      ctx.fillStyle = '#fef08a';
+      ctx.font = '800 30px sans-serif';
+      ctx.fillText(bannerTxt.toUpperCase(), W / 2, 792);
+
+      // Footer
+      ctx.fillStyle = '#e2e8f0';
+      ctx.font = '800 28px sans-serif';
+      ctx.fillText('SCHENECTADYWRESTLING.COM  •  PIN-A-THON LIVE', W / 2, 945);
+      ctx.fillStyle = '#64748b';
+      ctx.font = '700 22px sans-serif';
+      ctx.fillText('SECTION II WRESTLING • SUPPORT SCHENECTADY WRESTLING & YOUTH', W / 2, 992);
+    }
+
+    function downloadSpotlightPng() {
+      const canvas = document.getElementById('spotlight-canvas');
+      if (!canvas) return;
+      const a = document.createElement('a');
+      a.download = 'Schenectady_Wrestling_Spotlight.png';
+      a.href = canvas.toDataURL('image/png');
+      a.click();
+      showToast('Matchday Spotlight Card downloaded (1080×1080 PNG)!');
+    }
+
+    function shareSpotlightCard() {
+      const canvas = document.getElementById('spotlight-canvas');
+      if (!canvas) return;
+      if (navigator.share && canvas.toBlob) {
+        canvas.toBlob(function (blob) {
+          if (!blob) return downloadSpotlightPng();
+          const file = new File([blob], 'Schenectady_Wrestling_Spotlight.png', { type: 'image/png' });
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            navigator.share({ title: 'Schenectady Wrestling Spotlight', files: [file] }).catch(function () {});
+          } else {
+            downloadSpotlightPng();
+          }
+        }, 'image/png');
+      } else {
+        downloadSpotlightPng();
+      }
+    }
 
     // =========================================================
     // 5F. PWA INSTALLABLE APP SUPPORT (iPHONE & ANDROID)
@@ -6602,6 +7280,20 @@
         b1.className = freq === 'once' ? 'rounded-xl bg-red-600 py-2.5 text-xs font-extrabold uppercase text-white' : 'rounded-xl border border-slate-700 bg-slate-900 py-2.5 text-xs font-bold uppercase text-slate-300';
         b2.className = freq === 'monthly' ? 'rounded-xl bg-red-600 py-2.5 text-xs font-extrabold uppercase text-white' : 'rounded-xl border border-slate-700 bg-slate-900 py-2.5 text-xs font-bold uppercase text-slate-300';
       }
+    }
+
+
+    function selectSupportTier(amt, tierLabel, fundKey) {
+      setDonateAmount(amt);
+      const customInp = document.getElementById('donate-custom');
+      if (customInp) customInp.value = amt;
+      const fundSel = document.getElementById('donate-fund');
+      if (fundSel && fundKey) fundSel.value = fundKey;
+      const noteInp = document.getElementById('donor-note');
+      if (noteInp) noteInp.value = tierLabel;
+      const card = document.getElementById('donate-pledge-card');
+      if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      showToast('Selected: ' + tierLabel + ' — complete your pledge below!');
     }
 
     function setDonateAmount(amt) {
@@ -7048,24 +7740,41 @@
       });
     }
 
+    function normalizeScheduleOpp(name) {
+      return String(name || '')
+        .toLowerCase()
+        .replace(/^(@|vs\.?|at)\s+/i, '')
+        .replace(/(high school|hs|central school|academy)/gi, function (m) { return m.toLowerCase() === 'academy' ? 'academy' : ''; })
+        .replace(/[^a-z0-9]/g, '');
+    }
+
     function mergeLiveCnySchedule(targetSchedule, liveSchedule, isGirls) {
       if (!Array.isArray(liveSchedule) || !liveSchedule.length) return;
       liveSchedule.forEach(function (le) {
         if (!le || !le.opponent) return;
-        const normOpp = le.opponent.toLowerCase().replace(/[^a-z0-9]/g, '');
+        // Skip DMT summary row if individual tournament round rows already exist
+        if (le.isDmtSummary) {
+          const dmtNorm = normalizeScheduleOpp(le.opponent);
+          const hasRounds = targetSchedule.some(function (te) {
+            const teName = ((isGirls ? te.event : te.opponent) || '') + ' ' + (te.tag || '');
+            return normalizeScheduleOpp(teName).indexOf(dmtNorm) !== -1;
+          });
+          if (hasRounds) return;
+        }
+        const normOpp = normalizeScheduleOpp(le.opponent);
         const match = targetSchedule.find(function (te) {
           const teName = (isGirls ? te.event : te.opponent) || '';
-          const normTe = teName.toLowerCase().replace(/[^a-z0-9]/g, '');
-          return normTe && (normTe.indexOf(normOpp) !== -1 || normOpp.indexOf(normTe) !== -1);
+          const normTe = normalizeScheduleOpp(teName);
+          return normTe && normOpp && (normTe === normOpp || normTe.indexOf(normOpp) !== -1 || normOpp.indexOf(normTe) !== -1);
         });
         if (match) {
-          if (le.result && !match.result) {
+          if (le.result) {
             match.result = le.result;
             match.status = 'completed';
             if (le.teamScore) match.teamScore = le.teamScore;
             if (le.oppScore) match.oppScore = le.oppScore;
           }
-          if (le.boxScoreUrl && le.boxScoreUrl.indexOf('dualmeet.php') !== -1) {
+          if (le.boxScoreUrl && (le.boxScoreUrl.indexOf('dualmeet.php') !== -1 || le.boxScoreUrl.indexOf('tournament.php') !== -1)) {
             match.boxScoreUrl = le.boxScoreUrl;
           }
         } else {
@@ -7086,15 +7795,90 @@
       });
     }
 
-    async function syncFromCnyEndpoint() {
+    function updateLiveTeamRecordsUI(boysData, girlsData) {
+      const boysRecRaw = (boysData && boysData.teamRecord) ? boysData.teamRecord.trim() : '';
+      const girlsRecRaw = (girlsData && girlsData.teamRecord) ? girlsData.teamRecord.trim() : '';
+
+      // Format e.g. "5-2 (2-0)" -> overall "5-2", league "2-0"
+      const bParts = boysRecRaw.match(/^(\d+-\d+)(?:\s*\((\d+-\d+)\))?/);
+      const boysOverall = bParts ? bParts[1] : '';
+      const boysLeague = bParts && bParts[2] ? bParts[2] : '';
+
+      // Latest completed boys event (prefer live payload, fallback to varsitySchedule)
+      const completedBoys = varsitySchedule.filter(function (e) { return e.status === 'completed' || (e.result && /^[WL]\s/.test(e.result)); });
+      const latestBoys = (boysData && boysData.latestCompleted) || (completedBoys.length ? completedBoys[completedBoys.length - 1] : null);
+
+      if (boysOverall) {
+        const niceRec = boysLeague ? (boysOverall + ' (' + boysLeague + ' League)') : (boysOverall + ' Overall');
+        const pillEl = document.getElementById('home-record-pill');
+        if (pillEl) pillEl.textContent = '2026–27 Varsity: ' + niceRec;
+
+        const heroOverall = document.getElementById('hero-last-overall');
+        if (heroOverall) heroOverall.textContent = 'Overall: ' + niceRec.replace(/-/g, '–');
+
+        const pathBadge = document.getElementById('home-varsity-rec-badge');
+        if (pathBadge) pathBadge.textContent = boysOverall + ' Overall';
+
+        const sbRec = document.getElementById('sb-stat-boys-rec');
+        if (sbRec) sbRec.textContent = boysLeague ? (boysOverall.replace('-', '–') + ' (' + boysLeague.replace('-', '–') + ' Lg)') : boysOverall.replace('-', '–');
+
+        const varPill = document.getElementById('varsity-header-rec-pill');
+        if (varPill) {
+          varPill.textContent = niceRec + (latestBoys && latestBoys.result ? (' • ' + latestBoys.result + ' ' + String(latestBoys.opponent || '').replace(/^@\s*/, '@ ')) : '');
+        }
+
+        if (typeof boysSeasonArchive !== 'undefined' && boysSeasonArchive[0]) {
+          boysSeasonArchive[0].dualRecord = boysOverall;
+        }
+      }
+
+      if (latestBoys && latestBoys.result) {
+        const oppClean = String(latestBoys.opponent || '').replace(/^@\s*/, '');
+        const titleEl = document.getElementById('hero-last-title');
+        if (titleEl) titleEl.textContent = (latestBoys.date || 'Latest Dual') + ' • ' + oppClean;
+        const resEl = document.getElementById('hero-last-result');
+        if (resEl) resEl.textContent = latestBoys.result;
+
+        const sbSub = document.getElementById('sb-stat-boys-sub');
+        if (sbSub) sbSub.textContent = 'Latest: ' + latestBoys.result + ' vs. ' + oppClean;
+
+        const tickerText = 'BOYS (' + (boysOverall ? boysOverall.replace('-', '–') : 'LIVE') + (boysLeague ? (', ' + boysLeague.replace('-', '–') + ' Lg') : '') + '): ' + latestBoys.result + ' vs. ' + oppClean;
+        document.querySelectorAll('.js-ticker-boys').forEach(function (el) { el.textContent = tickerText; });
+      }
+
+      // Auto-update top 3 Boys stat leaders in ticker from live varsityRoster
+      const rankedBoys = varsityRoster.slice().map(function (w) {
+        const m = String(w.record || '0-0').match(/(\d+)\s*-\s*(\d+)/);
+        const wins = m ? parseInt(m[1], 10) : 0;
+        const losses = m ? parseInt(m[2], 10) : 0;
+        return { name: formatDisplayName(w.name), wins: wins, losses: losses, pct: (wins + losses) ? wins / (wins + losses) : 0 };
+      }).filter(function (w) { return w.wins > 0; }).sort(function (a, b) {
+        return (b.wins - a.wins) || (a.losses - b.losses) || (b.pct - a.pct);
+      }).slice(0, 3);
+      if (rankedBoys.length) {
+        const leadersText = 'LEADERS: ' + rankedBoys.map(function (w) { return w.name + ' (' + w.wins + '–' + w.losses + ')'; }).join(' • ');
+        document.querySelectorAll('.js-ticker-leaders').forEach(function (el) { el.textContent = leadersText; });
+      }
+
+      if (girlsRecRaw) {
+        const gRecEl = document.getElementById('sb-stat-girls-rec');
+        if (gRecEl) gRecEl.textContent = girlsRecRaw.replace(/-/g, '–') + ' Overall';
+      }
+    }
+
+    async function syncFromCnyEndpoint(force) {
       const configured = (window.SITE_CONFIG.cnySyncUrl || '').trim();
       const isHttpsHosted = window.location && window.location.protocol === 'https:';
-      const candidates = configured
+      const baseCandidates = configured
         ? [configured]
         : (isHttpsHosted ? [window.location.origin + '/api/cny-sync', window.location.origin + '/.netlify/functions/cny-sync'] : []);
-      for (let i = 0; i < candidates.length; i++) {
+      let lastHttpStatus = 0;
+      for (let i = 0; i < baseCandidates.length; i++) {
         try {
-          const res = await fetch(candidates[i], { cache: 'no-store' });
+          const sep = baseCandidates[i].indexOf('?') === -1 ? '?' : '&';
+          const url = force ? (baseCandidates[i] + sep + 'force=1&t=' + Date.now()) : baseCandidates[i];
+          const res = await fetch(url, { cache: 'no-store' });
+          lastHttpStatus = res.status;
           if (!res.ok) continue;
           const data = await res.json();
           if (!data || !data.ok) continue;
@@ -7106,17 +7890,27 @@
             mergeLiveCnyRoster(girlsRoster, data.girls.roster);
             mergeLiveCnySchedule(girlsSchedule, data.girls.schedule, true);
           }
+          updateLiveTeamRecordsUI(data.boys, data.girls);
+          if (window.__scsdHealth) {
+            window.__scsdHealth.cnyOk = true;
+            window.__scsdHealth.cnyHttpStatus = 200;
+            window.__scsdHealth.cnyLastRun = formatShortTime(new Date());
+          }
           return true;
         } catch (e) {}
+      }
+      if (window.__scsdHealth) {
+        window.__scsdHealth.cnyOk = false;
+        window.__scsdHealth.cnyHttpStatus = lastHttpStatus;
       }
       return false;
     }
 
-    async function syncAllLiveData(silent) {
+    async function syncAllLiveData(silent, force) {
       const s = window.SITE_CONFIG.sheets || {};
       let connectedCount = 0;
       let sheetSupporters = null;
-      const cnySynced = await syncFromCnyEndpoint();
+      const cnySynced = await syncFromCnyEndpoint(Boolean(force));
       if (cnySynced) connectedCount++;
 
       try {
@@ -7269,7 +8063,7 @@
         renderSchoolProfile(getSchoolProfileBySlug(activeSchoolSlug));
       }
 
-      if (!silent) showToast(connectedCount > 0 ? ('Synced ' + connectedCount + ' live Google Sheet feed(s)! Next auto-sync in 24 hours.') : 'Scoreboard & snapshot refreshed! Auto-sync runs every 24 hours.');
+      const _hrs = getConfiguredSyncHours(); if (!silent) showToast(connectedCount > 0 ? ('Live CNY sync complete! Next auto-sync in ' + _hrs + 'h.') : 'Snapshot refreshed (live CNY auto-sync requires Netlify Functions via GitHub deploy).');
     }
 
     const COACH_SETUP_PIN = '1230412308';
@@ -7344,19 +8138,160 @@
       modal.classList.remove('flex');
     }
 
+    window.__scsdHealth = {
+      cnyStatus: 'Standby (Auto-syncs on live HTTPS site)',
+      cnyOk: false,
+      cnyLastRun: '—',
+      newsStatus: 'Standby (Auto-syncs on live HTTPS site)',
+      newsOk: false,
+      newsLastRun: '—',
+      newsCount: 0,
+      honorsDetected: 0
+    };
+
     function switchCoachTab(n) {
-      [1, 2, 3, 4].forEach(function (idx) {
+      [0, 1, 2, 3, 4, 5].forEach(function (idx) {
         const p = document.getElementById('coach-tab-' + idx);
         if (p) p.classList.toggle('hidden', idx !== n);
       });
       document.querySelectorAll('.ctab-btn').forEach(function (b) {
         const active = parseInt(b.dataset.ctab, 10) === n;
         b.className = active
-          ? 'ctab-btn rounded-lg bg-red-600 px-3.5 py-2 text-xs font-bold uppercase text-white'
-          : 'ctab-btn rounded-lg bg-slate-800 px-3.5 py-2 text-xs font-bold uppercase text-slate-300';
+          ? 'ctab-btn rounded-lg bg-red-600 px-3 py-2 text-xs font-bold uppercase text-white'
+          : 'ctab-btn rounded-lg bg-slate-800 px-3 py-2 text-xs font-bold uppercase text-slate-300';
       });
       if (n === 3) renderLaunchChecklist();
       if (n === 4) renderCoachDonationQueue();
+      if (n === 5) renderMaintenanceDashboard();
+    }
+
+    function renderMaintenanceDashboard() {
+      const grid = document.getElementById('maint-health-grid');
+      const sel = document.getElementById('maint-sync-hours');
+      if (sel) sel.value = String(safeGet('scsd_sync_hours_v1', 24));
+      if (!grid) return;
+      const h = window.__scsdHealth || {};
+      const pendingCount = safeGet('scsd_pending_pledges_v1', []).length;
+      const approvedCount = safeGet('scsd_approved_pledges_v1', []).length;
+      const isHttps = window.location && window.location.protocol === 'https:';
+      const cards = [
+        {
+          title: 'CNY Auto-Roster & Stats (/api/cny-sync)',
+          ok: h.cnyOk || !isHttps,
+          badge: h.cnyOk ? 'LIVE OK' : (isHttps ? 'CHECKING' : 'PREVIEW MODE'),
+          detail: 'Boys: ' + varsityRoster.length + ' • Girls: ' + girlsRoster.length + ' • Last: ' + (h.cnyLastRun || '—')
+        },
+        {
+          title: 'Auto Wrestling News Wire (/api/news-feed)',
+          ok: h.newsOk || !isHttps,
+          badge: h.newsOk ? 'LIVE OK' : (isHttps ? 'CHECKING' : 'PREVIEW MODE'),
+          detail: 'Articles: ' + (newsArticles ? newsArticles.length : 0) + ' • Honors: ' + (h.honorsDetected || 0) + ' • Last: ' + (h.newsLastRun || '—')
+        },
+        {
+          title: 'Pin-a-Thon & Donation Queue',
+          ok: true,
+          badge: pendingCount + ' PENDING',
+          detail: approvedCount + ' approved on Supporter Wall • Coach PIN Gate Active'
+        },
+        {
+          title: '15-Season Boys & Girls Archives',
+          ok: true,
+          badge: boysSeasonArchive.length + 'B / ' + girlsSeasonArchive.length + 'G SEASONS',
+          detail: 'Auto-sync interval: every ' + safeGet('scsd_sync_hours_v1', 24) + 'h • Domain: ' + (window.SITE_CONFIG.siteUrl || 'schenectadywrestling.com')
+        }
+      ];
+      grid.innerHTML = cards.map(function (c) {
+        return (
+          '<div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3.5 space-y-1">' +
+            '<div class="flex items-center justify-between gap-2">' +
+              '<span class="font-bold text-white">' + escapeHtml(c.title) + '</span>' +
+              '<span class="rounded-full px-2 py-0.5 text-[10px] font-extrabold ' + (c.ok ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'bg-amber-500/20 text-amber-300 border border-amber-500/40') + '">' + escapeHtml(c.badge) + '</span>' +
+            '</div>' +
+            '<div class="text-[11px] text-slate-400">' + escapeHtml(c.detail) + '</div>' +
+          '</div>'
+        );
+      }).join('');
+    }
+
+    function saveMaintenanceInterval() {
+      const hrs = parseInt(getElVal('maint-sync-hours', '24'), 10) || 24;
+      safeSet('scsd_sync_hours_v1', hrs);
+      resetAutoSyncInterval();
+      renderMaintenanceDashboard();
+      showToast('Auto-sync schedule updated to every ' + hrs + ' hours.');
+    }
+
+    async function runMaintenanceHealthCheck() {
+      const log = document.getElementById('maint-diag-log');
+      const addLog = function (msg) {
+        if (!log) return;
+        const div = document.createElement('div');
+        div.textContent = '[' + new Date().toLocaleTimeString() + '] ' + msg;
+        log.prepend(div);
+      };
+      addLog('Starting full live diagnostics check...');
+      const t0 = Date.now();
+      const cnyOk = await syncFromCnyEndpoint(true);
+      addLog('CNY Auto-Sync (/api/cny-sync): ' + (cnyOk ? 'PASS (' + (Date.now() - t0) + 'ms)' : (window.__scsdHealth.cnyHttpStatus === 404 ? 'ERROR 404 — Netlify Functions not deployed! Deploy via GitHub (with netlify.toml + netlify/functions), not drag-and-drop.' : 'Standby / Offline preview (HTTP ' + (window.__scsdHealth.cnyHttpStatus || 'offline') + ')')));
+      const t1 = Date.now();
+      await refreshNewsFeed(true);
+      addLog('Wrestling News Wire (/api/news-feed): ' + (window.__scsdHealth.newsOk ? 'PASS (' + (Date.now() - t1) + 'ms, ' + newsArticles.length + ' articles)' : 'Standby / Offline preview (auto-runs on live Netlify HTTPS)'));
+      populatePinAThonWrestlers();
+      updatePinAThonPreview();
+      renderMaintenanceDashboard();
+      showToast('Auto-maintenance health check complete!');
+    }
+
+    function exportFullMaintenanceBackup() {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        siteConfig: window.SITE_CONFIG,
+        pendingPledges: safeGet('scsd_pending_pledges_v1', []),
+        approvedPledges: safeGet('scsd_approved_pledges_v1', []),
+        syncHours: safeGet('scsd_sync_hours_v1', 24)
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'schenectady_wrestling_full_backup_' + new Date().toISOString().slice(0, 10) + '.json';
+      a.click();
+      showToast('Full site backup (.json) downloaded!');
+    }
+
+    function restoreMaintenanceBackup(ev) {
+      const file = ev.target && ev.target.files && ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function () {
+        try {
+          const data = JSON.parse(String(reader.result || '{}'));
+          if (data.siteConfig) safeSet('scsd_wrestling_config_v1', data.siteConfig);
+          if (Array.isArray(data.pendingPledges)) safeSet('scsd_pending_pledges_v1', data.pendingPledges);
+          if (Array.isArray(data.approvedPledges)) safeSet('scsd_approved_pledges_v1', data.approvedPledges);
+          if (data.syncHours) safeSet('scsd_sync_hours_v1', data.syncHours);
+          mergeConfig();
+          applyBrandingAndSettings();
+          renderCoachDonationQueue();
+          renderDonationProgressAndWall(null);
+          renderMaintenanceDashboard();
+          showToast('Site backup restored successfully!');
+        } catch (err) {
+          showToast('Invalid backup JSON file.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    async function forceCleanCacheResync() {
+      try {
+        if ('caches' in window) {
+          const keys = await caches.keys();
+          await Promise.all(keys.map(function (k) { return caches.delete(k); }));
+        }
+      } catch (e) {}
+      await syncAllLiveData(false, true);
+      renderMaintenanceDashboard();
+      showToast('Browser caches cleared & fresh CNY + News sync triggered!');
     }
 
     function populateCoachInputs() {
@@ -7646,8 +8581,16 @@
           if (ev.key === 'Escape') { closeCoachSetup(); closeCoachPinModal(); }
         });
 
-        // Background auto-sync every 2 hours (7,200,000 ms)
+        // Background auto-sync + instant refresh when returning to tab after 10+ min
         resetAutoSyncInterval();
+        document.addEventListener('visibilitychange', function () {
+          if (document.visibilityState === 'visible') {
+            const elapsed = lastSyncedDate ? (Date.now() - lastSyncedDate.getTime()) : Infinity;
+            if (elapsed > 10 * 60 * 1000) {
+              syncAllLiveData(true, false);
+            }
+          }
+        });
       } catch (err) {
         console.error('Schenectady Wrestling init error:', err);
       }

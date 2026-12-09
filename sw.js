@@ -1,4 +1,4 @@
-const CACHE_NAME = 'schenectady-wrestling-v1';
+const CACHE_NAME = 'schenectady-wrestling-v2';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon-192.png', '/icon-512.png'];
 
 self.addEventListener('install', function (event) {
@@ -25,7 +25,7 @@ self.addEventListener('fetch', function (event) {
   const url = new URL(req.url);
   if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/.netlify/')) return;
   event.respondWith(
-    fetch(req).then(function (res) {
+    fetch(req, { cache: 'no-cache' }).then(function (res) {
       if (res && res.status === 200 && res.type === 'basic') {
         const clone = res.clone();
         caches.open(CACHE_NAME).then(function (cache) { cache.put(req, clone); });
