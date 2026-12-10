@@ -1,6 +1,7 @@
 /**
  * Schenectady Patriots Wrestling — Persistent Cloud Vault & Backup API (/api/vault)
- * Supports Donors/Pledges, Electric City Mat Club Alumni, 100-Mat-Hours Club, and 12-Hour Backups.
+ * Enforces strict privacy: individual contact info is NEVER exposed in public GET responses;
+ * business contact info is ONLY shown publicly when donorType === 'business' && showContactPublic === true.
  */
 
 import { fetchBothCnyTeams } from './_lib/cny-parser.mjs';
@@ -10,6 +11,7 @@ import {
   readJson,
   writeJson,
   normalizePledge,
+  sanitizePledgeForPublic,
   normalizeAlumni,
   normalizeMatHour,
   dedupeById,
@@ -101,14 +103,15 @@ export default async (req) => {
       });
     }
 
-    // Strip private contact info from public alumni directory response
     const publicAlumni = state.alumni.map(({ contact, ...pub }) => pub);
+    const publicApproved = state.donors.approved.map(sanitizePledgeForPublic).filter(Boolean);
+    const publicPending = state.donors.pending.map(sanitizePledgeForPublic).filter(Boolean);
 
     return jsonRes({
       ok: true,
       storageMode: 'netlify-blobs',
-      pendingPledges: state.donors.pending,
-      approvedPledges: state.donors.approved,
+      pendingPledges: publicPending,
+      approvedPledges: publicApproved,
       donorsUpdatedAt: state.donors.updatedAt,
       alumni: publicAlumni,
       matHours: state.matHours,
@@ -135,7 +138,7 @@ export default async (req) => {
       if (!pledge) return jsonRes({ ok: false, error: 'Invalid pledge payload' }, 400);
       const nextPending = dedupeById([pledge, ...state.donors.pending], normalizePledge);
       await writeJson(store, 'donors/ledger', { pending: nextPending, approved: state.donors.approved, updatedAt: nowIso });
-      return jsonRes({ ok: true, action, pledge, pendingCount: nextPending.length });
+      return jsonRes({ ok: true, action, pledge: sanitizePledgeForPublic(pledge), pendingCount: nextPending.length });
     }
 
     if (action === 'approve_pledge') {
@@ -146,7 +149,7 @@ export default async (req) => {
       item.approvedAt = nowIso;
       const nextApproved = dedupeById([...state.donors.approved, item], normalizePledge);
       await writeJson(store, 'donors/ledger', { pending: state.donors.pending, approved: nextApproved, updatedAt: nowIso });
-      return jsonRes({ ok: true, action, item, approvedCount: nextApproved.length, pendingCount: state.donors.pending.length });
+      return jsonRes({ ok: true, action, item: sanitizePledgeForPublic(item), approvedCount: nextApproved.length, pendingCount: state.donors.pending.length });
     }
 
     if (action === 'decline_pledge') {
@@ -170,7 +173,12 @@ export default async (req) => {
       const mergedPending = dedupeById([...(body.pendingPledges || []), ...state.donors.pending], normalizePledge);
       const mergedApproved = dedupeById([...(body.approvedPledges || []), ...state.donors.approved], normalizePledge);
       await writeJson(store, 'donors/ledger', { pending: mergedPending, approved: mergedApproved, updatedAt: nowIso });
-      return jsonRes({ ok: true, action, pendingPledges: mergedPending, approvedPledges: mergedApproved });
+      return jsonRes({
+        ok: true,
+        action,
+        pendingPledges: mergedPending.map(sanitizePledgeForPublic),
+        approvedPledges: mergedApproved.map(sanitizePledgeForPublic)
+      });
     }
 
     if (action === 'add_alumni') {
@@ -232,8 +240,8 @@ export default async (req) => {
         ok: true,
         action,
         restoredFrom: targetKey,
-        pendingPledges: restoredDonors.pending,
-        approvedPledges: restoredDonors.approved,
+        pendingPledges: restoredDonors.pending.map(sanitizePledgeForPublic),
+        approvedPledges: restoredDonors.approved.map(sanitizePledgeForPublic),
         alumni: (snap.alumni || []).map(({ contact, ...pub }) => pub),
         matHours: snap.matHours || []
       });

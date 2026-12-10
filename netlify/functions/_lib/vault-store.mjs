@@ -1,7 +1,8 @@
 /**
  * Schenectady Patriots Wrestling — Persistent Cloud Vault & 12-Hour Backup Store
  * Uses Netlify Blobs ("schenectady-vault") inside Netlify Functions v2 handlers,
- * backing up Donors/Pledges, Live CNY Stats, Electric City Mat Club Alumni, and 100-Mat-Hours Club
+ * backing up Donors/Pledges (with Business vs Individual privacy enforcement),
+ * Live CNY Stats, Electric City Mat Club Alumni, and 100-Mat-Hours Club
  * with 60 rolling 12-hour snapshots (30 full days of disaster recovery).
  */
 
@@ -38,20 +39,53 @@ export async function writeJson(store, key, data) {
   }
 }
 
+export function detectDonorType(item) {
+  if (item && (item.donorType === 'business' || item.donorType === 'individual')) {
+    return item.donorType;
+  }
+  const text = (String(item && item.fund || '') + ' ' + String(item && item.name || '')).toLowerCase();
+  if (/\b(business|sponsor|partner|legacy|llc|inc\.?|corp|company|auto|pizza|plumbing|roofing|dental|barber|gym|bank|realty|electric)\b/i.test(text)) {
+    return 'business';
+  }
+  return 'individual';
+}
+
 export function normalizePledge(item) {
   if (!item || typeof item !== 'object') return null;
-  const amount = Math.max(1, Number(item.amount) || 0);
-  const id = String(item.id || ('p_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7)));
+  const amount = Math.max(1, Math.min(1000000, Number(item.amount) || 0));
+  const id = String(item.id || ('p_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7))).slice(0, 64);
+  const donorType = detectDonorType(item);
+  // Strict privacy rule: ONLY businesses can opt in to public contact display
+  const showContactPublic = donorType === 'business' && Boolean(item.showContactPublic);
   return {
     id,
-    name: String(item.name || 'Schenectady Wrestling Supporter').slice(0, 120),
+    name: String(item.name || 'Schenectady Wrestling Supporter').trim().slice(0, 120),
     amount,
-    fund: String(item.fund || 'Boys Varsity').slice(0, 180),
-    note: String(item.note || '').slice(0, 300),
-    freq: String(item.freq || 'One-Time').slice(0, 40),
+    donorType,
+    fund: String(item.fund || 'Boys Varsity').trim().slice(0, 180),
+    note: String(item.note || '').trim().slice(0, 300),
+    contact: String(item.contact || '').trim().slice(0, 160),
+    showContactPublic,
+    freq: String(item.freq || 'One-Time').trim().slice(0, 40),
     submittedAt: String(item.submittedAt || new Date().toISOString()),
     approvedAt: item.approvedAt ? String(item.approvedAt) : ''
   };
+}
+
+export function sanitizePledgeForPublic(p) {
+  const norm = normalizePledge(p);
+  if (!norm) return null;
+  // Strip private contact unless business explicitly opted in
+  const pub = { ...norm };
+  if (!(pub.donorType === 'business' && pub.showContactPublic)) {
+    pub.contact = '';
+    pub.showContactPublic = false;
+  }
+  // Also scrub any accidental "Contact: ..." suffix from individual Pin-a-Thon notes
+  if (pub.donorType !== 'business' && pub.note) {
+    pub.note = pub.note.replace(/\s*\|\s*Contact:.*$/i, '').replace(/^Contact:.*$/i, '').trim();
+  }
+  return pub;
 }
 
 export function normalizeAlumni(item) {
@@ -59,13 +93,13 @@ export function normalizeAlumni(item) {
   const name = String(item.name || '').trim().slice(0, 100);
   if (!name) return null;
   return {
-    id: String(item.id || ('al_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6))),
+    id: String(item.id || ('al_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6))).slice(0, 64),
     name,
-    school: String(item.school || 'Schenectady HS').slice(0, 60),
+    school: String(item.school || 'Schenectady High').slice(0, 60),
     gradYear: String(item.gradYear || '').slice(0, 10),
     weightClass: String(item.weightClass || '').slice(0, 20),
     roles: Array.isArray(item.roles) ? item.roles.map((r) => String(r).slice(0, 40)).slice(0, 6) : [],
-    contact: String(item.contact || '').slice(0, 120), // Coach-only private field
+    contact: String(item.contact || '').slice(0, 120),
     note: String(item.note || '').slice(0, 220),
     createdAt: String(item.createdAt || new Date().toISOString())
   };
@@ -77,7 +111,7 @@ export function normalizeMatHour(item) {
   const hours = Math.min(24, Math.max(0.5, Number(item.hours) || 0));
   if (!wrestler || !hours) return null;
   return {
-    id: String(item.id || ('mh_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6))),
+    id: String(item.id || ('mh_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6))).slice(0, 64),
     wrestler,
     division: String(item.division || 'Boys Varsity/JV').slice(0, 40),
     activity: String(item.activity || 'Club Practice').slice(0, 60),
@@ -138,7 +172,7 @@ export async function createFullBackupSnapshot(store, triggerSource, freshCny, e
   const pendingTotal = state.donors.pending.reduce((s, d) => s + (Number(d.amount) || 0), 0);
 
   const snapshot = {
-    schemaVersion: 3,
+    schemaVersion: 4,
     backupKey,
     createdAt: iso,
     trigger: triggerSource || 'manual',
@@ -190,12 +224,12 @@ export async function createFullBackupSnapshot(store, triggerSource, freshCny, e
 }
 
 export function buildDonorsCsv(donors) {
-  const rows = [['Status', 'ID', 'Name', 'Amount ($)', 'Fund / Challenge', 'Frequency', 'Note', 'Submitted At', 'Approved At']];
+  const rows = [['Status', 'Type', 'ID', 'Name', 'Amount ($)', 'Fund / Challenge', 'Frequency', 'Contact (Private unless Business Opt-In)', 'Public Contact?', 'Note', 'Submitted At', 'Approved At']];
   for (const d of (donors && donors.approved) || []) {
-    rows.push(['Approved', d.id, d.name, d.amount, d.fund, d.freq, d.note, d.submittedAt, d.approvedAt]);
+    rows.push(['Approved', d.donorType, d.id, d.name, d.amount, d.fund, d.freq, d.contact, d.showContactPublic ? 'Yes' : 'No', d.note, d.submittedAt, d.approvedAt]);
   }
   for (const d of (donors && donors.pending) || []) {
-    rows.push(['Pending', d.id, d.name, d.amount, d.fund, d.freq, d.note, d.submittedAt, '']);
+    rows.push(['Pending', d.donorType, d.id, d.name, d.amount, d.fund, d.freq, d.contact, d.showContactPublic ? 'Yes' : 'No', d.note, d.submittedAt, '']);
   }
   return rows
     .map((r) => r.map((c) => '"' + String(c ?? '').replace(/"/g, '""') + '"').join(','))
