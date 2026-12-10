@@ -3053,7 +3053,10 @@
         </div>
         <div id="coach-pending-list" class="space-y-2.5"></div>
         <div class="border-t border-slate-800 pt-4 space-y-2.5">
-          <div class="font-bold uppercase text-emerald-300">Approved &amp; Published on Supporter Wall</div>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="font-bold uppercase text-emerald-300">Approved &amp; Published on Supporter Wall</div>
+                <button type="button" onclick="forceSyncDonorsToCloud()" class="rounded-lg bg-sky-600 px-3 py-1.5 text-[10px] font-extrabold uppercase text-white hover:bg-sky-500 transition">&#9729; Sync Donations to Mobile / Cloud</button>
+              </div>
           <div id="coach-approved-list" class="space-y-2"></div>
         </div>
       </div>
@@ -7905,9 +7908,21 @@
       }).join('');
     }
 
+    let __cachedSheetSupporters = [];
     function renderDonationProgressAndWall(sheetSupporters) {
+      if (Array.isArray(sheetSupporters) && sheetSupporters.length) {
+        __cachedSheetSupporters = sheetSupporters;
+      }
+      const baseSupporters = __cachedSheetSupporters.length ? __cachedSheetSupporters : defaultSupporters;
       const localPledges = safeGet('scsd_local_pledges_v2', []);
-      const all = (sheetSupporters && sheetSupporters.length ? sheetSupporters : defaultSupporters).concat(localPledges);
+      const seenDonors = {};
+      const all = baseSupporters.concat(localPledges).filter(function (item) {
+        if (!item || !item.name) return false;
+        const k = item.id || (String(item.name).toLowerCase() + '|' + (Number(item.amount) || 0) + '|' + String(item.fund || ''));
+        if (seenDonors[k]) return false;
+        seenDonors[k] = true;
+        return true;
+      });
       const total = all.reduce(function (acc, item) { return acc + (Number(item.amount) || 0); }, 0);
       const goal = Number(window.SITE_CONFIG.campaignGoal) || 10000;
       const pct = Math.min(100, Math.round((total / goal) * 100));
@@ -9029,6 +9044,25 @@
           '</div>'
         );
       }).join('');
+    }
+
+    async function forceSyncDonorsToCloud() {
+      const pending = safeGet('scsd_pending_pledges_v1', []);
+      const approved = safeGet('scsd_local_pledges_v2', []);
+      showToast('Syncing ' + approved.length + ' approved & ' + pending.length + ' pending donations to Cloud Vault...');
+      const res = await postVaultAction('sync_donors', {
+        pendingPledges: pending,
+        approvedPledges: approved
+      });
+      if (res && res.ok) {
+        if (Array.isArray(res.pendingPledges)) safeSet('scsd_pending_pledges_v1', res.pendingPledges);
+        if (Array.isArray(res.approvedPledges)) safeSet('scsd_local_pledges_v2', res.approvedPledges);
+        renderCoachDonationQueue();
+        renderDonationProgressAndWall(null);
+        showToast('Synced! All ' + (res.approvedPledges ? res.approvedPledges.length : approved.length) + ' donors are now live on desktop & mobile.');
+      } else {
+        showToast('Cloud Vault not active yet — deploy via GitHub (with package.json) so mobile & desktop share donations.');
+      }
     }
 
     async function triggerCloudBackupNow() {
