@@ -1,0 +1,40 @@
+/**
+ * Schenectady Patriots Wrestling — Live Backend Health Monitor (/api/health)
+ */
+
+import { getVaultStore, getVaultState } from './_lib/vault-store.mjs';
+
+export default async () => {
+  const headers = {
+    'Content-Type': 'application/json; charset=utf-8',
+    'Access-Control-Allow-Origin': '*',
+    'Cache-Control': 'no-store'
+  };
+
+  const store = getVaultStore();
+  if (!store) {
+    return new Response(JSON.stringify({
+      ok: true,
+      vaultConnected: false,
+      schedule: '0 */12 * * *',
+      checkedAt: new Date().toISOString()
+    }), { status: 200, headers });
+  }
+
+  const state = await getVaultState(store);
+  const totalApprovedDollars = state.donors.approved.reduce((s, d) => s + (Number(d.amount) || 0), 0);
+
+  return new Response(JSON.stringify({
+    ok: true,
+    vaultConnected: true,
+    schedule: '0 */12 * * * (Every 12 Hours)',
+    cnyLastSyncedAt: state.cnyLatest ? state.cnyLatest.syncedAt : null,
+    cnySource: state.cnyLatest ? state.cnyLatest.source : null,
+    lastBackupAt: state.backupIndex.length ? state.backupIndex[0].createdAt : null,
+    backupCount: state.backupIndex.length,
+    approvedDonorCount: state.donors.approved.length,
+    pendingPledgeCount: state.donors.pending.length,
+    totalApprovedDollars,
+    checkedAt: new Date().toISOString()
+  }), { status: 200, headers });
+};
