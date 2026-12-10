@@ -279,6 +279,53 @@
         0 20px 40px -14px rgba(217, 38, 38, 0.24);
     }
 
+    /* WCAG AA Contrast Boost for Secondary Copy on Dark Surfaces */
+    .text-slate-400 {
+      color: #a8b7cc;
+    }
+
+    /* Smooth Animated Mobile Hamburger Drawer (CSS Grid 0fr -> 1fr) */
+    .mobile-drawer {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      pointer-events: none;
+      transition: grid-template-rows 0.28s var(--ease-out-expo), opacity 0.22s ease;
+    }
+    .mobile-drawer.is-open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .mobile-drawer-inner {
+      overflow: hidden;
+    }
+    .hamburger-line {
+      transform-origin: center;
+      transition: transform 0.24s var(--ease-out-expo), opacity 0.18s ease;
+    }
+    #mobile-menu-toggle[aria-expanded="true"] .hb-top {
+      transform: translateY(6px) rotate(45deg);
+    }
+    #mobile-menu-toggle[aria-expanded="true"] .hb-mid {
+      opacity: 0;
+    }
+    #mobile-menu-toggle[aria-expanded="true"] .hb-bot {
+      transform: translateY(-6px) rotate(-45deg);
+    }
+
+    /* Subtle Tactile Button Hover Lift (Pointer Devices Only) */
+    @media (hover: hover) {
+      main button:not(:disabled):hover,
+      header button:not(:disabled):hover {
+        transform: translateY(-1px);
+      }
+      .glass-card-hover:hover {
+        border-color: rgba(239, 68, 68, 0.52);
+        transform: translateY(-3px);
+      }
+    }
+
     /* Subtle Scroll-Reveal Micro-Transition */
     .reveal-pending {
       opacity: 0;
@@ -384,7 +431,7 @@
       <div class="flex items-center gap-3">
         <a href="https://www.cnywrestling.com/ii/teams/?id=0258" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">CNY Boys #0258</a>
         <a href="https://www.cnywrestling.com/ii/teams/?id=0931" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">CNY Girls #0931</a>
-        <button type="button" data-tab="donate" onclick="openDonate('boys')" class="nav-btn whitespace-nowrap rounded-lg bg-gradient-to-r from-red-600 to-amber-500 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-white shadow hover:from-red-500 hover:to-amber-400 transition">Support / Donate</button>
+        <button type="button" data-tab="donate" onclick="openDonate('boys')" class="nav-btn whitespace-nowrap rounded-lg bg-gradient-to-r from-red-600 to-amber-500 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-white shadow hover:from-red-500 hover:to-amber-400 transition">Support</button>
       </div>
     </div>
   </div>
@@ -428,10 +475,12 @@
 
         <!-- Mobile Actions -->
         <div class="flex lg:hidden items-center gap-1.5 shrink-0">
-          <button type="button" onclick="openDonate('boys')" class="rounded-lg bg-gradient-to-r from-red-600 to-amber-500 px-2.5 py-1.5 text-[11px] font-extrabold uppercase tracking-wider text-white shadow">Donate</button>
-          <button type="button" onclick="toggleMobileMenu()" aria-label="Toggle navigation menu" class="rounded-lg border border-slate-700 bg-slate-900 p-1.5 text-slate-200 hover:border-red-500">
-            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          <button type="button" onclick="openDonate('boys')" class="rounded-lg bg-gradient-to-r from-red-600 to-amber-500 px-2.5 py-1.5 text-[11px] font-extrabold uppercase tracking-wider text-white shadow">Support</button>
+          <button id="mobile-menu-toggle" type="button" onclick="toggleMobileMenu()" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu" class="inline-flex items-center justify-center rounded-lg border border-slate-700 bg-slate-900 p-2 text-slate-100 hover:border-red-500">
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <line class="hamburger-line hb-top" x1="4" y1="6" x2="20" y2="6" stroke-linecap="round" />
+              <line class="hamburger-line hb-mid" x1="4" y1="12" x2="20" y2="12" stroke-linecap="round" />
+              <line class="hamburger-line hb-bot" x1="4" y1="18" x2="20" y2="18" stroke-linecap="round" />
             </svg>
           </button>
         </div>
@@ -455,8 +504,10 @@
       </div>
     </div>
 
-    <!-- Clean Categorized Mobile Menu Drawer -->
-    <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-800 bg-slate-950/98 px-4 py-4 max-h-[72vh] overflow-y-auto shadow-2xl space-y-3.5">
+    <!-- Smooth Animated Mobile Hamburger Menu Drawer -->
+    <div id="mobile-menu" class="mobile-drawer lg:hidden border-t border-slate-800/80 bg-slate-950/98 shadow-2xl">
+      <div class="mobile-drawer-inner">
+        <div class="px-4 py-4 max-h-[72vh] overflow-y-auto space-y-3.5">
       <div>
         <div class="text-[10px] font-extrabold uppercase tracking-widest text-slate-400 mb-2">Teams &amp; Programs</div>
         <div class="grid grid-cols-2 gap-2">
@@ -472,15 +523,17 @@
         <div class="text-[10px] font-extrabold uppercase tracking-widest text-slate-400 mb-2">Training, Staff &amp; Community</div>
         <div class="grid grid-cols-2 gap-2">
           <button type="button" onclick="openSupportersPage()" class="rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-3 py-2.5 text-left text-xs font-extrabold text-emerald-200">Supporters Wall</button>
-          <button type="button" onclick="openDonate('boys')" class="rounded-xl bg-gradient-to-r from-red-600 to-amber-500 px-3 py-2.5 text-left text-xs font-extrabold text-white">Support / Donate</button>
+          <button type="button" onclick="openDonate('boys')" class="rounded-xl bg-gradient-to-r from-red-600 to-amber-500 px-3 py-2.5 text-left text-xs font-extrabold text-white">Support</button>
           <button type="button" onclick="switchTab('nutrition')" class="rounded-xl border border-slate-800 bg-slate-900 px-3 py-2.5 text-left text-xs font-bold text-slate-200">Fuel &amp; Hydration</button>
           <button type="button" onclick="switchTab('strength')" class="rounded-xl border border-slate-800 bg-slate-900 px-3 py-2.5 text-left text-xs font-bold text-slate-200">Strength &amp; Off-Season</button>
           <button type="button" onclick="switchTab('coaches')" class="col-span-2 rounded-xl border border-slate-800 bg-slate-900 px-3 py-2.5 text-left text-xs font-bold text-slate-200">Coaches &amp; Staff Directory</button>
         </div>
       </div>
       <div class="grid grid-cols-2 gap-2 pt-1 border-t border-slate-800/80">
-        <button type="button" onclick="promptInstallApp(); toggleMobileMenu();" class="rounded-xl border border-blue-500/40 bg-blue-600/20 px-3 py-2.5 text-center text-[11px] font-extrabold uppercase text-blue-200">&#128241; Install App</button>
-        <button type="button" onclick="manualSyncNow(); toggleMobileMenu();" class="rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-3 py-2.5 text-center text-[11px] font-extrabold uppercase text-emerald-300">&#8635; Sync CNY</button>
+        <button type="button" onclick="promptInstallApp(); toggleMobileMenu(false);" class="rounded-xl border border-blue-500/40 bg-blue-600/20 px-3 py-2.5 text-center text-[11px] font-extrabold uppercase text-blue-200">&#128241; Install App</button>
+        <button type="button" onclick="manualSyncNow(); toggleMobileMenu(false);" class="rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-3 py-2.5 text-center text-[11px] font-extrabold uppercase text-emerald-300">&#8635; Sync CNY</button>
+      </div>
+        </div>
       </div>
     </div>
   </header>
@@ -505,24 +558,24 @@
             <div class="ticker-track items-center gap-6 whitespace-nowrap">
               <div class="flex items-center gap-6 pr-6">
                 <button type="button" onclick="switchTab('scoreboard')" class="js-ticker-boys font-bold text-emerald-300 hover:underline">BOYS (5–2, 2–0 Lg): W 46–36 @ Christian Brothers Academy • 5th @ Ballston Spa Duals</button>
-                <span class="text-slate-600">&#9670;</span>
+                <span class="text-slate-400">&#9670;</span>
                 <button type="button" onclick="switchTab('scoreboard')" class="font-bold text-sky-300 hover:underline">GIRLS (1–0): Niskayuna–Schenectady W 44–15 @ Bethlehem</button>
-                <span class="text-slate-600">&#9670;</span>
+                <span class="text-slate-400">&#9670;</span>
                 <button type="button" onclick="switchTab('varsity')" class="font-bold text-amber-300 hover:underline">NEXT HOME DUAL: Thu, Dec 10 vs. Saratoga Springs (6:00 PM)</button>
-                <span class="text-slate-600">&#9670;</span>
+                <span class="text-slate-400">&#9670;</span>
                 <button type="button" onclick="switchTab('scoreboard')" class="js-ticker-leaders font-bold text-slate-200 hover:underline">LEADERS: Abdullah Monassar (6–0) • Malek Fittahey (6–1) • Bladge Letlough (6–1)</button>
-                <span class="text-slate-600">&#9670;</span>
+                <span class="text-slate-400">&#9670;</span>
                 <button type="button" onclick="switchTab('girls')" class="font-bold text-sky-200 hover:underline">GIRLS UPCOMING: Wed, Dec 16 vs. Shaker • Fri, Dec 18 Holiday Headlocks • Sun, Dec 20 Amsterdam Tourn.</button>
               </div>
               <div class="flex items-center gap-6 pr-6" aria-hidden="true">
                 <button type="button" onclick="switchTab('scoreboard')" class="js-ticker-boys font-bold text-emerald-300 hover:underline">BOYS (5–2, 2–0 Lg): W 46–36 @ Christian Brothers Academy • 5th @ Ballston Spa Duals</button>
-                <span class="text-slate-600">&#9670;</span>
+                <span class="text-slate-400">&#9670;</span>
                 <button type="button" onclick="switchTab('scoreboard')" class="font-bold text-sky-300 hover:underline">GIRLS (1–0): Niskayuna–Schenectady W 44–15 @ Bethlehem</button>
-                <span class="text-slate-600">&#9670;</span>
+                <span class="text-slate-400">&#9670;</span>
                 <button type="button" onclick="switchTab('varsity')" class="font-bold text-amber-300 hover:underline">NEXT HOME DUAL: Thu, Dec 10 vs. Saratoga Springs (6:00 PM)</button>
-                <span class="text-slate-600">&#9670;</span>
+                <span class="text-slate-400">&#9670;</span>
                 <button type="button" onclick="switchTab('scoreboard')" class="js-ticker-leaders font-bold text-slate-200 hover:underline">LEADERS: Abdullah Monassar (6–0) • Malek Fittahey (6–1) • Bladge Letlough (6–1)</button>
-                <span class="text-slate-600">&#9670;</span>
+                <span class="text-slate-400">&#9670;</span>
                 <button type="button" onclick="switchTab('girls')" class="font-bold text-sky-200 hover:underline">GIRLS UPCOMING: Wed, Dec 16 vs. Shaker • Fri, Dec 18 Holiday Headlocks • Sun, Dec 20 Amsterdam Tourn.</button>
               </div>
             </div>
@@ -533,10 +586,22 @@
 
       <!-- Redesigned Asymmetric Championship Hero -->
       <div class="relative overflow-hidden border-b border-slate-800/80 mat-hero-rings">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-7 sm:py-14">
+        <div class="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8 py-4 lg:py-14">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <!-- Hero Left: Arena Headline & Actions -->
-            <div class="lg:col-span-7 space-y-6">
+            <!-- Compact Mobile-Only Scores & News Header -->
+            <div class="lg:hidden flex items-center justify-between gap-2 pb-1">
+              <div>
+                <div class="text-[10px] font-extrabold uppercase tracking-widest text-red-400">Section II • Live Hub</div>
+                <h1 class="font-display text-3xl font-bold uppercase text-white leading-none mt-0.5">Scores &amp; News</h1>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="manualSyncNow()" class="rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-3 py-2 text-[11px] font-extrabold uppercase text-emerald-300">&#8635; Sync</button>
+                <button type="button" onclick="switchTab('scoreboard')" class="rounded-xl bg-red-600 px-3 py-2 text-[11px] font-extrabold uppercase text-white shadow">Scoreboard &rarr;</button>
+              </div>
+            </div>
+
+            <!-- Hero Left: Arena Headline & Actions (Desktop Full Hero) -->
+            <div class="hidden lg:block lg:col-span-7 space-y-6">
               <div class="flex flex-wrap items-center gap-2">
                 <span class="rounded-full border border-red-500/50 bg-red-600/20 px-3 py-1 text-[11px] font-extrabold uppercase tracking-widest text-red-300">
                   Section II • Class A • Suburban Council
@@ -624,7 +689,7 @@
           </div>
 
           <!-- Global Instant Wrestler, Legend & School Search Bar -->
-          <div class="mt-8 glass-card rounded-2xl p-4 sm:p-5 border border-slate-700/80">
+          <div class="hidden lg:block mt-8 glass-card rounded-2xl p-4 sm:p-5 border border-slate-700/80">
             <div class="flex flex-col md:flex-row md:items-center gap-3">
               <div class="shrink-0">
                 <span class="rounded-md bg-amber-500/20 border border-amber-400/40 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-widest text-amber-300">Profile Directory</span>
@@ -640,10 +705,10 @@
       </div>
 
       <!-- Home Body: 5-Division Pathway + School Heritage Showcase + Announcements + Links + Donate -->
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 space-y-14">
+      <div class="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8 py-5 lg:py-12 space-y-6 lg:space-y-14">
 
         <!-- Core Program Pathway -->
-        <div class="space-y-5">
+        <div class="hidden lg:block space-y-5">
           <div class="flex flex-wrap items-end justify-between gap-3">
             <div>
               <span class="text-xs font-bold uppercase tracking-widest text-red-400">One City • Youth through Varsity &amp; Girls</span>
@@ -708,7 +773,7 @@
         </div>
 
         <!-- Historic School Heritage & Legends Profiles Showcase -->
-        <div class="space-y-5">
+        <div class="hidden lg:block space-y-5">
           <div class="flex flex-wrap items-end justify-between gap-3">
             <div>
               <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Electric City Wrestling Roots (1958–2026)</span>
@@ -720,7 +785,7 @@
         </div>
 
         <!-- Live Coach Announcements -->
-        <div class="space-y-4">
+        <div class="hidden lg:block space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <span class="text-xs font-bold uppercase tracking-widest text-red-400">Patriot Mat Wire</span>
@@ -731,7 +796,7 @@
         </div>
 
         <!-- Program Growth Pathway & Community Share Strip -->
-        <div class="glass-card rounded-2xl p-5 sm:p-7 space-y-5 border-t-4 border-t-emerald-500">
+        <div class="hidden lg:block glass-card rounded-2xl p-5 sm:p-7 space-y-5 border-t-4 border-t-emerald-500">
           <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
             <div class="space-y-1">
               <span class="text-[10px] font-extrabold uppercase tracking-widest text-emerald-400">Grow The Electric City Pipeline • Zero Cost To Start</span>
@@ -798,7 +863,7 @@
 
 
         <!-- Milestone Watch Countdown (Live CNY Win & Pin Tracker) -->
-        <div id="home-milestone-watch-card" class="glass-card rounded-2xl p-6 space-y-4 border-t-4 border-t-amber-400">
+        <div id="home-milestone-watch-card" class="hidden lg:block glass-card rounded-2xl p-6 space-y-4 border-t-4 border-t-amber-400">
           <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
             <div>
               <span class="text-[10px] font-extrabold uppercase tracking-widest text-amber-400">Live CNY Countdown • Pack the Gym on Milestone Nights</span>
@@ -812,8 +877,26 @@
           <div id="home-milestone-watch-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
         </div>
 
+        <!-- Mobile-Only Clean Program Areas Directory (Everything Else Organized Out of Main Feed) -->
+        <div class="lg:hidden glass-card rounded-2xl p-4 space-y-3 border-t-4 border-t-slate-600">
+          <div>
+            <span class="text-[10px] font-extrabold uppercase tracking-widest text-slate-400">More Program Areas</span>
+            <h2 class="font-display text-2xl font-bold uppercase text-white">Explore Schenectady Wrestling</h2>
+          </div>
+          <div class="grid grid-cols-2 gap-2 keep-mobile-grid">
+            <button type="button" onclick="switchTab('varsity')" class="rounded-xl border border-red-500/40 bg-red-600/15 px-3 py-3 text-left text-xs font-extrabold text-red-200">Boys Varsity &amp; JV &rarr;</button>
+            <button type="button" onclick="switchTab('girls')" class="rounded-xl border border-sky-400/40 bg-sky-500/15 px-3 py-3 text-left text-xs font-extrabold text-sky-200">Girls Co-Op &rarr;</button>
+            <button type="button" onclick="switchTab('youth')" class="rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-3 py-3 text-left text-xs font-extrabold text-emerald-200">Free Youth (1–6) &rarr;</button>
+            <button type="button" onclick="openSupportersPage()" class="rounded-xl border border-emerald-400/40 bg-slate-900 px-3 py-3 text-left text-xs font-extrabold text-emerald-300">Supporters Wall &rarr;</button>
+            <button type="button" onclick="switchTab('history')" class="rounded-xl border border-amber-500/40 bg-amber-500/10 px-3 py-3 text-left text-xs font-extrabold text-amber-200">Hall of Champions &rarr;</button>
+            <button type="button" onclick="switchTab('strength')" class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-3 text-left text-xs font-bold text-slate-200">Strength &amp; Club &rarr;</button>
+            <button type="button" onclick="switchTab('nutrition')" class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-3 text-left text-xs font-bold text-slate-200">Fuel &amp; Hydration &rarr;</button>
+            <button type="button" onclick="openDonate('boys')" class="rounded-xl bg-gradient-to-r from-red-600 to-amber-500 px-3 py-3 text-left text-xs font-extrabold text-white">Support Patriots &rarr;</button>
+          </div>
+        </div>
+
         <!-- Official Wrestling Links -->
-        <div class="glass-card rounded-2xl p-6 space-y-4">
+        <div class="hidden lg:block glass-card rounded-2xl p-6 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <span class="text-xs font-bold uppercase tracking-widest text-slate-400">Official Active Team Feeds &amp; District Registration</span>
@@ -836,15 +919,15 @@
           </div>
         </div>
 
-        <!-- Contextual Donation Callout -->
-        <div class="rounded-2xl border border-amber-500/30 bg-gradient-to-r from-red-950/80 via-slate-900 to-amber-950/60 p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <!-- Contextual Support Callout -->
+        <div class="hidden lg:flex rounded-2xl border border-amber-500/30 bg-gradient-to-r from-red-950/80 via-slate-900 to-amber-950/60 p-6 sm:p-8 flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div class="space-y-2 max-w-2xl">
             <span class="rounded-full bg-amber-500/20 border border-amber-400/40 px-3 py-0.5 text-[10px] font-extrabold uppercase tracking-widest text-amber-300">Honor the Grind • Fund the Finish</span>
             <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase text-white">From the Last Whistle to the Podium</h2>
             <p class="text-xs sm:text-sm text-slate-300">The school covers the gear—your support powers the unforgettable finish: our End-of-Season Banquet, Senior Night &amp; 100-Win tributes, Sectionals &amp; States travel, postseason team meals, and off-season summer camps.</p>
           </div>
           <button type="button" onclick="openDonate('boys')" class="shrink-0 rounded-xl bg-gradient-to-r from-red-600 to-amber-500 px-6 py-3.5 text-xs font-extrabold uppercase tracking-wider text-white shadow-xl hover:from-red-500 hover:to-amber-400 transition">
-            Donate to Schenectady Wrestling &rarr;
+            Support Schenectady Wrestling &rarr;
           </button>
         </div>
       </div>
@@ -969,7 +1052,7 @@
                 </div>
                 <div>
                   <label for="spot-custom-note" class="block font-bold uppercase text-slate-300 mb-1">Optional Custom Shoutout</label>
-                  <input id="spot-custom-note" type="text" maxlength="54" placeholder="e.g., 3 Pins at Ballston Spa Duals!" oninput="renderSpotlightCanvas()" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none" />
+                  <input id="spot-custom-note" type="text" maxlength="54" placeholder="e.g., 3 Pins at Ballston Spa Duals!" oninput="renderSpotlightCanvas()" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-white placeholder-slate-400 focus:border-amber-400 focus:outline-none" />
                 </div>
                 <div class="flex flex-wrap gap-2 pt-1">
                   <button type="button" onclick="downloadSpotlightPng()" class="flex-1 rounded-xl bg-gradient-to-r from-red-600 to-amber-500 px-4 py-2.5 text-xs font-extrabold uppercase text-white shadow hover:from-red-500 hover:to-amber-400 transition">Download PNG Card &darr;</button>
@@ -1183,7 +1266,7 @@
                     <div class="rounded-xl border border-slate-800 bg-slate-950/75 p-3.5 space-y-2.5">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div class="text-xs font-extrabold uppercase text-amber-300">Search Any Boys or Girls Wrestler (Last 10+ Seasons)</div>
-              <input id="ten-year-roster-search" type="search" oninput="renderTenYearSearch()" placeholder="Search wrestler name, season, or weight..." class="w-full sm:w-72 rounded-xl border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none" />
+              <input id="ten-year-roster-search" type="search" oninput="renderTenYearSearch()" placeholder="Search wrestler name, season, or weight..." class="w-full sm:w-72 rounded-xl border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-white placeholder-slate-400 focus:border-amber-400 focus:outline-none" />
             </div>
             <div id="ten-year-search-results" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs"></div>
           </div>
@@ -1282,7 +1365,7 @@
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label for="yr-athlete" class="block font-bold uppercase text-slate-300 mb-1">Wrestler Full Name *</label>
-                  <input id="yr-athlete" type="text" required placeholder="First &amp; Last Name" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2.5 text-white placeholder-slate-500 focus:border-emerald-400 focus:outline-none" />
+                  <input id="yr-athlete" type="text" required placeholder="First &amp; Last Name" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2.5 text-white placeholder-slate-400 focus:border-emerald-400 focus:outline-none" />
                 </div>
                 <div>
                   <label for="yr-grade" class="block font-bold uppercase text-slate-300 mb-1">Grade (1–6) *</label>
@@ -1300,26 +1383,26 @@
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label for="yr-school" class="block font-bold uppercase text-slate-300 mb-1">Elementary School *</label>
-                  <input id="yr-school" type="text" required placeholder="e.g., Woodlawn, Paige, Keane, Howe..." class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2.5 text-white placeholder-slate-500 focus:border-emerald-400 focus:outline-none" />
+                  <input id="yr-school" type="text" required placeholder="e.g., Woodlawn, Paige, Keane, Howe..." class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2.5 text-white placeholder-slate-400 focus:border-emerald-400 focus:outline-none" />
                 </div>
                 <div>
                   <label for="yr-exp" class="block font-bold uppercase text-slate-300 mb-1">Approx. Weight &amp; Experience</label>
-                  <input id="yr-exp" type="text" placeholder="e.g., 65 lbs • First Year" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2.5 text-white placeholder-slate-500 focus:border-emerald-400 focus:outline-none" />
+                  <input id="yr-exp" type="text" placeholder="e.g., 65 lbs • First Year" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2.5 text-white placeholder-slate-400 focus:border-emerald-400 focus:outline-none" />
                 </div>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label for="yr-parent" class="block font-bold uppercase text-slate-300 mb-1">Parent / Guardian Name *</label>
-                  <input id="yr-parent" type="text" required placeholder="Full Name" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2.5 text-white placeholder-slate-500 focus:border-emerald-400 focus:outline-none" />
+                  <input id="yr-parent" type="text" required placeholder="Full Name" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2.5 text-white placeholder-slate-400 focus:border-emerald-400 focus:outline-none" />
                 </div>
                 <div>
                   <label for="yr-contact" class="block font-bold uppercase text-slate-300 mb-1">Parent Phone or Email *</label>
-                  <input id="yr-contact" type="text" required placeholder="(518) 555-0199 or email" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2.5 text-white placeholder-slate-500 focus:border-emerald-400 focus:outline-none" />
+                  <input id="yr-contact" type="text" required placeholder="(518) 555-0199 or email" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2.5 text-white placeholder-slate-400 focus:border-emerald-400 focus:outline-none" />
                 </div>
               </div>
               <div>
                 <label for="yr-notes" class="block font-bold uppercase text-slate-300 mb-1">Medical Notes / Questions for Coaches (Optional)</label>
-                <textarea id="yr-notes" rows="2" placeholder="List any medical notes, experience level, or helpful notes for coaches..." class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2.5 text-white placeholder-slate-500 focus:border-emerald-400 focus:outline-none"></textarea>
+                <textarea id="yr-notes" rows="2" placeholder="List any medical notes, experience level, or helpful notes for coaches..." class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2.5 text-white placeholder-slate-400 focus:border-emerald-400 focus:outline-none"></textarea>
               </div>
               <button type="submit" class="w-full rounded-xl bg-emerald-600 py-3 text-xs font-extrabold uppercase tracking-wider text-white shadow-lg hover:bg-emerald-500 transition">
                 Submit Free Youth Registration &rarr;
@@ -2192,7 +2275,7 @@
                 <!-- Expert Sources Footnote -->
         <div class="rounded-xl border border-slate-800 bg-slate-950/60 p-4 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
           <span><strong>Expert Guidance Sources:</strong> USOPC Performance Nutrition, USA Wrestling (TheMat.com), NSCA (National Strength &amp; Conditioning Association), ACSM &amp; Academy of Nutrition and Dietetics, TrueSport.</span>
-          <span class="text-slate-500">Educational sports nutrition only — consult a physician or registered dietitian for medical allergies.</span>
+          <span class="text-slate-300">Educational sports nutrition only — consult a physician or registered dietitian for medical allergies.</span>
         </div>
 
       </div>
@@ -2398,7 +2481,7 @@
         <!-- Expert Sources Footnote -->
         <div class="rounded-xl border border-slate-800 bg-slate-950/60 p-4 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
           <span><strong>Expert Sources:</strong> NSCA (National Strength &amp; Conditioning Association), USA Wrestling (TheMat.com), ACSM, and peer-reviewed wrestling conditioning protocols.</span>
-          <span class="text-slate-500">Always use proper form and coach/adult supervision for barbell and neck exercises.</span>
+          <span class="text-slate-300">Always use proper form and coach/adult supervision for barbell and neck exercises.</span>
         </div>
       </div>
     </section>
@@ -2564,11 +2647,11 @@
               </div>
               <div>
                 <label for="rec-school-input" class="block font-bold uppercase text-slate-300 mb-1">Target College / Coach</label>
-                <input id="rec-school-input" type="text" value="Coach" oninput="updateRecruitingEmailPreview()" placeholder="e.g., Coach Smith (SUNY Cortland)" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-white placeholder-slate-500" />
+                <input id="rec-school-input" type="text" value="Coach" oninput="updateRecruitingEmailPreview()" placeholder="e.g., Coach Smith (SUNY Cortland)" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-white placeholder-slate-400" />
               </div>
               <div>
                 <label for="rec-gpa-input" class="block font-bold uppercase text-slate-300 mb-1">GPA / Intended Major</label>
-                <input id="rec-gpa-input" type="text" placeholder="e.g., 3.5 GPA • Exercise Science" oninput="updateRecruitingEmailPreview()" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-white placeholder-slate-500" />
+                <input id="rec-gpa-input" type="text" placeholder="e.g., 3.5 GPA • Exercise Science" oninput="updateRecruitingEmailPreview()" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-white placeholder-slate-400" />
               </div>
             </div>
             <textarea id="rec-email-output" rows="7" readonly class="w-full rounded-xl border border-slate-800 bg-slate-900/90 p-3.5 text-xs text-slate-200 font-mono leading-relaxed focus:outline-none"></textarea>
@@ -2664,7 +2747,7 @@
         <!-- Optional Live Zeffy / Givebutter Embed -->
         <div id="live-donation-embed-wrap" class="hidden glass-card rounded-2xl p-4 space-y-2">
           <div class="text-xs font-bold uppercase text-emerald-300">Live Online Donation Checkout</div>
-          <iframe id="live-donation-iframe" title="Online Donation Form" class="w-full h-[520px] rounded-xl border border-slate-800 bg-white"></iframe>
+          <iframe loading="lazy" id="live-donation-iframe" title="Online Donation Form" class="w-full h-[520px] rounded-xl border border-slate-800 bg-white"></iframe>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
@@ -2716,18 +2799,18 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
               <div>
                 <label id="donor-name-label" for="donor-name" class="block font-bold uppercase text-slate-300 mb-1">Your Name / Family</label>
-                <input id="donor-name" type="text" placeholder="e.g., Smith Family or Alumni '04" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2.5 text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none" />
+                <input id="donor-name" type="text" placeholder="e.g., Smith Family or Alumni '04" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2.5 text-white placeholder-slate-400 focus:border-amber-400 focus:outline-none" />
               </div>
               <div>
                 <label for="donor-note" class="block font-bold uppercase text-slate-300 mb-1">Shoutout Note (Optional)</label>
-                <input id="donor-note" type="text" placeholder="Go Patriots!" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2.5 text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none" />
+                <input id="donor-note" type="text" placeholder="Go Patriots!" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2.5 text-white placeholder-slate-400 focus:border-amber-400 focus:outline-none" />
               </div>
             </div>
 
             <div class="space-y-2 text-xs">
               <div>
                 <label id="donor-contact-label" for="donor-contact" class="block font-bold uppercase text-slate-300 mb-1">Contact Info (Optional • Coach Receipt Only)</label>
-                <input id="donor-contact" type="text" placeholder="Email or phone for Coach receipt (kept strictly private)" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2.5 text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none" />
+                <input id="donor-contact" type="text" placeholder="Email or phone for Coach receipt (kept strictly private)" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2.5 text-white placeholder-slate-400 focus:border-amber-400 focus:outline-none" />
               </div>
               <p id="donor-privacy-note" class="text-[11px] text-slate-400">Privacy Guarantee: Individual donor contact details are never shared publicly on the Supporter Wall.</p>
               <label id="donor-show-contact-wrap" class="hidden flex items-start gap-2.5 rounded-xl border border-amber-500/35 bg-amber-500/10 p-3 cursor-pointer">
@@ -2967,22 +3050,22 @@
               </div>
               <div>
                 <label for="pat-cap-input" class="block font-bold uppercase text-slate-300 mb-1.5">Optional Season Cap ($)</label>
-                <input id="pat-cap-input" type="number" min="10" step="5" placeholder="e.g., 100 (optional)" oninput="updatePinAThonPreview()" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none" />
+                <input id="pat-cap-input" type="number" min="10" step="5" placeholder="e.g., 100 (optional)" oninput="updatePinAThonPreview()" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-white placeholder-slate-400 focus:border-amber-400 focus:outline-none" />
               </div>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
               <div>
                 <label for="pat-donor-name" class="block font-bold uppercase text-slate-300 mb-1">Your Name / Business *</label>
-                <input id="pat-donor-name" type="text" required placeholder="e.g., Alumni Class of 2012" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none" />
+                <input id="pat-donor-name" type="text" required placeholder="e.g., Alumni Class of 2012" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-white placeholder-slate-400 focus:border-amber-400 focus:outline-none" />
               </div>
               <div>
                 <label for="pat-donor-contact" class="block font-bold uppercase text-slate-300 mb-1">Email or Phone *</label>
-                <input id="pat-donor-contact" type="text" required placeholder="For end-of-season pin tally" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none" />
+                <input id="pat-donor-contact" type="text" required placeholder="For end-of-season pin tally" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-white placeholder-slate-400 focus:border-amber-400 focus:outline-none" />
               </div>
               <div>
                 <label for="pat-donor-note" class="block font-bold uppercase text-slate-300 mb-1">Wrestler Shoutout (Optional)</label>
-                <input id="pat-donor-note" type="text" placeholder="e.g., Go Patriots! Pin to win!" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none" />
+                <input id="pat-donor-note" type="text" placeholder="e.g., Go Patriots! Pin to win!" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-white placeholder-slate-400 focus:border-amber-400 focus:outline-none" />
               </div>
             </div>
 
@@ -3108,7 +3191,7 @@
             </div>
             <div class="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
               <button type="button" onclick="openDonate('boys')" class="rounded-xl bg-gradient-to-r from-red-600 to-amber-500 px-6 py-3.5 text-xs font-extrabold uppercase tracking-wider text-white shadow-lg hover:from-red-500 hover:to-amber-400 transition text-center">
-                Become a Sponsor or Donate &rarr;
+                Support the Patriots &rarr;
               </button>
               <div class="grid grid-cols-3 gap-2 text-center">
                 <div class="rounded-xl border border-slate-800 bg-slate-950/80 px-3 py-2">
@@ -4846,9 +4929,13 @@
     let activeWrestlerContext = { division: 'varsity', slug: '', returnSchool: null };
     let activeSchoolSlug = 'schenectady-hs';
 
-    function toggleMobileMenu() {
+    function toggleMobileMenu(forceState) {
       const mm = document.getElementById('mobile-menu');
-      if (mm) mm.classList.toggle('hidden');
+      const btn = document.getElementById('mobile-menu-toggle');
+      if (!mm) return;
+      const shouldOpen = typeof forceState === 'boolean' ? forceState : !mm.classList.contains('is-open');
+      mm.classList.toggle('is-open', shouldOpen);
+      if (btn) btn.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
     }
 
     function switchTab(tabId, skipHashUpdate) {
@@ -4903,8 +4990,7 @@
         }
       });
 
-      const mm = document.getElementById('mobile-menu');
-      if (mm) mm.classList.add('hidden');
+      toggleMobileMenu(false);
 
       if (!skipHashUpdate && tabId !== 'wrestler' && tabId !== 'school') {
         try { window.history.replaceState(null, '', '#' + tabId); } catch (e) {}
@@ -4979,7 +5065,7 @@
       // Top-left official logo if set in Coach Setup
       const navLogoBox = document.getElementById('nav-logo-box');
       if (navLogoBox && cfg.logoDataOrUrl) {
-        navLogoBox.innerHTML = '<img src="' + escapeHtml(cfg.logoDataOrUrl) + '" alt="Schenectady Wrestling Logo" class="h-full w-full object-contain p-0.5" onerror="this.remove()" />';
+        navLogoBox.innerHTML = '<img loading="lazy" decoding="async" src="' + escapeHtml(cfg.logoDataOrUrl) + '" alt="Schenectady Wrestling Logo" class="h-full w-full object-contain p-0.5" onerror="this.remove()" />';
       }
 
       // Optional live Zeffy/Givebutter embed
@@ -6189,7 +6275,7 @@
         if (stats.pins) bonusParts.push('<span class="rounded bg-red-600/20 px-1.5 py-0.5 text-[10px] font-bold text-red-300">' + stats.pins + ' PIN</span>');
         if (stats.techFalls) bonusParts.push('<span class="rounded bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-bold text-amber-300">' + stats.techFalls + ' TF</span>');
         if (stats.majors) bonusParts.push('<span class="rounded bg-blue-500/20 px-1.5 py-0.5 text-[10px] font-bold text-blue-300">' + stats.majors + ' MD</span>');
-        const bonusHtml = bonusParts.length ? bonusParts.join(' ') : '<span class="text-xs text-slate-500">—</span>';
+        const bonusHtml = bonusParts.length ? bonusParts.join(' ') : '<span class="text-xs text-slate-300">—</span>';
 
         return (
           '<tr onclick="openWrestlerProfile(\'varsity\', \'' + slug + '\')" class="group cursor-pointer hover:bg-slate-800/60 transition">' +
@@ -6988,7 +7074,7 @@
                           '<td class="px-3 py-2.5 font-bold text-slate-300 whitespace-nowrap">' + escapeHtml(b.weight) + '</td>' +
                           '<td class="px-3 py-2.5 whitespace-nowrap"><button type="button" onclick="openWrestlerProfile(\'' + ev.division + '\', \'' + slug + '\')" class="font-bold text-white hover:text-red-400 hover:underline">' + escapeHtml(formatDisplayName(b.wrestler)) + '</button></td>' +
                           '<td class="px-3 py-2.5 text-center whitespace-nowrap"><span class="inline-block w-11 text-center rounded px-1.5 py-0.5 text-[10px] font-extrabold ' + (bWin ? 'bg-emerald-500/20 text-emerald-300' : 'bg-red-500/20 text-red-300') + '">' + (bWin ? 'WIN' : 'LOSS') + '</span></td>' +
-                          '<td class="px-3 py-2.5 text-slate-300 whitespace-nowrap">' + escapeHtml(b.opponent) + ' <span class="text-slate-500">(' + escapeHtml(b.school) + ')</span></td>' +
+                          '<td class="px-3 py-2.5 text-slate-300 whitespace-nowrap">' + escapeHtml(b.opponent) + ' <span class="text-slate-300">(' + escapeHtml(b.school) + ')</span></td>' +
                           '<td class="px-3 py-2.5 text-right font-bold text-amber-300 whitespace-nowrap">' + escapeHtml(b.method) + (b.score ? ' • ' + escapeHtml(b.score) : '') + '</td>' +
                         '</tr>'
                       );
@@ -7009,7 +7095,7 @@
                   '<span class="rounded-full border px-2.5 py-0.5 ' + statusBadgeCls + '">' + (isFinal ? 'FINAL • ' + escapeHtml(ev.result) : 'UPCOMING • ' + escapeHtml(ev.tag)) + '</span>' +
                   '<span class="text-slate-400">' + escapeHtml(ev.date) + ' • ' + escapeHtml(ev.time) + '</span>' +
                 '</div>' +
-                '<div class="font-display text-2xl sm:text-3xl font-bold uppercase text-white leading-tight">' + escapeHtml(ev.teamName) + ' <span class="text-slate-500">vs</span> ' + escapeHtml(ev.opponent.replace(/^vs\.\s*/i, '')) + '</div>' +
+                '<div class="font-display text-2xl sm:text-3xl font-bold uppercase text-white leading-tight">' + escapeHtml(ev.teamName) + ' <span class="text-slate-300">vs</span> ' + escapeHtml(ev.opponent.replace(/^vs\.\s*/i, '')) + '</div>' +
                 '<div class="text-xs text-slate-400">' + escapeHtml(ev.venue) + '</div>' +
               '</div>' +
               '<div class="flex flex-wrap items-center gap-3 shrink-0">' +
@@ -7019,7 +7105,7 @@
             '<div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs">' +
               (hasDetails
                 ? '<button type="button" onclick="toggleScoreboardBox(\'' + ev.id + '\')" class="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 font-bold uppercase text-amber-300 hover:border-amber-400 transition">' + (isExpanded ? 'Hide Box Score &uarr;' : ('View ' + (ev.bouts.length ? ('Box Score (' + ev.bouts.length + ' Bouts)') : 'Tournament Summary') + ' &darr;')) + '</button>'
-                : '<span class="text-[11px] text-slate-500">Scheduled on CNY Wrestling ' + (isGirls ? '#0931' : '#0258') + '</span>') +
+                : '<span class="text-[11px] text-slate-300">Scheduled on CNY Wrestling ' + (isGirls ? '#0931' : '#0258') + '</span>') +
               '<div class="flex flex-wrap items-center gap-3">' +
                 (isFinal ? '<button type="button" onclick="openShareResultCard(\'' + ev.id + '\')" class="rounded-lg border border-red-500/45 bg-red-600/20 px-2.5 py-1 text-[11px] font-extrabold uppercase text-red-200 hover:bg-red-600/35 transition">&#128248; Share Result Graphic</button>' : '') +
                 '<a href="' + escapeHtml(ev.boxScoreUrl) + '" target="_blank" rel="noopener noreferrer" class="font-bold text-blue-400 hover:underline">' + ((ev.boxScoreUrl.indexOf('dualmeet.php') !== -1 || ev.boxScoreUrl.indexOf('tournament.php') !== -1) ? 'CNY Box Score &nearr;' : 'CNY Wrestling Feed &nearr;') + '</a>' +
@@ -7360,16 +7446,16 @@
                 return (
                   '<button type="button" onclick="openWrestlerProfile(\'' + division + '\', \'' + slug + '\')" class="w-full text-left rounded-lg px-2 py-1 ' + (idx === 0 ? (isG ? 'bg-sky-500/15 text-white' : 'bg-red-600/15 text-white') : 'bg-slate-900/70 text-slate-300') + ' hover:bg-slate-800 transition flex items-center justify-between gap-1 text-[11px]">' +
                     '<span class="font-bold truncate">' + escapeHtml(formatDisplayName(item.w.name)) + '</span>' +
-                    '<span class="shrink-0 text-[10px] font-extrabold tabular-nums ' + (item.s.wins > 0 ? 'text-emerald-400' : 'text-slate-500') + '">' + item.s.wins + '-' + item.s.losses + '</span>' +
+                    '<span class="shrink-0 text-[10px] font-extrabold tabular-nums ' + (item.s.wins > 0 ? 'text-emerald-400' : 'text-slate-300') + '">' + item.s.wins + '-' + item.s.losses + '</span>' +
                   '</button>'
                 );
               }).join('')
-            : '<div class="text-[10px] text-slate-500 italic px-1 py-1">Open / TBD</div>';
+            : '<div class="text-[10px] text-slate-300 italic px-1 py-1">Open / TBD</div>';
           return (
             '<div class="rounded-xl border border-slate-800 bg-slate-950/75 p-2.5 space-y-1.5">' +
               '<div class="flex items-center justify-between border-b border-slate-800/80 pb-1">' +
                 '<span class="font-display text-lg font-bold tabular-nums ' + (isG ? 'text-sky-300' : 'text-red-400') + '">' + wt + ' lbs</span>' +
-                '<span class="text-[9px] font-bold uppercase text-slate-500">' + matches.length + '</span>' +
+                '<span class="text-[9px] font-bold uppercase text-slate-300">' + matches.length + '</span>' +
               '</div>' +
               '<div class="space-y-1">' + rows + '</div>' +
             '</div>'
@@ -8367,7 +8453,7 @@
               return (
                 '<button type="button" onclick="openWrestlerProfile(\'' + item.division + '\', \'' + slug + '\')" class="w-full text-left rounded-xl border border-slate-800 bg-slate-950/75 px-3 py-2.5 flex items-center justify-between gap-2 hover:border-amber-400/60 hover:bg-slate-900 transition">' +
                   '<div class="flex items-center gap-2.5 min-w-0">' +
-                    '<span class="font-display text-sm font-bold text-slate-500 w-4">#' + (idx + 1) + '</span>' +
+                    '<span class="font-display text-sm font-bold text-slate-300 w-4">#' + (idx + 1) + '</span>' +
                     '<div class="min-w-0">' +
                       '<div class="text-xs font-bold text-white truncate">' + escapeHtml(formatDisplayName(item.w.name)) + '</div>' +
                       '<div class="text-[10px] ' + (isG ? 'text-sky-300' : 'text-red-300') + '">' + (isG ? 'Girls Co-Op' : 'Patriot Boys') + ' • ' + escapeHtml(item.w.weight || 'TBD') + ' lbs</div>' +
@@ -10751,7 +10837,7 @@
         routeFromHash();
         window.addEventListener('hashchange', routeFromHash);
         window.addEventListener('keydown', function (ev) {
-          if (ev.key === 'Escape') { closeCoachSetup(); closeCoachPinModal(); }
+          if (ev.key === 'Escape') { closeCoachSetup(); closeCoachPinModal(); toggleMobileMenu(false); }
         });
 
         // Background auto-sync + instant refresh when returning to tab after 10+ min
@@ -10759,7 +10845,7 @@
         document.addEventListener('visibilitychange', function () {
           if (document.visibilityState === 'visible') {
             const elapsed = lastSyncedDate ? (Date.now() - lastSyncedDate.getTime()) : Infinity;
-            if (elapsed > 10 * 60 * 1000) {
+            if (elapsed > 3 * 60 * 1000) {
               syncAllLiveData(true, false);
             }
           }

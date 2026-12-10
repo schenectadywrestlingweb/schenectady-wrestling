@@ -8,8 +8,8 @@
 import { fetchBothCnyTeams } from './_lib/cny-parser.mjs';
 import { getVaultStore, readJson, writeJson } from './_lib/vault-store.mjs';
 
-const BROWSER_TTL_SECONDS = 300; // 5 minutes browser cache
-const CDN_TTL_SECONDS = 600;     // 10 minutes Netlify CDN edge cache
+const BROWSER_TTL_SECONDS = 120; // 2 minutes browser cache (fast dual-night updates)
+const CDN_TTL_SECONDS = 180;     // 3 minutes Netlify CDN edge cache (fast dual-night updates)
 
 let warmCache = null;
 
