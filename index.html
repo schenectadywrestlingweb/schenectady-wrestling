@@ -2442,9 +2442,9 @@
           <iframe id="live-donation-iframe" title="Online Donation Form" class="w-full h-[520px] rounded-xl border border-slate-800 bg-white"></iframe>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <!-- Left: Interactive Pledge & Voucher Builder -->
-          <div id="donate-pledge-card" class="lg:col-span-7 glass-card rounded-2xl p-6 space-y-5 border-t-4 border-t-red-600">
+        <div class="space-y-6">
+          <!-- Interactive Pledge & Voucher Builder -->
+          <div id="donate-pledge-card" class="glass-card rounded-2xl p-6 sm:p-7 space-y-5 border-t-4 border-t-red-600">
             <div id="donate-selected-banner" class="hidden rounded-xl border border-amber-400/50 bg-amber-500/15 px-3.5 py-2.5 text-xs flex items-center justify-between gap-2">
               <span id="donate-selected-text" class="font-bold text-amber-200"></span>
               <button type="button" onclick="document.getElementById('donate-selected-banner').classList.add('hidden')" class="text-[10px] font-bold uppercase text-slate-300 hover:text-white">&times;</button>
@@ -2500,13 +2500,19 @@
             </div>
           </div>
 
-          <!-- Right: Supporter Wall -->
-          <div class="lg:col-span-5 glass-card rounded-2xl p-6 space-y-4">
-            <div class="flex items-center justify-between">
-              <h2 class="font-display text-2xl font-bold uppercase text-white">Patriot Supporter Wall</h2>
-              <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-400">Thank You!</span>
+          <!-- Full-Width Patriot Supporter Wall Showcase -->
+          <div class="glass-card rounded-2xl p-6 sm:p-8 border-t-4 border-t-emerald-400 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-slate-800 pb-4">
+              <div>
+                <span class="text-[10px] font-extrabold uppercase tracking-widest text-emerald-400">Standing In Their Corner • Synced Across All Devices</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase text-white mt-0.5">Patriot Supporter Wall</h2>
+                <p class="text-xs sm:text-sm text-slate-400">Thank you to every family, alumnus, and local business investing in Schenectady Boys Varsity/JV, Niskayuna–Schenectady Girls Co-Op, and Free Youth Wrestling.</p>
+              </div>
+              <div id="supporter-wall-stats" class="shrink-0 rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-4 py-2 text-xs font-extrabold uppercase text-emerald-300">
+                Thank You, Patriots!
+              </div>
             </div>
-            <div id="supporter-wall" class="space-y-2.5 max-h-[460px] overflow-y-auto pr-1"></div>
+            <div id="supporter-wall" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 max-h-[720px] overflow-y-auto pr-1"></div>
           </div>
         </div>
 
@@ -4549,7 +4555,9 @@
       updatePinAThonPreview();
       renderWeightSponsorBoard(currentWeightSponsorDiv);
       renderFillCalendarGrid();
+      renderDonationProgressAndWall(null);
       switchTab('donate');
+      hydrateFromCloudVault();
     }
 
     function applyBrandingAndSettings() {
@@ -7913,20 +7921,27 @@
       if (pctEl) pctEl.textContent = pct + '%';
       if (barEl) barEl.style.width = pct + '%';
 
+      const statsPill = document.getElementById('supporter-wall-stats');
+      if (statsPill) {
+        statsPill.textContent = all.length + ' Supporter' + (all.length === 1 ? '' : 's') + ' • $' + total.toLocaleString() + ' Raised';
+      }
       const wall = document.getElementById('supporter-wall');
       if (wall) {
         if (!all.length) {
-          wall.innerHTML = '<div class="rounded-xl border border-slate-800 bg-slate-950/60 p-5 text-center text-xs text-slate-400">No donations logged yet for this season. Be the first Patriot supporter!</div>';
+          wall.innerHTML = '<div class="sm:col-span-2 lg:col-span-3 rounded-xl border border-slate-800 bg-slate-950/60 p-8 text-center text-sm text-slate-400">No donations logged yet for this season. Be the first Patriot supporter!</div>';
           return;
         }
         wall.innerHTML = all.slice().reverse().map(function (s) {
           return (
-            '<div class="rounded-xl border border-slate-800 bg-slate-950/70 p-3 flex items-center justify-between gap-2 text-xs">' +
-              '<div class="min-w-0">' +
-                '<div class="font-bold text-white truncate">' + escapeHtml(s.name) + '</div>' +
-                '<div class="text-[11px] text-slate-400 truncate">' + escapeHtml(s.fund || 'Patriot Supporter') + (s.note ? ' • "' + escapeHtml(s.note) + '"' : '') + '</div>' +
+            '<div class="rounded-2xl border border-slate-700/80 bg-slate-950/80 p-4 sm:p-5 flex flex-col justify-between gap-3 hover:border-emerald-500/50 transition shadow-md">' +
+              '<div class="flex items-start justify-between gap-3">' +
+                '<div class="min-w-0">' +
+                  '<div class="font-bold text-sm sm:text-base text-white leading-snug break-words">' + escapeHtml(s.name) + '</div>' +
+                  '<div class="mt-1 inline-block rounded-md bg-slate-800/90 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-amber-300">' + escapeHtml(s.fund || 'Patriot Supporter') + '</div>' +
+                '</div>' +
+                '<span class="shrink-0 rounded-xl border border-emerald-500/40 bg-emerald-500/20 px-3 py-1.5 font-display text-xl sm:text-2xl font-bold text-emerald-300 leading-none">$' + (Number(s.amount) || 0).toLocaleString() + '</span>' +
               '</div>' +
-              '<span class="shrink-0 rounded-md bg-emerald-500/20 px-2.5 py-1 font-extrabold text-emerald-300">$' + (Number(s.amount) || 0).toLocaleString() + '</span>' +
+              (s.note ? '<div class="text-xs sm:text-sm text-slate-300 italic leading-relaxed border-t border-slate-800/80 pt-2.5">"' + escapeHtml(s.note) + '"</div>' : '') +
             '</div>'
           );
         }).join('');
@@ -8943,11 +8958,36 @@
           pill.textContent = 'Connected • Every 12 Hrs (' + (data.backups ? data.backups.length : 0) + ' Snapshots)';
           pill.className = 'rounded-full bg-emerald-500/20 px-2 py-0.5 text-[10px] font-bold text-emerald-300';
         }
-        if (Array.isArray(data.pendingPledges) && data.pendingPledges.length) {
-          safeSet('scsd_pending_pledges_v1', data.pendingPledges);
-        }
-        if (Array.isArray(data.approvedPledges) && data.approvedPledges.length) {
-          safeSet('scsd_local_pledges_v2', data.approvedPledges);
+        const localPending = safeGet('scsd_pending_pledges_v1', []);
+        const localApproved = safeGet('scsd_local_pledges_v2', []);
+        const cloudPending = Array.isArray(data.pendingPledges) ? data.pendingPledges : [];
+        const cloudApproved = Array.isArray(data.approvedPledges) ? data.approvedPledges : [];
+
+        // Two-way merge so any existing desktop donations auto-push to Cloud Vault and immediately appear on mobile
+        const mergePledges = function (a, b) {
+          const seen = {};
+          const out = [];
+          a.concat(b).forEach(function (item) {
+            if (!item || !item.name) return;
+            const k = item.id || (String(item.name).toLowerCase() + '|' + (Number(item.amount) || 0) + '|' + String(item.fund || ''));
+            if (seen[k]) return;
+            seen[k] = true;
+            out.push(item);
+          });
+          return out;
+        };
+
+        const mergedPending = mergePledges(cloudPending, localPending);
+        const mergedApproved = mergePledges(cloudApproved, localApproved);
+        safeSet('scsd_pending_pledges_v1', mergedPending);
+        safeSet('scsd_local_pledges_v2', mergedApproved);
+
+        // If this device had local donations not yet in the cloud vault, push them up now
+        if (mergedPending.length > cloudPending.length || mergedApproved.length > cloudApproved.length) {
+          postVaultAction('sync_donors', {
+            pendingPledges: mergedPending,
+            approvedPledges: mergedApproved
+          });
         }
         renderCoachDonationQueue();
         renderDonationProgressAndWall(null);
