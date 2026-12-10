@@ -159,10 +159,10 @@
     }
 
     /* ============================================================
-       MOBILE RESPONSIVENESS AUDIT (< 768px)
-       1. Zero horizontal page scroll (isolated table scroll)
-       2. Vertical stacking for multi-column grids below 768px
-       3. Minimum 44px touch targets for buttons & nav links
+       CLEAN MOBILE RESPONSIVENESS (< 768px)
+       - Zero horizontal page scroll, zero clumping or overlap
+       - Preserves compact 2-col scorecards & toggles while stacking wide grids
+       - Comfortable touch targets on nav & form controls without inflating tiny badges
        ============================================================ */
     @media (max-width: 767.98px) {
       html, body {
@@ -171,7 +171,7 @@
         overflow-x: clip !important;
       }
 
-      /* Prevent iOS zoom on form inputs & enforce comfortable 44px controls */
+      /* Prevent iOS Safari zoom on inputs & keep form controls comfortable */
       input:not([type="checkbox"]):not([type="radio"]),
       select,
       textarea {
@@ -179,66 +179,55 @@
         min-height: 44px;
       }
 
-      /* Stack all multi-column content grids vertically below 768px */
-      main [class*="grid-cols-"]:not(.keep-mobile-grid),
-      footer [class*="grid-cols-"] {
-        grid-template-columns: minmax(0, 1fr) !important;
-      }
-      main [class*="col-span-"],
-      footer [class*="col-span-"] {
-        grid-column: span 1 / span 1 !important;
+      /* Only stack wide 3+ column content grids below 768px; keep compact 2-col rows crisp */
+      main .sm\:grid-cols-3,
+      main .md\:grid-cols-3,
+      main .md\:grid-cols-4,
+      footer .md\:grid-cols-3 {
+        grid-template-columns: minmax(0, 1fr);
       }
 
-      /* Prevent flex/grid children & long words from causing horizontal overflow */
-      main .flex,
-      header .flex,
-      footer .flex {
+      /* Prevent flex/grid children & long words from pushing width */
+      main .flex > *,
+      header .flex > *,
+      footer .flex > * {
         min-width: 0;
       }
-      main a, main p, main h1, main h2, main h3, main div {
+      main a, main p, main h1, main h2, main h3 {
         overflow-wrap: break-word;
       }
 
-      /* Isolate wide data tables inside their own horizontal scroll container */
+      /* Keep native table layout inside smooth horizontal scroll wrappers */
       .overflow-x-auto {
         max-width: 100%;
-        -webkit-overflow-scrolling: touch;
-      }
-      table {
-        display: block;
-        width: 100%;
-        max-width: 100%;
-        overflow-x: auto;
         -webkit-overflow-scrolling: touch;
       }
       table th, table td {
         white-space: nowrap;
       }
 
-      /* Enforce >= 44px touch target on all buttons, nav links & action pills */
-      button:not(.inline-icon-xs),
-      header a,
-      nav a,
-      footer a,
-      a[class*="rounded"],
-      label[class*="cursor-pointer"] {
+      /* Comfortable touch targets on nav, menu drawer & primary form actions (never tiny ticker/badge pills) */
+      #mobile-menu button,
+      #mobile-bottom-nav button,
+      form button[type="submit"] {
         min-height: 44px;
-        min-width: 44px;
+      }
+      #mobile-menu-toggle {
+        min-height: 40px;
+        min-width: 40px;
       }
       .mqtab-btn {
-        min-height: 44px;
-        padding-top: 0.625rem !important;
-        padding-bottom: 0.625rem !important;
+        min-height: 36px;
         display: inline-flex;
         align-items: center;
       }
       .mnav-btn {
-        min-height: 54px;
+        min-height: 52px;
       }
 
-      /* Comfortable mobile card radius & spacing */
+      /* Crisp mobile card proportions */
       .glass-card {
-        border-radius: 1.125rem;
+        border-radius: 1rem;
       }
     }
 
@@ -296,6 +285,7 @@
       grid-template-rows: 1fr;
       opacity: 1;
       pointer-events: auto;
+      border-top: 1px solid rgba(30, 41, 59, 0.85);
     }
     .mobile-drawer-inner {
       overflow: hidden;
@@ -456,7 +446,7 @@
             <div class="font-display text-xl xl:text-2xl font-bold tracking-wider uppercase text-white group-hover:text-red-400 transition">
               Schenectady <span class="text-red-500">Wrestling</span>
             </div>
-            <div class="text-[9px] xl:text-[10px] font-bold uppercase tracking-widest text-slate-400">Patriots • Youth, Varsity &amp; Girls</div>
+            <div class="hidden sm:block text-[9px] xl:text-[10px] font-bold uppercase tracking-widest text-slate-400">Patriots • Youth, Varsity &amp; Girls</div>
           </div>
         </button>
 
@@ -505,7 +495,7 @@
     </div>
 
     <!-- Smooth Animated Mobile Hamburger Menu Drawer -->
-    <div id="mobile-menu" class="mobile-drawer lg:hidden border-t border-slate-800/80 bg-slate-950/98 shadow-2xl">
+    <div id="mobile-menu" class="mobile-drawer lg:hidden bg-slate-950/98 shadow-2xl">
       <div class="mobile-drawer-inner">
         <div class="px-4 py-4 max-h-[72vh] overflow-y-auto space-y-3.5">
       <div>
@@ -1631,6 +1621,98 @@
                 <li>&#10003; <strong>Essentials:</strong> Reusable water bottle, short fingernails, and a mouthguard if your child has braces.</li>
               </ul>
             </div>
+          </div>
+        </div>
+
+        <!-- PASS-IT-DOWN WRESTLING SHOE & HEADGEAR EXCHANGE ($0 COMMUNITY EXCHANGE) -->
+        <div id="gear-exchange-section" class="rounded-2xl border border-emerald-500/35 bg-gradient-to-br from-slate-900/95 via-slate-900/90 to-emerald-950/30 p-5 sm:p-7 space-y-6">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-slate-800 pb-5">
+            <div class="space-y-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="rounded-full border border-emerald-400/50 bg-emerald-500/20 px-3 py-0.5 text-[11px] font-extrabold uppercase tracking-widest text-emerald-200">$0 Family-to-Family Exchange</span>
+                <span class="rounded-full border border-slate-700 bg-slate-950/80 px-3 py-0.5 text-[11px] font-bold text-slate-300" id="gear-exchange-count-badge">0 Items Available</span>
+              </div>
+              <h3 class="font-display text-3xl sm:text-4xl font-bold uppercase tracking-wide text-white">Pass-It-Down Wrestling Shoe &amp; Headgear Exchange</h3>
+              <p class="text-xs sm:text-sm text-slate-300 max-w-3xl leading-relaxed">
+                Youth Wrestling is 100% free and the program does not loan shoes or headgear—so Schenectady families help each other out. Kids outgrow wrestling shoes every season. List outgrown shoes, headgear, or kneepads here for <strong class="text-emerald-300">$0</strong>, or request an available pair through Coach Chad for a safe, private handoff at practice.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <button type="button" onclick="document.getElementById('gear-donate-form-card').scrollIntoView({behavior:'smooth', block:'center'})" class="rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-extrabold uppercase tracking-wider text-white hover:bg-emerald-500 transition shadow-lg">
+                + List Outgrown Gear ($0)
+              </button>
+            </div>
+          </div>
+
+          <!-- Category Filter Pills -->
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2" id="gear-filter-bar">
+              <button type="button" data-gear-filter="All" onclick="setGearFilter('All')" class="gear-filter-btn rounded-lg border border-emerald-400/60 bg-emerald-500/20 px-3 py-1.5 text-xs font-extrabold uppercase text-emerald-200 transition">All Gear</button>
+              <button type="button" data-gear-filter="Wrestling Shoes" onclick="setGearFilter('Wrestling Shoes')" class="gear-filter-btn rounded-lg border border-slate-700 bg-slate-950/80 px-3 py-1.5 text-xs font-bold uppercase text-slate-300 hover:border-slate-500 transition">Wrestling Shoes</button>
+              <button type="button" data-gear-filter="Headgear" onclick="setGearFilter('Headgear')" class="gear-filter-btn rounded-lg border border-slate-700 bg-slate-950/80 px-3 py-1.5 text-xs font-bold uppercase text-slate-300 hover:border-slate-500 transition">Headgear</button>
+              <button type="button" data-gear-filter="Kneepads &amp; Gear" onclick="setGearFilter('Kneepads & Gear')" class="gear-filter-btn rounded-lg border border-slate-700 bg-slate-950/80 px-3 py-1.5 text-xs font-bold uppercase text-slate-300 hover:border-slate-500 transition">Kneepads &amp; Gear</button>
+            </div>
+            <div class="text-[11px] text-slate-400 flex items-center gap-1.5">
+              <span>&#128274;</span>
+              <span>Zero personal contact info is ever shown publicly.</span>
+            </div>
+          </div>
+
+          <!-- Available Gear Cards Grid -->
+          <div id="gear-exchange-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <!-- Populated dynamically by renderGearExchange() -->
+          </div>
+
+          <!-- Pass Down Outgrown Gear Form -->
+          <div id="gear-donate-form-card" class="rounded-2xl border border-slate-700/80 bg-slate-950/85 p-5 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h4 class="font-display text-2xl font-bold uppercase text-white">Have Outgrown Shoes or Headgear? Pass Them Down</h4>
+                <p class="text-xs text-slate-400 mt-0.5">Takes 20 seconds. Your family name &amp; phone/email stay strictly private with Coach Chad so he can coordinate a quick handoff at practice.</p>
+              </div>
+              <span class="self-start sm:self-auto rounded-lg border border-sky-500/40 bg-sky-500/15 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-sky-200">Coach-Mediated Handoff</span>
+            </div>
+
+            <form id="gear-exchange-form" onsubmit="submitGearExchangeItem(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+              <div class="space-y-1">
+                <label for="gear-category" class="block text-[11px] font-bold uppercase tracking-wider text-slate-300">Item Type *</label>
+                <select id="gear-category" required class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-xs font-semibold text-white focus:border-emerald-400 focus:outline-none">
+                  <option value="Wrestling Shoes">Wrestling Shoes</option>
+                  <option value="Headgear">Headgear</option>
+                  <option value="Kneepads & Gear">Kneepads &amp; Gear</option>
+                </select>
+              </div>
+              <div class="space-y-1">
+                <label for="gear-size" class="block text-[11px] font-bold uppercase tracking-wider text-slate-300">Size *</label>
+                <input id="gear-size" type="text" required maxlength="50" placeholder="e.g. Youth 3.5, Men's 7, Youth Adjustable" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-xs text-white placeholder-slate-400 focus:border-emerald-400 focus:outline-none">
+              </div>
+              <div class="space-y-1">
+                <label for="gear-condition" class="block text-[11px] font-bold uppercase tracking-wider text-slate-300">Condition *</label>
+                <select id="gear-condition" required class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-xs font-semibold text-white focus:border-emerald-400 focus:outline-none">
+                  <option value="Like New">Like New (1 season or less)</option>
+                  <option value="Good" selected>Good (Clean &amp; ready for mat)</option>
+                  <option value="Well-Used">Well-Used (Plenty of practice life)</option>
+                </select>
+              </div>
+              <div class="space-y-1">
+                <label for="gear-notes" class="block text-[11px] font-bold uppercase tracking-wider text-slate-300">Brand / Color / Notes</label>
+                <input id="gear-notes" type="text" maxlength="200" placeholder="e.g. ASICS Matflex black/red, clean soles" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-xs text-white placeholder-slate-400 focus:border-emerald-400 focus:outline-none">
+              </div>
+              <div class="space-y-1 sm:col-span-1 lg:col-span-2">
+                <label for="gear-donor-name" class="block text-[11px] font-bold uppercase tracking-wider text-slate-300">Your Name <span class="text-emerald-300 font-semibold">(Private — Coach Only)</span> *</label>
+                <input id="gear-donor-name" type="text" required maxlength="90" placeholder="Parent / Family Name (never posted publicly)" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-xs text-white placeholder-slate-400 focus:border-emerald-400 focus:outline-none">
+              </div>
+              <div class="space-y-1 sm:col-span-1 lg:col-span-2">
+                <label for="gear-donor-contact" class="block text-[11px] font-bold uppercase tracking-wider text-slate-300">Phone or Email <span class="text-emerald-300 font-semibold">(Private — Coach Only)</span> *</label>
+                <input id="gear-donor-contact" type="text" required maxlength="130" placeholder="Cell or email so Coach Chad can coordinate drop-off" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-xs text-white placeholder-slate-400 focus:border-emerald-400 focus:outline-none">
+              </div>
+              <div class="sm:col-span-2 lg:col-span-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+                <p class="text-[11px] text-slate-400">&#128274; Privacy guaranteed: Only the <strong class="text-slate-200">Item Type, Size, Condition, and Notes</strong> appear on the board. Your name &amp; contact are stripped from public view.</p>
+                <button type="submit" class="shrink-0 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-500 px-5 py-2.5 text-xs font-extrabold uppercase tracking-wider text-white hover:from-emerald-500 hover:to-teal-400 transition shadow-lg">
+                  Post Gear to Exchange ($0)
+                </button>
+              </div>
+            </form>
           </div>
         </div>
 
@@ -3525,6 +3607,22 @@
             </div>
           </div>
           <textarea id="mat-report-output" rows="7" placeholder="Click 'Generate Report' to compile this week's live Schenectady Patriots Wrestling recap..." class="w-full rounded-xl border border-slate-800 bg-slate-900/90 p-3 font-mono text-[11px] text-slate-200 leading-relaxed focus:border-amber-400 focus:outline-none"></textarea>
+        </div>
+
+        <!-- Pass-It-Down Gear Exchange Manager (Coach Only) -->
+        <div class="rounded-xl border border-emerald-500/35 bg-slate-950/85 p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="font-extrabold uppercase text-emerald-300">&#128095; Pass-It-Down Gear Exchange Manager</div>
+              <p class="text-[11px] text-slate-400 mt-0.5">Remove shoes or headgear once claimed by a Patriot family, or export the private CSV (includes donor family names &amp; contact info).</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <a href="/api/vault?format=gear_csv" target="_blank" rel="noopener" class="rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-3 py-1.5 text-[11px] font-extrabold uppercase text-emerald-200 hover:bg-emerald-500/25 transition">Export Donor Contacts (.csv)</a>
+            </div>
+          </div>
+          <div id="coach-gear-list" class="space-y-1.5 max-h-52 overflow-y-auto text-[11px] text-slate-300">
+            <div class="text-slate-400">No items currently listed on the Pass-It-Down Exchange.</div>
+          </div>
         </div>
 
                 <!-- 12-Hour Automatic Cloud Backup Vault (Netlify Blobs) -->
@@ -6870,6 +6968,7 @@
         syncAllLiveData(true, false);
       renderAlumniDirectory();
       renderMatHoursLeaderboard();
+      renderGearExchange();
       hydrateFromCloudVault();
       }, hrs * 60 * 60 * 1000);
     }
@@ -9944,8 +10043,12 @@
         if (Array.isArray(data.matHours)) {
           safeSet('scsd_mat_hours_v1', data.matHours);
         }
+        if (Array.isArray(data.gearExchange)) {
+          safeSet('scsd_gear_exchange_v1', data.gearExchange);
+        }
         renderAlumniDirectory();
         renderMatHoursLeaderboard();
+        renderGearExchange();
         renderCloudBackupHistory(data.backups || []);
       } catch (e) {
         // Offline / local preview
@@ -10161,6 +10264,205 @@
       e.target.reset();
       showToast('Logged ' + hours + ' mat hours for ' + wrestler + '!');
       await postVaultAction('log_mat_hours', { entry: entry });
+    }
+
+    // =========================================================================
+    // PASS-IT-DOWN WRESTLING SHOE & HEADGEAR EXCHANGE ($0 COMMUNITY EXCHANGE)
+    // =========================================================================
+    let activeGearFilter = 'All';
+
+    function getGearExchangeItems() {
+      const list = safeGet('scsd_gear_exchange_v1', []);
+      return Array.isArray(list) ? list : [];
+    }
+
+    function setGearFilter(category) {
+      activeGearFilter = category || 'All';
+      document.querySelectorAll('.gear-filter-btn').forEach(function (btn) {
+        const isMatch = btn.getAttribute('data-gear-filter') === activeGearFilter;
+        if (isMatch) {
+          btn.className = 'gear-filter-btn rounded-lg border border-emerald-400/60 bg-emerald-500/20 px-3 py-1.5 text-xs font-extrabold uppercase text-emerald-200 transition';
+        } else {
+          btn.className = 'gear-filter-btn rounded-lg border border-slate-700 bg-slate-950/80 px-3 py-1.5 text-xs font-bold uppercase text-slate-300 hover:border-slate-500 transition';
+        }
+      });
+      renderGearExchange();
+    }
+
+    function copyGearRequestText(itemSummary) {
+      const msg = 'Hi Coach Chad — we saw the ' + itemSummary + ' on the Schenectady Wrestling Pass-It-Down Exchange. Is it still available for our wrestler?';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(msg).then(function () {
+          showToast('Copied request text! Paste it in a text to Coach Chad (518-248-6176).');
+        }).catch(function () {
+          showToast('Text Coach Chad at 518-248-6176 about: ' + itemSummary);
+        });
+      } else {
+        showToast('Text Coach Chad at 518-248-6176 about: ' + itemSummary);
+      }
+    }
+
+    function renderGearExchange() {
+      const grid = document.getElementById('gear-exchange-grid');
+      const badge = document.getElementById('gear-exchange-count-badge');
+      const allItems = getGearExchangeItems();
+
+      if (badge) {
+        badge.textContent = allItems.length + (allItems.length === 1 ? ' Item Available' : ' Items Available');
+      }
+
+      renderCoachGearManager(allItems);
+
+      if (!grid) return;
+      const filtered = activeGearFilter === 'All'
+        ? allItems
+        : allItems.filter(function (g) { return g && g.category === activeGearFilter; });
+
+      if (!filtered.length) {
+        const emptyTitle = allItems.length
+          ? 'No ' + escapeHtml(activeGearFilter) + ' listed right now'
+          : 'Be the first Patriot family to pass gear down!';
+        const emptySub = allItems.length
+          ? 'Try another category above, or check back after practice.'
+          : 'Have outgrown wrestling shoes, headgear, or kneepads sitting in a closet? List them below for $0 and help a young Schenectady wrestler step onto the mat.';
+        grid.innerHTML =
+          '<div class="md:col-span-2 lg:col-span-3 rounded-2xl border border-dashed border-slate-700 bg-slate-950/60 p-6 text-center space-y-2">' +
+            '<div class="font-display text-xl font-bold uppercase text-white">' + emptyTitle + '</div>' +
+            '<p class="text-xs text-slate-400 max-w-xl mx-auto">' + emptySub + '</p>' +
+          '</div>';
+        return;
+      }
+
+      grid.innerHTML = filtered.map(function (g) {
+        const cat = String(g.category || 'Wrestling Shoes');
+        const size = String(g.size || 'Youth');
+        const cond = String(g.condition || 'Good');
+        const notes = String(g.notes || '').trim();
+        const dt = g.createdAt
+          ? new Date(g.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+          : 'Recently';
+        const catColor = cat === 'Headgear'
+          ? 'border-sky-500/40 bg-sky-500/15 text-sky-200'
+          : (cat === 'Kneepads & Gear'
+            ? 'border-amber-500/40 bg-amber-500/15 text-amber-200'
+            : 'border-emerald-500/40 bg-emerald-500/15 text-emerald-200');
+        const condColor = cond === 'Like New'
+          ? 'text-emerald-300'
+          : (cond === 'Well-Used' ? 'text-amber-300' : 'text-sky-300');
+
+        const summaryText = cat + ' (Size ' + size + ', ' + cond + ')';
+        const mailSubject = encodeURIComponent('Pass-It-Down Gear Request: ' + summaryText);
+        const mailBody = encodeURIComponent(
+          'Hi Coach Chad,\n\n' +
+          'We saw the following item on the Schenectady Wrestling Pass-It-Down Exchange and would love to request it for our wrestler:\n' +
+          '• Item: ' + summaryText + '\n' +
+          (notes ? '• Notes: ' + notes + '\n' : '') +
+          '\nWrestler Name & Grade:\nParent Phone:\n\nThank you!'
+        );
+        const safeJsArg = summaryText.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+
+        return (
+          '<div class="rounded-2xl border border-slate-700/80 bg-slate-950/85 p-4 flex flex-col justify-between gap-3.5 hover:border-emerald-500/50 transition">' +
+            '<div class="space-y-2.5">' +
+              '<div class="flex items-center justify-between gap-2">' +
+                '<span class="rounded-full border px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider ' + catColor + '">' + escapeHtml(cat) + '</span>' +
+                '<span class="text-[10px] font-bold uppercase text-slate-400">Free • $0</span>' +
+              '</div>' +
+              '<div>' +
+                '<div class="font-display text-2xl font-bold uppercase text-white leading-tight">Size ' + escapeHtml(size) + '</div>' +
+                '<div class="text-[11px] font-bold mt-0.5 ' + condColor + '">Condition: ' + escapeHtml(cond) + ' <span class="text-slate-500 font-normal">• Posted ' + escapeHtml(dt) + '</span></div>' +
+              '</div>' +
+              (notes ? '<p class="text-xs text-slate-300 leading-relaxed">' + escapeHtml(notes) + '</p>' : '') +
+            '</div>' +
+            '<div class="pt-2 border-t border-slate-800/90 flex flex-wrap items-center gap-2">' +
+              '<a href="mailto:languishc@schenectadyschools.org?subject=' + mailSubject + '&body=' + mailBody + '" class="flex-1 text-center rounded-xl bg-emerald-600 px-3 py-2 text-[11px] font-extrabold uppercase tracking-wider text-white hover:bg-emerald-500 transition">Request via Coach Chad &rarr;</a>' +
+              '<button type="button" onclick="copyGearRequestText(\'' + escapeHtml(safeJsArg) + '\')" class="rounded-xl border border-slate-700 bg-slate-900 px-2.5 py-2 text-[11px] font-bold text-slate-200 hover:border-emerald-400 hover:text-white transition" title="Copy quick text for Coach Chad (518-248-6176)">Copy Text</button>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join('');
+    }
+
+    function renderCoachGearManager(items) {
+      const box = document.getElementById('coach-gear-list');
+      if (!box) return;
+      const list = Array.isArray(items) ? items : getGearExchangeItems();
+      if (!list.length) {
+        box.innerHTML = '<div class="rounded-lg border border-slate-800 bg-slate-900/60 p-3 text-slate-400">No items currently listed on the Pass-It-Down Exchange.</div>';
+        return;
+      }
+      box.innerHTML = list.map(function (g) {
+        const dt = g.createdAt ? new Date(g.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : '';
+        return (
+          '<div class="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-800 bg-slate-900/75 px-3 py-2">' +
+            '<div class="min-w-0">' +
+              '<span class="font-bold text-white">' + escapeHtml(g.category || 'Gear') + ' — Size ' + escapeHtml(g.size || '') + '</span> ' +
+              '<span class="rounded bg-slate-800 px-1.5 py-0.5 text-[10px] uppercase text-emerald-300">' + escapeHtml(g.condition || 'Good') + '</span> ' +
+              (g.notes ? '<span class="text-slate-400">• ' + escapeHtml(g.notes) + '</span> ' : '') +
+              (dt ? '<span class="text-slate-500">(' + escapeHtml(dt) + ')</span>' : '') +
+            '</div>' +
+            '<button type="button" onclick="removeGearItem(\'' + escapeHtml(g.id) + '\')" class="shrink-0 rounded border border-red-500/40 bg-red-500/15 px-2.5 py-1 text-[10px] font-extrabold uppercase text-red-200 hover:bg-red-500/30 transition">Mark Claimed / Remove</button>' +
+          '</div>'
+        );
+      }).join('');
+    }
+
+    async function submitGearExchangeItem(e) {
+      if (e && e.preventDefault) e.preventDefault();
+      const category = getElVal('gear-category', 'Wrestling Shoes');
+      const size = getElVal('gear-size', '').trim();
+      const condition = getElVal('gear-condition', 'Good');
+      const notes = getElVal('gear-notes', '').trim();
+      const donorName = getElVal('gear-donor-name', '').trim();
+      const donorContact = getElVal('gear-donor-contact', '').trim();
+
+      if (!size || !donorName || !donorContact) {
+        showToast('Please enter the gear size, your name, and private contact info for Coach Chad.');
+        return;
+      }
+
+      const newItem = {
+        id: 'gr_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        category: category,
+        size: size,
+        condition: condition,
+        notes: notes,
+        donorName: donorName,
+        donorContact: donorContact,
+        createdAt: new Date().toISOString()
+      };
+
+      // Strict browser-side privacy: only store public fields in localStorage
+      const publicItem = {
+        id: newItem.id,
+        category: newItem.category,
+        size: newItem.size,
+        condition: newItem.condition,
+        notes: newItem.notes,
+        createdAt: newItem.createdAt
+      };
+
+      const existing = getGearExchangeItems();
+      safeSet('scsd_gear_exchange_v1', [publicItem].concat(existing));
+      activeGearFilter = 'All';
+      setGearFilter('All');
+
+      const form = document.getElementById('gear-exchange-form');
+      if (form) form.reset();
+
+      showToast('Thank you! ' + category + ' (Size ' + size + ') is now live on the $0 Pass-It-Down Exchange.');
+
+      // Sync full item (with private donor contact for Coach Chad's CSV) to Cloud Vault
+      postVaultAction('add_gear_item', { item: newItem });
+    }
+
+    async function removeGearItem(id) {
+      if (!id) return;
+      const next = getGearExchangeItems().filter(function (g) { return g && g.id !== id; });
+      safeSet('scsd_gear_exchange_v1', next);
+      renderGearExchange();
+      showToast('Marked gear item as claimed and removed from public board.');
+      await postVaultAction('remove_gear_item', { id: id });
     }
 
     /* ===== AUTO-GENERATED POST-MATCH SHARE GRAPHIC (1080x1080) ===== */

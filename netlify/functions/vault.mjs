@@ -1,7 +1,8 @@
 /**
  * Schenectady Patriots Wrestling — Persistent Cloud Vault & Backup API (/api/vault)
  * Enforces strict privacy: individual contact info is NEVER exposed in public GET responses;
- * business contact info is ONLY shown publicly when donorType === 'business' && showContactPublic === true.
+ * business contact info is ONLY shown publicly when donorType === 'business' && showContactPublic === true;
+ * Pass-It-Down Gear Exchange strips donor names and contact info from all public responses.
  */
 
 import { fetchBothCnyTeams } from './_lib/cny-parser.mjs';
@@ -14,10 +15,13 @@ import {
   sanitizePledgeForPublic,
   normalizeAlumni,
   normalizeMatHour,
+  normalizeGearItem,
+  sanitizeGearForPublic,
   dedupeById,
   createFullBackupSnapshot,
   buildDonorsCsv,
-  buildAlumniCsv
+  buildAlumniCsv,
+  buildGearCsv
 } from './_lib/vault-store.mjs';
 
 const CORS_HEADERS = {
@@ -103,9 +107,24 @@ export default async (req) => {
       });
     }
 
+    if (fmt === 'gear_csv') {
+      const csv = buildGearCsv(state.gearExchange);
+      const fname = `schenectady-wrestling-gear-exchange-${new Date().toISOString().slice(0, 10)}.csv`;
+      return new Response(csv, {
+        status: 200,
+        headers: {
+          ...CORS_HEADERS,
+          'Content-Type': 'text/csv; charset=utf-8',
+          'Content-Disposition': `attachment; filename="${fname}"`,
+          'Cache-Control': 'no-store'
+        }
+      });
+    }
+
     const publicAlumni = state.alumni.map(({ contact, ...pub }) => pub);
     const publicApproved = state.donors.approved.map(sanitizePledgeForPublic).filter(Boolean);
     const publicPending = state.donors.pending.map(sanitizePledgeForPublic).filter(Boolean);
+    const publicGear = state.gearExchange.map(sanitizeGearForPublic).filter(Boolean);
 
     return jsonRes({
       ok: true,
@@ -115,6 +134,7 @@ export default async (req) => {
       donorsUpdatedAt: state.donors.updatedAt,
       alumni: publicAlumni,
       matHours: state.matHours,
+      gearExchange: publicGear,
       cnySyncedAt: state.cnyLatest ? state.cnyLatest.syncedAt : null,
       backups: state.backupIndex,
       lastBackupAt: state.backupIndex.length ? state.backupIndex[0].createdAt : null
@@ -198,6 +218,22 @@ export default async (req) => {
       return jsonRes({ ok: true, action, entry, totalEntries: nextEntries.length });
     }
 
+    if (action === 'add_gear_item') {
+      const item = normalizeGearItem(body.item);
+      if (!item) return jsonRes({ ok: false, error: 'Gear size is required' }, 400);
+      const nextGear = dedupeById([item, ...state.gearExchange], normalizeGearItem);
+      await writeJson(store, 'gear/exchange', nextGear);
+      return jsonRes({ ok: true, action, item: sanitizeGearForPublic(item), totalGear: nextGear.length });
+    }
+
+    if (action === 'remove_gear_item') {
+      const id = String(body.id || '');
+      if (!id) return jsonRes({ ok: false, error: 'Gear item ID is required' }, 400);
+      const nextGear = state.gearExchange.filter((g) => g.id !== id);
+      await writeJson(store, 'gear/exchange', nextGear);
+      return jsonRes({ ok: true, action, totalGear: nextGear.length });
+    }
+
     if (action === 'backup_now') {
       let freshCny = null;
       try {
@@ -234,6 +270,7 @@ export default async (req) => {
       await writeJson(store, 'donors/ledger', restoredDonors);
       if (Array.isArray(snap.alumni)) await writeJson(store, 'alumni/directory', dedupeById(snap.alumni, normalizeAlumni));
       if (Array.isArray(snap.matHours)) await writeJson(store, 'mat-hours/entries', dedupeById(snap.matHours, normalizeMatHour));
+      if (Array.isArray(snap.gearExchange)) await writeJson(store, 'gear/exchange', dedupeById(snap.gearExchange, normalizeGearItem));
       if (snap.cnySnapshot) await writeJson(store, 'cny/latest', snap.cnySnapshot);
 
       return jsonRes({
@@ -243,7 +280,8 @@ export default async (req) => {
         pendingPledges: restoredDonors.pending.map(sanitizePledgeForPublic),
         approvedPledges: restoredDonors.approved.map(sanitizePledgeForPublic),
         alumni: (snap.alumni || []).map(({ contact, ...pub }) => pub),
-        matHours: snap.matHours || []
+        matHours: snap.matHours || [],
+        gearExchange: (snap.gearExchange || []).map(sanitizeGearForPublic).filter(Boolean)
       });
     }
 

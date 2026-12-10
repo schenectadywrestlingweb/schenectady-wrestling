@@ -2,8 +2,9 @@
  * Schenectady Patriots Wrestling — Persistent Cloud Vault & 12-Hour Backup Store
  * Uses Netlify Blobs ("schenectady-vault") inside Netlify Functions v2 handlers,
  * backing up Donors/Pledges (with Business vs Individual privacy enforcement),
- * Live CNY Stats, Electric City Mat Club Alumni, and 100-Mat-Hours Club
- * with 60 rolling 12-hour snapshots (30 full days of disaster recovery).
+ * Live CNY Stats, Electric City Mat Club Alumni, 100-Mat-Hours Club, and
+ * Pass-It-Down Wrestling Gear Exchange with 60 rolling 12-hour snapshots
+ * (30 full days of disaster recovery).
  */
 
 import { getStore } from '@netlify/blobs';
@@ -121,6 +122,37 @@ export function normalizeMatHour(item) {
   };
 }
 
+const VALID_GEAR_CATEGORIES = ['Wrestling Shoes', 'Headgear', 'Kneepads & Gear'];
+const VALID_GEAR_CONDITIONS = ['Like New', 'Good', 'Well-Used'];
+
+export function normalizeGearItem(item) {
+  if (!item || typeof item !== 'object') return null;
+  const size = String(item.size || '').trim().slice(0, 50);
+  if (!size) return null;
+  const rawCat = String(item.category || '').trim();
+  const category = VALID_GEAR_CATEGORIES.includes(rawCat) ? rawCat : 'Wrestling Shoes';
+  const rawCond = String(item.condition || '').trim();
+  const condition = VALID_GEAR_CONDITIONS.includes(rawCond) ? rawCond : 'Good';
+  return {
+    id: String(item.id || ('gr_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6))).slice(0, 64),
+    category,
+    size,
+    condition,
+    notes: String(item.notes || '').trim().slice(0, 220),
+    donorName: String(item.donorName || '').trim().slice(0, 100),
+    donorContact: String(item.donorContact || '').trim().slice(0, 140),
+    createdAt: String(item.createdAt || new Date().toISOString())
+  };
+}
+
+export function sanitizeGearForPublic(item) {
+  const norm = normalizeGearItem(item);
+  if (!norm) return null;
+  // Strict privacy: NEVER expose family name or contact info publicly
+  const { donorName, donorContact, ...pub } = norm;
+  return pub;
+}
+
 export function dedupeById(list, normalizer = normalizePledge) {
   const seen = new Set();
   const out = [];
@@ -136,12 +168,13 @@ export function dedupeById(list, normalizer = normalizePledge) {
 }
 
 export async function getVaultState(store) {
-  const [donors, cnyLatest, backupIndex, alumni, matHours] = await Promise.all([
+  const [donors, cnyLatest, backupIndex, alumni, matHours, gearExchange] = await Promise.all([
     readJson(store, 'donors/ledger', { pending: [], approved: [], updatedAt: null }),
     readJson(store, 'cny/latest', null),
     readJson(store, 'backups/index', []),
     readJson(store, 'alumni/directory', []),
-    readJson(store, 'mat-hours/entries', [])
+    readJson(store, 'mat-hours/entries', []),
+    readJson(store, 'gear/exchange', [])
   ]);
   return {
     donors: {
@@ -152,7 +185,8 @@ export async function getVaultState(store) {
     cnyLatest,
     backupIndex: Array.isArray(backupIndex) ? backupIndex : [],
     alumni: dedupeById(alumni, normalizeAlumni),
-    matHours: dedupeById(matHours, normalizeMatHour)
+    matHours: dedupeById(matHours, normalizeMatHour),
+    gearExchange: dedupeById(gearExchange, normalizeGearItem)
   };
 }
 
@@ -172,7 +206,7 @@ export async function createFullBackupSnapshot(store, triggerSource, freshCny, e
   const pendingTotal = state.donors.pending.reduce((s, d) => s + (Number(d.amount) || 0), 0);
 
   const snapshot = {
-    schemaVersion: 4,
+    schemaVersion: 5,
     backupKey,
     createdAt: iso,
     trigger: triggerSource || 'manual',
@@ -183,6 +217,7 @@ export async function createFullBackupSnapshot(store, triggerSource, freshCny, e
       pendingTotal,
       alumniCount: state.alumni.length,
       matHourEntries: state.matHours.length,
+      gearExchangeCount: state.gearExchange.length,
       boysRecord: cnySnapshot && cnySnapshot.boys ? (cnySnapshot.boys.teamRecord || '') : '',
       girlsRecord: cnySnapshot && cnySnapshot.girls ? (cnySnapshot.girls.teamRecord || '') : '',
       boysRosterCount: cnySnapshot && cnySnapshot.boys && Array.isArray(cnySnapshot.boys.roster) ? cnySnapshot.boys.roster.length : 0,
@@ -191,6 +226,7 @@ export async function createFullBackupSnapshot(store, triggerSource, freshCny, e
     donors: state.donors,
     alumni: state.alumni,
     matHours: state.matHours,
+    gearExchange: state.gearExchange,
     cnySnapshot,
     extraMeta: extraMeta || null
   };
@@ -240,6 +276,16 @@ export function buildAlumniCsv(alumni) {
   const rows = [['Name', 'School', 'Grad Year', 'Weight Class', 'How They Can Help', 'Private Contact (Coach Only)', 'Note', 'Joined At']];
   for (const a of Array.isArray(alumni) ? alumni : []) {
     rows.push([a.name, a.school, a.gradYear, a.weightClass, (a.roles || []).join('; '), a.contact, a.note, a.createdAt]);
+  }
+  return rows
+    .map((r) => r.map((c) => '"' + String(c ?? '').replace(/"/g, '""') + '"').join(','))
+    .join('\n');
+}
+
+export function buildGearCsv(gearExchange) {
+  const rows = [['ID', 'Category', 'Size', 'Condition', 'Notes', 'Private Family Name (Coach Only)', 'Private Contact (Coach Only)', 'Posted At']];
+  for (const g of Array.isArray(gearExchange) ? gearExchange : []) {
+    rows.push([g.id, g.category, g.size, g.condition, g.notes, g.donorName, g.donorContact, g.createdAt]);
   }
   return rows
     .map((r) => r.map((c) => '"' + String(c ?? '').replace(/"/g, '""') + '"').join(','))
