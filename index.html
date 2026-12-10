@@ -187,11 +187,20 @@
         grid-template-columns: minmax(0, 1fr);
       }
 
-      /* Prevent flex/grid children & long words from pushing width */
-      main .flex > *,
-      header .flex > *,
-      footer .flex > * {
+      /* Prevent text/layout containers & inputs from pushing width — never crush buttons/badges */
+      main .flex > div,
+      main .flex > form,
+      main .flex > input,
+      main .flex > p,
+      header .flex > div,
+      footer .flex > div {
         min-width: 0;
+      }
+      .flex-nowrap > button,
+      .flex-nowrap > a,
+      .overflow-x-auto > button,
+      .overflow-x-auto > a {
+        flex-shrink: 0;
       }
       main a, main p, main h1, main h2, main h3 {
         overflow-wrap: break-word;
@@ -828,22 +837,22 @@
 
         <!-- Live Auto-Searching News Feed (Schenectady Boys & Niskayuna-Schenectady Girls) -->
         <div id="news-wire-section" class="glass-card rounded-2xl p-5 sm:p-6 space-y-4 border-t-4 border-t-blue-500">
-          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-3">
-            <div>
-              <span class="text-[10px] font-extrabold uppercase tracking-widest text-blue-400">Active Roster News Wire • Updates Every 24 Hours</span>
-              <h2 class="font-display text-2xl sm:text-3xl font-bold uppercase text-white">Active Roster In The News</h2>
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div class="min-w-0">
+              <span class="block text-[10px] font-extrabold uppercase tracking-widest text-blue-400">Active Roster News Wire • Updates Every 24 Hours</span>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold uppercase text-white leading-tight mt-0.5">Active Roster In The News</h2>
             </div>
-            <button type="button" onclick="refreshNewsFeed(false)" class="shrink-0 rounded-xl border border-blue-500/40 bg-blue-600/20 px-3.5 py-2 text-xs font-extrabold uppercase text-blue-200 hover:bg-blue-600/35 transition">&#8635; Refresh News</button>
+            <button type="button" onclick="refreshNewsFeed(false)" class="self-start sm:self-auto shrink-0 rounded-xl border border-blue-500/40 bg-blue-600/20 px-3.5 py-2 text-xs font-extrabold uppercase text-blue-200 hover:bg-blue-600/35 transition">&#8635; Refresh News</button>
           </div>
 
-          <div class="flex flex-col sm:flex-row gap-2.5">
-            <div class="flex flex-nowrap overflow-x-auto no-scrollbar gap-1.5 shrink-0">
-              <button type="button" data-nfilter="all" onclick="setNewsFilter('all')" class="nfilter-btn rounded-lg bg-blue-600 px-3 py-2 text-xs font-extrabold uppercase text-white whitespace-nowrap">All Roster News</button>
-              <button type="button" data-nfilter="boys" onclick="setNewsFilter('boys')" class="nfilter-btn rounded-lg bg-slate-800 px-3 py-2 text-xs font-bold uppercase text-slate-300 hover:text-white whitespace-nowrap">Patriot Boys</button>
-              <button type="button" data-nfilter="girls" onclick="setNewsFilter('girls')" class="nfilter-btn rounded-lg bg-slate-800 px-3 py-2 text-xs font-bold uppercase text-slate-300 hover:text-white whitespace-nowrap">Nisk–Schen Girls</button>
+          <div class="flex flex-col lg:flex-row lg:items-center gap-3">
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <button type="button" data-nfilter="all" onclick="setNewsFilter('all')" class="nfilter-btn shrink-0 rounded-lg bg-blue-600 px-3 py-2 text-xs font-extrabold uppercase text-white whitespace-nowrap">All Roster News</button>
+              <button type="button" data-nfilter="boys" onclick="setNewsFilter('boys')" class="nfilter-btn shrink-0 rounded-lg bg-slate-800 px-3 py-2 text-xs font-bold uppercase text-slate-300 hover:text-white whitespace-nowrap">Patriot Boys</button>
+              <button type="button" data-nfilter="girls" onclick="setNewsFilter('girls')" class="nfilter-btn shrink-0 rounded-lg bg-slate-800 px-3 py-2 text-xs font-bold uppercase text-slate-300 hover:text-white whitespace-nowrap">Nisk–Schen Girls</button>
             </div>
-            <form onsubmit="runCustomNewsSearch(event)" class="flex flex-1 gap-2">
-              <input id="news-search-input" type="text" oninput="renderNewsFeed()" placeholder="Auto-search news (e.g., Ballston Spa, Erikson, Section II)..." class="flex-1 rounded-xl border border-slate-700 bg-slate-950/90 px-3.5 py-2 text-xs text-white placeholder-slate-400 focus:border-blue-400 focus:outline-none" />
+            <form onsubmit="runCustomNewsSearch(event)" class="flex flex-1 min-w-0 gap-2">
+              <input id="news-search-input" type="text" oninput="renderNewsFeed()" placeholder="Search roster news (e.g., Erikson, Section II)..." class="flex-1 min-w-0 rounded-xl border border-slate-700 bg-slate-950/90 px-3.5 py-2 text-xs text-white placeholder-slate-400 focus:border-blue-400 focus:outline-none" />
               <button type="submit" class="rounded-xl bg-slate-800 border border-slate-700 px-3.5 py-2 text-xs font-bold uppercase text-slate-200 hover:border-blue-400 hover:text-white transition shrink-0">Search</button>
             </form>
           </div>
@@ -7321,22 +7330,31 @@
       newsFilter = team;
       document.querySelectorAll('.nfilter-btn').forEach(function (b) {
         b.className = b.dataset.nfilter === team
-          ? 'nfilter-btn rounded-lg bg-blue-600 px-3 py-2 text-xs font-extrabold uppercase text-white whitespace-nowrap'
-          : 'nfilter-btn rounded-lg bg-slate-800 px-3 py-2 text-xs font-bold uppercase text-slate-300 hover:text-white whitespace-nowrap';
+          ? 'nfilter-btn shrink-0 rounded-lg bg-blue-600 px-3 py-2 text-xs font-extrabold uppercase text-white whitespace-nowrap'
+          : 'nfilter-btn shrink-0 rounded-lg bg-slate-800 px-3 py-2 text-xs font-bold uppercase text-slate-300 hover:text-white whitespace-nowrap';
       });
       renderNewsFeed();
     }
 
     async function refreshNewsFeed(silent, customQuery) {
+      if (silent && !customQuery) {
+        const cachedNews = safeGet('scsd_news_cache_v1', null);
+        if (cachedNews && cachedNews.ts && (Date.now() - cachedNews.ts) < 6 * 60 * 60 * 1000 && Array.isArray(cachedNews.articles) && cachedNews.articles.length) {
+          newsArticles = cachedNews.articles;
+          if (cachedNews.achievementsByWrestler) mergeLiveAchievements(cachedNews.achievementsByWrestler);
+          renderNewsFeed();
+          return;
+        }
+      }
       const isHttpsHosted = window.location && window.location.protocol === 'https:';
       const qs = customQuery ? ('?q=' + encodeURIComponent(customQuery)) : '';
       const endpoints = isHttpsHosted
-        ? [window.location.origin + '/api/news-feed' + qs, window.location.origin + '/.netlify/functions/news-feed' + qs]
+        ? [window.location.origin + '/api/news-feed' + qs]
         : [];
       let updated = false;
       for (let i = 0; i < endpoints.length; i++) {
         try {
-          const res = await fetch(endpoints[i], { cache: 'no-store' });
+          const res = await fetch(endpoints[i], !silent ? { cache: 'no-store' } : {});
           if (!res.ok) continue;
           const data = await res.json();
           if (data && data.ok) {
@@ -7344,6 +7362,9 @@
             if (data.achievementsByWrestler) mergeLiveAchievements(data.achievementsByWrestler);
             if (Array.isArray(data.articles) && data.articles.length) {
               newsArticles = data.articles;
+              if (!customQuery) {
+                safeSet('scsd_news_cache_v1', { ts: Date.now(), articles: data.articles, achievementsByWrestler: data.achievementsByWrestler || {} });
+              }
               updated = true;
               break;
             }
@@ -9507,17 +9528,24 @@
     }
 
     async function syncFromCnyEndpoint(force) {
+      if (!force) {
+        const lastTs = Number(safeGet('scsd_cny_synced_ts_v1', 0)) || 0;
+        if (lastTs && (Date.now() - lastTs) < 10 * 60 * 1000) {
+          if (window.__scsdHealth) { window.__scsdHealth.cnyOk = true; window.__scsdHealth.cnyHttpStatus = 200; }
+          return true;
+        }
+      }
       const configured = (window.SITE_CONFIG.cnySyncUrl || '').trim();
       const isHttpsHosted = window.location && window.location.protocol === 'https:';
       const baseCandidates = configured
         ? [configured]
-        : (isHttpsHosted ? [window.location.origin + '/api/cny-sync', window.location.origin + '/.netlify/functions/cny-sync'] : []);
+        : (isHttpsHosted ? [window.location.origin + '/api/cny-sync'] : []);
       let lastHttpStatus = 0;
       for (let i = 0; i < baseCandidates.length; i++) {
         try {
           const sep = baseCandidates[i].indexOf('?') === -1 ? '?' : '&';
           const url = force ? (baseCandidates[i] + sep + 'force=1&t=' + Date.now()) : baseCandidates[i];
-          const res = await fetch(url, { cache: 'no-store' });
+          const res = await fetch(url, force ? { cache: 'no-store' } : {});
           lastHttpStatus = res.status;
           if (!res.ok) continue;
           const data = await res.json();
@@ -9531,6 +9559,7 @@
             mergeLiveCnySchedule(girlsSchedule, data.girls.schedule, true);
           }
           updateLiveTeamRecordsUI(data.boys, data.girls);
+          safeSet('scsd_cny_synced_ts_v1', Date.now());
           if (window.__scsdHealth) {
             window.__scsdHealth.cnyOk = true;
             window.__scsdHealth.cnyHttpStatus = 200;
@@ -9897,7 +9926,7 @@
       const t1 = Date.now();
       await refreshNewsFeed(true);
       addLog('Wrestling News Wire (/api/news-feed): ' + (window.__scsdHealth.newsOk ? 'PASS (' + (Date.now() - t1) + 'ms, ' + newsArticles.length + ' articles)' : 'Standby / Offline preview (auto-runs on live Netlify HTTPS)'));
-      await hydrateFromCloudVault();
+      await hydrateFromCloudVault(true);
       try {
         const hRes = await fetch('/api/health', { cache: 'no-store' });
         if (hRes.ok) {
@@ -9986,10 +10015,13 @@
       }
     }
 
-    async function hydrateFromCloudVault() {
+    let __lastVaultHydrateTs = 0;
+    async function hydrateFromCloudVault(forceFresh) {
       if (window.location.protocol === 'file:') return;
+      if (!forceFresh && __lastVaultHydrateTs && (Date.now() - __lastVaultHydrateTs) < 5 * 60 * 1000) return;
       try {
-        const res = await fetch('/api/vault', { cache: 'no-store' });
+        const res = await fetch(forceFresh ? '/api/vault?fresh=1' : '/api/vault', forceFresh ? { cache: 'no-store' } : {});
+        if (res.ok) __lastVaultHydrateTs = Date.now();
         if (!res.ok) return;
         const data = await res.json();
         const pill = document.getElementById('vault-status-pill');
@@ -11147,7 +11179,7 @@
         document.addEventListener('visibilitychange', function () {
           if (document.visibilityState === 'visible') {
             const elapsed = lastSyncedDate ? (Date.now() - lastSyncedDate.getTime()) : Infinity;
-            if (elapsed > 3 * 60 * 1000) {
+            if (elapsed > 20 * 60 * 1000) {
               syncAllLiveData(true, false);
             }
           }

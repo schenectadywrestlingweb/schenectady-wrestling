@@ -11,7 +11,7 @@ import { fetchBothCnyTeams } from './_lib/cny-parser.mjs';
 import { getVaultStore, readJson, writeJson, createFullBackupSnapshot } from './_lib/vault-store.mjs';
 
 export const config = {
-  schedule: '0 */12 * * *'
+  schedule: '0 8 * * *'
 };
 
 export default async () => {
@@ -41,8 +41,8 @@ export default async () => {
   }
 
   const result = await createFullBackupSnapshot(store, 'scheduled-12h', freshCny, {
-    cadence: 'every-12-hours',
-    cron: '0 */12 * * *'
+    cadence: 'daily-3am-et',
+    cron: '0 8 * * *'
   });
 
   console.log('[backup-cron] Completed 12-hour backup:', JSON.stringify(result));

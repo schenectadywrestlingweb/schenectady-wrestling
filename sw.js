@@ -1,4 +1,4 @@
-const CACHE_NAME = 'schenectady-wrestling-v3';
+const CACHE_NAME = 'schenectady-wrestling-v4';
 const CORE_ASSETS = [
   '/',
   '/index.html',
@@ -24,20 +24,22 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
-  // Never cache API, Netlify Functions, or non-GET requests
+  // Never intercept API, Netlify Functions, cross-origin CDNs, or non-GET requests
   if (
     event.request.method !== 'GET' ||
+    url.origin !== self.location.origin ||
     url.pathname.startsWith('/api/') ||
     url.pathname.startsWith('/.netlify/')
   ) {
     return;
   }
 
-  // Network-first with fresh no-cache revalidation; fallback to offline cache
+  // Network-first for HTML so deploys show up immediately; offline fallback to cache
+  const isNav = event.request.mode === 'navigate' || url.pathname === '/' || url.pathname.endsWith('.html');
   event.respondWith(
-    fetch(event.request, { cache: 'no-cache' })
+    fetch(event.request, isNav ? { cache: 'no-cache' } : {})
       .then((res) => {
-        if (res && res.status === 200 && url.origin === self.location.origin) {
+        if (res && res.status === 200) {
           const clone = res.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone)).catch(() => {});
         }

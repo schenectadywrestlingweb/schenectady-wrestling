@@ -32,11 +32,11 @@
   status = 200
 
 # Security & anti-stale mobile headers
+# Note: X-Frame-Options omitted so Netlify Dashboard previews & school embeds load cleanly
 [[headers]]
   for = "/*"
   [headers.values]
     X-Content-Type-Options = "nosniff"
-    X-Frame-Options = "SAMEORIGIN"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "geolocation=(), microphone=(), camera=()"
 
@@ -49,3 +49,14 @@
   for = "/index.html"
   [headers.values]
     Cache-Control = "no-cache, must-revalidate"
+
+# Long-lived caching for static images & icons (cuts Netlify bandwidth & speeds up mobile)
+[[headers]]
+  for = "/*.png"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+
+[[headers]]
+  for = "/*.jpg"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"

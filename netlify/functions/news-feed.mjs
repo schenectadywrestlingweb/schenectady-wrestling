@@ -37,7 +37,7 @@ async function writeNewsCache(payload) {
 
 const BOYS_URL = 'https://www.cnywrestling.com/ii/teams/?id=0258';
 const GIRLS_URL = 'https://www.cnywrestling.com/ii/teams/?id=0931';
-const CACHE_TTL_SECONDS = 3600; // 1 hour
+const CACHE_TTL_SECONDS = 21600; // 6 hours Netlify Durable Edge Cache (max 4 runs/day)
 const CNY_TIMEOUT_MS = 3500;
 const RSS_TIMEOUT_MS = 4200;
 
@@ -312,7 +312,8 @@ export default async (req) => {
     'Content-Type': 'application/json; charset=utf-8',
     'Access-Control-Allow-Origin': '*',
     'Access-Control-Allow-Methods': 'GET, OPTIONS',
-    'Cache-Control': force ? 'no-store' : 'public, max-age=600, s-maxage=' + CACHE_TTL_SECONDS
+    'Cache-Control': force ? 'no-store' : 'public, max-age=3600, stale-while-revalidate=7200',
+    'Netlify-CDN-Cache-Control': force ? 'no-store' : ('public, durable, max-age=' + CACHE_TTL_SECONDS + ', stale-while-revalidate=86400')
   };
 
   if (req.method === 'OPTIONS') {

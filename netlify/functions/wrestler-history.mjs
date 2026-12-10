@@ -8,7 +8,7 @@
 import { fetchWithRetry } from './_lib/cny-parser.mjs';
 import { getVaultStore, readJson, writeJson } from './_lib/vault-store.mjs';
 
-const CACHE_TTL_SECONDS = 900; // 15 minutes
+const CACHE_TTL_SECONDS = 21600; // 6 hours Netlify Durable Edge Cache per wrestler
 
 function decodeEntities(str) {
   return String(str || '')
@@ -78,7 +78,8 @@ export default async (req) => {
     'Content-Type': 'application/json; charset=utf-8',
     'Access-Control-Allow-Origin': '*',
     'Access-Control-Allow-Methods': 'GET, OPTIONS',
-    'Cache-Control': force ? 'no-store' : `public, max-age=300, s-maxage=${CACHE_TTL_SECONDS}, stale-while-revalidate=600`
+    'Cache-Control': force ? 'no-store' : 'public, max-age=1800, stale-while-revalidate=3600',
+    'Netlify-CDN-Cache-Control': force ? 'no-store' : `public, durable, max-age=${CACHE_TTL_SECONDS}, stale-while-revalidate=86400`
   };
 
   if (req.method === 'OPTIONS') {

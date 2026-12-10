@@ -8,8 +8,8 @@
 import { fetchBothCnyTeams } from './_lib/cny-parser.mjs';
 import { getVaultStore, readJson, writeJson } from './_lib/vault-store.mjs';
 
-const BROWSER_TTL_SECONDS = 120; // 2 minutes browser cache (fast dual-night updates)
-const CDN_TTL_SECONDS = 180;     // 3 minutes Netlify CDN edge cache (fast dual-night updates)
+const BROWSER_TTL_SECONDS = 300; // 5 minutes browser cache
+const CDN_TTL_SECONDS = 900;     // 15 minutes Netlify Durable Edge Cache (slashes function credits ~95%)
 
 let warmCache = null;
 
@@ -23,7 +23,10 @@ export default async (req) => {
     'Access-Control-Allow-Methods': 'GET, OPTIONS',
     'Cache-Control': forceRefresh
       ? 'no-store, no-cache, must-revalidate'
-      : `public, max-age=${BROWSER_TTL_SECONDS}, s-maxage=${CDN_TTL_SECONDS}, stale-while-revalidate=300`
+      : `public, max-age=${BROWSER_TTL_SECONDS}, stale-while-revalidate=600`,
+    'Netlify-CDN-Cache-Control': forceRefresh
+      ? 'no-store'
+      : `public, durable, max-age=${CDN_TTL_SECONDS}, stale-while-revalidate=3600`
   };
 
   if (req.method === 'OPTIONS') {

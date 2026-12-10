@@ -30,13 +30,13 @@ const CORS_HEADERS = {
   'Access-Control-Allow-Headers': 'Content-Type, X-Coach-Pin'
 };
 
-function jsonRes(obj, status = 200) {
+function jsonRes(obj, status = 200, cacheHeaders = null) {
   return new Response(JSON.stringify(obj), {
     status,
     headers: {
       ...CORS_HEADERS,
       'Content-Type': 'application/json; charset=utf-8',
-      'Cache-Control': 'no-store'
+      ...(cacheHeaders || { 'Cache-Control': 'no-store' })
     }
   });
 }
@@ -126,6 +126,13 @@ export default async (req) => {
     const publicPending = state.donors.pending.map(sanitizePledgeForPublic).filter(Boolean);
     const publicGear = state.gearExchange.map(sanitizeGearForPublic).filter(Boolean);
 
+    const isFresh = url.searchParams.get('fresh') === '1';
+    const publicCache = isFresh
+      ? { 'Cache-Control': 'no-store' }
+      : {
+          'Cache-Control': 'public, max-age=120, stale-while-revalidate=300',
+          'Netlify-CDN-Cache-Control': 'public, durable, max-age=300, stale-while-revalidate=900'
+        };
     return jsonRes({
       ok: true,
       storageMode: 'netlify-blobs',
@@ -138,7 +145,7 @@ export default async (req) => {
       cnySyncedAt: state.cnyLatest ? state.cnyLatest.syncedAt : null,
       backups: state.backupIndex,
       lastBackupAt: state.backupIndex.length ? state.backupIndex[0].createdAt : null
-    });
+    }, 200, publicCache);
   }
 
   if (req.method === 'POST') {
