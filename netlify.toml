@@ -20,3 +20,13 @@
   from = "/api/wrestler-history"
   to = "/.netlify/functions/wrestler-history"
   status = 200
+
+[[redirects]]
+  from = "/api/vault"
+  to = "/.netlify/functions/vault"
+  status = 200
+
+[[redirects]]
+  from = "/api/health"
+  to = "/.netlify/functions/health"
+  status = 200

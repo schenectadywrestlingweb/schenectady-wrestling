@@ -1,0 +1,9 @@
+{
+  "name": "schenectady-patriots-wrestling-hub",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Schenectady Patriots Wrestling official hub with CNY auto-sync, Netlify Blobs donor/stats vault, and 12-hour automatic scheduled backups.",
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0"
+  }
+}
