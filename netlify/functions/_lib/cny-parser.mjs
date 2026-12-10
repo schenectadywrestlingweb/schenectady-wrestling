@@ -1,0 +1,203 @@
+/**
+ * Shared CNY Wrestling Live Fetcher & Parser (Boys #0258 & Girls #0931)
+ * Features 2-stage smart retry (4.2s primary + 2.6s single-URL retry) safely under Netlify's 10s timeout.
+ */
+
+export const BOYS_URL = 'https://www.cnywrestling.com/ii/teams/?id=0258';
+export const GIRLS_URL = 'https://www.cnywrestling.com/ii/teams/?id=0931';
+
+const PRIMARY_TIMEOUT_MS = 4200;
+const RETRY_TIMEOUT_MS = 2600;
+
+export async function fetchHtmlOnce(url, timeoutMs) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs || PRIMARY_TIMEOUT_MS);
+  try {
+    const res = await fetch(url, {
+      headers: {
+        'User-Agent': 'SchenectadyWrestlingHub/2.0',
+        'Accept': 'text/html,application/xhtml+xml'
+      },
+      signal: controller.signal
+    });
+    if (!res.ok) {
+      return { ok: false, status: res.status, html: '', error: 'HTTP ' + res.status };
+    }
+    const html = await res.text();
+    return { ok: Boolean(html), status: res.status, html: html || '', error: html ? '' : 'Empty body' };
+  } catch (err) {
+    return { ok: false, status: 0, html: '', error: String(err && err.message ? err.message : err) };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+export async function fetchWithRetry(url) {
+  const first = await fetchHtmlOnce(url, PRIMARY_TIMEOUT_MS);
+  if (first.ok) return first;
+  const second = await fetchHtmlOnce(url, RETRY_TIMEOUT_MS);
+  return second.ok ? second : first;
+}
+
+function decodeEntities(str) {
+  return String(str || '')
+    .replace(/&amp;/g, '&')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&apos;/g, "'")
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function stripTags(html) {
+  return decodeEntities(String(html || '').replace(/<[^>]+>/g, ' '));
+}
+
+export function absolutizeCnyUrl(href) {
+  if (!href) return '';
+  try {
+    return new URL(href, 'https://www.cnywrestling.com/ii/teams/').toString();
+  } catch {
+    if (/^https?:\/\//i.test(href)) return href;
+    if (href.startsWith('/')) return 'https://www.cnywrestling.com' + href;
+    return 'https://www.cnywrestling.com/ii/teams/' + href.replace(/^\.\//, '');
+  }
+}
+
+function parseScoreString(resText) {
+  const m = String(resText || '').trim().match(/^(?:([WL])\s*)?(\d+)\s*[-–]\s*(\d+)$/i);
+  if (!m) return null;
+  const p0 = parseInt(m[2], 10);
+  const p1 = parseInt(m[3], 10);
+  const wl = m[1] ? m[1].toUpperCase() : (p0 >= p1 ? 'W' : 'L');
+  return {
+    teamScore: String(p0),
+    oppScore: String(p1),
+    result: wl + ' ' + p0 + '–' + p1
+  };
+}
+
+export function parseTeamPage(html, division) {
+  const roster = [];
+  const schedule = [];
+  let teamRecord = '';
+
+  const plainText = stripTags(html);
+  const recRegex = division === 'girls'
+    ? /GIRLS\s+(\d+-\d+(?:\s*\(\d+-\d+\))?)/i
+    : /BOYS\s+(\d+-\d+(?:\s*\(\d+-\d+\))?)/i;
+  const recMatch = plainText.match(recRegex) || plainText.match(/(?:BOYS|GIRLS)\s+(\d+-\d+(?:\s*\(\d+-\d+\))?)/i);
+  if (recMatch) teamRecord = recMatch[1].trim();
+
+  let lastDate = '';
+  let lastVenue = '';
+  let lastDmtName = '';
+
+  const rowRegex = /<tr[^>]*>([\s\S]*?)<\/tr>/gi;
+  let rowMatch;
+  while ((rowMatch = rowRegex.exec(html)) !== null) {
+    const rowHtml = rowMatch[1];
+    const cells = [];
+    const cellRegex = /<td[^>]*>([\s\S]*?)<\/td>/gi;
+    let cMatch;
+    while ((cMatch = cellRegex.exec(rowHtml)) !== null) {
+      cells.push(cMatch[1]);
+    }
+    if (!cells.length) continue;
+
+    // 1. Roster row
+    const wrestlerLink = cells[0].match(/href=["']([^"']*wrestler\.php\?id=\d+[^"']*)["']/i);
+    if (wrestlerLink && cells.length >= 3) {
+      const name = stripTags(cells[0]);
+      const grade = parseInt(stripTags(cells[1]), 10) || 10;
+      const record = stripTags(cells[2]) || '0-0';
+      const weight = cells[3] ? (stripTags(cells[3]) || '—') : '—';
+      if (name && name.toLowerCase() !== 'name') {
+        roster.push({
+          name,
+          grade,
+          weight,
+          record,
+          cnyUrl: absolutizeCnyUrl(wrestlerLink[1])
+        });
+      }
+      continue;
+    }
+
+    // 2. Schedule row (either dated MM/DD or blank-date DMT sub-row)
+    const dateText = stripTags(cells[0]);
+    const isDatedRow = /^\d{1,2}\/\d{1,2}/.test(dateText) && cells.length >= 4;
+    const isDmtSubRow = !dateText && lastDate && cells.length >= 5 && stripTags(cells[1]) && !stripTags(cells[2]);
+
+    if (isDatedRow || isDmtSubRow) {
+      const oppCell = cells[1];
+      const opponent = stripTags(oppCell);
+      if (!opponent || opponent.toLowerCase() === 'event' || opponent.toLowerCase() === 'opponent') continue;
+
+      const typeCode = isDatedRow ? stripTags(cells[2]).toLowerCase() : 'dm';
+      const venue = isDatedRow ? stripTags(cells[3]) : lastVenue;
+      const resCell = cells[4] || '';
+      const resText = stripTags(resCell);
+      const boxLink = (oppCell + ' ' + resCell).match(/href=["']([^"']*(?:dualmeet|tournament)\.php\?[^"']+)["']/i);
+
+      if (isDatedRow) {
+        lastDate = dateText;
+        lastVenue = venue;
+        lastDmtName = typeCode === 'dmt' ? opponent : '';
+      }
+
+      const isTime = /^\d{1,2}:\d{2}/.test(resText);
+      const parsedScore = parseScoreString(resText);
+      let result = '';
+      let teamScore = '';
+      let oppScore = '';
+      if (parsedScore) {
+        teamScore = parsedScore.teamScore;
+        oppScore = parsedScore.oppScore;
+        result = parsedScore.result;
+      } else if (resText && !isTime && resText.toLowerCase() !== 'results') {
+        result = resText;
+      }
+
+      const tag = isDmtSubRow
+        ? (lastDmtName || 'Dual Meet Tourn.')
+        : (typeCode === 'dm' ? (venue.toLowerCase() === 'home' ? 'Home Dual' : 'Dual')
+          : typeCode === 'dmt' ? 'Dual Meet Tourn.'
+          : typeCode === 'tou' ? 'Tournament'
+          : 'Event');
+
+      schedule.push({
+        date: isDatedRow ? dateText : lastDate,
+        time: isTime ? resText : '',
+        opponent,
+        venue,
+        type: venue.toLowerCase() === 'home' ? 'home' : (typeCode === 'dm' && !isDmtSubRow ? 'away' : 'tournament'),
+        tag,
+        isDmtSummary: typeCode === 'dmt',
+        isDmtSubRow: Boolean(isDmtSubRow),
+        status: result ? 'completed' : 'upcoming',
+        result,
+        teamScore,
+        oppScore,
+        boxScoreUrl: boxLink ? absolutizeCnyUrl(boxLink[1]) : (division === 'girls' ? GIRLS_URL : BOYS_URL)
+      });
+    }
+  }
+
+  const completed = schedule.filter((s) => s.status === 'completed' && !s.isDmtSummary);
+  const latestCompleted = completed.length ? completed[completed.length - 1] : null;
+
+  return { teamRecord, latestCompleted, roster, schedule };
+}
+
+export async function fetchBothCnyTeams() {
+  const [boysFetch, girlsFetch] = await Promise.all([
+    fetchWithRetry(BOYS_URL),
+    fetchWithRetry(GIRLS_URL)
+  ]);
+  const boys = boysFetch.ok ? parseTeamPage(boysFetch.html, 'varsity') : null;
+  const girls = girlsFetch.ok ? parseTeamPage(girlsFetch.html, 'girls') : null;
+  return { boysFetch, girlsFetch, boys, girls };
+}

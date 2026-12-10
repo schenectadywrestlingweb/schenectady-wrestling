@@ -15,7 +15,7 @@
 
 const BOYS_URL = 'https://www.cnywrestling.com/ii/teams/?id=0258';
 const GIRLS_URL = 'https://www.cnywrestling.com/ii/teams/?id=0931';
-const CACHE_TTL_SECONDS = 86400; // 24 hours
+const CACHE_TTL_SECONDS = 3600; // 1 hour
 const CNY_TIMEOUT_MS = 3500;
 const RSS_TIMEOUT_MS = 4200;
 
@@ -285,7 +285,7 @@ exports.handler = async function (event) {
   const headers = {
     'Content-Type': 'application/json; charset=utf-8',
     'Access-Control-Allow-Origin': '*',
-    'Cache-Control': 'public, max-age=' + CACHE_TTL_SECONDS
+    'Cache-Control': ((event.queryStringParameters && event.queryStringParameters.force === '1') ? 'no-store' : 'public, max-age=600, s-maxage=' + CACHE_TTL_SECONDS)
   };
 
   if (event.httpMethod === 'OPTIONS') {
