@@ -260,9 +260,9 @@
         </nav>
 
         <!-- Mobile Actions -->
-        <div class="flex lg:hidden items-center gap-2">
-          <button type="button" onclick="openDonate('boys')" class="rounded-lg bg-gradient-to-r from-red-600 to-amber-500 px-3 py-2 text-xs font-extrabold uppercase text-white shadow">Support</button>
-          <button type="button" onclick="toggleMobileMenu()" aria-label="Toggle navigation menu" class="rounded-lg border border-slate-700 bg-slate-900 p-2 text-slate-200 hover:border-red-500">
+        <div class="flex lg:hidden items-center gap-1.5 shrink-0">
+          <button type="button" onclick="openDonate('boys')" class="rounded-lg bg-gradient-to-r from-red-600 to-amber-500 px-2.5 py-1.5 text-[11px] font-extrabold uppercase tracking-wider text-white shadow">Donate</button>
+          <button type="button" onclick="toggleMobileMenu()" aria-label="Toggle navigation menu" class="rounded-lg border border-slate-700 bg-slate-900 p-1.5 text-slate-200 hover:border-red-500">
             <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
             </svg>
@@ -271,22 +271,49 @@
       </div>
     </div>
 
-    <!-- Mobile Dropdown Menu -->
-    <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-800 bg-slate-950/95 px-4 py-3">
-      <div class="grid grid-cols-2 gap-2">
-        <button type="button" onclick="switchTab('home')" class="rounded-xl border border-slate-800 bg-slate-900 px-3 py-2.5 text-left text-xs font-bold uppercase text-white">Home Hub</button>
-        <button type="button" onclick="switchTab('scoreboard')" class="rounded-xl border border-slate-800 bg-slate-900 px-3 py-2.5 text-left text-xs font-bold uppercase text-amber-300">Live Scoreboard</button>
-        <button type="button" onclick="switchTab('varsity')" class="rounded-xl border border-slate-800 bg-slate-900 px-3 py-2.5 text-left text-xs font-bold uppercase text-red-300">Varsity &amp; JV Hub</button>
-        <button type="button" onclick="switchTab('youth')" class="rounded-xl border border-slate-800 bg-slate-900 px-3 py-2.5 text-left text-xs font-bold uppercase text-emerald-300">Youth (1–6 Free)</button>
-        <button type="button" onclick="switchTab('girls')" class="rounded-xl border border-slate-800 bg-slate-900 px-3 py-2.5 text-left text-xs font-bold uppercase text-sky-300">Girls Co-Op</button>
-        <button type="button" onclick="switchTab('nutrition')" class="rounded-xl border border-slate-800 bg-slate-900 px-3 py-2.5 text-left text-xs font-bold uppercase text-emerald-300">Fuel &amp; Hydration</button>
-        <button type="button" onclick="switchTab('strength')" class="rounded-xl border border-slate-800 bg-slate-900 px-3 py-2.5 text-left text-xs font-bold uppercase text-red-300">Strength &amp; Cardio</button>
-        <button type="button" onclick="switchTab('coaches')" class="rounded-xl border border-slate-800 bg-slate-900 px-3 py-2.5 text-left text-xs font-bold uppercase text-white">Coaches &amp; Staff</button>
-        <button type="button" onclick="switchTab('history')" class="rounded-xl border border-slate-800 bg-slate-900 px-3 py-2.5 text-left text-xs font-bold uppercase text-amber-300">Hall of Champions</button>
-        <button type="button" onclick="openSupportersPage()" class="rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-3 py-2.5 text-left text-xs font-bold uppercase text-emerald-300">Supporters Wall</button>
-        <button type="button" onclick="openDonate('boys')" class="col-span-2 rounded-xl bg-gradient-to-r from-red-600 to-amber-500 px-3 py-2.5 text-center text-xs font-extrabold uppercase text-white">Donate &amp; Support</button>
-        <button type="button" onclick="promptInstallApp(); toggleMobileMenu();" class="col-span-2 rounded-xl border border-blue-500/40 bg-blue-600/20 px-3 py-2.5 text-center text-xs font-extrabold uppercase text-blue-200">&#128241; Install App on Your Phone</button>
-        <button type="button" onclick="manualSyncNow(); toggleMobileMenu();" class="col-span-2 rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-3 py-2.5 text-center text-xs font-extrabold uppercase text-emerald-300">&#8635; Sync Live CNY Stats Now</button>
+    <!-- Streamlined Mobile Quick-Swipe Tab Strip (All Options 1-Tap Visible) -->
+    <div id="mobile-quick-tabs" class="lg:hidden border-t border-slate-800/70 bg-slate-950/95 px-3 py-2">
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+        <button type="button" data-qtab="home" onclick="switchTab('home')" class="mqtab-btn shrink-0 rounded-full px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-wider bg-red-600 text-white transition">Home</button>
+        <button type="button" data-qtab="scoreboard" onclick="switchTab('scoreboard')" class="mqtab-btn shrink-0 rounded-full px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider bg-slate-900 border border-slate-800 text-slate-300 transition">Scores</button>
+        <button type="button" data-qtab="supporters" onclick="openSupportersPage()" class="mqtab-btn shrink-0 rounded-full px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-wider bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 transition">Supporters Wall</button>
+        <button type="button" data-qtab="varsity" onclick="switchTab('varsity')" class="mqtab-btn shrink-0 rounded-full px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider bg-slate-900 border border-slate-800 text-slate-300 transition">Varsity &amp; JV</button>
+        <button type="button" data-qtab="girls" onclick="switchTab('girls')" class="mqtab-btn shrink-0 rounded-full px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider bg-slate-900 border border-slate-800 text-slate-300 transition">Girls Co-Op</button>
+        <button type="button" data-qtab="youth" onclick="switchTab('youth')" class="mqtab-btn shrink-0 rounded-full px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider bg-slate-900 border border-slate-800 text-slate-300 transition">Youth 1–6</button>
+        <button type="button" data-qtab="history" onclick="switchTab('history')" class="mqtab-btn shrink-0 rounded-full px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider bg-slate-900 border border-slate-800 text-slate-300 transition">Champions</button>
+        <button type="button" data-qtab="nutrition" onclick="switchTab('nutrition')" class="mqtab-btn shrink-0 rounded-full px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider bg-slate-900 border border-slate-800 text-slate-300 transition">Fuel</button>
+        <button type="button" data-qtab="strength" onclick="switchTab('strength')" class="mqtab-btn shrink-0 rounded-full px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider bg-slate-900 border border-slate-800 text-slate-300 transition">Strength</button>
+        <button type="button" data-qtab="coaches" onclick="switchTab('coaches')" class="mqtab-btn shrink-0 rounded-full px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider bg-slate-900 border border-slate-800 text-slate-300 transition">Coaches</button>
+        <button type="button" data-qtab="donate" onclick="openDonate('boys')" class="mqtab-btn shrink-0 rounded-full px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-wider bg-amber-500/20 border border-amber-400/50 text-amber-200 transition">Support</button>
+      </div>
+    </div>
+
+    <!-- Clean Categorized Mobile Menu Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-800 bg-slate-950/98 px-4 py-4 max-h-[72vh] overflow-y-auto shadow-2xl space-y-3.5">
+      <div>
+        <div class="text-[10px] font-extrabold uppercase tracking-widest text-slate-400 mb-2">Teams &amp; Programs</div>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="switchTab('home')" class="rounded-xl border border-slate-800 bg-slate-900 px-3 py-2.5 text-left text-xs font-bold text-white">Home Hub</button>
+          <button type="button" onclick="switchTab('scoreboard')" class="rounded-xl border border-slate-800 bg-slate-900 px-3 py-2.5 text-left text-xs font-bold text-amber-300">Live Scoreboard</button>
+          <button type="button" onclick="switchTab('varsity')" class="rounded-xl border border-slate-800 bg-slate-900 px-3 py-2.5 text-left text-xs font-bold text-red-300">Boys Varsity &amp; JV</button>
+          <button type="button" onclick="switchTab('girls')" class="rounded-xl border border-slate-800 bg-slate-900 px-3 py-2.5 text-left text-xs font-bold text-sky-300">Girls Co-Op</button>
+          <button type="button" onclick="switchTab('youth')" class="rounded-xl border border-slate-800 bg-slate-900 px-3 py-2.5 text-left text-xs font-bold text-emerald-300">Free Youth (1–6)</button>
+          <button type="button" onclick="switchTab('history')" class="rounded-xl border border-slate-800 bg-slate-900 px-3 py-2.5 text-left text-xs font-bold text-amber-300">Hall of Champions</button>
+        </div>
+      </div>
+      <div>
+        <div class="text-[10px] font-extrabold uppercase tracking-widest text-slate-400 mb-2">Training, Staff &amp; Community</div>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="openSupportersPage()" class="rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-3 py-2.5 text-left text-xs font-extrabold text-emerald-200">Supporters Wall</button>
+          <button type="button" onclick="openDonate('boys')" class="rounded-xl bg-gradient-to-r from-red-600 to-amber-500 px-3 py-2.5 text-left text-xs font-extrabold text-white">Support / Donate</button>
+          <button type="button" onclick="switchTab('nutrition')" class="rounded-xl border border-slate-800 bg-slate-900 px-3 py-2.5 text-left text-xs font-bold text-slate-200">Fuel &amp; Hydration</button>
+          <button type="button" onclick="switchTab('strength')" class="rounded-xl border border-slate-800 bg-slate-900 px-3 py-2.5 text-left text-xs font-bold text-slate-200">Strength &amp; Off-Season</button>
+          <button type="button" onclick="switchTab('coaches')" class="col-span-2 rounded-xl border border-slate-800 bg-slate-900 px-3 py-2.5 text-left text-xs font-bold text-slate-200">Coaches &amp; Staff Directory</button>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-2 pt-1 border-t border-slate-800/80">
+        <button type="button" onclick="promptInstallApp(); toggleMobileMenu();" class="rounded-xl border border-blue-500/40 bg-blue-600/20 px-3 py-2.5 text-center text-[11px] font-extrabold uppercase text-blue-200">&#128241; Install App</button>
+        <button type="button" onclick="manualSyncNow(); toggleMobileMenu();" class="rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-3 py-2.5 text-center text-[11px] font-extrabold uppercase text-emerald-300">&#8635; Sync CNY</button>
       </div>
     </div>
   </header>
@@ -2567,7 +2594,7 @@
                 Thank You!
               </div>
             </div>
-            <div id="supporter-wall" class="space-y-2.5 max-h-[420px] overflow-y-auto pr-1"></div>
+            <div id="supporter-wall" class="space-y-2.5 lg:max-h-[460px] lg:overflow-y-auto lg:pr-1"></div>
             <button type="button" onclick="openSupportersPage()" class="w-full rounded-xl border border-emerald-500/50 bg-emerald-500/15 px-4 py-3 text-xs font-extrabold uppercase tracking-wider text-emerald-200 hover:bg-emerald-500/25 hover:text-white transition">
               View Full Supporter Wall &amp; Business Sponsors &rarr;
             </button>
@@ -2896,9 +2923,9 @@
     <!-- DEDICATED FULL-PAGE PATRIOT SUPPORTER WALL & SPONSORS     -->
     <!-- ========================================================= -->
     <section id="tab-supporters" class="tab-pane hidden">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+      <div class="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8 py-5 sm:py-8 space-y-6 sm:space-y-8">
         <!-- Header Banner -->
-        <div class="glass-card rounded-3xl p-6 sm:p-8 border-t-4 border-t-emerald-400 relative overflow-hidden">
+        <div class="glass-card rounded-2xl sm:rounded-3xl p-4 sm:p-8 border-t-4 border-t-emerald-400 relative overflow-hidden">
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div class="space-y-2 max-w-3xl">
               <div class="flex flex-wrap items-center gap-2">
@@ -2934,8 +2961,15 @@
           </div>
         </div>
 
+        <!-- Mobile-Friendly Quick Filter Pills -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <button type="button" data-sfilter="all" onclick="filterSupportersView('all')" class="sfilter-btn shrink-0 rounded-full bg-emerald-500/20 border border-emerald-400 px-4 py-1.5 text-xs font-extrabold uppercase tracking-wider text-emerald-200 transition">All Supporters</button>
+          <button type="button" data-sfilter="business" onclick="filterSupportersView('business')" class="sfilter-btn shrink-0 rounded-full bg-slate-900 border border-slate-700 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-amber-300 transition">Business Sponsors</button>
+          <button type="button" data-sfilter="individual" onclick="filterSupportersView('individual')" class="sfilter-btn shrink-0 rounded-full bg-slate-900 border border-slate-700 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-slate-300 transition">Individuals &amp; Families</button>
+        </div>
+
         <!-- SECTION 1 (TOP): COMMUNITY BUSINESS SPONSORS -->
-        <div class="space-y-4">
+        <div id="supporters-business-section" class="space-y-3.5">
           <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-amber-500/30 pb-3">
             <div>
               <span class="text-[10px] font-extrabold uppercase tracking-widest text-amber-400">Featured Community Partners • Top Recognition</span>
@@ -2947,7 +2981,7 @@
         </div>
 
         <!-- SECTION 2 (BOTTOM): INDIVIDUAL & FAMILY PATRIOT SUPPORTERS -->
-        <div class="space-y-4">
+        <div id="supporters-individual-section" class="space-y-3.5">
           <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-800 pb-3">
             <div>
               <span class="text-[10px] font-extrabold uppercase tracking-widest text-emerald-400">Alumni, Parents &amp; Community Backers</span>
@@ -3278,25 +3312,25 @@
   <!-- ========================================================= -->
   <nav id="mobile-bottom-nav" aria-label="Mobile Bottom Navigation" class="lg:hidden fixed bottom-0 inset-x-0 z-40 border-t border-slate-800/95 bg-slate-950/95 backdrop-blur-md mobile-safe-pb">
     <div class="grid grid-cols-5 text-[10px] font-bold uppercase tracking-wider">
-      <button type="button" data-mtab="home" onclick="switchTab('home')" class="mnav-btn flex flex-col items-center justify-center py-2.5 gap-0.5 text-red-400">
+      <button type="button" data-mtab="home" onclick="switchTab('home')" class="mnav-btn flex flex-col items-center justify-center py-2 gap-0.5 text-red-400">
         <span class="text-base leading-none">&#8962;</span>
         <span>Home</span>
       </button>
-      <button type="button" data-mtab="scoreboard" onclick="switchTab('scoreboard')" class="mnav-btn flex flex-col items-center justify-center py-2.5 gap-0.5 text-slate-400">
+      <button type="button" data-mtab="scoreboard" onclick="switchTab('scoreboard')" class="mnav-btn flex flex-col items-center justify-center py-2 gap-0.5 text-slate-400">
         <span class="text-base leading-none">&#9733;</span>
         <span>Scores</span>
       </button>
-      <button type="button" data-mtab="varsity" onclick="switchTab('varsity')" class="mnav-btn flex flex-col items-center justify-center py-2.5 gap-0.5 text-slate-400">
+      <button type="button" data-mtab="varsity" onclick="switchTab('varsity')" class="mnav-btn flex flex-col items-center justify-center py-2 gap-0.5 text-slate-400">
         <span class="text-base leading-none">&#9876;</span>
-        <span>Varsity/JV</span>
+        <span>Teams</span>
       </button>
-      <button type="button" data-mtab="girls" onclick="switchTab('girls')" class="mnav-btn flex flex-col items-center justify-center py-2.5 gap-0.5 text-slate-400">
-        <span class="text-base leading-none">&#9889;</span>
-        <span>Girls</span>
+      <button type="button" data-mtab="supporters" onclick="openSupportersPage()" class="mnav-btn flex flex-col items-center justify-center py-2 gap-0.5 text-emerald-400">
+        <span class="text-base leading-none">&#127942;</span>
+        <span>Supporters</span>
       </button>
-      <button type="button" onclick="toggleMobileMenu()" class="flex flex-col items-center justify-center py-2.5 gap-0.5 text-slate-400 hover:text-white">
+      <button type="button" onclick="toggleMobileMenu()" class="flex flex-col items-center justify-center py-2 gap-0.5 text-slate-400 hover:text-white">
         <span class="text-base leading-none">&#9776;</span>
-        <span>More</span>
+        <span>Menu</span>
       </button>
     </div>
   </nav>
@@ -4684,8 +4718,22 @@
       document.querySelectorAll('.mnav-btn').forEach(function (mb) {
         const active = mb.dataset.mtab === navHighlight;
         mb.className = active
-          ? 'mnav-btn flex flex-col items-center justify-center py-2.5 gap-0.5 text-red-400'
-          : 'mnav-btn flex flex-col items-center justify-center py-2.5 gap-0.5 text-slate-400 hover:text-white';
+          ? 'mnav-btn flex flex-col items-center justify-center py-2 gap-0.5 text-red-400'
+          : 'mnav-btn flex flex-col items-center justify-center py-2 gap-0.5 text-slate-400 hover:text-white';
+      });
+
+      document.querySelectorAll('.mqtab-btn').forEach(function (qb) {
+        const active = qb.dataset.qtab === navHighlight;
+        if (active) {
+          qb.className = 'mqtab-btn shrink-0 rounded-full px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-wider bg-red-600 text-white shadow transition';
+          try { qb.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); } catch (_) {}
+        } else if (qb.dataset.qtab === 'supporters') {
+          qb.className = 'mqtab-btn shrink-0 rounded-full px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-wider bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 transition';
+        } else if (qb.dataset.qtab === 'donate') {
+          qb.className = 'mqtab-btn shrink-0 rounded-full px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-wider bg-amber-500/20 border border-amber-400/50 text-amber-200 transition';
+        } else {
+          qb.className = 'mqtab-btn shrink-0 rounded-full px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider bg-slate-900 border border-slate-800 text-slate-300 transition';
+        }
       });
 
       const mm = document.getElementById('mobile-menu');
@@ -4709,7 +4757,21 @@
       hydrateFromCloudVault();
     }
 
+    function filterSupportersView(mode) {
+      const bizSec = document.getElementById('supporters-business-section');
+      const indSec = document.getElementById('supporters-individual-section');
+      if (bizSec) bizSec.classList.toggle('hidden', mode === 'individual');
+      if (indSec) indSec.classList.toggle('hidden', mode === 'business');
+      document.querySelectorAll('.sfilter-btn').forEach(function (b) {
+        const active = b.dataset.sfilter === mode;
+        b.className = active
+          ? 'sfilter-btn shrink-0 rounded-full bg-emerald-500/20 border border-emerald-400 px-4 py-1.5 text-xs font-extrabold uppercase tracking-wider text-emerald-200 transition'
+          : 'sfilter-btn shrink-0 rounded-full bg-slate-900 border border-slate-700 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-slate-300 hover:border-slate-500 transition';
+      });
+    }
+
     function openSupportersPage() {
+      filterSupportersView('all');
       renderDonationProgressAndWall(null);
       switchTab('supporters');
       hydrateFromCloudVault();
