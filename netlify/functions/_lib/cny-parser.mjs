@@ -1,13 +1,14 @@
 /**
  * Shared CNY Wrestling Live Fetcher & Parser (Boys #0258 & Girls #0931)
- * Features 2-stage smart retry (4.2s primary + 2.6s single-URL retry) safely under Netlify's 10s timeout.
+ * Hardened for Netlify 10s free-tier limit: 3.2s primary + 1.8s retry (5.0s max total),
+ * standard browser headers, and try/catch-wrapped parsing so malformed HTML never crashes.
  */
 
 export const BOYS_URL = 'https://www.cnywrestling.com/ii/teams/?id=0258';
 export const GIRLS_URL = 'https://www.cnywrestling.com/ii/teams/?id=0931';
 
-const PRIMARY_TIMEOUT_MS = 4200;
-const RETRY_TIMEOUT_MS = 2600;
+const PRIMARY_TIMEOUT_MS = 3200;
+const RETRY_TIMEOUT_MS = 1800;
 
 export async function fetchHtmlOnce(url, timeoutMs) {
   const controller = new AbortController();
@@ -15,9 +16,11 @@ export async function fetchHtmlOnce(url, timeoutMs) {
   try {
     const res = await fetch(url, {
       headers: {
-        'User-Agent': 'SchenectadyWrestlingHub/2.0',
-        'Accept': 'text/html,application/xhtml+xml'
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+        'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+        'Accept-Language': 'en-US,en;q=0.9'
       },
+      redirect: 'follow',
       signal: controller.signal
     });
     if (!res.ok) {
@@ -197,7 +200,17 @@ export async function fetchBothCnyTeams() {
     fetchWithRetry(BOYS_URL),
     fetchWithRetry(GIRLS_URL)
   ]);
-  const boys = boysFetch.ok ? parseTeamPage(boysFetch.html, 'varsity') : null;
-  const girls = girlsFetch.ok ? parseTeamPage(girlsFetch.html, 'girls') : null;
+  let boys = null;
+  let girls = null;
+  try {
+    if (boysFetch.ok) boys = parseTeamPage(boysFetch.html, 'varsity');
+  } catch (err) {
+    boysFetch.error = 'Parse error: ' + String(err && err.message ? err.message : err);
+  }
+  try {
+    if (girlsFetch.ok) girls = parseTeamPage(girlsFetch.html, 'girls');
+  } catch (err) {
+    girlsFetch.error = 'Parse error: ' + String(err && err.message ? err.message : err);
+  }
   return { boysFetch, girlsFetch, boys, girls };
 }

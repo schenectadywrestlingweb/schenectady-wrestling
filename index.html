@@ -9549,7 +9549,13 @@
           lastHttpStatus = res.status;
           if (!res.ok) continue;
           const data = await res.json();
-          if (!data || !data.ok) continue;
+          if (!data || !data.ok) {
+            if (window.__scsdHealth) {
+              window.__scsdHealth.cnyChecked = true;
+              window.__scsdHealth.cnyError = (data && data.error) ? String(data.error) : 'CNY returned empty response';
+            }
+            continue;
+          }
           if (data.boys) {
             mergeLiveCnyRoster(varsityRoster, data.boys.roster);
             mergeLiveCnySchedule(varsitySchedule, data.boys.schedule, false);
@@ -9562,6 +9568,8 @@
           safeSet('scsd_cny_synced_ts_v1', Date.now());
           if (window.__scsdHealth) {
             window.__scsdHealth.cnyOk = true;
+            window.__scsdHealth.cnyChecked = true;
+            window.__scsdHealth.cnyError = '';
             window.__scsdHealth.cnyHttpStatus = 200;
             window.__scsdHealth.cnyLastRun = formatShortTime(new Date());
           }
@@ -9570,6 +9578,7 @@
       }
       if (window.__scsdHealth) {
         window.__scsdHealth.cnyOk = false;
+        window.__scsdHealth.cnyChecked = true;
         window.__scsdHealth.cnyHttpStatus = lastHttpStatus;
       }
       return false;
@@ -9868,8 +9877,8 @@
         {
           title: 'CNY Auto-Roster & Stats (/api/cny-sync)',
           ok: h.cnyOk || !isHttps,
-          badge: h.cnyOk ? 'LIVE OK' : (isHttps ? 'CHECKING' : 'PREVIEW MODE'),
-          detail: 'Boys: ' + varsityRoster.length + ' • Girls: ' + girlsRoster.length + ' • Last: ' + (h.cnyLastRun || '—')
+          badge: h.cnyOk ? 'LIVE OK' : (!isHttps ? 'PREVIEW MODE' : (h.cnyChecked ? ('ISSUE (' + (h.cnyHttpStatus || 'RETRY') + ')') : 'CHECKING')),
+          detail: 'Boys: ' + varsityRoster.length + ' • Girls: ' + girlsRoster.length + ' • Last: ' + (h.cnyLastRun || '—') + (h.cnyError && !h.cnyOk ? (' • ' + h.cnyError) : '')
         },
         {
           title: 'Auto Wrestling News Wire (/api/news-feed)',
@@ -9922,7 +9931,7 @@
       addLog('Starting full live diagnostics check...');
       const t0 = Date.now();
       const cnyOk = await syncFromCnyEndpoint(true);
-      addLog('CNY Auto-Sync (/api/cny-sync): ' + (cnyOk ? 'PASS (' + (Date.now() - t0) + 'ms)' : (window.__scsdHealth.cnyHttpStatus === 404 ? 'ERROR 404 — Netlify Functions not deployed! Deploy via GitHub (with netlify.toml + netlify/functions), not drag-and-drop.' : 'Standby / Offline preview (HTTP ' + (window.__scsdHealth.cnyHttpStatus || 'offline') + ')')));
+      addLog('CNY Auto-Sync (/api/cny-sync): ' + (cnyOk ? 'PASS (' + (Date.now() - t0) + 'ms)' : (window.__scsdHealth.cnyHttpStatus === 404 ? 'ERROR 404 — Netlify Functions not deployed! Deploy via GitHub (with netlify.toml + netlify/functions), not drag-and-drop.' : 'CNY Sync Warning (HTTP ' + (window.__scsdHealth.cnyHttpStatus || 'offline') + (window.__scsdHealth.cnyError ? ' — ' + window.__scsdHealth.cnyError : '') + ')')));
       const t1 = Date.now();
       await refreshNewsFeed(true);
       addLog('Wrestling News Wire (/api/news-feed): ' + (window.__scsdHealth.newsOk ? 'PASS (' + (Date.now() - t1) + 'ms, ' + newsArticles.length + ' articles)' : 'Standby / Offline preview (auto-runs on live Netlify HTTPS)'));
