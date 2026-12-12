@@ -5,7 +5,7 @@
  * Pass-It-Down Gear Exchange strips donor names and contact info from all public responses.
  */
 
-import { fetchBothCnyTeams } from './_lib/cny-parser.mjs';
+import { fetchBothCnyTeams, fetchWithRetry, parseTeamPage } from './_lib/cny-parser.mjs';
 import {
   getVaultStore,
   getVaultState,
@@ -17,11 +17,13 @@ import {
   normalizeMatHour,
   normalizeGearItem,
   sanitizeGearForPublic,
+  normalizeOffSeasonMatch,
   dedupeById,
   createFullBackupSnapshot,
   buildDonorsCsv,
   buildAlumniCsv,
-  buildGearCsv
+  buildGearCsv,
+  buildOffSeasonCsv
 } from './_lib/vault-store.mjs';
 
 const CORS_HEADERS = {
@@ -107,6 +109,20 @@ export default async (req) => {
       });
     }
 
+    if (fmt === 'offseason_csv') {
+      const csv = buildOffSeasonCsv(state.offSeasonMatches);
+      const fname = `schenectady-wrestling-offseason-matches-${new Date().toISOString().slice(0, 10)}.csv`;
+      return new Response(csv, {
+        status: 200,
+        headers: {
+          ...CORS_HEADERS,
+          'Content-Type': 'text/csv; charset=utf-8',
+          'Content-Disposition': `attachment; filename="${fname}"`,
+          'Cache-Control': 'no-store'
+        }
+      });
+    }
+
     if (fmt === 'gear_csv') {
       const csv = buildGearCsv(state.gearExchange);
       const fname = `schenectady-wrestling-gear-exchange-${new Date().toISOString().slice(0, 10)}.csv`;
@@ -130,8 +146,8 @@ export default async (req) => {
     const publicCache = isFresh
       ? { 'Cache-Control': 'no-store' }
       : {
-          'Cache-Control': 'public, max-age=120, stale-while-revalidate=300',
-          'Netlify-CDN-Cache-Control': 'public, durable, max-age=300, stale-while-revalidate=900'
+          'Cache-Control': 'public, max-age=600, stale-while-revalidate=1800',
+          'Netlify-CDN-Cache-Control': 'public, durable, max-age=1800, stale-while-revalidate=7200'
         };
     return jsonRes({
       ok: true,
@@ -142,6 +158,7 @@ export default async (req) => {
       alumni: publicAlumni,
       matHours: state.matHours,
       gearExchange: publicGear,
+      offSeasonMatches: state.offSeasonMatches,
       cnySyncedAt: state.cnyLatest ? state.cnyLatest.syncedAt : null,
       backups: state.backupIndex,
       lastBackupAt: state.backupIndex.length ? state.backupIndex[0].createdAt : null
@@ -157,6 +174,17 @@ export default async (req) => {
     }
 
     const action = String(body.action || '');
+    const COACH_ONLY_ACTIONS = new Set([
+      'approve_pledge', 'decline_pledge', 'remove_approved', 'sync_donors',
+      'remove_gear_item', 'import_cny_snapshot', 'import_cny_url', 'backup_now', 'restore_backup'
+    ]);
+    const configuredPin = String(process.env.COACH_PIN || '').trim();
+    if (configuredPin && COACH_ONLY_ACTIONS.has(action)) {
+      const providedPin = String(req.headers.get('x-coach-pin') || '').trim();
+      if (providedPin !== configuredPin) {
+        return jsonRes({ ok: false, error: 'Coach PIN required for this action.' }, 401);
+      }
+    }
     const state = await getVaultState(store);
     const nowIso = new Date().toISOString();
 
@@ -225,6 +253,14 @@ export default async (req) => {
       return jsonRes({ ok: true, action, entry, totalEntries: nextEntries.length });
     }
 
+    if (action === 'log_offseason_matches') {
+      const entry = normalizeOffSeasonMatch(body.entry);
+      if (!entry) return jsonRes({ ok: false, error: 'Wrestler name and valid match count required' }, 400);
+      const nextEntries = dedupeById([entry, ...state.offSeasonMatches], normalizeOffSeasonMatch);
+      await writeJson(store, 'offseason/matches', nextEntries);
+      return jsonRes({ ok: true, action, entry, totalEntries: nextEntries.length });
+    }
+
     if (action === 'add_gear_item') {
       const item = normalizeGearItem(body.item);
       if (!item) return jsonRes({ ok: false, error: 'Gear size is required' }, 400);
@@ -239,6 +275,114 @@ export default async (req) => {
       const nextGear = state.gearExchange.filter((g) => g.id !== id);
       await writeJson(store, 'gear/exchange', nextGear);
       return jsonRes({ ok: true, action, totalGear: nextGear.length });
+    }
+
+    if (action === 'import_cny_url') {
+      const division = body.division === 'girls' ? 'girls' : 'boys';
+      const rawUrl = String(body.url || '').trim();
+      let parsedUrl;
+      try {
+        parsedUrl = new URL(rawUrl);
+      } catch {
+        return jsonRes({ ok: false, error: 'Please paste a valid https://www.cnywrestling.com/... link.' }, 400);
+      }
+      if (!/(^|\.)cnywrestling\.com$/i.test(parsedUrl.hostname) || parsedUrl.protocol !== 'https:') {
+        return jsonRes({ ok: false, error: 'Only official https://www.cnywrestling.com/ links are allowed.' }, 400);
+      }
+
+      const fetched = await fetchWithRetry(parsedUrl.toString());
+      if (!fetched.ok || !fetched.html) {
+        const is511 = fetched.status === 511 || fetched.status === 403;
+        return jsonRes({
+          ok: false,
+          cnyBlocked: is511,
+          error: is511
+            ? `CNY Wrestling blocked the cloud server IP (HTTP ${fetched.status}). Open the link in your browser, press Ctrl+U → Ctrl+A → Ctrl+C, and paste into the HTML backup box below.`
+            : `Could not reach CNY Wrestling (${fetched.error || 'timeout'}). Try the HTML paste backup below.`
+        }, 200);
+      }
+
+      // 1) Try full team page parser first (works for team roster/schedule URLs)
+      const parsedTeam = parseTeamPage(fetched.html, division);
+      if (parsedTeam && (parsedTeam.roster.length > 0 || parsedTeam.schedule.length > 0)) {
+        const prev = state.cnyLatest || {};
+        const nextCny = {
+          boys: division === 'boys' ? parsedTeam : (prev.boys || null),
+          girls: division === 'girls' ? parsedTeam : (prev.girls || null),
+          syncedAt: nowIso,
+          source: 'coach-url-import'
+        };
+        await writeJson(store, 'cny/latest', nextCny);
+        return jsonRes({
+          ok: true,
+          action,
+          mode: 'team',
+          division,
+          syncedAt: nowIso,
+          rosterCount: parsedTeam.roster.length,
+          scheduleCount: parsedTeam.schedule.length,
+          boys: nextCny.boys,
+          girls: nextCny.girls
+        });
+      }
+
+      // 2) Otherwise parse as an individual match or tournament results page and save link/summary
+      const titleM = fetched.html.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || fetched.html.match(/<h[12][^>]*>([\s\S]*?)<\/h[12]>/i);
+      const eventTitle = titleM
+        ? titleM[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 140)
+        : 'CNY Wrestling Match / Tournament Results';
+      const dateM = fetched.html.match(/\b(\d{1,2}\/\d{1,2}\/\d{2,4})\b/);
+      const eventDate = dateM ? dateM[1] : new Date().toLocaleDateString('en-US');
+      const existingEvents = (await readJson(store, 'cny/custom-events', [])) || [];
+      const newEvt = {
+        id: 'cny_evt_' + Date.now(),
+        division,
+        title: eventTitle,
+        date: eventDate,
+        url: parsedUrl.toString(),
+        importedAt: nowIso
+      };
+      const nextEvents = [newEvt, ...existingEvents.filter((e) => e && e.url !== newEvt.url)].slice(0, 40);
+      await writeJson(store, 'cny/custom-events', nextEvents);
+      return jsonRes({
+        ok: true,
+        action,
+        mode: 'event',
+        division,
+        syncedAt: nowIso,
+        event: newEvt,
+        totalCustomEvents: nextEvents.length
+      });
+    }
+
+    if (action === 'import_cny_snapshot') {
+      const division = body.division === 'girls' ? 'girls' : 'boys';
+      const rawHtml = String(body.html || '');
+      if (rawHtml.length < 200) {
+        return jsonRes({ ok: false, error: 'Please paste the full CNY Wrestling page source HTML (Ctrl+U, Ctrl+A, Ctrl+C).' }, 400);
+      }
+      const parsed = parseTeamPage(rawHtml, division);
+      if (!parsed || (!parsed.roster.length && !parsed.schedule.length)) {
+        return jsonRes({ ok: false, error: 'Could not detect CNY roster or match schedule in the pasted HTML. Make sure you copied the full page source from cnywrestling.com.' }, 400);
+      }
+      const prev = state.cnyLatest || {};
+      const nextCny = {
+        boys: division === 'boys' ? parsed : (prev.boys || null),
+        girls: division === 'girls' ? parsed : (prev.girls || null),
+        syncedAt: nowIso,
+        source: 'coach-paste-import'
+      };
+      await writeJson(store, 'cny/latest', nextCny);
+      return jsonRes({
+        ok: true,
+        action,
+        division,
+        syncedAt: nowIso,
+        rosterCount: parsed.roster.length,
+        scheduleCount: parsed.schedule.length,
+        boys: nextCny.boys,
+        girls: nextCny.girls
+      });
     }
 
     if (action === 'backup_now') {
@@ -278,6 +422,7 @@ export default async (req) => {
       if (Array.isArray(snap.alumni)) await writeJson(store, 'alumni/directory', dedupeById(snap.alumni, normalizeAlumni));
       if (Array.isArray(snap.matHours)) await writeJson(store, 'mat-hours/entries', dedupeById(snap.matHours, normalizeMatHour));
       if (Array.isArray(snap.gearExchange)) await writeJson(store, 'gear/exchange', dedupeById(snap.gearExchange, normalizeGearItem));
+      if (Array.isArray(snap.offSeasonMatches)) await writeJson(store, 'offseason/matches', dedupeById(snap.offSeasonMatches, normalizeOffSeasonMatch));
       if (snap.cnySnapshot) await writeJson(store, 'cny/latest', snap.cnySnapshot);
 
       return jsonRes({
@@ -288,7 +433,8 @@ export default async (req) => {
         approvedPledges: restoredDonors.approved.map(sanitizePledgeForPublic),
         alumni: (snap.alumni || []).map(({ contact, ...pub }) => pub),
         matHours: snap.matHours || [],
-        gearExchange: (snap.gearExchange || []).map(sanitizeGearForPublic).filter(Boolean)
+        gearExchange: (snap.gearExchange || []).map(sanitizeGearForPublic).filter(Boolean),
+        offSeasonMatches: snap.offSeasonMatches || []
       });
     }
 

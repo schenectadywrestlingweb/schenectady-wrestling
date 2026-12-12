@@ -145,6 +145,37 @@ export function normalizeGearItem(item) {
   };
 }
 
+const VALID_OFFSEASON_PROVIDERS = ['FloWrestling', 'TrackWrestling', 'USA Bracketing', 'NY-USAW', 'Journeymen / Other'];
+const VALID_OFFSEASON_STYLES = ['Freestyle', 'Greco-Roman', 'Folkstyle', 'All Styles'];
+
+export function normalizeOffSeasonMatch(item) {
+  if (!item || typeof item !== 'object') return null;
+  const wrestler = String(item.wrestler || '').trim().slice(0, 90);
+  const matches = Math.min(100, Math.max(1, parseInt(item.matches, 10) || 0));
+  if (!wrestler || !matches) return null;
+  const wins = Math.min(matches, Math.max(0, parseInt(item.wins, 10) || 0));
+  const rawProv = String(item.provider || '').trim();
+  const provider = VALID_OFFSEASON_PROVIDERS.includes(rawProv) ? rawProv : 'FloWrestling';
+  const rawStyle = String(item.style || '').trim();
+  const style = VALID_OFFSEASON_STYLES.includes(rawStyle) ? rawStyle : 'Freestyle';
+  const year = String(item.year || new Date().getFullYear()).replace(/[^0-9]/g, '').slice(0, 4) || String(new Date().getFullYear());
+  const rawUrl = String(item.eventUrl || '').trim().slice(0, 260);
+  const eventUrl = /^https?:\/\//i.test(rawUrl) ? rawUrl : '';
+  return {
+    id: String(item.id || ('os_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6))).slice(0, 64),
+    wrestler,
+    division: String(item.division || 'Boys Varsity/JV').slice(0, 40),
+    year,
+    provider,
+    style,
+    eventName: String(item.eventName || 'Off-Season Tournament').trim().slice(0, 120),
+    matches,
+    wins,
+    eventUrl,
+    createdAt: String(item.createdAt || new Date().toISOString())
+  };
+}
+
 export function sanitizeGearForPublic(item) {
   const norm = normalizeGearItem(item);
   if (!norm) return null;
@@ -168,13 +199,14 @@ export function dedupeById(list, normalizer = normalizePledge) {
 }
 
 export async function getVaultState(store) {
-  const [donors, cnyLatest, backupIndex, alumni, matHours, gearExchange] = await Promise.all([
+  const [donors, cnyLatest, backupIndex, alumni, matHours, gearExchange, offSeasonMatches] = await Promise.all([
     readJson(store, 'donors/ledger', { pending: [], approved: [], updatedAt: null }),
     readJson(store, 'cny/latest', null),
     readJson(store, 'backups/index', []),
     readJson(store, 'alumni/directory', []),
     readJson(store, 'mat-hours/entries', []),
-    readJson(store, 'gear/exchange', [])
+    readJson(store, 'gear/exchange', []),
+    readJson(store, 'offseason/matches', [])
   ]);
   return {
     donors: {
@@ -186,7 +218,8 @@ export async function getVaultState(store) {
     backupIndex: Array.isArray(backupIndex) ? backupIndex : [],
     alumni: dedupeById(alumni, normalizeAlumni),
     matHours: dedupeById(matHours, normalizeMatHour),
-    gearExchange: dedupeById(gearExchange, normalizeGearItem)
+    gearExchange: dedupeById(gearExchange, normalizeGearItem),
+    offSeasonMatches: dedupeById(offSeasonMatches, normalizeOffSeasonMatch)
   };
 }
 
@@ -218,6 +251,7 @@ export async function createFullBackupSnapshot(store, triggerSource, freshCny, e
       alumniCount: state.alumni.length,
       matHourEntries: state.matHours.length,
       gearExchangeCount: state.gearExchange.length,
+      offSeasonMatchEntries: state.offSeasonMatches.length,
       boysRecord: cnySnapshot && cnySnapshot.boys ? (cnySnapshot.boys.teamRecord || '') : '',
       girlsRecord: cnySnapshot && cnySnapshot.girls ? (cnySnapshot.girls.teamRecord || '') : '',
       boysRosterCount: cnySnapshot && cnySnapshot.boys && Array.isArray(cnySnapshot.boys.roster) ? cnySnapshot.boys.roster.length : 0,
@@ -227,6 +261,7 @@ export async function createFullBackupSnapshot(store, triggerSource, freshCny, e
     alumni: state.alumni,
     matHours: state.matHours,
     gearExchange: state.gearExchange,
+    offSeasonMatches: state.offSeasonMatches,
     cnySnapshot,
     extraMeta: extraMeta || null
   };
@@ -276,6 +311,16 @@ export function buildAlumniCsv(alumni) {
   const rows = [['Name', 'School', 'Grad Year', 'Weight Class', 'How They Can Help', 'Private Contact (Coach Only)', 'Note', 'Joined At']];
   for (const a of Array.isArray(alumni) ? alumni : []) {
     rows.push([a.name, a.school, a.gradYear, a.weightClass, (a.roles || []).join('; '), a.contact, a.note, a.createdAt]);
+  }
+  return rows
+    .map((r) => r.map((c) => '"' + String(c ?? '').replace(/"/g, '""') + '"').join(','))
+    .join('\n');
+}
+
+export function buildOffSeasonCsv(entries) {
+  const rows = [['ID', 'Year', 'Wrestler', 'Division', 'Stat Provider', 'Style', 'Event Name', 'Matches', 'Wins', 'Event Link', 'Logged At']];
+  for (const e of Array.isArray(entries) ? entries : []) {
+    rows.push([e.id, e.year, e.wrestler, e.division, e.provider, e.style, e.eventName, e.matches, e.wins, e.eventUrl, e.createdAt]);
   }
   return rows
     .map((r) => r.map((c) => '"' + String(c ?? '').replace(/"/g, '""') + '"').join(','))

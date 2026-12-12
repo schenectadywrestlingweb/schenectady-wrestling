@@ -1,4 +1,4 @@
-const CACHE_NAME = 'schenectady-wrestling-v4';
+const CACHE_NAME = 'schenectady-wrestling-v14';
 const CORE_ASSETS = [
   '/',
   '/index.html',
@@ -35,7 +35,7 @@ self.addEventListener('fetch', (event) => {
   }
 
   // Network-first for HTML so deploys show up immediately; offline fallback to cache
-  const isNav = event.request.mode === 'navigate' || url.pathname === '/' || url.pathname.endsWith('.html');
+  const isNav = event.request.mode === 'navigate' || url.pathname === '/' || url.pathname.endsWith('.html') || url.pathname.startsWith('/data/');
   event.respondWith(
     fetch(event.request, isNav ? { cache: 'no-cache' } : {})
       .then((res) => {

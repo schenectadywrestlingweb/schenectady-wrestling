@@ -1,51 +1,68 @@
 /**
- * Schenectady Patriots Wrestling — Automatic 12-Hour Scheduled Backup (Netlify Scheduled Function)
- * Runs automatically every 12 hours (00:00 & 12:00 UTC / ~7 AM & 7 PM ET):
- * 1. Pulls fresh live Boys (#0258) & Girls (#0931) stats, rosters, and schedules from CNY Wrestling
- * 2. Refreshes the persistent cloud CNY cache ("cny/latest") so the site stays fast & resilient
- * 3. Saves an immutable timestamped backup of ALL stats + ALL donors/pledges into Netlify Blobs
- *    (maintains 60 rolling 12-hour restore points = 30 full days of disaster recovery).
+ * Schenectady Patriots Wrestling — Weekly Scheduled Auto-Sync & Cloud Backup (Netlify Scheduled Function)
+ * Runs ONCE A WEEK every Monday at 6:00 AM EST (11:00 UTC) — only 4 runs/month!
+ * - During Varsity Season (Nov 15 – Mar 10): pulls fresh Boys (#0258) & Girls (#0931) stats from CNY Wrestling
+ *   and saves to Netlify Blobs ("cny/latest") for the whole week.
+ * - During Off-Season (Mar 11 – Nov 14): skips CNY Wrestling scraping completely to save credits and
+ *   runs the weekly cloud backup snapshot (Donors, Alumni, 100-Mat-Hours, Off-Season Matches Club, Gear Exchange).
  */
 
 import { fetchBothCnyTeams } from './_lib/cny-parser.mjs';
 import { getVaultStore, readJson, writeJson, createFullBackupSnapshot } from './_lib/vault-store.mjs';
 
 export const config = {
-  schedule: '0 8 * * *'
+  schedule: '0 11 * * 1' // Weekly: Mondays at 11:00 UTC (6:00 AM EST)
 };
+
+function isVarsitySeason(date) {
+  const m = date.getUTCMonth() + 1; // 1–12
+  const d = date.getUTCDate();
+  // Varsity wrestling season: Nov 15 through Mar 10
+  if (m === 11 && d >= 15) return true;
+  if (m === 12 || m === 1 || m === 2) return true;
+  if (m === 3 && d <= 10) return true;
+  return false;
+}
 
 export default async () => {
   const store = getVaultStore();
   if (!store) {
-    console.warn('[backup-cron] Netlify Blobs store unavailable; skipping scheduled backup.');
+    console.warn('[backup-cron] Netlify Blobs store unavailable; skipping scheduled weekly sync.');
     return new Response(JSON.stringify({ ok: false, reason: 'store-unavailable' }), { status: 200 });
   }
 
-  const nowIso = new Date().toISOString();
+  const now = new Date();
+  const nowIso = now.toISOString();
+  const inSeason = isVarsitySeason(now);
   const prevCny = await readJson(store, 'cny/latest', null);
 
   let freshCny = prevCny;
-  try {
-    const { boys, girls } = await fetchBothCnyTeams();
-    if (boys || girls) {
-      freshCny = {
-        boys: boys || (prevCny && prevCny.boys) || null,
-        girls: girls || (prevCny && prevCny.girls) || null,
-        syncedAt: nowIso,
-        source: 'scheduled-12h-cron'
-      };
-      await writeJson(store, 'cny/latest', freshCny);
+  if (inSeason) {
+    try {
+      const { boys, girls } = await fetchBothCnyTeams();
+      if (boys || girls) {
+        freshCny = {
+          boys: boys || (prevCny && prevCny.boys) || null,
+          girls: girls || (prevCny && prevCny.girls) || null,
+          syncedAt: nowIso,
+          source: 'scheduled-weekly-varsity'
+        };
+        await writeJson(store, 'cny/latest', freshCny);
+      }
+    } catch (err) {
+      console.warn('[backup-cron] CNY weekly fetch warning (using last cached stats):', err);
     }
-  } catch (err) {
-    console.warn('[backup-cron] CNY fetch warning (using last cached stats):', err);
+  } else {
+    console.log('[backup-cron] Off-season window (Mar 11 – Nov 14): skipping CNY Wrestling scrape.');
   }
 
-  const result = await createFullBackupSnapshot(store, 'scheduled-12h', freshCny, {
-    cadence: 'daily-3am-et',
-    cron: '0 8 * * *'
+  const result = await createFullBackupSnapshot(store, inSeason ? 'weekly-varsity' : 'weekly-offseason', freshCny, {
+    cadence: 'weekly-monday-6am-et',
+    cron: '0 11 * * 1',
+    varsitySeasonActive: inSeason
   });
 
-  console.log('[backup-cron] Completed 12-hour backup:', JSON.stringify(result));
+  console.log('[backup-cron] Completed weekly sync & backup:', JSON.stringify(result));
   return new Response(JSON.stringify(result), {
     status: 200,
     headers: { 'Content-Type': 'application/json; charset=utf-8' }

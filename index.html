@@ -421,11 +421,8 @@
           <span class="season-label">2026–27</span> Season • Section II • Suburban Council
         </span>
         <span id="live-sync-status" class="hidden sm:inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[10px] font-semibold text-emerald-300">
-          Auto-Sync: Every 24h
+          Auto-Updates: Weekly (Mon 6 AM)
         </span>
-        <button type="button" onclick="manualSyncNow()" class="hidden md:inline-flex items-center gap-1 rounded-full border border-slate-700 bg-slate-900 px-2 py-0.5 text-[10px] font-bold text-slate-300 hover:border-emerald-400 hover:text-white transition">
-          &#8635; Sync Now
-        </button>
       </div>
       <div class="flex items-center gap-3">
         <a href="https://www.cnywrestling.com/ii/teams/?id=0258" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">CNY Boys #0258</a>
@@ -528,9 +525,8 @@
           <button type="button" onclick="switchTab('coaches')" class="col-span-2 rounded-xl border border-slate-800 bg-slate-900 px-3 py-2.5 text-left text-xs font-bold text-slate-200">Coaches &amp; Staff Directory</button>
         </div>
       </div>
-      <div class="grid grid-cols-2 gap-2 pt-1 border-t border-slate-800/80">
-        <button type="button" onclick="promptInstallApp(); toggleMobileMenu(false);" class="rounded-xl border border-blue-500/40 bg-blue-600/20 px-3 py-2.5 text-center text-[11px] font-extrabold uppercase text-blue-200">&#128241; Install App</button>
-        <button type="button" onclick="manualSyncNow(); toggleMobileMenu(false);" class="rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-3 py-2.5 text-center text-[11px] font-extrabold uppercase text-emerald-300">&#8635; Sync CNY</button>
+      <div class="pt-1 border-t border-slate-800/80">
+        <button type="button" onclick="promptInstallApp(); toggleMobileMenu(false);" class="w-full rounded-xl border border-blue-500/40 bg-blue-600/20 px-3 py-2.5 text-center text-[11px] font-extrabold uppercase text-blue-200">&#128241; Install App</button>
       </div>
         </div>
       </div>
@@ -594,7 +590,6 @@
                 <h1 class="font-display text-3xl font-bold uppercase text-white leading-none mt-0.5">Scores &amp; News</h1>
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" onclick="manualSyncNow()" class="rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-3 py-2 text-[11px] font-extrabold uppercase text-emerald-300">&#8635; Sync</button>
                 <button type="button" onclick="switchTab('scoreboard')" class="rounded-xl bg-red-600 px-3 py-2 text-[11px] font-extrabold uppercase text-white shadow">Scoreboard &rarr;</button>
               </div>
             </div>
@@ -842,7 +837,7 @@
               <span class="block text-[10px] font-extrabold uppercase tracking-widest text-blue-400">Active Roster News Wire • Updates Every 24 Hours</span>
               <h2 class="font-display text-2xl sm:text-3xl font-bold uppercase text-white leading-tight mt-0.5">Active Roster In The News</h2>
             </div>
-            <button type="button" onclick="refreshNewsFeed(false)" class="self-start sm:self-auto shrink-0 rounded-xl border border-blue-500/40 bg-blue-600/20 px-3.5 py-2 text-xs font-extrabold uppercase text-blue-200 hover:bg-blue-600/35 transition">&#8635; Refresh News</button>
+            <span class="self-start sm:self-auto shrink-0 rounded-xl border border-blue-500/30 bg-blue-950/50 px-3 py-1.5 text-[11px] font-bold uppercase text-blue-200">Updates Weekly</span>
           </div>
 
           <div class="flex flex-col lg:flex-row lg:items-center gap-3">
@@ -953,7 +948,7 @@
             <p class="text-xs sm:text-sm text-slate-400">Complete <span class="season-label">2026–27</span> prior match scores, tournament results, and upcoming event scoreboards for Schenectady Varsity Boys &amp; Niskayuna–Schenectady Girls Co-Op (CNY Wrestling).</p>
           </div>
           <div class="flex flex-wrap gap-2">
-            <button type="button" onclick="manualSyncNow()" class="rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-extrabold uppercase text-white hover:bg-emerald-500 transition">&#8635; Sync Now</button>
+            <span class="inline-flex items-center rounded-xl border border-emerald-500/30 bg-emerald-950/50 px-3.5 py-2 text-[11px] font-bold uppercase text-emerald-200">Auto-Updates Weekly</span>
             <a href="https://www.cnywrestling.com/ii/teams/?id=0258" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-red-500/40 bg-red-600/15 px-4 py-2.5 text-xs font-bold uppercase text-red-200 hover:bg-red-600/30 transition">CNY Boys #0258 &nearr;</a>
             <a href="https://www.cnywrestling.com/ii/teams/?id=0931" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-sky-400/40 bg-sky-500/15 px-4 py-2.5 text-xs font-bold uppercase text-sky-200 hover:bg-sky-500/30 transition">CNY Girls #0931 &nearr;</a>
           </div>
@@ -1246,7 +1241,7 @@
               <button type="button" data-vsf="jv" onclick="filterVarsitySchedule('jv')" class="vsf-btn rounded-lg bg-slate-800 px-3 py-1.5 text-xs font-bold uppercase text-slate-300 hover:text-white">JV Events</button>
             </div>
           </div>
-          <div class="flex justify-end mb-2"><button type="button" onclick="printTeamSchedule('varsity')" class="rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2 text-xs font-bold uppercase text-slate-200 hover:border-red-400 hover:text-white transition">&#128424; Print Fridge Schedule</button></div>
+          <div class="flex justify-end mb-2"><button type="button" onclick="printTeamSchedule('varsity')" class="rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2 text-xs font-bold uppercase text-slate-200 hover:border-red-400 hover:text-white transition">&#128424; Print Fridge Schedule</button><button type="button" onclick="downloadScheduleIcs('boys')" class="rounded-xl border border-amber-400/60 bg-amber-500/15 px-3.5 py-2 text-xs font-extrabold uppercase text-amber-200 hover:bg-amber-500/30 hover:text-white transition">&#128197; Add to Phone Calendar (.ics)</button></div>
           <div id="varsity-schedule-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
         </div>
 
@@ -1807,7 +1802,7 @@
             <span class="text-xs font-bold uppercase tracking-widest text-sky-400">Duals, Classics, Sectionals &amp; MVP Arena States</span>
             <h2 class="font-display text-3xl font-bold uppercase text-white"><span class="season-label">2026–27</span> Girls Co-Op Schedule</h2>
           </div>
-          <div class="flex justify-end mb-2"><button type="button" onclick="printTeamSchedule('girls')" class="rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2 text-xs font-bold uppercase text-slate-200 hover:border-sky-400 hover:text-white transition">&#128424; Print Fridge Schedule</button></div>
+          <div class="flex justify-end mb-2"><button type="button" onclick="printTeamSchedule('girls')" class="rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2 text-xs font-bold uppercase text-slate-200 hover:border-sky-400 hover:text-white transition">&#128424; Print Fridge Schedule</button><button type="button" onclick="downloadScheduleIcs('girls')" class="rounded-xl border border-amber-400/60 bg-amber-500/15 px-3.5 py-2 text-xs font-extrabold uppercase text-amber-200 hover:bg-amber-500/30 hover:text-white transition">&#128197; Add to Phone Calendar (.ics)</button></div>
           <div id="girls-schedule-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
         </div>
 
@@ -3254,7 +3249,7 @@
           </div>
           <div id="wp-match-log-wrap" class="overflow-x-auto rounded-xl border border-slate-800"></div>
         </div>
-      
+
         <div id="wrestler-live-career-bouts" class="space-y-3"></div>
       </div>
     </section>
@@ -3574,6 +3569,42 @@
         </div>
 
         <div id="maint-health-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+        <!-- Quick CNY Match / Tournament Link Importer (Direct URL + HTML Backup) -->
+        <div class="rounded-xl border border-amber-500/35 bg-slate-950/80 p-4 space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="font-bold uppercase text-amber-300">Quick CNY Match &amp; Tournament Importer</div>
+              <p class="text-[11px] text-slate-400">Auto-sync runs every 12h in Varsity season (weekly off-season). If a dual meet or tournament posts early, paste the direct <strong class="text-slate-200">cnywrestling.com</strong> match, tournament, or team link below to import it immediately.</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <a href="https://www.cnywrestling.com/ii/teams/?id=0258" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-red-500/40 bg-red-600/15 px-2.5 py-1.5 text-[10px] font-extrabold uppercase text-red-200 hover:bg-red-600/30 transition">Boys CNY (#0258) &nearr;</a>
+              <a href="https://www.cnywrestling.com/ii/teams/?id=0931" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-sky-500/40 bg-sky-500/15 px-2.5 py-1.5 text-[10px] font-extrabold uppercase text-sky-200 hover:bg-sky-500/30 transition">Girls CNY (#0931) &nearr;</a>
+              <a href="https://www.cnywrestling.com/ii/results/" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-amber-500/40 bg-amber-500/15 px-2.5 py-1.5 text-[10px] font-extrabold uppercase text-amber-200 hover:bg-amber-500/30 transition">Section II Results Hub &nearr;</a>
+            </div>
+          </div>
+
+          <!-- Option 1: Direct CNY Match / Tournament / Team URL -->
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center">
+            <select id="cny-import-division" class="sm:col-span-3 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-bold text-white">
+              <option value="boys">Boys Varsity / JV (#0258)</option>
+              <option value="girls">Girls Co-Op (#0931)</option>
+            </select>
+            <input id="cny-import-url" type="url" placeholder="Paste direct CNY match, tournament, or team URL (https://www.cnywrestling.com/...)..." class="sm:col-span-6 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none">
+            <button type="button" onclick="importCnyDirectUrl()" class="sm:col-span-3 rounded-xl bg-amber-500 px-4 py-2 text-xs font-extrabold uppercase text-slate-950 hover:bg-amber-400 transition shadow">Fetch &amp; Import Link</button>
+          </div>
+
+          <!-- Option 2: Guaranteed HTML Paste Backup (if CNY blocks cloud server IP) -->
+          <details class="rounded-lg border border-slate-800 bg-slate-900/50 p-2.5">
+            <summary class="cursor-pointer text-[11px] font-bold text-slate-300 hover:text-white">Firewall Fallback: Paste CNY Page Source HTML (Ctrl+U &rarr; Ctrl+A &rarr; Ctrl+C)</summary>
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 items-center mt-2.5">
+              <textarea id="cny-import-html" rows="2" placeholder="Paste full CNY Wrestling page source HTML here..." class="sm:col-span-3 rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none"></textarea>
+              <button type="button" onclick="importCnyHtmlSnapshot()" class="rounded-xl border border-amber-400/60 bg-amber-500/20 px-4 py-2.5 text-xs font-extrabold uppercase text-amber-200 hover:bg-amber-500/35 transition">Import HTML</button>
+            </div>
+          </details>
+
+          <div id="cny-import-status" class="text-[11px] text-slate-400 hidden"></div>
+        </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
           <div class="rounded-xl border border-slate-800 bg-slate-950/75 p-4 space-y-2.5">
@@ -5588,6 +5619,7 @@
       const careerWrap = document.getElementById('wp-career-wrap');
       if (careerWrap) careerWrap.classList.add('hidden');
 
+
       // Adapt the 4 Stat Cards for Legend Career Honors
       document.getElementById('wp-stat1-label').textContent = legend.isHundredWin ? '★ 100-Win Club Record' : 'Career / Season Record';
       document.getElementById('wp-stat-record').textContent = legend.recordLabel || (legend.wins ? (legend.wins + ' Wins') : 'Champion');
@@ -5641,7 +5673,7 @@
       const base = (window.location.href || '').split('#')[0];
       const fullUrl = base.indexOf('http') === 0
         ? base + hashPath
-        : (window.SITE_CONFIG.siteUrl || 'https://schenectadywrestling.org') + '/' + hashPath;
+        : (window.SITE_CONFIG.siteUrl || 'https://schenectadywrestling.com') + '/' + hashPath;
       copyTextFallback(fullUrl, 'Individual wrestler profile link copied!');
     }
 
@@ -5669,42 +5701,15 @@
         box.innerHTML = '';
         return;
       }
-      const isHttps = window.location && window.location.protocol === 'https:';
-      if (!isHttps) {
-        box.innerHTML = '<div class="rounded-xl border border-slate-800 bg-slate-950/60 p-3.5 text-[11px] text-slate-400 flex flex-wrap items-center justify-between gap-2"><span>Complete multi-season CNY Wrestling bout-by-bout match history loads automatically on your live Netlify site (/api/wrestler-history).</span><a href="' + escapeHtml(cnyUrl) + '" target="_blank" rel="noopener noreferrer" class="font-bold text-blue-400 hover:underline">View Full CNY Career Log &nearr;</a></div>';
-        return;
-      }
-      box.innerHTML = '<div class="rounded-xl border border-slate-800 bg-slate-950/60 p-3.5 text-xs text-slate-400">Loading full multi-season CNY Wrestling match history for ' + escapeHtml(wrestlerName) + '...</div>';
-      try {
-        const res = await fetch(window.location.origin + '/api/wrestler-history?url=' + encodeURIComponent(cnyUrl));
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const data = await res.json();
-        if (!data || !data.ok || !Array.isArray(data.seasons) || !data.seasons.length) {
-          box.innerHTML = '';
-          return;
-        }
-        box.innerHTML =
-          '<div class="rounded-2xl border border-slate-800 bg-slate-950/75 p-4 space-y-3">' +
-            '<div class="flex flex-wrap items-center justify-between gap-2">' +
-              '<div><span class="text-[10px] font-extrabold uppercase tracking-widest text-amber-400">Complete Multi-Season CNY Wrestling Career Archive</span>' +
-              '<h3 class="font-display text-xl font-bold uppercase text-white">' + data.totalBouts + ' Career Matches Across ' + data.seasonCount + ' Season' + (data.seasonCount === 1 ? '' : 's') + '</h3></div>' +
-              '<a href="' + escapeHtml(cnyUrl) + '" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-blue-400 hover:underline">CNY Source &nearr;</a>' +
-            '</div>' +
-            data.seasons.map(function (s, idx) {
-              const rows = s.bouts.map(function (b) {
-                const isW = b.result === 'W';
-                return '<tr class="border-t border-slate-800/70 text-[11px]"><td class="py-1.5 pr-2 text-slate-400 tabular-nums">' + escapeHtml(b.date) + '</td><td class="py-1.5 pr-2 font-bold text-slate-300">' + escapeHtml(b.weight) + '</td><td class="py-1.5 pr-2 font-extrabold ' + (isW ? 'text-emerald-400' : 'text-red-400') + '">' + escapeHtml(b.result) + '</td><td class="py-1.5 pr-2 text-white">' + escapeHtml(b.opponent) + (b.school ? ' <span class="text-slate-400">(' + escapeHtml(b.school) + ')</span>' : '') + '</td><td class="py-1.5 pr-2 font-bold text-amber-300">' + escapeHtml(b.method) + ' ' + escapeHtml(b.score) + '</td><td class="py-1.5 text-slate-400">' + escapeHtml(b.event) + '</td></tr>';
-              }).join('');
-              return '<details ' + (idx === 0 ? 'open' : '') + ' class="rounded-xl border border-slate-800 bg-slate-900/60 p-3"><summary class="cursor-pointer font-bold text-xs text-white flex items-center justify-between"><span>' + escapeHtml(s.seasonLabel) + '</span><span class="text-amber-300">' + s.bouts.length + ' bouts</span></summary><div class="overflow-x-auto mt-2"><table class="w-full text-left"><thead><tr class="text-[10px] uppercase text-slate-400"><th class="pb-1 pr-2">Date</th><th class="pb-1 pr-2">Wt</th><th class="pb-1 pr-2">Res</th><th class="pb-1 pr-2">Opponent</th><th class="pb-1 pr-2">Method</th><th class="pb-1">Event</th></tr></thead><tbody>' + rows + '</tbody></table></div></details>';
-            }).join('') +
-          '</div>';
-      } catch (e) {
-        box.innerHTML = '';
-      }
+      box.innerHTML =
+        '<div class="rounded-xl border border-slate-800 bg-slate-950/75 p-4 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-300">' +
+          '<span>Full Multi-Season Career Archive for <strong class="text-white">' + escapeHtml(wrestlerName || 'Wrestler') + '</strong> on CNY Wrestling</span>' +
+          '<a href="' + escapeHtml(cnyUrl) + '" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-blue-500/40 bg-blue-600/20 px-3 py-1.5 text-[11px] font-extrabold uppercase text-blue-200 hover:bg-blue-600/35 transition">CNY Career Log &nearr;</a>' +
+        '</div>';
     }
 
     function renderWrestlerProfile(division, w) {
-      loadFullCareerMatches((w && w.cnyUrl) || '', w ? formatDisplayName(w.name) : '');
+      loadFullCareerMatches((w && w.cnyUrl) || (verifiedProfileLinks[getWrestlerSlug(w ? w.name : '')] && verifiedProfileLinks[getWrestlerSlug(w ? w.name : '')].cny) || '', w ? formatDisplayName(w.name) : '', division);
       const isGirls = division === 'girls';
       const schoolSlug = isGirls ? 'girls-coop' : 'schenectady-hs';
       const school = getSchoolProfileBySlug(schoolSlug);
@@ -6962,24 +6967,20 @@
       nextSyncDate = new Date(now.getTime() + hrs * 60 * 60 * 1000);
       const statusEl = document.getElementById('live-sync-status');
       if (statusEl) {
-        statusEl.textContent = (connectedCount > 0 ? 'Live CNY Sync (' + hrs + 'h)' : 'Auto-Sync Every ' + hrs + 'h') + ' • ' + formatShortTime(lastSyncedDate);
+        statusEl.textContent = 'Auto-Updates: Weekly (Mon 6 AM)';
       }
       const metaEl = document.getElementById('sb-sync-meta');
       if (metaEl) {
-        metaEl.textContent = 'Last Synced: ' + formatShortTime(lastSyncedDate) + ' • Next Auto-Sync: ' + formatShortTime(nextSyncDate) + ' (' + hrs + 'h)';
+        metaEl.textContent = 'Updates Weekly (Mondays 6 AM ET during Varsity Season)';
       }
     }
 
     function resetAutoSyncInterval() {
-      if (autoSyncTimerId) clearInterval(autoSyncTimerId);
-      const hrs = getConfiguredSyncHours();
-      autoSyncTimerId = setInterval(function () {
-        syncAllLiveData(true, false);
-      renderAlumniDirectory();
-      renderMatHoursLeaderboard();
-      renderGearExchange();
-      hydrateFromCloudVault();
-      }, hrs * 60 * 60 * 1000);
+      if (autoSyncTimerId) {
+        clearInterval(autoSyncTimerId);
+        autoSyncTimerId = null;
+      }
+      // Background polling disabled to minimize Netlify Function credits (server auto-updates at 6 AM & 2 PM ET)
     }
 
     function manualSyncNow() {
@@ -7231,19 +7232,36 @@
     let newsFilter = 'all';
     const wrestlerHonors = {
       'bladge-letlough': [
-        { label: '2026 Section II Division I — 6th Place (126 lbs)', category: 'Sectional Place' }
+        { label: '2026 Section II Division I — 6th Place (126 lbs)', category: 'Sectional Place' },
+        { label: '2025 NY-USAW Freestyle State Runner-Up — 2nd Place (14U 120 lbs)', category: 'State Place' },
+        { label: '2025 NY-USAW Greco-Roman State — 3rd Place (14U 120 lbs)', category: 'State Place' }
       ],
       'ja-son-deere': [
         { label: '2026 Section II Division I Class 1 Placewinner', category: 'Sectional Place' }
       ],
       'amy-erikson': [
         { label: '2026 NYSPHSAA State Medalist — 4th Place (126 lbs)', category: 'State Place' },
+        { label: '2026 NY-USAW Freestyle State — 3rd Place (Junior 130 lbs)', category: 'State Place' },
+        { label: '2026 & 2024 Team New York — USMC Fargo Nationals Roster', category: 'National Place' },
+        { label: '2025 Team New York — Women\'s National Duals Roster (125 lbs)', category: 'National Place' },
+        { label: '2026 NY Wrestling News Girls Dream Team — Honorable Mention (126 lbs)', category: 'State Place' },
         { label: '2025 Section II Girls Champion (126 lbs)', category: 'Sectional Place' }
       ],
       'aaliyah-pigeon': [
-        { label: '2026 USA Wrestling Northeast Regional Champion (125 lbs Freestyle)', category: 'Regional Title' },
-        { label: '2025 USA Wrestling Northeast Regional Champion (Freestyle & Greco-Roman)', category: 'Regional Title' },
+        { label: '2026 USA Wrestling Phil Portuese Northeast Regional Double Champion (14U FS & GR)', category: 'Regional Title' },
+        { label: '2026 Team New York — Girls National Duals (14U 125 lbs)', category: 'National Place' },
+        { label: '2026 NY-USAW State Championships Placer (14U Greco 125 lbs)', category: 'State Place' },
+        { label: '2025 USA Wrestling Phil Portuese Northeast Regional 3x Champion (12U FS & GR)', category: 'Regional Title' },
         { label: '2026 Section II Girls Championship — 3rd Place (114 lbs)', category: 'Sectional Place' }
+      ],
+      'hannah-eggert': [
+        { label: '2025 Journeymen World Classic — 5th Place (Girls HS 107A lbs)', category: 'National Place' },
+        { label: '2025 Team New York — Women\'s National Duals Roster (105 lbs)', category: 'National Place' },
+        { label: '2026 NY-USAW Freestyle State — 4th Place (Junior 105 lbs)', category: 'State Place' },
+        { label: '2025 NY-USAW Greco-Roman State — 3rd Place (Junior 105 lbs)', category: 'State Place' }
+      ],
+      'charlotte-blair': [
+        { label: '2026 NY-USAW Freestyle State — 4th Place (14U 110 lbs)', category: 'State Place' }
       ],
       'jade-hanton': [
         { label: '2026 NYSPHSAA Girls State Qualifier (235 lbs)', category: 'State Place' },
@@ -7339,7 +7357,7 @@
     async function refreshNewsFeed(silent, customQuery) {
       if (silent && !customQuery) {
         const cachedNews = safeGet('scsd_news_cache_v1', null);
-        if (cachedNews && cachedNews.ts && (Date.now() - cachedNews.ts) < 6 * 60 * 60 * 1000 && Array.isArray(cachedNews.articles) && cachedNews.articles.length) {
+        if (cachedNews && cachedNews.ts && (Date.now() - cachedNews.ts) < 10 * 60 * 60 * 1000 && Array.isArray(cachedNews.articles) && cachedNews.articles.length) {
           newsArticles = cachedNews.articles;
           if (cachedNews.achievementsByWrestler) mergeLiveAchievements(cachedNews.achievementsByWrestler);
           renderNewsFeed();
@@ -7348,6 +7366,27 @@
       }
       const isHttpsHosted = window.location && window.location.protocol === 'https:';
       const qs = customQuery ? ('?q=' + encodeURIComponent(customQuery)) : '';
+      // Static GitHub Actions 10-hour news feed FIRST (0 Netlify function credits!)
+      if (isHttpsHosted && !customQuery) {
+        try {
+          const sRes = await fetch(window.location.origin + '/data/news-latest.json', { cache: 'default' });
+          if (sRes.ok) {
+            const sData = await sRes.json();
+            if (sData && sData.ok && Array.isArray(sData.articles) && sData.articles.length) {
+              if (window.__scsdHealth) {
+                window.__scsdHealth.newsOk = true;
+                window.__scsdHealth.newsLastRun = sData.syncedAt ? formatShortTime(new Date(sData.syncedAt)) : formatShortTime(new Date());
+                window.__scsdHealth.honorsDetected = sData.achievementsByWrestler ? Object.keys(sData.achievementsByWrestler).length : 0;
+              }
+              if (sData.achievementsByWrestler) mergeLiveAchievements(sData.achievementsByWrestler);
+              newsArticles = sData.articles;
+              safeSet('scsd_news_cache_v1', { ts: Date.now(), articles: sData.articles, achievementsByWrestler: sData.achievementsByWrestler || {} });
+              renderNewsFeed();
+              return;
+            }
+          }
+        } catch (e) {}
+      }
       const endpoints = isHttpsHosted
         ? [window.location.origin + '/api/news-feed' + qs]
         : [];
@@ -7379,8 +7418,7 @@
 
     function runCustomNewsSearch(e) {
       e.preventDefault();
-      const q = getElVal('news-search-input', '').trim();
-      refreshNewsFeed(false, q);
+      renderNewsFeed();
     }
 
     function renderNewsFeed() {
@@ -9530,13 +9568,48 @@
     async function syncFromCnyEndpoint(force) {
       if (!force) {
         const lastTs = Number(safeGet('scsd_cny_synced_ts_v1', 0)) || 0;
-        if (lastTs && (Date.now() - lastTs) < 10 * 60 * 1000) {
+        const _nowD = new Date();
+        const _m = _nowD.getMonth() + 1;
+        const _d = _nowD.getDate();
+        const _inVarsity = (_m === 11 && _d >= 15) || _m === 12 || _m === 1 || _m === 2 || (_m === 3 && _d <= 10);
+        const _cnyTtlMs = _inVarsity ? (12 * 60 * 60 * 1000) : (7 * 24 * 60 * 60 * 1000);
+        if (lastTs && (Date.now() - lastTs) < _cnyTtlMs) {
           if (window.__scsdHealth) { window.__scsdHealth.cnyOk = true; window.__scsdHealth.cnyHttpStatus = 200; }
           return true;
         }
       }
       const configured = (window.SITE_CONFIG.cnySyncUrl || '').trim();
       const isHttpsHosted = window.location && window.location.protocol === 'https:';
+      // Try static GitHub Actions JSON first (0 Netlify function credits!), then fall back to /api/cny-sync
+      if (isHttpsHosted && !force) {
+        try {
+          const staticRes = await fetch(window.location.origin + '/data/cny-latest.json', { cache: 'default' });
+          if (staticRes.ok) {
+            const sData = await staticRes.json();
+            if (sData && sData.ok && (sData.boys || sData.girls)) {
+              if (sData.boys) {
+                mergeLiveCnyRoster(varsityRoster, sData.boys.roster);
+                mergeLiveCnySchedule(varsitySchedule, sData.boys.schedule, false);
+              }
+              if (sData.girls) {
+                mergeLiveCnyRoster(girlsRoster, sData.girls.roster);
+                mergeLiveCnySchedule(girlsSchedule, sData.girls.schedule, true);
+              }
+              updateLiveTeamRecordsUI(sData.boys, sData.girls);
+              safeSet('scsd_cny_synced_ts_v1', Date.now());
+              if (window.__scsdHealth) {
+                window.__scsdHealth.cnyOk = true;
+                window.__scsdHealth.cnyChecked = true;
+                window.__scsdHealth.cnyBlocked = false;
+                window.__scsdHealth.cnyHttpStatus = 200;
+                window.__scsdHealth.cnyError = 'GitHub Auto-Sync (0 credits)';
+                window.__scsdHealth.cnyLastRun = sData.syncedAt ? new Date(sData.syncedAt).toLocaleString() : new Date().toLocaleTimeString();
+              }
+              return true;
+            }
+          }
+        } catch (e) {}
+      }
       const baseCandidates = configured
         ? [configured]
         : (isHttpsHosted ? [window.location.origin + '/api/cny-sync'] : []);
@@ -9569,7 +9642,8 @@
           if (window.__scsdHealth) {
             window.__scsdHealth.cnyOk = true;
             window.__scsdHealth.cnyChecked = true;
-            window.__scsdHealth.cnyError = '';
+            window.__scsdHealth.cnyBlocked = Boolean(data.cnyBlocked);
+            window.__scsdHealth.cnyError = data.warning ? String(data.warning) : '';
             window.__scsdHealth.cnyHttpStatus = 200;
             window.__scsdHealth.cnyLastRun = formatShortTime(new Date());
           }
@@ -9877,8 +9951,8 @@
         {
           title: 'CNY Auto-Roster & Stats (/api/cny-sync)',
           ok: h.cnyOk || !isHttps,
-          badge: h.cnyOk ? 'LIVE OK' : (!isHttps ? 'PREVIEW MODE' : (h.cnyChecked ? ('ISSUE (' + (h.cnyHttpStatus || 'RETRY') + ')') : 'CHECKING')),
-          detail: 'Boys: ' + varsityRoster.length + ' • Girls: ' + girlsRoster.length + ' • Last: ' + (h.cnyLastRun || '—') + (h.cnyError && !h.cnyOk ? (' • ' + h.cnyError) : '')
+          badge: h.cnyOk ? (h.cnyBlocked ? 'ONLINE • CNY 511 STANDBY' : 'LIVE OK') : (!isHttps ? 'PREVIEW MODE' : (h.cnyChecked ? ('ISSUE (' + (h.cnyHttpStatus || 'RETRY') + ')') : 'CHECKING')),
+          detail: 'Boys: ' + varsityRoster.length + ' • Girls: ' + girlsRoster.length + ' • Last: ' + (h.cnyLastRun || '—') + (h.cnyError ? (' • ' + h.cnyError) : '')
         },
         {
           title: 'Auto Wrestling News Wire (/api/news-feed)',
@@ -9918,6 +9992,147 @@
       resetAutoSyncInterval();
       renderMaintenanceDashboard();
       showToast('Auto-sync schedule updated to every ' + hrs + ' hours.');
+    }
+
+    async function importCnyDirectUrl() {
+      const divSel = document.getElementById('cny-import-division');
+      const urlInput = document.getElementById('cny-import-url');
+      const statusEl = document.getElementById('cny-import-status');
+      const division = divSel ? divSel.value : 'boys';
+      const rawUrl = urlInput ? String(urlInput.value || '').trim() : '';
+      if (!/^https:\/\/(www\.)?cnywrestling\.com\//i.test(rawUrl)) {
+        showToast('Please paste an official https://www.cnywrestling.com/... match, tournament, or team link.');
+        return;
+      }
+      if (statusEl) {
+        statusEl.classList.remove('hidden');
+        statusEl.className = 'text-[11px] text-amber-300 font-semibold';
+        statusEl.textContent = 'Fetching CNY Wrestling link and importing results...';
+      }
+      try {
+        const hdrs = { 'Content-Type': 'application/json' };
+        try {
+          const pin = sessionStorage.getItem('scsd_coach_pin_v1') || '';
+          if (pin) hdrs['X-Coach-Pin'] = pin;
+        } catch (e) {}
+        const res = await fetch('/api/vault', {
+          method: 'POST',
+          headers: hdrs,
+          body: JSON.stringify({ action: 'import_cny_url', division: division, url: rawUrl })
+        });
+        const data = await res.json();
+        if (!res.ok || !data || !data.ok) {
+          throw new Error((data && data.error) || ('HTTP ' + res.status));
+        }
+        if (data.mode === 'team') {
+          if (data.boys) {
+            mergeLiveCnyRoster(varsityRoster, data.boys.roster);
+            mergeLiveCnySchedule(varsitySchedule, data.boys.schedule, false);
+          }
+          if (data.girls) {
+            mergeLiveCnyRoster(girlsRoster, data.girls.roster);
+            mergeLiveCnySchedule(girlsSchedule, data.girls.schedule, true);
+          }
+          updateLiveTeamRecordsUI(data.boys, data.girls);
+          if (statusEl) {
+            statusEl.className = 'text-[11px] text-emerald-300 font-bold';
+            statusEl.textContent = 'Imported ' + data.rosterCount + ' wrestlers & ' + data.scheduleCount + ' schedule entries from CNY link and saved to cloud!';
+          }
+        } else if (data.event) {
+          const targetSched = division === 'girls' ? girlsSchedule : varsitySchedule;
+          if (Array.isArray(targetSched) && !targetSched.some(function (ev) { return ev && ev.cnyUrl === data.event.url; })) {
+            targetSched.unshift({
+              date: data.event.date,
+              opponent: data.event.title,
+              location: 'CNY Wrestling Results',
+              result: 'Imported',
+              cnyUrl: data.event.url
+            });
+          }
+          if (typeof renderScoreboard === 'function') renderScoreboard();
+          if (statusEl) {
+            statusEl.className = 'text-[11px] text-emerald-300 font-bold';
+            statusEl.textContent = 'Saved CNY match/tournament results link ("' + data.event.title + '") to your cloud vault!';
+          }
+        }
+        if (urlInput) urlInput.value = '';
+        if (window.__scsdHealth) {
+          window.__scsdHealth.cnyOk = true;
+          window.__scsdHealth.cnyChecked = true;
+          window.__scsdHealth.cnyBlocked = false;
+          window.__scsdHealth.cnyLastRun = new Date().toLocaleTimeString();
+        }
+        renderMaintenanceDashboard();
+        showToast('CNY Wrestling link imported & saved!');
+      } catch (err) {
+        if (statusEl) {
+          statusEl.className = 'text-[11px] text-amber-300 font-semibold';
+          statusEl.textContent = String(err && err.message ? err.message : err);
+        }
+        showToast('Direct fetch blocked — use the HTML Paste Fallback right below.');
+      }
+    }
+
+    async function importCnyHtmlSnapshot() {
+      const divSel = document.getElementById('cny-import-division');
+      const ta = document.getElementById('cny-import-html');
+      const statusEl = document.getElementById('cny-import-status');
+      const division = divSel ? divSel.value : 'boys';
+      const rawHtml = ta ? String(ta.value || '').trim() : '';
+      if (rawHtml.length < 200) {
+        showToast('Paste the full CNY Wrestling page source HTML first (Ctrl+U, Ctrl+A, Ctrl+C).');
+        return;
+      }
+      if (statusEl) {
+        statusEl.classList.remove('hidden');
+        statusEl.className = 'text-[11px] text-amber-300 font-semibold';
+        statusEl.textContent = 'Parsing CNY HTML and saving to cloud vault...';
+      }
+      try {
+        const impHdrs = { 'Content-Type': 'application/json' };
+        try {
+          const pin = sessionStorage.getItem('scsd_coach_pin_v1') || '';
+          if (pin) impHdrs['X-Coach-Pin'] = pin;
+        } catch (e) {}
+        const res = await fetch('/api/vault', {
+          method: 'POST',
+          headers: impHdrs,
+          body: JSON.stringify({ action: 'import_cny_snapshot', division: division, html: rawHtml })
+        });
+        const data = await res.json();
+        if (!res.ok || !data || !data.ok) {
+          throw new Error((data && data.error) || ('HTTP ' + res.status));
+        }
+        if (data.boys) {
+          mergeLiveCnyRoster(varsityRoster, data.boys.roster);
+          mergeLiveCnySchedule(varsitySchedule, data.boys.schedule, false);
+        }
+        if (data.girls) {
+          mergeLiveCnyRoster(girlsRoster, data.girls.roster);
+          mergeLiveCnySchedule(girlsSchedule, data.girls.schedule, true);
+        }
+        updateLiveTeamRecordsUI(data.boys, data.girls);
+        if (ta) ta.value = '';
+        if (window.__scsdHealth) {
+          window.__scsdHealth.cnyOk = true;
+          window.__scsdHealth.cnyChecked = true;
+          window.__scsdHealth.cnyBlocked = false;
+          window.__scsdHealth.cnyError = 'Coach Import (' + data.rosterCount + ' wrestlers, ' + data.scheduleCount + ' events)';
+          window.__scsdHealth.cnyLastRun = new Date().toLocaleTimeString();
+        }
+        renderMaintenanceDashboard();
+        if (statusEl) {
+          statusEl.className = 'text-[11px] text-emerald-300 font-bold';
+          statusEl.textContent = 'Imported ' + data.rosterCount + ' wrestlers & ' + data.scheduleCount + ' schedule entries for ' + (division === 'girls' ? 'Girls Co-Op' : 'Boys Varsity/JV') + ' and saved to cloud!';
+        }
+        showToast('CNY Wrestling stats imported & published live!');
+      } catch (err) {
+        if (statusEl) {
+          statusEl.className = 'text-[11px] text-red-300 font-semibold';
+          statusEl.textContent = 'Import failed: ' + String(err && err.message ? err.message : err);
+        }
+        showToast('CNY import failed — check that you pasted the full View Source HTML.');
+      }
     }
 
     async function runMaintenanceHealthCheck() {
@@ -10012,9 +10227,14 @@
     async function postVaultAction(action, extra) {
       if (window.location.protocol === 'file:') return null;
       try {
+        const hdrs = { 'Content-Type': 'application/json' };
+        try {
+          const pin = sessionStorage.getItem('scsd_coach_pin_v1') || '';
+          if (pin) hdrs['X-Coach-Pin'] = pin;
+        } catch (e) {}
         const res = await fetch('/api/vault', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: hdrs,
           body: JSON.stringify(Object.assign({ action: action }, extra || {}))
         });
         if (!res.ok) return null;
@@ -10024,13 +10244,13 @@
       }
     }
 
-    let __lastVaultHydrateTs = 0;
+    let __lastVaultHydrateTs = Number(safeGet('scsd_vault_synced_ts_v1', 0)) || 0;
     async function hydrateFromCloudVault(forceFresh) {
       if (window.location.protocol === 'file:') return;
-      if (!forceFresh && __lastVaultHydrateTs && (Date.now() - __lastVaultHydrateTs) < 5 * 60 * 1000) return;
+      if (!forceFresh && __lastVaultHydrateTs && (Date.now() - __lastVaultHydrateTs) < 30 * 60 * 1000) return;
       try {
         const res = await fetch(forceFresh ? '/api/vault?fresh=1' : '/api/vault', forceFresh ? { cache: 'no-store' } : {});
-        if (res.ok) __lastVaultHydrateTs = Date.now();
+        if (res.ok) { __lastVaultHydrateTs = Date.now(); safeSet('scsd_vault_synced_ts_v1', __lastVaultHydrateTs); }
         if (!res.ok) return;
         const data = await res.json();
         const pill = document.getElementById('vault-status-pill');
@@ -10089,6 +10309,7 @@
         }
         renderAlumniDirectory();
         renderMatHoursLeaderboard();
+        populateOffSeasonRosterList();
         renderGearExchange();
         renderCloudBackupHistory(data.backups || []);
       } catch (e) {
@@ -10504,6 +10725,154 @@
       renderGearExchange();
       showToast('Marked gear item as claimed and removed from public board.');
       await postVaultAction('remove_gear_item', { id: id });
+    }
+
+    /* ===== 1-TAP PHONE CALENDAR EXPORT (.ICS — APPLE / GOOGLE / OUTLOOK) ===== */
+    function escapeIcsText(str) {
+      return String(str || '')
+        .replace(/\\/g, '\\\\')
+        .replace(/\r?\n/g, '\\n')
+        .replace(/,/g, '\\,')
+        .replace(/;/g, '\\;');
+    }
+
+    function parseWrestlingEventDate(dateStr, timeStr) {
+      const s = String(dateStr || '').trim();
+      const months = {
+        jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6,
+        jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12
+      };
+      let month = null, day = null, year = null;
+
+      // Format 1: MM/DD/YY or MM/DD/YYYY
+      const slashM = s.match(/(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?/);
+      if (slashM) {
+        month = parseInt(slashM[1], 10);
+        day = parseInt(slashM[2], 10);
+        if (slashM[3]) {
+          year = slashM[3].length === 2 ? (2000 + parseInt(slashM[3], 10)) : parseInt(slashM[3], 10);
+        }
+      } else {
+        // Format 2: "Wed, Dec 16" or "Fri–Sat, Jan 2–3"
+        const monM = s.match(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+(\d{1,2})/i);
+        if (monM) {
+          month = months[monM[1].slice(0, 3).toLowerCase()];
+          day = parseInt(monM[2], 10);
+        }
+      }
+      if (!month || !day) return null;
+      if (!year) year = month >= 9 ? 2026 : 2027;
+
+      // Parse time like "6:00 PM" or "9:00 AM" (default 9:00 AM for Sat/Sun tournaments, 6:00 PM for weekday duals)
+      let hour = /sat|sun/i.test(s) ? 9 : 18;
+      let minute = 0;
+      const tm = String(timeStr || '').match(/(\d{1,2})(?::(\d{2}))?\s*(AM|PM)/i);
+      if (tm) {
+        hour = parseInt(tm[1], 10);
+        minute = tm[2] ? parseInt(tm[2], 10) : 0;
+        const ampm = tm[3].toUpperCase();
+        if (ampm === 'PM' && hour < 12) hour += 12;
+        if (ampm === 'AM' && hour === 12) hour = 0;
+      }
+      return { year: year, month: month, day: day, hour: hour, minute: minute };
+    }
+
+    function formatIcsLocalDt(year, month, day, hour, minute) {
+      const p = function (n) { return String(n).padStart(2, '0'); };
+      return '' + year + p(month) + p(day) + 'T' + p(hour) + p(minute) + '00';
+    }
+
+    function downloadScheduleIcs(division) {
+      const isGirls = division === 'girls';
+      const list = isGirls ? (Array.isArray(girlsSchedule) ? girlsSchedule : []) : (Array.isArray(varsitySchedule) ? varsitySchedule : []);
+      const calName = isGirls ? 'Niskayuna-Schenectady Girls Wrestling 2026-27' : 'Schenectady Patriots Boys Wrestling 2026-27';
+      const fileName = isGirls ? 'niskayuna-schenectady-girls-wrestling-2026-27.ics' : 'schenectady-patriots-boys-wrestling-2026-27.ics';
+
+      const lines = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Schenectady Patriots Wrestling//2026-27 Schedule//EN',
+        'CALSCALE:GREGORIAN',
+        'METHOD:PUBLISH',
+        'X-WR-CALNAME:' + escapeIcsText(calName),
+        'X-WR-TIMEZONE:America/New_York',
+        'BEGIN:VTIMEZONE',
+        'TZID:America/New_York',
+        'BEGIN:STANDARD',
+        'DTSTART:19701101T020000',
+        'RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU',
+        'TZOFFSETFROM:-0400',
+        'TZOFFSETTO:-0500',
+        'TZNAME:EST',
+        'END:STANDARD',
+        'BEGIN:DAYLIGHT',
+        'DTSTART:19700308T020000',
+        'RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU',
+        'TZOFFSETFROM:-0500',
+        'TZOFFSETTO:-0400',
+        'TZNAME:EDT',
+        'END:DAYLIGHT',
+        'END:VTIMEZONE'
+      ];
+
+      const nowStamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
+      let added = 0;
+
+      list.forEach(function (ev, idx) {
+        if (!ev) return;
+        const dt = parseWrestlingEventDate(ev.date || ev.matchKey, ev.time);
+        if (!dt) return;
+        const titleCore = ev.event || ev.opponent || 'Wrestling Meet';
+        const prefix = isGirls ? 'Girls Wrestling: ' : 'Patriots Wrestling: ';
+        const summary = prefix + titleCore + (ev.result ? (' (' + ev.result + ')') : '');
+        const isTourney = /tourney|tournament|duals|classic|invitational|championship|sectional|state|headlocks/i.test(String(ev.type || '') + ' ' + String(ev.tag || '') + ' ' + titleCore);
+        const durHours = isTourney ? 6 : 2;
+        const endHour = Math.min(23, dt.hour + durHours);
+        const uid = (isGirls ? 'girls-' : 'boys-') + (ev.eventId || ('evt-' + idx)) + '-' + dt.year + dt.month + dt.day + '@schenectadywrestling.com';
+        const descParts = [
+          calName,
+          ev.tag || ev.type ? ('Event Type: ' + (ev.tag || ev.type)) : '',
+          ev.result ? ('Result: ' + ev.result) : '',
+          ev.boxScoreUrl || ev.cnyUrl ? ('CNY Results: ' + (ev.boxScoreUrl || ev.cnyUrl)) : '',
+          'Live Hub: https://schenectadywrestling.com'
+        ].filter(Boolean);
+
+        lines.push(
+          'BEGIN:VEVENT',
+          'UID:' + uid,
+          'DTSTAMP:' + nowStamp,
+          'DTSTART;TZID=America/New_York:' + formatIcsLocalDt(dt.year, dt.month, dt.day, dt.hour, dt.minute),
+          'DTEND;TZID=America/New_York:' + formatIcsLocalDt(dt.year, dt.month, dt.day, endHour, dt.minute),
+          'SUMMARY:' + escapeIcsText(summary),
+          'LOCATION:' + escapeIcsText(ev.venue || ev.location || 'Schenectady, NY'),
+          'DESCRIPTION:' + escapeIcsText(descParts.join('\n')),
+          'BEGIN:VALARM',
+          'TRIGGER:-PT60M',
+          'ACTION:DISPLAY',
+          'DESCRIPTION:' + escapeIcsText(summary + ' starts in 1 hour'),
+          'END:VALARM',
+          'END:VEVENT'
+        );
+        added += 1;
+      });
+
+      lines.push('END:VCALENDAR');
+
+      if (!added) {
+        showToast('No scheduled dates found to export yet.');
+        return;
+      }
+
+      const blob = new Blob([lines.join('\r\n') + '\r\n'], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+      showToast('Calendar file ready (' + added + ' events) — tap to add to your phone calendar!');
     }
 
     /* ===== AUTO-GENERATED POST-MATCH SHARE GRAPHIC (1080x1080) ===== */
@@ -11183,16 +11552,8 @@
           if (ev.key === 'Escape') { closeCoachSetup(); closeCoachPinModal(); toggleMobileMenu(false); }
         });
 
-        // Background auto-sync + instant refresh when returning to tab after 10+ min
+        // Ultra-low-credit mode: server auto-updates at 6 AM & 2 PM ET (no tab-return polling)
         resetAutoSyncInterval();
-        document.addEventListener('visibilitychange', function () {
-          if (document.visibilityState === 'visible') {
-            const elapsed = lastSyncedDate ? (Date.now() - lastSyncedDate.getTime()) : Infinity;
-            if (elapsed > 20 * 60 * 1000) {
-              syncAllLiveData(true, false);
-            }
-          }
-        });
       } catch (err) {
         console.error('Schenectady Wrestling init error:', err);
       }
