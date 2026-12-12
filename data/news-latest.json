@@ -3,7 +3,7 @@
   "source": "github-actions-10h-news",
   "wrestlingOnly": true,
   "eligibleWrestlerCount": 27,
-  "syncedAt": "2026-12-12T10:50:38.825Z",
+  "syncedAt": "2026-12-12T20:52:21.485Z",
   "ttlSeconds": 36000,
   "achievementsByWrestler": {},
   "articles": [
@@ -66,6 +66,16 @@
       "date": "Nov 22, 2026",
       "timestamp": 1795325642000,
       "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE44YjAyNk5TSU81cUd3Q2JudS00OHpvc05CR0NyZ3N5UVFnMkZYWUZWbW9HWmtqLTluR19WM1lLTWFKMUdOZmlBZ0NNZFF3OERFX0pqSDMyNDVSajdDZnl1Z2oxYUlrSEtEdEwtaVNYUGVObDJ3MVE4?oc=5"
+    },
+    {
+      "team": "Program",
+      "matchedWrestler": "",
+      "achievement": null,
+      "title": "Donovan Witko - FloWrestling",
+      "source": "FloWrestling",
+      "date": "Nov 21, 2026",
+      "timestamp": 1795244949000,
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPakJQRmFIRU9CN3lXeWthTllGaUNtVHBoQklyRU9WZXdST3c4Zi1nZ05SQmpnMkFiamFpN19oczdBTXZNVFZqX0dqX3JCMVFQajZ5azZQS1RGR1V6Mmt2ekw2VTA4Y0Q1dHJTUFRvTUF6MUs4bkJWN25naTlZbXhnUg?oc=5"
     },
     {
       "team": "Boys",
@@ -221,16 +231,6 @@
       "team": "Program",
       "matchedWrestler": "",
       "achievement": null,
-      "title": "Donovan Witko - FloWrestling",
-      "source": "FloWrestling",
-      "date": "Nov 9, 2026",
-      "timestamp": 1794231987000,
-      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE4ycEFUUEc2bnZUdlJVM3BCOXY5eV9qR3JfejFVMlZnTk00T1JPMk9OWGs2dmROSXo4YWJFVTYxWTE2bkhqcVBLOFZLQUluem9DbnN4bEpWTXc5SHE5MDVWOG5sT3MwUlBpWWpzUUp6SVNuQ3F5VHc?oc=5"
-    },
-    {
-      "team": "Program",
-      "matchedWrestler": "",
-      "achievement": null,
       "title": "Jamel Johnson - FloWrestling",
       "source": "FloWrestling",
       "date": "Nov 9, 2026",
@@ -246,6 +246,16 @@
       "date": "Nov 8, 2026",
       "timestamp": 1794148909000,
       "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE53T0JrclNzdG93VFJ3WlJpVmREZGFGMmVCY3g5MDNEU2NsYXdqcFZ1bUlkRElSQ2Vfc0tSSEVZc2ZiV3EzWWsxWU5aTW14TlRIc2lvTkJZREcxT2toZ0FwdmZHQkQ0TjhjZGdmYVJMV0JPWFAwc2c?oc=5"
+    },
+    {
+      "team": "Girls",
+      "matchedWrestler": "",
+      "achievement": null,
+      "title": "Olivia Phillips - FloWrestling",
+      "source": "FloWrestling",
+      "date": "Nov 8, 2026",
+      "timestamp": 1794138892000,
+      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOLUoxc3VfLWxzb1NGOUtWQ0FoaGN3VGRYWmdFMWpmcjdlRVZCNThEMVBuRnlnU09Bdjhvb0VTLU5icUFXQ2tzZ0dDTHZ1d2NZRDd5bEE0dF9sLVFQN3JwbGZuZ0o5YXpEbEw2NE95THNUd0pqVmZYMzdpT3Q4c19ZbmtvN0x1ak5ocXc?oc=5"
     },
     {
       "team": "Program",
@@ -286,16 +296,6 @@
       "date": "Nov 7, 2026",
       "timestamp": 1794016758000,
       "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5pVTlvQV9pUFdpVGxRb1hMSGVKZEtDaTh1a05sbTNNUndtRS1tWDBMTUxXTzNSaU83d1BIaVZKSHA1NWNXRTdUcnVRUlFicHVfcjdaNjZkelRNQncyRHVuSzRrLWlKM1VISkRpdlJIYlFSQkE?oc=5"
-    },
-    {
-      "team": "Program",
-      "matchedWrestler": "",
-      "achievement": null,
-      "title": "Charlotte Catania - FloWrestling",
-      "source": "FloWrestling",
-      "date": "Nov 6, 2026",
-      "timestamp": 1793929508000,
-      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9zRDh6LUpVSkNwSllvZDlMM25DaE1RcEVySUV6dFJsRlE0cXlUNEdxa0Exbzc3SXZra1ozMmlmZUE3TEdHQjBIcGtaalZOT1lxZzN6WWZqdkpJb3RFQ2ZwNlE5X1BkTHBDcXJpYkFqSGs3TmlJcmhTbWJUdw?oc=5"
     },
     {
       "team": "Boys",
