@@ -302,3 +302,125 @@ export async function fetchBothCnyTeams() {
   }
   return { boysFetch, girlsFetch, boys, girls };
 }
+
+function toLastFirst(fullName) {
+  const clean = String(fullName || '').replace(/\s+/g, ' ').trim();
+  if (!clean || clean.includes(',')) return clean;
+  const parts = clean.split(' ');
+  if (parts.length < 2) return clean;
+  const last = parts.pop();
+  return `${last}, ${parts.join(' ')}`;
+}
+
+export function parseDualMeetBoxScore(rawInput, division = 'boys', boxScoreUrl = '') {
+  const isGirls = division === 'girls';
+  const ourTeamRe = isGirls ? /(niskayuna|schenectady)/i : /schenectady/i;
+  const text = String(rawInput || '')
+    .replace(/<tr[^>]*>/gi, '\n')
+    .replace(/<\/t[dh]>/gi, '  ')
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/&#39;|&apos;/g, "'")
+    .replace(/&nbsp;/g, ' ');
+
+  const lines = text.split('\n').map((l) => l.replace(/\s+/g, ' ').trim()).filter(Boolean);
+
+  // Extract date if present (e.g. "Thursday, December 10, 2026" or "12/10/26")
+  let dateShort = '';
+  const fullDateM = text.match(/\b(January|February|March|November|December)\s+(\d{1,2}),?\s+(\d{4})\b/i);
+  if (fullDateM) {
+    const months = { january: '01', february: '02', march: '03', november: '11', december: '12' };
+    const mm = months[fullDateM[1].toLowerCase()] || '12';
+    const dd = String(fullDateM[2]).padStart(2, '0');
+    const yy = fullDateM[3].slice(-2);
+    dateShort = `${mm}/${dd}/${yy}`;
+  } else {
+    const slashM = text.match(/\b(\d{1,2})\/(\d{1,2})\/(\d{2,4})\b/);
+    if (slashM) {
+      dateShort = `${slashM[1].padStart(2, '0')}/${slashM[2].padStart(2, '0')}/${slashM[3].slice(-2)}`;
+    }
+  }
+
+  // Match bout lines like:
+  // "103 Liam White (Saratoga Springs) pin Ritesh Lalman (Schenectady) 1:38"
+  // "110 Aaron Thompson (Schenectady) fft"
+  const boutRe = /^(?:•\s*)?(\d{2,3})\s+([A-Za-z'\-\.\s]+?)\s*\(([^)]+)\)\s+(pin|fall|tf|tech\.?\s*fall|md|maj\.?\s*dec\.?|dec|fft|forf\.?|forfeit|def|inj\.?\s*def\.?|dq)\b(.*)$/i;
+
+  const bouts = [];
+  let oppSchool = '';
+
+  for (const line of lines) {
+    const m = line.match(boutRe);
+    if (!m) continue;
+    const weight = m[1];
+    const winnerName = m[2].trim();
+    const winnerSchool = m[3].trim();
+    const rawMethod = m[4].toLowerCase();
+    const rest = (m[5] || '').trim();
+
+    let method = 'DEC';
+    if (/pin|fall/.test(rawMethod)) method = 'PIN';
+    else if (/tf|tech/.test(rawMethod)) method = 'TF';
+    else if (/md|maj/.test(rawMethod)) method = 'MD';
+    else if (/fft|forf/.test(rawMethod)) method = 'FFT';
+    else if (/def|inj/.test(rawMethod)) method = 'INJ';
+    else if (/dq/.test(rawMethod)) method = 'DQ';
+
+    let loserName = 'Forfeit';
+    let loserSchool = '';
+    let score = method === 'FFT' ? 'Forfeit' : '';
+
+    if (method !== 'FFT') {
+      const loserM = rest.match(/^([A-Za-z'\-\.\s]+?)\s*\(([^)]+)\)\s*(.*)$/);
+      if (loserM) {
+        loserName = loserM[1].trim();
+        loserSchool = loserM[2].trim();
+        score = (loserM[3] || '').trim();
+      } else {
+        score = rest;
+      }
+    }
+
+    const weWon = ourTeamRe.test(winnerSchool);
+    const weLost = ourTeamRe.test(loserSchool);
+    if (!weWon && !weLost && method !== 'FFT') continue;
+
+    if (weWon && loserSchool && !ourTeamRe.test(loserSchool)) oppSchool = oppSchool || loserSchool;
+    if (!weWon && winnerSchool && !ourTeamRe.test(winnerSchool)) oppSchool = oppSchool || winnerSchool;
+
+    bouts.push({
+      division: isGirls ? 'girls' : 'varsity',
+      wrestler: weWon ? toLastFirst(winnerName) : (weLost ? toLastFirst(loserName) : `Forfeit (${weight})`),
+      date: dateShort || '',
+      weight,
+      result: weWon ? 'W' : 'L',
+      opponent: weWon ? loserName : winnerName,
+      school: weWon ? (loserSchool || oppSchool || 'Opponent') : winnerSchool,
+      method,
+      score: score || (method === 'FFT' ? 'Forfeit' : method),
+      event: '',
+      boxScoreUrl: boxScoreUrl || ''
+    });
+  }
+
+  if (!bouts.length) return null;
+
+  // Backfill opponent school and event label
+  const finalOpp = oppSchool || 'Opponent';
+  const eventSlug = (isGirls ? 'girls-' : 'boys-') + finalOpp.toLowerCase().replace(/[^a-z0-9]+/g, '').slice(0, 14) + '-' + (dateShort ? dateShort.replace(/\//g, '').slice(0, 4) : Date.now());
+  for (const b of bouts) {
+    if (!b.school || b.school === 'Opponent') b.school = finalOpp;
+    b.eventId = eventSlug;
+    b.event = `Dual Meet vs. ${finalOpp}`;
+  }
+
+  return {
+    division,
+    opponent: finalOpp,
+    date: dateShort,
+    eventId: eventSlug,
+    boxScoreUrl: boxScoreUrl || '',
+    bouts
+  };
+}

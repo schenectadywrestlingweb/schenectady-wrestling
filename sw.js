@@ -1,4 +1,4 @@
-const CACHE_NAME = 'schenectady-wrestling-v16';
+const CACHE_NAME = 'schenectady-wrestling-v18';
 const CORE_ASSETS = [
   '/',
   '/index.html',

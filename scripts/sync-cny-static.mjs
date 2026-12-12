@@ -8,7 +8,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { BOYS_URL, GIRLS_URL, parseTeamPage } from '../netlify/functions/_lib/cny-parser.mjs';
+import { BOYS_URL, GIRLS_URL, parseTeamPage, parseDualMeetBoxScore } from '../netlify/functions/_lib/cny-parser.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const OUT_FILE = path.resolve(__dirname, '../data/cny-latest.json');
@@ -81,12 +81,41 @@ async function main() {
     return;
   }
 
+  // Auto-fetch any newly completed dualmeet.php box scores so individual bouts populate automatically!
+  const existingBouts = Array.isArray(existing.bouts) ? existing.bouts : [];
+  const fetchedBouts = [];
+  const seenBoxUrls = new Set(existingBouts.map((b) => b && b.boxScoreUrl).filter(Boolean));
+  const candidateDuals = [];
+  for (const [div, data] of [['boys', boys], ['girls', girls]]) {
+    if (!data || !Array.isArray(data.schedule)) continue;
+    for (const ev of data.schedule) {
+      if (ev && ev.status === 'completed' && ev.boxScoreUrl && ev.boxScoreUrl.includes('dualmeet.php') && !seenBoxUrls.has(ev.boxScoreUrl)) {
+        candidateDuals.push({ div, url: ev.boxScoreUrl });
+        seenBoxUrls.add(ev.boxScoreUrl);
+      }
+    }
+  }
+  for (const item of candidateDuals.slice(0, 8)) {
+    try {
+      const boxHtml = await fetchWithPlaywright(item.url);
+      const parsedDual = parseDualMeetBoxScore(boxHtml, item.div, item.url);
+      if (parsedDual && parsedDual.bouts.length) {
+        fetchedBouts.push(...parsedDual.bouts);
+        console.log(`Parsed box score (${item.div} vs ${parsedDual.opponent}): ${parsedDual.bouts.length} bouts`);
+      }
+    } catch (err) {
+      console.warn('Box score fetch skipped:', item.url, err && err.message ? err.message : err);
+    }
+  }
+  const mergedBouts = [...fetchedBouts, ...existingBouts].slice(0, 500);
+
   const payload = {
     ok: true,
     source: 'github-actions-static',
     syncedAt: new Date().toISOString(),
     boys: boys || existing.boys || null,
     girls: girls || existing.girls || null,
+    bouts: mergedBouts,
     warnings: errors.length ? errors : undefined
   };
 

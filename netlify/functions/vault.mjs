@@ -5,7 +5,7 @@
  * Pass-It-Down Gear Exchange strips donor names and contact info from all public responses.
  */
 
-import { fetchBothCnyTeams, fetchWithRetry, parseTeamPage } from './_lib/cny-parser.mjs';
+import { fetchBothCnyTeams, fetchWithRetry, parseTeamPage, parseDualMeetBoxScore } from './_lib/cny-parser.mjs';
 import {
   getVaultStore,
   getVaultState,
@@ -177,7 +177,7 @@ export default async (req) => {
     const action = String(body.action || '');
     const COACH_ONLY_ACTIONS = new Set([
       'approve_pledge', 'decline_pledge', 'remove_approved', 'sync_donors',
-      'remove_gear_item', 'import_cny_snapshot', 'import_cny_url', 'backup_now', 'restore_backup'
+      'remove_gear_item', 'import_cny_snapshot', 'import_cny_url', 'save_matside_dual', 'backup_now', 'restore_backup'
     ]);
     const configuredPin = String(process.env.COACH_PIN || '').trim();
     if (configuredPin && COACH_ONLY_ACTIONS.has(action)) {
@@ -364,12 +364,40 @@ export default async (req) => {
       }
       const parsed = parseTeamPage(rawHtml, division);
       if (!parsed || (!parsed.roster.length && !parsed.schedule.length)) {
-        return jsonRes({ ok: false, error: 'Could not detect CNY roster or match schedule. Open your CNY team page (#0258 or #0931), Select All -> Copy (or View Source), and paste it here.' }, 400);
+        const parsedDual = parseDualMeetBoxScore(rawHtml, division, body.boxScoreUrl || '');
+        if (parsedDual && parsedDual.bouts.length) {
+          const prev = state.cnyLatest || {};
+          const prevBouts = Array.isArray(prev.bouts) ? prev.bouts : [];
+          const nextBouts = [...parsedDual.bouts, ...prevBouts.filter((b) => !(b && b.date === parsedDual.date && b.school === parsedDual.opponent && b.division === parsedDual.bouts[0].division))].slice(0, 400);
+          const nextCny = {
+            boys: prev.boys || null,
+            girls: prev.girls || null,
+            bouts: nextBouts,
+            syncedAt: nowIso,
+            source: 'coach-boxscore-import'
+          };
+          await writeJson(store, 'cny/latest', nextCny);
+          return jsonRes({
+            ok: true,
+            action,
+            mode: 'boxscore',
+            division,
+            syncedAt: nowIso,
+            boutCount: parsedDual.bouts.length,
+            opponent: parsedDual.opponent,
+            date: parsedDual.date,
+            bouts: nextBouts,
+            boys: nextCny.boys,
+            girls: nextCny.girls
+          });
+        }
+        return jsonRes({ ok: false, error: 'Could not detect CNY roster, schedule, or dual meet box score. Open your CNY team page (#0258 / #0931) or dual meet box score, Select All -> Copy (or View Source), and paste it here.' }, 400);
       }
       const prev = state.cnyLatest || {};
       const nextCny = {
         boys: division === 'boys' ? parsed : (prev.boys || null),
         girls: division === 'girls' ? parsed : (prev.girls || null),
+        bouts: Array.isArray(prev.bouts) ? prev.bouts : [],
         syncedAt: nowIso,
         source: 'coach-paste-import'
       };
@@ -383,6 +411,88 @@ export default async (req) => {
         scheduleCount: parsed.schedule.length,
         boys: nextCny.boys,
         girls: nextCny.girls
+      });
+    }
+
+
+    if (action === 'save_matside_dual') {
+      const division = body.division === 'girls' ? 'girls' : 'boys';
+      const opponent = String(body.opponent || '').trim().slice(0, 100);
+      const dateStr = String(body.date || '').trim().slice(0, 30);
+      const teamScore = String(body.teamScore ?? '').trim().slice(0, 8);
+      const oppScore = String(body.oppScore ?? '').trim().slice(0, 8);
+      const rawBouts = Array.isArray(body.bouts) ? body.bouts : [];
+      if (!opponent) return jsonRes({ ok: false, error: 'Opponent name is required.' }, 400);
+
+      const p0 = parseInt(teamScore, 10);
+      const p1 = parseInt(oppScore, 10);
+      const wl = (!Number.isNaN(p0) && !Number.isNaN(p1)) ? (p0 >= p1 ? 'W' : 'L') : 'W';
+      const resultStr = (!Number.isNaN(p0) && !Number.isNaN(p1)) ? `${wl} ${p0}–${p1}` : 'Final';
+      const eventId = `${division}-${opponent.toLowerCase().replace(/[^a-z0-9]+/g, '').slice(0, 14)}-${dateStr.replace(/[^0-9]/g, '').slice(0, 4) || Date.now()}`;
+      const boxScoreUrl = division === 'girls'
+        ? 'https://www.cnywrestling.com/ii/teams/?id=0931'
+        : 'https://www.cnywrestling.com/ii/teams/?id=0258';
+
+      const cleanBouts = rawBouts.slice(0, 20).map((b) => ({
+        eventId,
+        division: division === 'girls' ? 'girls' : 'varsity',
+        wrestler: String(b.wrestler || '').trim().slice(0, 80),
+        date: dateStr,
+        weight: String(b.weight || '').trim().slice(0, 8),
+        result: b.result === 'L' ? 'L' : 'W',
+        opponent: String(b.opponent || 'Opponent').trim().slice(0, 80),
+        school: opponent,
+        method: String(b.method || 'DEC').toUpperCase().slice(0, 8),
+        score: String(b.score || '').trim().slice(0, 30),
+        event: `Dual Meet vs. ${opponent} (${resultStr})`,
+        boxScoreUrl
+      })).filter((b) => b.wrestler && b.weight);
+
+      const scheduleEntry = {
+        eventId,
+        date: dateStr || new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
+        matchKey: dateStr,
+        opponent,
+        venue: String(body.venue || 'Matside Quick Entry').trim().slice(0, 80),
+        type: body.isHome ? 'home' : 'away',
+        tag: body.isHome ? 'Home Dual' : 'Dual',
+        status: 'completed',
+        result: resultStr,
+        teamScore: String(teamScore || ''),
+        oppScore: String(oppScore || ''),
+        boxScoreUrl
+      };
+
+      const prev = state.cnyLatest || {};
+      const prevDiv = (division === 'girls' ? prev.girls : prev.boys) || { division, roster: [], schedule: [] };
+      const prevSched = Array.isArray(prevDiv.schedule) ? prevDiv.schedule : [];
+      const nextSched = [scheduleEntry, ...prevSched.filter((e) => !(e && e.opponent && e.opponent.toLowerCase() === opponent.toLowerCase() && e.date === scheduleEntry.date))];
+      const updatedDiv = {
+        ...prevDiv,
+        division,
+        latestCompleted: scheduleEntry,
+        schedule: nextSched
+      };
+      const prevBouts = Array.isArray(prev.bouts) ? prev.bouts : [];
+      const nextBouts = [...cleanBouts, ...prevBouts.filter((b) => !(b && b.eventId === eventId))].slice(0, 500);
+      const nextCny = {
+        boys: division === 'boys' ? updatedDiv : (prev.boys || null),
+        girls: division === 'girls' ? updatedDiv : (prev.girls || null),
+        bouts: nextBouts,
+        syncedAt: nowIso,
+        source: 'coach-matside-entry'
+      };
+      await writeJson(store, 'cny/latest', nextCny);
+      return jsonRes({
+        ok: true,
+        action,
+        division,
+        syncedAt: nowIso,
+        scheduleEntry,
+        boutCount: cleanBouts.length,
+        boys: nextCny.boys,
+        girls: nextCny.girls,
+        bouts: nextBouts
       });
     }
 

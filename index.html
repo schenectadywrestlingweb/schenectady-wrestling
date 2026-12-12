@@ -3606,6 +3606,78 @@
           <div id="cny-import-status" class="text-[11px] text-slate-400 hidden"></div>
         </div>
 
+        <!-- 1-Tap Browser Bookmarklet (Zero Copy-Paste CNY Sync) -->
+        <div class="rounded-xl border border-emerald-500/35 bg-slate-950/80 p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="font-bold uppercase text-emerald-300">&#9889; 1-Tap "Send to Site" Browser Bookmarklet</div>
+              <p class="text-[11px] text-slate-400">Drag the button below to your Chrome/Safari bookmarks bar (or copy the code on mobile). Whenever you are viewing <strong class="text-slate-200">cnywrestling.com</strong> (#0258, #0931, or any dual box score), tap the bookmark once—it sends the page straight from <em>your</em> browser (never blocked!) and updates every tab live.</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <a id="cny-bookmarklet-link" href="#" onclick="event.preventDefault(); showToast('Drag this button to your bookmarks bar, or click Copy Bookmarklet Code for mobile!');" class="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-extrabold uppercase text-white hover:bg-emerald-500 transition shadow cursor-grab">&#9889; Send CNY &rarr; Schenectady Wrestling</a>
+            <button type="button" onclick="copyCnyBookmarklet()" class="rounded-xl border border-emerald-400/50 bg-emerald-500/15 px-3.5 py-2 text-xs font-extrabold uppercase text-emerald-200 hover:bg-emerald-500/25 transition">Copy Bookmarklet Code (Mobile)</button>
+          </div>
+        </div>
+
+        <!-- Matside 30-Second Dual & Box Score Quick-Entry Form -->
+        <div class="rounded-xl border border-red-500/35 bg-slate-950/85 p-4 space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="font-bold uppercase text-red-300">&#128221; Matside 30-Second Box Score Quick-Entry</div>
+              <p class="text-[11px] text-slate-400">Post final dual scores and individual bouts straight from your phone right after the last whistle—before CNY Wrestling even updates.</p>
+            </div>
+            <span id="matside-live-score-pill" class="rounded-full border border-emerald-500/40 bg-emerald-500/15 px-3 py-1 text-[11px] font-extrabold uppercase text-emerald-300">Running Score: 0 – 0</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+            <select id="matside-division" onchange="initMatsideFormOptions()" class="sm:col-span-3 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-bold text-white">
+              <option value="boys">Boys Varsity</option>
+              <option value="girls">Girls Co-Op</option>
+            </select>
+            <input id="matside-opponent" type="text" placeholder="Opponent School (e.g. Shaker High School)" class="sm:col-span-4 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white placeholder-slate-500">
+            <input id="matside-date" type="text" placeholder="Date (MM/DD/YY)" class="sm:col-span-2 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white placeholder-slate-500">
+            <div class="sm:col-span-3 flex items-center gap-1.5">
+              <input id="matside-team-score" type="number" min="0" max="99" placeholder="Us" class="w-1/2 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-2 text-xs font-bold text-emerald-300 text-center">
+              <span class="text-slate-400 font-bold">–</span>
+              <input id="matside-opp-score" type="number" min="0" max="99" placeholder="Opp" class="w-1/2 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-2 text-xs font-bold text-red-300 text-center">
+            </div>
+          </div>
+
+          <!-- Quick-Add Bout Row -->
+          <div class="rounded-lg border border-slate-800 bg-slate-900/70 p-3 space-y-2.5">
+            <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Add Individual Bout (Auto-Totals Team Score)</div>
+            <div class="grid grid-cols-2 sm:grid-cols-12 gap-2">
+              <select id="matside-bout-weight" class="col-span-1 sm:col-span-2 rounded-lg border border-slate-700 bg-slate-950 px-2 py-2 text-xs font-bold text-white"></select>
+              <select id="matside-bout-wrestler" class="col-span-1 sm:col-span-3 rounded-lg border border-slate-700 bg-slate-950 px-2 py-2 text-xs text-white"></select>
+              <select id="matside-bout-wl" class="col-span-1 sm:col-span-1 rounded-lg border border-slate-700 bg-slate-950 px-2 py-2 text-xs font-extrabold text-emerald-300">
+                <option value="W">W</option>
+                <option value="L">L</option>
+              </select>
+              <select id="matside-bout-method" class="col-span-1 sm:col-span-2 rounded-lg border border-slate-700 bg-slate-950 px-2 py-2 text-xs font-bold text-amber-300">
+                <option value="PIN">PIN (6)</option>
+                <option value="FFT">FFT (6)</option>
+                <option value="TF">TF (5)</option>
+                <option value="MD">MD (4)</option>
+                <option value="DEC">DEC (3)</option>
+              </select>
+              <input id="matside-bout-opp" type="text" placeholder="Opponent Wrestler" class="col-span-1 sm:col-span-2 rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-2 text-xs text-white placeholder-slate-500">
+              <input id="matside-bout-score" type="text" placeholder="Time / Score" class="col-span-1 sm:col-span-2 rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-2 text-xs text-white placeholder-slate-500">
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <button type="button" onclick="addMatsideBout()" class="rounded-lg border border-amber-400/50 bg-amber-500/15 px-3 py-1.5 text-[11px] font-extrabold uppercase text-amber-200 hover:bg-amber-500/30 transition">+ Add Bout</button>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="clearMatsideBouts()" class="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-[11px] font-bold uppercase text-slate-300 hover:text-white transition">Clear</button>
+                <button type="button" onclick="publishMatsideDual()" class="rounded-xl bg-red-600 px-4 py-1.5 text-xs font-extrabold uppercase text-white hover:bg-red-500 transition shadow">Publish Dual &amp; Bouts Live</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="matside-bouts-preview" class="space-y-1 text-xs"></div>
+          <div id="matside-status" class="text-[11px] text-slate-400 hidden"></div>
+        </div>
+
+
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
           <div class="rounded-xl border border-slate-800 bg-slate-950/75 p-4 space-y-2.5">
             <div class="font-bold uppercase text-amber-300">Auto-Sync Schedule Cadence</div>
@@ -4951,6 +5023,23 @@
       { eventId: "boys-cba-1208", division: "varsity", wrestler: "Ventura, Eliezer", date: "12/08/26", weight: "215", result: "W", opponent: "Forfeit", school: "Christian Brothers Academy", method: "FFT", score: "Forfeit", event: "Dual Meet @ Christian Brothers Academy (W 46-36)", boxScoreUrl: "https://www.cnywrestling.com/ii/results/dualmeet.php?sid=84&s=2026" },
       { eventId: "boys-cba-1208", division: "varsity", wrestler: "Jenkins, Sean", date: "12/08/26", weight: "285", result: "W", opponent: "Gregory Perkins", school: "Christian Brothers Academy", method: "PIN", score: "3:23", event: "Dual Meet @ Christian Brothers Academy (W 46-36)", boxScoreUrl: "https://www.cnywrestling.com/ii/results/dualmeet.php?sid=84&s=2026" },
 
+      // === BOYS: 12/10/26 vs. Saratoga Springs (W 46-23) — ALL 14 BOUTS (sid=128) ===
+      { eventId: "boys-saratoga-1210", division: "varsity", wrestler: "Lalman, Ritesh", date: "12/10/26", weight: "103", result: "L", opponent: "Liam White", school: "Saratoga Springs", method: "PIN", score: "1:38", event: "Dual Meet vs. Saratoga Springs (W 46-23)", boxScoreUrl: "https://www.cnywrestling.com/ii/results/dualmeet.php?sid=128&s=2026" },
+      { eventId: "boys-saratoga-1210", division: "varsity", wrestler: "Thompson, Aaron", date: "12/10/26", weight: "110", result: "W", opponent: "Forfeit", school: "Saratoga Springs", method: "FFT", score: "Forfeit", event: "Dual Meet vs. Saratoga Springs (W 46-23)", boxScoreUrl: "https://www.cnywrestling.com/ii/results/dualmeet.php?sid=128&s=2026" },
+      { eventId: "boys-saratoga-1210", division: "varsity", wrestler: "Chattergoon, Kelvin", date: "12/10/26", weight: "118", result: "W", opponent: "Jayden Burke", school: "Saratoga Springs", method: "DEC", score: "9-6 SV-1", event: "Dual Meet vs. Saratoga Springs (W 46-23)", boxScoreUrl: "https://www.cnywrestling.com/ii/results/dualmeet.php?sid=128&s=2026" },
+      { eventId: "boys-saratoga-1210", division: "varsity", wrestler: "Eltayeb, Yazeed", date: "12/10/26", weight: "126", result: "W", opponent: "Carter Schonheinz", school: "Saratoga Springs", method: "TF", score: "22-5 (5:37)", event: "Dual Meet vs. Saratoga Springs (W 46-23)", boxScoreUrl: "https://www.cnywrestling.com/ii/results/dualmeet.php?sid=128&s=2026" },
+      { eventId: "boys-saratoga-1210", division: "varsity", wrestler: "Verret, Oliver", date: "12/10/26", weight: "132", result: "L", opponent: "Gianni Bench", school: "Saratoga Springs", method: "TF", score: "17-2 (3:39)", event: "Dual Meet vs. Saratoga Springs (W 46-23)", boxScoreUrl: "https://www.cnywrestling.com/ii/results/dualmeet.php?sid=128&s=2026" },
+      { eventId: "boys-saratoga-1210", division: "varsity", wrestler: "Brown, Raheem", date: "12/10/26", weight: "138", result: "W", opponent: "Isaac Teriele", school: "Saratoga Springs", method: "DEC", score: "5-0", event: "Dual Meet vs. Saratoga Springs (W 46-23)", boxScoreUrl: "https://www.cnywrestling.com/ii/results/dualmeet.php?sid=128&s=2026" },
+      { eventId: "boys-saratoga-1210", division: "varsity", wrestler: "Monassar, Abdullah", date: "12/10/26", weight: "144", result: "W", opponent: "Stanley Santabar", school: "Saratoga Springs", method: "TF", score: "17-2 (2:00)", event: "Dual Meet vs. Saratoga Springs (W 46-23)", boxScoreUrl: "https://www.cnywrestling.com/ii/results/dualmeet.php?sid=128&s=2026" },
+      { eventId: "boys-saratoga-1210", division: "varsity", wrestler: "Letlough, Bladge", date: "12/10/26", weight: "150", result: "W", opponent: "Hudson Bauer", school: "Saratoga Springs", method: "PIN", score: "1:07", event: "Dual Meet vs. Saratoga Springs (W 46-23)", boxScoreUrl: "https://www.cnywrestling.com/ii/results/dualmeet.php?sid=128&s=2026" },
+      { eventId: "boys-saratoga-1210", division: "varsity", wrestler: "Mercier, Michael", date: "12/10/26", weight: "157", result: "L", opponent: "Maddox White", school: "Saratoga Springs", method: "PIN", score: "1:56", event: "Dual Meet vs. Saratoga Springs (W 46-23)", boxScoreUrl: "https://www.cnywrestling.com/ii/results/dualmeet.php?sid=128&s=2026" },
+      { eventId: "boys-saratoga-1210", division: "varsity", wrestler: "Deere, Ja'son", date: "12/10/26", weight: "165", result: "W", opponent: "Riley Santabar", school: "Saratoga Springs", method: "PIN", score: "1:35", event: "Dual Meet vs. Saratoga Springs (W 46-23)", boxScoreUrl: "https://www.cnywrestling.com/ii/results/dualmeet.php?sid=128&s=2026" },
+      { eventId: "boys-saratoga-1210", division: "varsity", wrestler: "Tolliver, Immanuel", date: "12/10/26", weight: "175", result: "L", opponent: "Ethan Coffin", school: "Saratoga Springs", method: "DEC", score: "9-7", event: "Dual Meet vs. Saratoga Springs (W 46-23)", boxScoreUrl: "https://www.cnywrestling.com/ii/results/dualmeet.php?sid=128&s=2026" },
+      { eventId: "boys-saratoga-1210", division: "varsity", wrestler: "Fittahey, Malek", date: "12/10/26", weight: "190", result: "W", opponent: "Ronin Ratti", school: "Saratoga Springs", method: "PIN", score: "2:31", event: "Dual Meet vs. Saratoga Springs (W 46-23)", boxScoreUrl: "https://www.cnywrestling.com/ii/results/dualmeet.php?sid=128&s=2026" },
+      { eventId: "boys-saratoga-1210", division: "varsity", wrestler: "Ventura, Eliezer", date: "12/10/26", weight: "215", result: "W", opponent: "Brenner Soule", school: "Saratoga Springs", method: "PIN", score: "3:37", event: "Dual Meet vs. Saratoga Springs (W 46-23)", boxScoreUrl: "https://www.cnywrestling.com/ii/results/dualmeet.php?sid=128&s=2026" },
+      { eventId: "boys-saratoga-1210", division: "varsity", wrestler: "Jenkins, Sean", date: "12/10/26", weight: "285", result: "L", opponent: "Jonathan Brooks", school: "Saratoga Springs", method: "DEC", score: "3-2", event: "Dual Meet vs. Saratoga Springs (W 46-23)", boxScoreUrl: "https://www.cnywrestling.com/ii/results/dualmeet.php?sid=128&s=2026" },
+
+
       // === GIRLS: 12/02/26 @ Bethlehem (W 44-15) — ALL 12 BOUTS (sid=237) ===
       { eventId: "girls-bethlehem-1202", division: "girls", wrestler: "Eggert, Hannah", date: "12/02/26", weight: "105", result: "L", opponent: "Alessia Lilly", school: "Bethlehem", method: "PIN", score: "Fall", event: "Dual Meet @ Bethlehem (W 44-15)", boxScoreUrl: "https://www.cnywrestling.com/ii/results/dualmeet.php?sid=237&s=2026" },
       { eventId: "girls-bethlehem-1202", division: "girls", wrestler: "Blair, Charlotte", date: "12/02/26", weight: "110", result: "W", opponent: "Forfeit", school: "Bethlehem", method: "FFT", score: "Forfeit", event: "Dual Meet @ Bethlehem (W 44-15)", boxScoreUrl: "https://www.cnywrestling.com/ii/results/dualmeet.php?sid=237&s=2026" },
@@ -4975,7 +5064,7 @@
       { eventId: "boys-bspa-r4", date: "Sat, Dec 5", time: "1:30 PM", opponent: "Ravena-Coeymans-Selkirk (Ballston Spa Duals Rd 4)", venue: "Ballston Spa HS • 5th Place (3–2)", type: "tournament", tag: "Ballston Spa Duals", status: "completed", result: "W 54–17", teamScore: "54", oppScore: "17", boxScoreUrl: "https://www.cnywrestling.com/ii/results/dualmeet.php?sid=1116&s=2026" },
       { eventId: "boys-bspa-r5", date: "Sat, Dec 5", time: "3:00 PM", opponent: "Fonda-Johnstown (Ballston Spa Duals Rd 5)", venue: "Ballston Spa HS • 5th Place (3–2)", type: "tournament", tag: "Ballston Spa Duals", status: "completed", result: "W 43–29", teamScore: "43", oppScore: "29", boxScoreUrl: "https://www.cnywrestling.com/ii/results/dualmeet.php?sid=1120&s=2026" },
       { eventId: "boys-cba-1208", date: "Tue, Dec 8", time: "6:00 PM", opponent: "@ Christian Brothers Academy", venue: "Ned McGraw Gym (CBA)", type: "away", tag: "League Dual", status: "completed", result: "W 46–36", teamScore: "46", oppScore: "36", matchKey: "12/08/26", boxScoreUrl: "https://www.cnywrestling.com/ii/results/dualmeet.php?sid=84&s=2026" },
-      { eventId: "boys-saratoga-1210", date: "Thu, Dec 10", time: "6:00 PM", opponent: "Saratoga Springs High School", venue: "Pat Riley Sports Center — Home", type: "home", tag: "Home League Dual", status: "completed", result: "W 46–23", teamScore: "46", oppScore: "23", boxScoreUrl: "https://www.cnywrestling.com/ii/results/dualmeet.php?sid=128&s=2026" },
+      { eventId: "boys-saratoga-1210", date: "Thu, Dec 10", time: "6:00 PM", opponent: "Saratoga Springs High School", venue: "Pat Riley Sports Center — Home", type: "home", tag: "Home League Dual", status: "completed", result: "W 46–23", teamScore: "46", oppScore: "23", matchKey: "12/10/26", boxScoreUrl: "https://www.cnywrestling.com/ii/results/dualmeet.php?sid=128&s=2026" },
       { date: "Sat, Dec 19", time: "10:00 AM", opponent: "Thomas Chickanis Memorial", venue: "Hudson Falls HS", type: "tournament", tag: "Tournament" },
       { date: "Tue, Dec 29", time: "9:00 AM", opponent: "Joe Bena Schenectady County Duals", venue: "Schenectady HS — Home", type: "home", tag: "Home County Duals" },
       { date: "Tue, Dec 29", time: "10:00 AM", opponent: "Queensbury Holiday Tournament", venue: "Queensbury HS", type: "tournament", tag: "Tournament" },
@@ -7214,7 +7303,7 @@
             '<div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs">' +
               (hasDetails
                 ? '<button type="button" onclick="toggleScoreboardBox(\'' + ev.id + '\')" class="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 font-bold uppercase text-amber-300 hover:border-amber-400 transition">' + (isExpanded ? 'Hide Box Score &uarr;' : ('View ' + (ev.bouts.length ? ('Box Score (' + ev.bouts.length + ' Bouts)') : 'Tournament Summary') + ' &darr;')) + '</button>'
-                : '<span class="text-[11px] text-slate-300">Scheduled on CNY Wrestling ' + (isGirls ? '#0931' : '#0258') + '</span>') +
+                : '<span class="text-[11px] text-slate-300">' + (isFinal ? 'Final • Official Box Score on CNY' : ('Scheduled on CNY Wrestling ' + (isGirls ? '#0931' : '#0258'))) + '</span>') +
               '<div class="flex flex-wrap items-center gap-3">' +
                 (isFinal ? '<button type="button" onclick="openShareResultCard(\'' + ev.id + '\')" class="rounded-lg border border-red-500/45 bg-red-600/20 px-2.5 py-1 text-[11px] font-extrabold uppercase text-red-200 hover:bg-red-600/35 transition">&#128248; Share Result Graphic</button>' : '') +
                 '<a href="' + escapeHtml(ev.boxScoreUrl) + '" target="_blank" rel="noopener noreferrer" class="font-bold text-blue-400 hover:underline">' + ((ev.boxScoreUrl.indexOf('dualmeet.php') !== -1 || ev.boxScoreUrl.indexOf('tournament.php') !== -1) ? 'CNY Box Score &nearr;' : 'CNY Wrestling Feed &nearr;') + '</a>' +
@@ -9579,8 +9668,32 @@
 
     const BUILT_IN_CNY_SNAPSHOT_TS = Date.parse('2026-12-11T17:00:00Z');
 
-    function applyLiveCnyPayload(boysData, girlsData, syncedAt, persistLocal, forceApply) {
-      if (!boysData && !girlsData) return false;
+    function mergeLiveCnyBouts(liveBouts) {
+      if (!Array.isArray(liveBouts) || !liveBouts.length || !Array.isArray(matchLogs)) return;
+      const seen = new Set(matchLogs.map(function (m) {
+        return [m.division, m.date, m.weight, String(m.wrestler || '').toLowerCase(), String(m.opponent || '').toLowerCase()].join('|');
+      }));
+      liveBouts.forEach(function (b) {
+        if (!b || !b.wrestler || !b.weight) return;
+        // Match eventId to an existing schedule item by date/opponent so Scoreboard "View Box Score (N Bouts)" lights up!
+        const schedArr = b.division === 'girls' ? girlsSchedule : varsitySchedule;
+        const normOpp = normalizeScheduleOpp(b.school || '');
+        const matchedEv = schedArr.find(function (ev) {
+          const evOpp = normalizeScheduleOpp((b.division === 'girls' ? ev.event : ev.opponent) || '');
+          const sameDate = b.date && ev.matchKey && b.date === ev.matchKey;
+          const sameUrl = b.boxScoreUrl && ev.boxScoreUrl && b.boxScoreUrl.split('&')[0] === ev.boxScoreUrl.split('&')[0];
+          return sameUrl || sameDate || (normOpp && evOpp && (evOpp.indexOf(normOpp) !== -1 || normOpp.indexOf(evOpp) !== -1));
+        });
+        const resolvedEventId = (matchedEv && matchedEv.eventId) ? matchedEv.eventId : (b.eventId || '');
+        const key = [b.division || 'varsity', b.date || '', b.weight, String(b.wrestler).toLowerCase(), String(b.opponent || '').toLowerCase()].join('|');
+        if (seen.has(key)) return;
+        seen.add(key);
+        matchLogs.push(Object.assign({}, b, { eventId: resolvedEventId }));
+      });
+    }
+
+    function applyLiveCnyPayload(boysData, girlsData, syncedAt, persistLocal, forceApply, liveBouts) {
+      if (!boysData && !girlsData && !(Array.isArray(liveBouts) && liveBouts.length)) return false;
       const incomingTs = syncedAt ? Date.parse(syncedAt) : Date.now();
       if (!forceApply && incomingTs && incomingTs < BUILT_IN_CNY_SNAPSHOT_TS) {
         return false;
@@ -9593,12 +9706,14 @@
         mergeLiveCnyRoster(girlsRoster, girlsData.roster);
         mergeLiveCnySchedule(girlsSchedule, girlsData.schedule, true);
       }
+      if (Array.isArray(liveBouts) && liveBouts.length) mergeLiveCnyBouts(liveBouts);
       updateLiveTeamRecordsUI(boysData, girlsData);
       if (persistLocal) {
         const prevSnap = safeGet('scsd_cny_snapshot_v1', {}) || {};
         safeSet('scsd_cny_snapshot_v1', {
           boys: boysData || prevSnap.boys || null,
           girls: girlsData || prevSnap.girls || null,
+          bouts: (Array.isArray(liveBouts) && liveBouts.length) ? liveBouts : (prevSnap.bouts || []),
           syncedAt: syncedAt || new Date().toISOString()
         });
       }
@@ -9623,7 +9738,7 @@
       try {
         const cachedSnap = safeGet('scsd_cny_snapshot_v1', null);
         if (cachedSnap && (cachedSnap.boys || cachedSnap.girls)) {
-          applyLiveCnyPayload(cachedSnap.boys, cachedSnap.girls, cachedSnap.syncedAt, false, false);
+          applyLiveCnyPayload(cachedSnap.boys, cachedSnap.girls, cachedSnap.syncedAt, false, false, cachedSnap.bouts);
         }
       } catch (e) {}
       if (!force) {
@@ -9647,7 +9762,7 @@
           if (staticRes.ok) {
             const sData = await staticRes.json();
             if (sData && sData.ok && (sData.boys || sData.girls)) {
-              applyLiveCnyPayload(sData.boys, sData.girls, sData.syncedAt, true, false);
+              applyLiveCnyPayload(sData.boys, sData.girls, sData.syncedAt, true, false, sData.bouts);
               safeSet('scsd_cny_synced_ts_v1', Date.now());
               if (window.__scsdHealth) {
                 window.__scsdHealth.cnyOk = true;
@@ -9681,7 +9796,7 @@
             }
             continue;
           }
-          applyLiveCnyPayload(data.boys, data.girls, data.syncedAt, true, false);
+          applyLiveCnyPayload(data.boys, data.girls, data.syncedAt, true, false, data.bouts);
           safeSet('scsd_cny_synced_ts_v1', Date.now());
           if (window.__scsdHealth) {
             window.__scsdHealth.cnyOk = true;
@@ -10069,7 +10184,7 @@
           throw new Error((data && data.error) || ('HTTP ' + res.status));
         }
         if (data.mode === 'team') {
-          applyLiveCnyPayload(data.boys, data.girls, data.syncedAt, true, true);
+          applyLiveCnyPayload(data.boys, data.girls, data.syncedAt, true, true, data.bouts);
           safeSet('scsd_cny_synced_ts_v1', Date.now());
           if (statusEl) {
             statusEl.className = 'text-[11px] text-emerald-300 font-bold';
@@ -10140,7 +10255,7 @@
         if (!res.ok || !data || !data.ok) {
           throw new Error((data && data.error) || ('HTTP ' + res.status));
         }
-        applyLiveCnyPayload(data.boys, data.girls, data.syncedAt, true, true);
+        applyLiveCnyPayload(data.boys, data.girls, data.syncedAt, true, true, data.bouts);
         safeSet('scsd_cny_synced_ts_v1', Date.now());
         if (ta) ta.value = '';
         if (window.__scsdHealth) {
@@ -10153,7 +10268,7 @@
         renderMaintenanceDashboard();
         if (statusEl) {
           statusEl.className = 'text-[11px] text-emerald-300 font-bold';
-          statusEl.textContent = 'Imported ' + data.rosterCount + ' wrestlers & ' + data.scheduleCount + ' schedule entries for ' + (division === 'girls' ? 'Girls Co-Op' : 'Boys Varsity/JV') + ' and saved to cloud!';
+          statusEl.textContent = data.mode === 'boxscore' ? ('Imported ' + data.boutCount + ' box score bouts vs. ' + (data.opponent || 'Opponent') + ' and saved to cloud!') : ('Imported ' + data.rosterCount + ' wrestlers & ' + data.scheduleCount + ' schedule entries for ' + (division === 'girls' ? 'Girls Co-Op' : 'Boys Varsity/JV') + ' and saved to cloud!');
         }
         showToast('CNY Wrestling stats imported & published live!');
       } catch (err) {
@@ -10162,6 +10277,188 @@
           statusEl.textContent = 'Import failed: ' + String(err && err.message ? err.message : err);
         }
         showToast('CNY import failed — check that you pasted the full View Source HTML.');
+      }
+    }
+
+
+    /* ===== 1-TAP CNY BROWSER BOOKMARKLET + MATSIDE 30-SEC BOX SCORE ENTRY ===== */
+    function buildCnyBookmarkletHref() {
+      const origin = (window.location && window.location.protocol === 'https:')
+        ? window.location.origin
+        : 'https://schenectadywrestling.com';
+      const code = `(async()=>{if(!/cnywrestling\\.com$/i.test(location.hostname)){alert('Open a cnywrestling.com team or dual box score page first!');return;}const div=/0931|girls|niskayuna/i.test(location.href+' '+document.title)?'girls':'boys';const send=async(pin)=>{const h={'Content-Type':'application/json'};if(pin)h['X-Coach-Pin']=pin;const r=await fetch('${origin}/api/vault',{method:'POST',headers:h,body:JSON.stringify({action:'import_cny_snapshot',division:div,html:document.documentElement.outerHTML,boxScoreUrl:location.href})});return r;};let r=await send('');if(r.status===401){const p=prompt('Enter Schenectady Wrestling Coach PIN:');if(!p)return;r=await send(p);}const d=await r.json();if(!r.ok||!d.ok){alert('Import failed: '+(d.error||r.status));return;}alert(d.mode==='boxscore'?('Published '+d.boutCount+' box score bouts vs. '+d.opponent+' to Schenectady Wrestling!'):('Published '+d.rosterCount+' wrestlers & '+d.scheduleCount+' schedule entries ('+div.toUpperCase()+') to Schenectady Wrestling!'));})();`;
+      return 'javascript:' + encodeURIComponent(code);
+    }
+
+    function initCnyBookmarklet() {
+      const link = document.getElementById('cny-bookmarklet-link');
+      if (link) link.setAttribute('href', buildCnyBookmarkletHref());
+    }
+
+    function copyCnyBookmarklet() {
+      const href = buildCnyBookmarkletHref();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(href).then(function () {
+          showToast('Bookmarklet code copied! Edit any mobile bookmark and paste it as the URL.');
+        }).catch(function () {
+          prompt('Copy this bookmarklet URL:', href);
+        });
+      } else {
+        prompt('Copy this bookmarklet URL:', href);
+      }
+    }
+
+    let matsideDraftBouts = [];
+
+    function initMatsideFormOptions() {
+      const divSel = document.getElementById('matside-division');
+      const wtSel = document.getElementById('matside-bout-weight');
+      const wrSel = document.getElementById('matside-bout-wrestler');
+      const dtInput = document.getElementById('matside-date');
+      if (!divSel || !wtSel || !wrSel) return;
+      const isGirls = divSel.value === 'girls';
+      const weights = isGirls
+        ? ['95', '100', '105', '110', '115', '120', '125', '130', '135', '140', '145', '155', '170', '190', '235']
+        : ['103', '110', '118', '126', '132', '138', '144', '150', '157', '165', '175', '190', '215', '285'];
+      wtSel.innerHTML = weights.map(function (w) { return '<option value="' + w + '">' + w + ' lbs</option>'; }).join('');
+      const roster = isGirls ? girlsRoster : varsityRoster;
+      const sorted = roster.slice().sort(function (a, b) { return String(a.name).localeCompare(String(b.name)); });
+      wrSel.innerHTML = sorted.map(function (w) {
+        return '<option value="' + escapeHtml(w.name) + '">' + escapeHtml(formatDisplayName(w.name)) + (w.weight && w.weight !== '—' ? (' (' + escapeHtml(w.weight) + ')') : '') + '</option>';
+      }).join('') + '<option value="Forfeit">Forfeit</option>';
+      if (dtInput && !dtInput.value) {
+        const now = new Date();
+        const mm = String(now.getMonth() + 1).padStart(2, '0');
+        const dd = String(now.getDate()).padStart(2, '0');
+        const yy = String(now.getFullYear()).slice(-2);
+        dtInput.value = mm + '/' + dd + '/' + yy;
+      }
+    }
+
+    function recalcMatsideScore() {
+      const ptsMap = { PIN: 6, FFT: 6, INJ: 6, DQ: 6, TF: 5, MD: 4, DEC: 3 };
+      let us = 0, opp = 0;
+      matsideDraftBouts.forEach(function (b) {
+        const pts = ptsMap[b.method] || 3;
+        if (b.result === 'W') us += pts; else opp += pts;
+      });
+      const pill = document.getElementById('matside-live-score-pill');
+      if (pill) pill.textContent = 'Running Score: ' + us + ' – ' + opp + ' (' + matsideDraftBouts.length + ' bouts)';
+      const usEl = document.getElementById('matside-team-score');
+      const oppEl = document.getElementById('matside-opp-score');
+      if (usEl) usEl.value = String(us);
+      if (oppEl) oppEl.value = String(opp);
+    }
+
+    function renderMatsideBoutsPreview() {
+      const wrap = document.getElementById('matside-bouts-preview');
+      if (!wrap) return;
+      if (!matsideDraftBouts.length) {
+        wrap.innerHTML = '';
+        return;
+      }
+      wrap.innerHTML = matsideDraftBouts.map(function (b, idx) {
+        const badgeCls = b.result === 'W' ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40' : 'bg-red-500/20 text-red-300 border-red-500/40';
+        return '<div class="flex items-center justify-between gap-2 rounded-lg border border-slate-800 bg-slate-900/75 px-3 py-1.5">' +
+          '<div class="flex flex-wrap items-center gap-2">' +
+            '<span class="font-extrabold text-amber-300 w-9">' + escapeHtml(b.weight) + '</span>' +
+            '<span class="rounded border px-1.5 py-0.5 text-[10px] font-extrabold ' + badgeCls + '">' + b.result + '</span>' +
+            '<span class="font-bold text-white">' + escapeHtml(formatDisplayName(b.wrestler)) + '</span>' +
+            '<span class="text-slate-400">vs. ' + escapeHtml(b.opponent) + '</span>' +
+            '<span class="text-sky-300 font-bold">' + escapeHtml(b.method) + (b.score ? (' ' + escapeHtml(b.score)) : '') + '</span>' +
+          '</div>' +
+          '<button type="button" onclick="removeMatsideBout(' + idx + ')" class="text-slate-400 hover:text-red-400 font-bold px-1">&times;</button>' +
+        '</div>';
+      }).join('');
+    }
+
+    function addMatsideBout() {
+      const wt = document.getElementById('matside-bout-weight').value;
+      const wr = document.getElementById('matside-bout-wrestler').value;
+      const wl = document.getElementById('matside-bout-wl').value;
+      const method = document.getElementById('matside-bout-method').value;
+      const oppInput = document.getElementById('matside-bout-opp');
+      const scoreInput = document.getElementById('matside-bout-score');
+      const oppName = String(oppInput.value || '').trim() || (method === 'FFT' ? 'Forfeit' : 'Opponent');
+      const scoreVal = String(scoreInput.value || '').trim() || (method === 'FFT' ? 'Forfeit' : method);
+      matsideDraftBouts.push({
+        weight: wt,
+        wrestler: wr === 'Forfeit' ? ('Forfeit (' + wt + ')') : wr,
+        result: wl,
+        method: method,
+        opponent: oppName,
+        score: scoreVal
+      });
+      oppInput.value = '';
+      scoreInput.value = '';
+      // Auto-advance to the next weight class for fast matside entry!
+      const wtSel = document.getElementById('matside-bout-weight');
+      if (wtSel && wtSel.selectedIndex < wtSel.options.length - 1) wtSel.selectedIndex += 1;
+      recalcMatsideScore();
+      renderMatsideBoutsPreview();
+    }
+
+    function removeMatsideBout(idx) {
+      matsideDraftBouts.splice(idx, 1);
+      recalcMatsideScore();
+      renderMatsideBoutsPreview();
+    }
+
+    function clearMatsideBouts() {
+      matsideDraftBouts = [];
+      recalcMatsideScore();
+      renderMatsideBoutsPreview();
+    }
+
+    async function publishMatsideDual() {
+      const division = document.getElementById('matside-division').value;
+      const opponent = String(document.getElementById('matside-opponent').value || '').trim();
+      const dateStr = String(document.getElementById('matside-date').value || '').trim();
+      const teamScore = String(document.getElementById('matside-team-score').value || '').trim();
+      const oppScore = String(document.getElementById('matside-opp-score').value || '').trim();
+      const statusEl = document.getElementById('matside-status');
+      if (!opponent) {
+        showToast('Enter the opponent school name first.');
+        return;
+      }
+      if (statusEl) {
+        statusEl.classList.remove('hidden');
+        statusEl.className = 'text-[11px] text-amber-300 font-semibold';
+        statusEl.textContent = 'Publishing dual & bouts live to Cloud Vault...';
+      }
+      const res = await postVaultAction('save_matside_dual', {
+        division: division,
+        opponent: opponent,
+        date: dateStr,
+        teamScore: teamScore,
+        oppScore: oppScore,
+        bouts: matsideDraftBouts
+      });
+      if (res && res.ok) {
+        applyLiveCnyPayload(res.boys, res.girls, res.syncedAt, true, true, res.bouts);
+        if (statusEl) {
+          statusEl.className = 'text-[11px] text-emerald-300 font-bold';
+          statusEl.textContent = 'Published ' + opponent + ' (' + (res.scheduleEntry ? res.scheduleEntry.result : 'Final') + ', ' + res.boutCount + ' bouts) live to all visitors!';
+        }
+        document.getElementById('matside-opponent').value = '';
+        clearMatsideBouts();
+        showToast('Matside dual & box score published live!');
+      } else {
+        // Local preview fallback when offline
+        const p0 = parseInt(teamScore, 10) || 0;
+        const p1 = parseInt(oppScore, 10) || 0;
+        const resStr = (p0 >= p1 ? 'W ' : 'L ') + p0 + '–' + p1;
+        const evId = division + '-' + opponent.toLowerCase().replace(/[^a-z0-9]+/g, '').slice(0, 12) + '-' + Date.now();
+        const localSched = { eventId: evId, date: dateStr || 'Live', matchKey: dateStr, opponent: opponent, venue: 'Matside Entry', type: 'home', tag: 'Dual', status: 'completed', result: resStr, teamScore: String(p0), oppScore: String(p1), boxScoreUrl: division === 'girls' ? 'https://www.cnywrestling.com/ii/teams/?id=0931' : 'https://www.cnywrestling.com/ii/teams/?id=0258' };
+        const localBouts = matsideDraftBouts.map(function (b) { return Object.assign({}, b, { eventId: evId, division: division === 'girls' ? 'girls' : 'varsity', date: dateStr, school: opponent, event: 'Dual Meet vs. ' + opponent + ' (' + resStr + ')' }); });
+        const payloadDiv = { division: division, schedule: [localSched], latestCompleted: localSched };
+        applyLiveCnyPayload(division === 'boys' ? payloadDiv : null, division === 'girls' ? payloadDiv : null, new Date().toISOString(), true, true, localBouts);
+        if (statusEl) {
+          statusEl.className = 'text-[11px] text-amber-300 font-bold';
+          statusEl.textContent = 'Saved locally (deploy to Netlify with Coach PIN unlocked for cloud sync across all phones).';
+        }
+        clearMatsideBouts();
+        showToast('Matside dual saved locally!');
       }
     }
 
@@ -10347,7 +10644,7 @@
           const localTs = localSnap && localSnap.syncedAt ? Date.parse(localSnap.syncedAt) : 0;
           const cloudTs = data.cnyLatest.syncedAt ? Date.parse(data.cnyLatest.syncedAt) : 0;
           if (!localTs || (cloudTs && cloudTs >= localTs)) {
-            applyLiveCnyPayload(data.cnyLatest.boys, data.cnyLatest.girls, data.cnyLatest.syncedAt, true, false);
+            applyLiveCnyPayload(data.cnyLatest.boys, data.cnyLatest.girls, data.cnyLatest.syncedAt, true, false, data.cnyLatest.bouts);
           }
         }
       } catch (e) {
@@ -11537,6 +11834,8 @@
         updateLiftCalc();
         updateStrengthBenchmarks();
         populatePinAThonWrestlers();
+        initCnyBookmarklet();
+        initMatsideFormOptions();
         updatePinAThonPreview();
         syncAllLiveData(true);
 
