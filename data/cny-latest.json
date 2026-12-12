@@ -1,7 +1,166 @@
 {
   "ok": true,
-  "source": "github-actions-standby",
-  "syncedAt": null,
-  "boys": null,
+  "source": "coach-verified-dec10-2026",
+  "syncedAt": "2026-12-11T17:00:00.000Z",
+  "boys": {
+    "division": "boys",
+    "teamId": "0258",
+    "teamName": "Schenectady Patriots",
+    "teamRecord": "6-2 (3-0)",
+    "latestCompleted": {
+      "date": "Thu, Dec 10",
+      "opponent": "Saratoga Springs High School",
+      "result": "W 46\u201323",
+      "teamScore": "46",
+      "oppScore": "23",
+      "boxScoreUrl": "https://www.cnywrestling.com/ii/results/dualmeet.php?sid=128&s=2026"
+    },
+    "roster": [
+      {
+        "name": "Monassar, Abdullah",
+        "grade": 11,
+        "weight": "144",
+        "record": "7-0",
+        "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=439009"
+      },
+      {
+        "name": "Fittahey, Malek",
+        "grade": 12,
+        "weight": "190",
+        "record": "7-1",
+        "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=439047"
+      },
+      {
+        "name": "Letlough, Bladge",
+        "grade": 10,
+        "weight": "144",
+        "record": "7-1",
+        "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=445518"
+      },
+      {
+        "name": "Chattergoon, Kelvin",
+        "grade": 11,
+        "weight": "118",
+        "record": "6-2",
+        "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=439042"
+      },
+      {
+        "name": "Eltayeb, Yazeed",
+        "grade": 11,
+        "weight": "126",
+        "record": "6-2",
+        "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=439006"
+      },
+      {
+        "name": "Ventura, Eliezer",
+        "grade": 11,
+        "weight": "215",
+        "record": "6-2",
+        "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=439029"
+      },
+      {
+        "name": "Deere, Ja'son",
+        "grade": 12,
+        "weight": "165",
+        "record": "4-4",
+        "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=439023"
+      },
+      {
+        "name": "Tolliver, Immanuel",
+        "grade": 11,
+        "weight": "175",
+        "record": "4-3",
+        "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=439034"
+      },
+      {
+        "name": "Verret, Oliver",
+        "grade": 11,
+        "weight": "132",
+        "record": "4-4",
+        "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=439003"
+      },
+      {
+        "name": "Briscoe, Javion",
+        "grade": 10,
+        "weight": "285",
+        "record": "3-3",
+        "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=445528"
+      },
+      {
+        "name": "Rowe, Keyshawn",
+        "grade": 12,
+        "weight": "132",
+        "record": "3-2",
+        "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=445519"
+      },
+      {
+        "name": "Brown, Raheem",
+        "grade": 12,
+        "weight": "138",
+        "record": "1-1",
+        "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=451995"
+      },
+      {
+        "name": "Clay, Cassius",
+        "grade": 11,
+        "weight": "157",
+        "record": "1-0",
+        "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=432817"
+      },
+      {
+        "name": "Jenkins, Sean",
+        "grade": 11,
+        "weight": "285",
+        "record": "1-1",
+        "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=439046"
+      },
+      {
+        "name": "Lalman, Ritesh",
+        "grade": 11,
+        "weight": "103",
+        "record": "1-2",
+        "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=445514"
+      },
+      {
+        "name": "Mercier, Michael",
+        "grade": 12,
+        "weight": "157",
+        "record": "1-1",
+        "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=432826"
+      },
+      {
+        "name": "Thompson, Aaron",
+        "grade": 9,
+        "weight": "118",
+        "record": "1-0",
+        "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=451989"
+      },
+      {
+        "name": "Persaud, Steven",
+        "grade": 10,
+        "weight": "118",
+        "record": "0-1",
+        "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=445515"
+      },
+      {
+        "name": "Ward, Jamelle",
+        "grade": 11,
+        "weight": "165",
+        "record": "0-1",
+        "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=439014"
+      }
+    ],
+    "schedule": [
+      {
+        "date": "Thu, Dec 10",
+        "opponent": "Saratoga Springs High School",
+        "status": "completed",
+        "result": "W 46\u201323",
+        "teamScore": "46",
+        "oppScore": "23",
+        "boxScoreUrl": "https://www.cnywrestling.com/ii/results/dualmeet.php?sid=128&s=2026"
+      }
+    ]
+  },
   "girls": null
 }

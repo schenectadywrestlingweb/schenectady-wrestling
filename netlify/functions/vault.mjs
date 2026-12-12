@@ -146,8 +146,8 @@ export default async (req) => {
     const publicCache = isFresh
       ? { 'Cache-Control': 'no-store' }
       : {
-          'Cache-Control': 'public, max-age=600, stale-while-revalidate=1800',
-          'Netlify-CDN-Cache-Control': 'public, durable, max-age=1800, stale-while-revalidate=7200'
+          'Cache-Control': 'public, max-age=300, stale-while-revalidate=900',
+          'Netlify-CDN-Cache-Control': 'public, durable, max-age=300, stale-while-revalidate=1800'
         };
     return jsonRes({
       ok: true,
@@ -160,6 +160,7 @@ export default async (req) => {
       gearExchange: publicGear,
       offSeasonMatches: state.offSeasonMatches,
       cnySyncedAt: state.cnyLatest ? state.cnyLatest.syncedAt : null,
+      cnyLatest: state.cnyLatest || null,
       backups: state.backupIndex,
       lastBackupAt: state.backupIndex.length ? state.backupIndex[0].createdAt : null
     }, 200, publicCache);
