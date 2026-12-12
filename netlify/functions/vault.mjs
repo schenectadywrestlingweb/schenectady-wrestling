@@ -358,12 +358,12 @@ export default async (req) => {
     if (action === 'import_cny_snapshot') {
       const division = body.division === 'girls' ? 'girls' : 'boys';
       const rawHtml = String(body.html || '');
-      if (rawHtml.length < 200) {
-        return jsonRes({ ok: false, error: 'Please paste the full CNY Wrestling page source HTML (Ctrl+U, Ctrl+A, Ctrl+C).' }, 400);
+      if (rawHtml.length < 30) {
+        return jsonRes({ ok: false, error: 'Please paste the copied CNY Wrestling page text (Select All -> Copy) or page HTML.' }, 400);
       }
       const parsed = parseTeamPage(rawHtml, division);
       if (!parsed || (!parsed.roster.length && !parsed.schedule.length)) {
-        return jsonRes({ ok: false, error: 'Could not detect CNY roster or match schedule in the pasted HTML. Make sure you copied the full page source from cnywrestling.com.' }, 400);
+        return jsonRes({ ok: false, error: 'Could not detect CNY roster or match schedule. Open your CNY team page (#0258 or #0931), Select All -> Copy (or View Source), and paste it here.' }, 400);
       }
       const prev = state.cnyLatest || {};
       const nextCny = {

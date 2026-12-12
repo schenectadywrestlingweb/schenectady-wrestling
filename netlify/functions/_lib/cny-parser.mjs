@@ -197,6 +197,86 @@ export function parseTeamPage(html, division) {
     }
   }
 
+  // Fallback plain-text parser (supports mobile/desktop Select All -> Copy without needing Ctrl+U HTML!)
+  if (!roster.length && !schedule.length) {
+    const rawLines = String(html || '').replace(/\r\n/g, '\n').split('\n').map((l) => l.trim()).filter(Boolean);
+    let txtLastDate = '';
+    let txtLastVenue = '';
+    let txtLastDmt = '';
+    for (const line of rawLines) {
+      // Split by tabs first, or 2+ spaces
+      const cols = line.includes('\t')
+        ? line.split('\t').map((c) => c.trim())
+        : line.split(/\s{2,}/).map((c) => c.trim());
+
+      // Pattern A: Roster line — "Last, First  11  12-4  126"
+      if (cols.length >= 3 && /^[A-Za-z'\-\s]+,\s*[A-Za-z'\-\s\.]+$/.test(cols[0]) && /^(?:7|8|9|10|11|12)$/.test(cols[1]) && /^\d+\s*-\s*\d+$/.test(cols[2])) {
+        roster.push({
+          name: cols[0].replace(/\s+/g, ' ').trim(),
+          grade: parseInt(cols[1], 10) || 10,
+          weight: (cols[3] && /^\d{2,3}$/.test(cols[3])) ? cols[3] : '—',
+          record: cols[2].replace(/\s+/g, ''),
+          cnyUrl: ''
+        });
+        continue;
+      }
+
+      // Single-space roster fallback: "Pigeon, Aaliyah 9 14-2 114"
+      const spRoster = line.match(/^([A-Za-z'\-]+(?:\s+[A-Za-z'\-]+)?,\s*[A-Za-z'\-]+(?:\s+[A-Za-z'\-]+)?)\s+(7|8|9|10|11|12)\s+(\d+-\d+)(?:\s+(\d{2,3}))?$/);
+      if (spRoster) {
+        roster.push({
+          name: spRoster[1].trim(),
+          grade: parseInt(spRoster[2], 10) || 10,
+          weight: spRoster[4] || '—',
+          record: spRoster[3],
+          cnyUrl: ''
+        });
+        continue;
+      }
+
+      // Pattern B: Schedule line — "12/02  Albany  dm  Away  W 51-19"
+      if (cols.length >= 2 && /^\d{1,2}\/\d{1,2}/.test(cols[0])) {
+        const dateText = cols[0];
+        const opponent = cols[1] || '';
+        if (!opponent || /^(event|opponent)$/i.test(opponent)) continue;
+        const maybeType = (cols[2] || '').toLowerCase();
+        const hasType = /^(dm|dmt|tou|tr|inv)$/i.test(maybeType);
+        const typeCode = hasType ? maybeType : 'dm';
+        const venue = hasType ? (cols[3] || '') : (cols[2] || '');
+        const resText = hasType ? (cols[4] || '') : (cols[3] || '');
+        txtLastDate = dateText;
+        txtLastVenue = venue;
+        txtLastDmt = typeCode === 'dmt' ? opponent : '';
+
+        const isTime = /^\d{1,2}:\d{2}/.test(resText);
+        const parsedScore = parseScoreString(resText);
+        let result = '', teamScore = '', oppScore = '';
+        if (parsedScore) {
+          teamScore = parsedScore.teamScore;
+          oppScore = parsedScore.oppScore;
+          result = parsedScore.result;
+        } else if (resText && !isTime && !/^results$/i.test(resText)) {
+          result = resText;
+        }
+        schedule.push({
+          date: dateText,
+          time: isTime ? resText : '',
+          opponent,
+          venue,
+          type: venue.toLowerCase() === 'home' ? 'home' : (typeCode === 'dm' ? 'away' : 'tournament'),
+          tag: typeCode === 'dmt' ? 'Dual Meet Tourn.' : (typeCode === 'tou' ? 'Tournament' : (venue.toLowerCase() === 'home' ? 'Home Dual' : 'Dual')),
+          isDmtSummary: typeCode === 'dmt',
+          isDmtSubRow: false,
+          status: result ? 'completed' : 'upcoming',
+          result,
+          teamScore,
+          oppScore,
+          boxScoreUrl: division === 'girls' ? GIRLS_URL : BOYS_URL
+        });
+      }
+    }
+  }
+
   const completed = schedule.filter((s) => s.status === 'completed' && !s.isDmtSummary);
   const latestCompleted = completed.length ? completed[completed.length - 1] : null;
 

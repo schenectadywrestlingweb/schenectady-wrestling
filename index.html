@@ -3596,10 +3596,10 @@
 
           <!-- Option 2: Guaranteed HTML Paste Backup (if CNY blocks cloud server IP) -->
           <details class="rounded-lg border border-slate-800 bg-slate-900/50 p-2.5">
-            <summary class="cursor-pointer text-[11px] font-bold text-slate-300 hover:text-white">Firewall Fallback: Paste CNY Page Source HTML (Ctrl+U &rarr; Ctrl+A &rarr; Ctrl+C)</summary>
+            <summary class="cursor-pointer text-[11px] font-bold text-slate-300 hover:text-white">Firewall Fallback: Paste CNY Page Text (Select All &rarr; Copy) or HTML</summary>
             <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 items-center mt-2.5">
-              <textarea id="cny-import-html" rows="2" placeholder="Paste full CNY Wrestling page source HTML here..." class="sm:col-span-3 rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none"></textarea>
-              <button type="button" onclick="importCnyHtmlSnapshot()" class="rounded-xl border border-amber-400/60 bg-amber-500/20 px-4 py-2.5 text-xs font-extrabold uppercase text-amber-200 hover:bg-amber-500/35 transition">Import HTML</button>
+              <textarea id="cny-import-html" rows="2" placeholder="Paste copied CNY team page text (Select All -> Copy) or HTML here..." class="sm:col-span-3 rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none"></textarea>
+              <button type="button" onclick="importCnyHtmlSnapshot()" class="rounded-xl border border-amber-400/60 bg-amber-500/20 px-4 py-2.5 text-xs font-extrabold uppercase text-amber-200 hover:bg-amber-500/35 transition">Import Pasted Data</button>
             </div>
           </details>
 
@@ -10079,8 +10079,8 @@
       const statusEl = document.getElementById('cny-import-status');
       const division = divSel ? divSel.value : 'boys';
       const rawHtml = ta ? String(ta.value || '').trim() : '';
-      if (rawHtml.length < 200) {
-        showToast('Paste the full CNY Wrestling page source HTML first (Ctrl+U, Ctrl+A, Ctrl+C).');
+      if (rawHtml.length < 30) {
+        showToast('Paste copied CNY Wrestling page text (Select All -> Copy) or HTML first.');
         return;
       }
       if (statusEl) {
