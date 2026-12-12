@@ -1,0 +1,68 @@
+name: CNY Wrestling Auto-Sync (12h Varsity / Weekly Off-Season)
+
+on:
+  schedule:
+    # Runs every 12 hours (11:00 UTC & 23:00 UTC = 6:00 AM & 6:00 PM EST)
+    # Script runs every 12h during Varsity Season (Nov 15 - Mar 10)
+    # and automatically throttles to once a week (Mondays 6:00 AM EST) in Off-Season!
+    - cron: '0 11,23 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-cny:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Check if CNY sync should run on this tick
+        id: gate
+        env:
+          FORCE_SYNC: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
+        run: |
+          node -e '
+            const force = process.env.FORCE_SYNC === "1";
+            const now = new Date();
+            const m = now.getUTCMonth() + 1;
+            const d = now.getUTCDate();
+            const dow = now.getUTCDay(); // 1 = Monday
+            const hr = now.getUTCHours();
+            const inVarsity = (m === 11 && d >= 15) || m === 12 || m === 1 || m === 2 || (m === 3 && d <= 10);
+            const isWeeklyOffseasonSlot = (dow === 1 && hr < 17);
+            const shouldRun = force || inVarsity || isWeeklyOffseasonSlot;
+            console.log(`inVarsity=${inVarsity} dow=${dow} hr=${hr} shouldRun=${shouldRun}`);
+            require("fs").appendFileSync(process.env.GITHUB_OUTPUT, `run=${shouldRun ? "true" : "false"}\n`);
+          '
+
+      - name: Install Playwright Chromium
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          npm install --no-save playwright-core
+          npx playwright-core install chromium
+
+      - name: Fetch & Parse CNY Wrestling Boys (#0258) & Girls (#0931)
+        if: steps.gate.outputs.run == 'true'
+        env:
+          FORCE_SYNC: '1'
+        run: node scripts/sync-cny-static.mjs
+
+      - name: Commit updated data/cny-latest.json if changed
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          if git diff --quiet data/cny-latest.json; then
+            echo "No CNY Wrestling changes detected — skipping commit."
+            exit 0
+          fi
+          git config user.name "Schenectady Wrestling Bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/cny-latest.json
+          git commit -m "chore: auto-sync CNY Wrestling match results & rosters"
+          git push
