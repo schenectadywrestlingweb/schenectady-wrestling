@@ -1,1 +1,37 @@
+name: Wrestling News Wire Auto-Sync (Every 10 Hours)
 
+on:
+  schedule:
+    # Runs every 10 hours year-round (Boys team, Girls Co-Op, and active wrestlers)
+    - cron: '0 */10 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-news:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Fetch Boys, Girls & Active Wrestlers News (Zero Netlify Credits)
+        run: node scripts/sync-news-static.mjs
+
+      - name: Commit updated data/news-latest.json if changed
+        run: |
+          if git diff --quiet data/news-latest.json; then
+            echo "No new wrestling news detected — skipping commit."
+            exit 0
+          fi
+          git config user.name "Schenectady Wrestling Bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/news-latest.json
+          git commit -m "chore: auto-sync Boys, Girls & wrestler wrestling news"
+          git push
