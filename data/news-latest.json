@@ -5,7 +5,7 @@
   "rosterOnly": true,
   "postGradWindowMonths": 12,
   "eligibleWrestlerCount": 85,
-  "syncedAt": "2026-12-13T11:02:42.781Z",
+  "syncedAt": "2026-12-13T20:42:30.633Z",
   "ttlSeconds": 36000,
   "achievementsByWrestler": {},
   "offseasonByWrestler": {},
@@ -22,6 +22,16 @@
     "Times Union"
   ],
   "articles": [
+    {
+      "team": "girls",
+      "matchedWrestler": "Annabella Pigeon",
+      "achievement": null,
+      "title": "120-125 lbs Champ. Round 3 - Annabella Pigeon, Hammer Wrestling Club vs Grayson Richburg, Outsiders Wrestling Club",
+      "source": "FloWrestling",
+      "date": "May 8, 2026",
+      "timestamp": 1778223600000,
+      "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxPWnlWQWo3V004VkR1akRPQ2h5c0pCSlRnS2pRbnhuclhtN0dGZkRLZzY5bm9EWVctUk5wZ1JjT2tycHlwOXhtakd2cktUeGtQTDdtYzR5V1Zqc21TaUhoY3pMMi00RUxGMUNiamFHZV9fMUFwMEU2SHp4WlVhZFZLRmJjcVh0Y0tsWWxnRjVwUnc4clk2V1A0UGZVbG4zS1VrN1lTRDJ3RXJ2Z29XbFdtVkdIdjd3VUUzUWxUT3BfdmN5V1dBRy1RZnIwR2tqcElTcGNVZlNzUFdVcVFfZU5vZGF0ZWdHZHNj?oc=5"
+    },
     {
       "team": "girls",
       "matchedWrestler": "Annabella Pigeon",
