@@ -1,0 +1,47 @@
+name: Wrestler Career History Auto-Sync
+
+on:
+  schedule:
+    # One light batch per day; profiles rotate so the full active roster is revisited regularly.
+    - cron: '30 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-sync
+  cancel-in-progress: false
+
+jobs:
+  sync-career-history:
+    runs-on: ${{ vars.CNY_RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Sync public CNY multi-season athlete histories
+        run: node scripts/sync-career-history.mjs
+        env:
+          CAREER_HISTORY_BATCH_SIZE: '24'
+          CAREER_HISTORY_DELAY_MS: '1200'
+
+      - name: Commit updated career-history data
+        if: always()
+        run: |
+          git add data/wrestler-index.json data/wrestler-career-history.json data/wrestler-career-history-status.json
+          if git diff --cached --quiet; then
+            echo "No career-history data changes."
+            exit 0
+          fi
+          git config user.name "Schenectady Wrestling Bot"
+          git config user.email "actions@users.noreply.github.com"
+          git commit -m "chore: refresh Patriots wrestler career history"
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+          git push
