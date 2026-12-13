@@ -5,7 +5,7 @@
   "rosterOnly": true,
   "postGradWindowMonths": 12,
   "eligibleWrestlerCount": 85,
-  "syncedAt": "2026-12-13T01:17:00.822Z",
+  "syncedAt": "2026-12-13T11:02:42.781Z",
   "ttlSeconds": 36000,
   "achievementsByWrestler": {},
   "offseasonByWrestler": {},
@@ -22,26 +22,6 @@
     "Times Union"
   ],
   "articles": [
-    {
-      "team": "boys",
-      "matchedWrestler": "Bladge Letlough",
-      "achievement": null,
-      "title": "145 lbs Round Of 16 - Bladge Letlough, Journeymen vs Dylan Wright, Milford High School",
-      "source": "FloWrestling",
-      "date": "Oct 3, 2026",
-      "timestamp": 1791010800000,
-      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQc1dLLUJ4dUxneFNMVUtPaWN1by1sUTJxSkh3YUxXZTZHcEtzT2NFaWdEMXlEd0llVTU1UWFKT3FJUS1DOXluQ0ktSDYzbU5LVVdPUnlmdkFYZHdaNm5MeFJLMU5tVTNxaE1TUmdJZnpBb2ZnWkJXY29RMTE0X0hSWFdVYW5QeDNJdlY0SC0tVjYxbG96LUV3MTZIc2wwcHpyUndLZWdsUmV2OU15MlliMUNOblRmcHRiWUZOQnVrTVZnQnZ3?oc=5"
-    },
-    {
-      "team": "boys",
-      "matchedWrestler": "Eliezer Ventura",
-      "achievement": null,
-      "title": "215 lbs 3rd Place - Eliezer Ventura, Schenectady High School vs Riely Georgian, Silverback Wrestling Club",
-      "source": "FloWrestling",
-      "date": "Oct 3, 2026",
-      "timestamp": 1791010800000,
-      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQQnpiYThUaXpmOEd5RF92YVdhRGhROC1zV21ZODNRX1RuakhWQzFVVXRtb0VrQzAxaE9YTlZsOW95UnJJNi1meTcyN1VPZDVaNGllR0hIVzRHVmFGaUM2WlhkRlhmd2pHMkcwNjR0RXhxejRybFgzMV9odExwTGpBYnMybE40RHVVWlNOMG9UWVROYVZid0tNbVVyWjVWcUNuQjVoVmRQbTNKdw?oc=5"
-    },
     {
       "team": "girls",
       "matchedWrestler": "Annabella Pigeon",
