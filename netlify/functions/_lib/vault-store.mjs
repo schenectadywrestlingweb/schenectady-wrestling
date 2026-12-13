@@ -1,9 +1,9 @@
 /**
- * Schenectady Patriots Wrestling — Persistent Cloud Vault & 12-Hour Backup Store
+ * Schenectady Patriots Wrestling — Persistent Cloud Vault & Scheduled Backup Store
  * Uses Netlify Blobs ("schenectady-vault") inside Netlify Functions v2 handlers,
  * backing up Donors/Pledges (with Business vs Individual privacy enforcement),
  * Live CNY Stats, Electric City Mat Club Alumni, 100-Mat-Hours Club, and
- * Pass-It-Down Wrestling Gear Exchange with 60 rolling 12-hour snapshots
+ * Pass-It-Down Wrestling Gear Exchange with up to 60 rolling backup snapshots
  * (30 full days of disaster recovery).
  */
 

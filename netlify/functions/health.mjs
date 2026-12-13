@@ -16,7 +16,7 @@ export default async () => {
     return new Response(JSON.stringify({
       ok: true,
       vaultConnected: false,
-      schedule: '0 */12 * * *',
+      schedule: '0 11 * * 1 (weekly, Mondays at 11:00 UTC)',
       checkedAt: new Date().toISOString()
     }), { status: 200, headers });
   }
@@ -27,7 +27,7 @@ export default async () => {
   return new Response(JSON.stringify({
     ok: true,
     vaultConnected: true,
-    schedule: '0 */12 * * * (Every 12 Hours)',
+    schedule: '0 11 * * 1 (Weekly, Mondays at 11:00 UTC)',
     cnyLastSyncedAt: state.cnyLatest ? state.cnyLatest.syncedAt : null,
     cnySource: state.cnyLatest ? state.cnyLatest.source : null,
     lastBackupAt: state.backupIndex.length ? state.backupIndex[0].createdAt : null,

@@ -1,6 +1,6 @@
 /**
  * Schenectady Patriots Wrestling — Weekly Scheduled Auto-Sync & Cloud Backup (Netlify Scheduled Function)
- * Runs ONCE A WEEK every Monday at 6:00 AM EST (11:00 UTC) — only 4 runs/month!
+ * Runs ONCE A WEEK every Monday at 11:00 UTC (06:00 EST / 07:00 EDT).
  * - During Varsity Season (Nov 15 – Mar 10): pulls fresh Boys (#0258) & Girls (#0931) stats from CNY Wrestling
  *   and saves to Netlify Blobs ("cny/latest") for the whole week.
  * - During Off-Season (Mar 11 – Nov 14): skips CNY Wrestling scraping completely to save credits and
@@ -11,7 +11,7 @@ import { fetchBothCnyTeams } from './_lib/cny-parser.mjs';
 import { getVaultStore, readJson, writeJson, createFullBackupSnapshot } from './_lib/vault-store.mjs';
 
 export const config = {
-  schedule: '0 11 * * 1' // Weekly: Mondays at 11:00 UTC (6:00 AM EST)
+  schedule: '0 11 * * 1' // Weekly: Mondays at 11:00 UTC (06:00 EST / 07:00 EDT)
 };
 
 function isVarsitySeason(date) {

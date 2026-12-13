@@ -1,75 +1,9 @@
-/**
- * Schenectady Patriots Wrestling — Hardened Multi-Season Wrestler Career History (Netlify Functions v2)
- * - 2-stage smart retry (4.2s + 2.5s)
- * - Persistent per-wrestler Netlify Blobs fallback cache ("wrestler-history/<id>")
- * - Zero noisy 502 crashes when CNY Wrestling temporarily blips
- */
-
+/** Public CNY Wrestling multi-season athlete history endpoint. */
 import { fetchWithRetry } from './_lib/cny-parser.mjs';
+import { parseCareerMatches } from './_lib/career-parser.mjs';
 import { getVaultStore, readJson, writeJson } from './_lib/vault-store.mjs';
 
 const CACHE_TTL_SECONDS = 21600; // 6 hours Netlify Durable Edge Cache per wrestler
-
-function decodeEntities(str) {
-  return String(str || '')
-    .replace(/&amp;/g, '&')
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;|&apos;/g, "'")
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&nbsp;/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
-
-function stripTags(html) {
-  return decodeEntities(String(html || '').replace(/<[^>]+>/g, ' '));
-}
-
-function parseCareerMatches(html) {
-  const seasons = [];
-  const headingRe = /(\d{4}-\d{2}\s+Season[^<\n]*)/gi;
-  const matches = [];
-  let hm;
-  while ((hm = headingRe.exec(html)) !== null) {
-    matches.push({ title: stripTags(hm[1]), index: hm.index });
-  }
-
-  for (let i = 0; i < matches.length; i++) {
-    const start = matches[i].index;
-    const end = i + 1 < matches.length ? matches[i + 1].index : html.length;
-    const chunk = html.slice(start, end);
-    const bouts = [];
-    const rowRe = /<tr[^>]*>([\s\S]*?)<\/tr>/gi;
-    let rm;
-    while ((rm = rowRe.exec(chunk)) !== null) {
-      const cells = [];
-      const tdRe = /<td[^>]*>([\s\S]*?)<\/td>/gi;
-      let cm;
-      while ((cm = tdRe.exec(rm[1])) !== null) {
-        cells.push(stripTags(cm[1]));
-      }
-      if (cells.length >= 7 && /^\d{2}\/\d{2}\/\d{2}/.test(cells[0])) {
-        const resRaw = cells[2] || '';
-        const isWin = /^w/i.test(resRaw);
-        bouts.push({
-          date: cells[0],
-          weight: cells[1],
-          result: isWin ? 'W' : (/^l/i.test(resRaw) ? 'L' : resRaw),
-          school: cells[3] || '',
-          opponent: cells[4] || '',
-          method: (cells[5] || '').toUpperCase(),
-          score: cells[6] || '',
-          event: cells[cells.length - 1] || ''
-        });
-      }
-    }
-    if (bouts.length) {
-      seasons.push({ seasonLabel: matches[i].title, bouts });
-    }
-  }
-  return seasons;
-}
 
 export default async (req) => {
   const url = new URL(req.url);

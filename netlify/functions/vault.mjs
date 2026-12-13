@@ -53,7 +53,7 @@ export default async (req) => {
     return jsonRes({
       ok: false,
       storageMode: 'local-only',
-      error: 'Netlify Blobs unavailable (local preview). Deploy via GitHub to Netlify to activate cloud vault & 12-hour backups.'
+      error: 'Netlify Blobs unavailable (local preview). Deploy via GitHub to Netlify to activate the cloud vault and scheduled backups.'
     }, 200);
   }
 
@@ -61,6 +61,14 @@ export default async (req) => {
 
   if (req.method === 'GET') {
     const downloadKey = url.searchParams.get('download');
+    const fmt = url.searchParams.get('format');
+    const privateExport = Boolean(downloadKey) || ['csv', 'alumni_csv', 'offseason_csv', 'gear_csv'].includes(fmt);
+    if (privateExport) {
+      const configuredPin = String(process.env.COACH_PIN || '').trim();
+      const providedPin = String(req.headers.get('x-coach-pin') || '').trim();
+      if (!configuredPin) return jsonRes({ ok: false, error: 'Private exports are disabled until COACH_PIN is configured in Netlify.' }, 503);
+      if (!providedPin || providedPin !== configuredPin) return jsonRes({ ok: false, error: 'Coach PIN required for this download.' }, 401);
+    }
     if (downloadKey) {
       const targetKey = downloadKey === 'latest' ? 'backups/latest' : downloadKey;
       if (!targetKey.startsWith('backups/')) return jsonRes({ ok: false, error: 'Invalid backup key' }, 400);
@@ -79,7 +87,6 @@ export default async (req) => {
     }
 
     const state = await getVaultState(store);
-    const fmt = url.searchParams.get('format');
 
     if (fmt === 'csv') {
       const csv = buildDonorsCsv(state.donors);
@@ -180,11 +187,15 @@ export default async (req) => {
       'remove_gear_item', 'import_cny_snapshot', 'import_cny_url', 'save_matside_dual', 'backup_now', 'restore_backup'
     ]);
     const configuredPin = String(process.env.COACH_PIN || '').trim();
-    if (configuredPin && COACH_ONLY_ACTIONS.has(action)) {
-      const providedPin = String(req.headers.get('x-coach-pin') || '').trim();
-      if (providedPin !== configuredPin) {
-        return jsonRes({ ok: false, error: 'Coach PIN required for this action.' }, 401);
-      }
+    const providedPin = String(req.headers.get('x-coach-pin') || '').trim();
+    if (action === 'coach_auth') {
+      if (!configuredPin) return jsonRes({ ok: false, error: 'Coach access is not configured yet. Set COACH_PIN in Netlify environment variables.' }, 503);
+      if (!providedPin || providedPin !== configuredPin) return jsonRes({ ok: false, error: 'That Coach PIN was not accepted.' }, 401);
+      return jsonRes({ ok: true, action: 'coach_auth' }, 200, { 'Cache-Control': 'no-store', 'Vary': 'X-Coach-Pin' });
+    }
+    if (COACH_ONLY_ACTIONS.has(action)) {
+      if (!configuredPin) return jsonRes({ ok: false, error: 'Coach actions are disabled until COACH_PIN is configured in Netlify.' }, 503);
+      if (!providedPin || providedPin !== configuredPin) return jsonRes({ ok: false, error: 'Coach PIN required for this action.' }, 401);
     }
     const state = await getVaultState(store);
     const nowIso = new Date().toISOString();

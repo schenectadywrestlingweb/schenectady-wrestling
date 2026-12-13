@@ -1,0 +1,596 @@
+{
+  "ok": true,
+  "season": "2026-27",
+  "source": "Existing site active roster and previously verified CNY profile links",
+  "syncedAt": null,
+  "wrestlers": [
+    {
+      "name": "Baker, Jayvion",
+      "division": "boys",
+      "grade": 11,
+      "cnyUrl": "",
+      "slug": "jayvion-baker"
+    },
+    {
+      "name": "Briscoe, Javion",
+      "division": "boys",
+      "grade": 10,
+      "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=445528",
+      "slug": "javion-briscoe"
+    },
+    {
+      "name": "Brown, Kazier",
+      "division": "boys",
+      "grade": 11,
+      "cnyUrl": "",
+      "slug": "kazier-brown"
+    },
+    {
+      "name": "Brown, Raheem",
+      "division": "boys",
+      "grade": 12,
+      "cnyUrl": "",
+      "slug": "raheem-brown"
+    },
+    {
+      "name": "Chattergoon, Kelvin",
+      "division": "boys",
+      "grade": 11,
+      "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=439042",
+      "slug": "kelvin-chattergoon"
+    },
+    {
+      "name": "Christmas, Kaimar",
+      "division": "boys",
+      "grade": 10,
+      "cnyUrl": "",
+      "slug": "kaimar-christmas"
+    },
+    {
+      "name": "Clay, Cassius",
+      "division": "boys",
+      "grade": 11,
+      "cnyUrl": "",
+      "slug": "cassius-clay"
+    },
+    {
+      "name": "Davi, Mohammad",
+      "division": "boys",
+      "grade": 11,
+      "cnyUrl": "",
+      "slug": "mohammad-davi"
+    },
+    {
+      "name": "Dearaujo, Syquel",
+      "division": "boys",
+      "grade": 12,
+      "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=439043",
+      "slug": "syquel-dearaujo"
+    },
+    {
+      "name": "Deere, Ja'son",
+      "division": "boys",
+      "grade": 12,
+      "cnyUrl": "https://www.cnywrestling.com/x/results/wrestler.php?id=439023",
+      "slug": "ja-son-deere"
+    },
+    {
+      "name": "Dillard, Calvin",
+      "division": "boys",
+      "grade": 12,
+      "cnyUrl": "",
+      "slug": "calvin-dillard"
+    },
+    {
+      "name": "Downs, Dakota",
+      "division": "boys",
+      "grade": 10,
+      "cnyUrl": "",
+      "slug": "dakota-downs"
+    },
+    {
+      "name": "Drepaul, Javier",
+      "division": "boys",
+      "grade": 10,
+      "cnyUrl": "",
+      "slug": "javier-drepaul"
+    },
+    {
+      "name": "Eltayeb, Yazeed",
+      "division": "boys",
+      "grade": 11,
+      "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=439006",
+      "slug": "yazeed-eltayeb"
+    },
+    {
+      "name": "Epperson, Joseph",
+      "division": "boys",
+      "grade": 10,
+      "cnyUrl": "",
+      "slug": "joseph-epperson"
+    },
+    {
+      "name": "Fittahey, Malek",
+      "division": "boys",
+      "grade": 12,
+      "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=439047",
+      "slug": "malek-fittahey"
+    },
+    {
+      "name": "Folds, Jahnai",
+      "division": "boys",
+      "grade": 11,
+      "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=439027",
+      "slug": "jahnai-folds"
+    },
+    {
+      "name": "Gonzalez, Daniel",
+      "division": "boys",
+      "grade": 9,
+      "cnyUrl": "",
+      "slug": "daniel-gonzalez"
+    },
+    {
+      "name": "Gonzalez, Randy",
+      "division": "boys",
+      "grade": 12,
+      "cnyUrl": "",
+      "slug": "randy-gonzalez"
+    },
+    {
+      "name": "Horn, Jonathan",
+      "division": "boys",
+      "grade": 10,
+      "cnyUrl": "",
+      "slug": "jonathan-horn"
+    },
+    {
+      "name": "Jenkins, Sean",
+      "division": "boys",
+      "grade": 11,
+      "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=439046",
+      "slug": "sean-jenkins"
+    },
+    {
+      "name": "Jones, Cheyshawn",
+      "division": "boys",
+      "grade": 11,
+      "cnyUrl": "",
+      "slug": "cheyshawn-jones"
+    },
+    {
+      "name": "Jones, Xzavion",
+      "division": "boys",
+      "grade": 11,
+      "cnyUrl": "",
+      "slug": "xzavion-jones"
+    },
+    {
+      "name": "Kinne, Michael",
+      "division": "boys",
+      "grade": 10,
+      "cnyUrl": "",
+      "slug": "michael-kinne"
+    },
+    {
+      "name": "Lalman, Ritesh",
+      "division": "boys",
+      "grade": 11,
+      "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=445514",
+      "slug": "ritesh-lalman"
+    },
+    {
+      "name": "Legreaux, Jhorwan",
+      "division": "boys",
+      "grade": 11,
+      "cnyUrl": "",
+      "slug": "jhorwan-legreaux"
+    },
+    {
+      "name": "Letlough, Bladge",
+      "division": "boys",
+      "grade": 10,
+      "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=445518",
+      "slug": "bladge-letlough"
+    },
+    {
+      "name": "Mercier, Michael",
+      "division": "boys",
+      "grade": 12,
+      "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=432826",
+      "slug": "michael-mercier"
+    },
+    {
+      "name": "Mills, Davi",
+      "division": "boys",
+      "grade": 9,
+      "cnyUrl": "",
+      "slug": "davi-mills"
+    },
+    {
+      "name": "Monassar, Abdullah",
+      "division": "boys",
+      "grade": 11,
+      "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=439009",
+      "slug": "abdullah-monassar"
+    },
+    {
+      "name": "Moore, Joseph",
+      "division": "boys",
+      "grade": 12,
+      "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=439030",
+      "slug": "joseph-moore"
+    },
+    {
+      "name": "Myers, Kevin",
+      "division": "boys",
+      "grade": 10,
+      "cnyUrl": "",
+      "slug": "kevin-myers"
+    },
+    {
+      "name": "Omarao, Sachin",
+      "division": "boys",
+      "grade": 9,
+      "cnyUrl": "",
+      "slug": "sachin-omarao"
+    },
+    {
+      "name": "Ortega, Josue",
+      "division": "boys",
+      "grade": 10,
+      "cnyUrl": "",
+      "slug": "josue-ortega"
+    },
+    {
+      "name": "Persaud, Steven",
+      "division": "boys",
+      "grade": 10,
+      "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=445515",
+      "slug": "steven-persaud"
+    },
+    {
+      "name": "Rahman, Modasir",
+      "division": "boys",
+      "grade": 11,
+      "cnyUrl": "",
+      "slug": "modasir-rahman"
+    },
+    {
+      "name": "Ramkissoon, Vivek",
+      "division": "boys",
+      "grade": 12,
+      "cnyUrl": "",
+      "slug": "vivek-ramkissoon"
+    },
+    {
+      "name": "Ramos, Leandro",
+      "division": "boys",
+      "grade": 12,
+      "cnyUrl": "",
+      "slug": "leandro-ramos"
+    },
+    {
+      "name": "Rowe, Keyshawn",
+      "division": "boys",
+      "grade": 12,
+      "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=445519",
+      "slug": "keyshawn-rowe"
+    },
+    {
+      "name": "Ruise, Ahzamel",
+      "division": "boys",
+      "grade": 10,
+      "cnyUrl": "",
+      "slug": "ahzamel-ruise"
+    },
+    {
+      "name": "Secharan, Joshua",
+      "division": "boys",
+      "grade": 12,
+      "cnyUrl": "",
+      "slug": "joshua-secharan"
+    },
+    {
+      "name": "Sharhan, Gamal",
+      "division": "boys",
+      "grade": 11,
+      "cnyUrl": "",
+      "slug": "gamal-sharhan"
+    },
+    {
+      "name": "Sookraj, Ethan",
+      "division": "boys",
+      "grade": 11,
+      "cnyUrl": "",
+      "slug": "ethan-sookraj"
+    },
+    {
+      "name": "Sutherland, Navier",
+      "division": "boys",
+      "grade": 11,
+      "cnyUrl": "",
+      "slug": "navier-sutherland"
+    },
+    {
+      "name": "Tanner, Ahmari",
+      "division": "boys",
+      "grade": 11,
+      "cnyUrl": "",
+      "slug": "ahmari-tanner"
+    },
+    {
+      "name": "Thompson, Aaron",
+      "division": "boys",
+      "grade": 9,
+      "cnyUrl": "",
+      "slug": "aaron-thompson"
+    },
+    {
+      "name": "Tolliver, Immanuel",
+      "division": "boys",
+      "grade": 11,
+      "cnyUrl": "https://www.cnywrestling.com/x/results/wrestler.php?id=439034",
+      "slug": "immanuel-tolliver"
+    },
+    {
+      "name": "Ventura, Eliezer",
+      "division": "boys",
+      "grade": 11,
+      "cnyUrl": "https://www.cnywrestling.com/x/results/wrestler.php?id=439029",
+      "slug": "eliezer-ventura"
+    },
+    {
+      "name": "Verret, Oliver",
+      "division": "boys",
+      "grade": 11,
+      "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=439003",
+      "slug": "oliver-verret"
+    },
+    {
+      "name": "Ward, Jamelle",
+      "division": "boys",
+      "grade": 11,
+      "cnyUrl": "",
+      "slug": "jamelle-ward"
+    },
+    {
+      "name": "White, Darious",
+      "division": "boys",
+      "grade": 12,
+      "cnyUrl": "",
+      "slug": "darious-white"
+    },
+    {
+      "name": "Baez, Leilani",
+      "division": "girls",
+      "grade": 12,
+      "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=445414",
+      "slug": "leilani-baez"
+    },
+    {
+      "name": "Blair, Charlotte",
+      "division": "girls",
+      "grade": 8,
+      "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=445400",
+      "slug": "charlotte-blair"
+    },
+    {
+      "name": "Brown, Davia",
+      "division": "girls",
+      "grade": 12,
+      "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=428626",
+      "slug": "davia-brown"
+    },
+    {
+      "name": "Chisholm, Mia",
+      "division": "girls",
+      "grade": 10,
+      "cnyUrl": "",
+      "slug": "mia-chisholm"
+    },
+    {
+      "name": "Cross, Iliana",
+      "division": "girls",
+      "grade": 12,
+      "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=439246",
+      "slug": "iliana-cross"
+    },
+    {
+      "name": "Cuevas, Emillie",
+      "division": "girls",
+      "grade": 9,
+      "cnyUrl": "",
+      "slug": "emillie-cuevas"
+    },
+    {
+      "name": "Dalberiste, Khloe",
+      "division": "girls",
+      "grade": 11,
+      "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=445410",
+      "slug": "khloe-dalberiste"
+    },
+    {
+      "name": "Davila, Josmary",
+      "division": "girls",
+      "grade": 12,
+      "cnyUrl": "",
+      "slug": "josmary-davila"
+    },
+    {
+      "name": "Eggert, Hannah",
+      "division": "girls",
+      "grade": 12,
+      "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=432691",
+      "slug": "hannah-eggert"
+    },
+    {
+      "name": "Erikson, Amy",
+      "division": "girls",
+      "grade": 12,
+      "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=428621",
+      "slug": "amy-erikson"
+    },
+    {
+      "name": "Figueroa, Anaya",
+      "division": "girls",
+      "grade": 10,
+      "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=445834",
+      "slug": "anaya-figueroa"
+    },
+    {
+      "name": "Guzewski, Alexa",
+      "division": "girls",
+      "grade": 9,
+      "cnyUrl": "",
+      "slug": "alexa-guzewski"
+    },
+    {
+      "name": "Guzman, Lydia",
+      "division": "girls",
+      "grade": 12,
+      "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=439256",
+      "slug": "lydia-guzman"
+    },
+    {
+      "name": "Hanton, Jade",
+      "division": "girls",
+      "grade": 12,
+      "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=439257",
+      "slug": "jade-hanton"
+    },
+    {
+      "name": "Kumar, Akshara",
+      "division": "girls",
+      "grade": 10,
+      "cnyUrl": "",
+      "slug": "akshara-kumar"
+    },
+    {
+      "name": "Meshkov, Eva",
+      "division": "girls",
+      "grade": 12,
+      "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=428628",
+      "slug": "eva-meshkov"
+    },
+    {
+      "name": "Montimore, Anaiece",
+      "division": "girls",
+      "grade": 9,
+      "cnyUrl": "",
+      "slug": "anaiece-montimore"
+    },
+    {
+      "name": "Neil, Natalie",
+      "division": "girls",
+      "grade": 10,
+      "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=445411",
+      "slug": "natalie-neil"
+    },
+    {
+      "name": "Ngoto Waldo, Blessie",
+      "division": "girls",
+      "grade": 11,
+      "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=445412",
+      "slug": "blessie-ngoto-waldo"
+    },
+    {
+      "name": "Oppong, Caitlin",
+      "division": "girls",
+      "grade": 7,
+      "cnyUrl": "",
+      "slug": "caitlin-oppong"
+    },
+    {
+      "name": "Pandey, Bhavya",
+      "division": "girls",
+      "grade": 10,
+      "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=445401",
+      "slug": "bhavya-pandey"
+    },
+    {
+      "name": "Patrick, Santika",
+      "division": "girls",
+      "grade": 10,
+      "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=445419",
+      "slug": "santika-patrick"
+    },
+    {
+      "name": "Pigeon, Aaliyah",
+      "division": "girls",
+      "grade": 8,
+      "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=445404",
+      "slug": "aaliyah-pigeon"
+    },
+    {
+      "name": "Pigeon, Annabella",
+      "division": "girls",
+      "grade": 9,
+      "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=445403",
+      "slug": "annabella-pigeon"
+    },
+    {
+      "name": "Polk, Alexcya",
+      "division": "girls",
+      "grade": 8,
+      "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=445405",
+      "slug": "alexcya-polk"
+    },
+    {
+      "name": "Rawlins, Cheamoni",
+      "division": "girls",
+      "grade": 8,
+      "cnyUrl": "",
+      "slug": "cheamoni-rawlins"
+    },
+    {
+      "name": "Riar, Mandeep",
+      "division": "girls",
+      "grade": 10,
+      "cnyUrl": "https://www.cnywrestling.com/x/results/wrestler.php?id=439252",
+      "slug": "mandeep-riar"
+    },
+    {
+      "name": "Salvi, Maddie",
+      "division": "girls",
+      "grade": 8,
+      "cnyUrl": "",
+      "slug": "maddie-salvi"
+    },
+    {
+      "name": "Santiago, Natalie",
+      "division": "girls",
+      "grade": 9,
+      "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=451890",
+      "slug": "natalie-santiago"
+    },
+    {
+      "name": "Sturdivant, Va'jahnay",
+      "division": "girls",
+      "grade": 9,
+      "cnyUrl": "",
+      "slug": "va-jahnay-sturdivant"
+    },
+    {
+      "name": "Villalongo, Karalyn",
+      "division": "girls",
+      "grade": 9,
+      "cnyUrl": "",
+      "slug": "karalyn-villalongo"
+    },
+    {
+      "name": "West, Aniyah",
+      "division": "girls",
+      "grade": 9,
+      "cnyUrl": "",
+      "slug": "aniyah-west"
+    },
+    {
+      "name": "Woods, Ni'yelli",
+      "division": "girls",
+      "grade": 9,
+      "cnyUrl": "",
+      "slug": "ni-yelli-woods"
+    }
+  ]
+}

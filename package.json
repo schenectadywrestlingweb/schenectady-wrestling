@@ -1,15 +1,19 @@
 {
   "name": "schenectady-patriots-wrestling-hub",
-  "version": "2.3.0",
+  "version": "4.0.0",
   "private": true,
-  "description": "Schenectady Patriots Wrestling official hub with CNY auto-sync, Netlify Blobs donor/stats vault, PWA, rich Schema.org, and accessibility upgrades.",
+  "description": "Schenectady Patriots Wrestling hub with complete responsive rebuild, public multi-season athlete history imports, deduplicated off-season competition/news feed, protected Netlify coach tools, PWA, and accessibility improvements.",
   "dependencies": {
     "@netlify/blobs": "^8.1.0"
   },
   "scripts": {
     "sync:cny": "FORCE_SYNC=1 node scripts/sync-cny-static.mjs",
     "sync:news": "node scripts/sync-news-static.mjs",
-    "build:css": "tailwindcss -c tailwind.config.cjs -i src/tailwind.css -o tailwind.css --minify"
+    "build:css": "tailwindcss -c tailwind.config.cjs -i src/tailwind.css -o tailwind.css --minify",
+    "sync:career": "node scripts/sync-career-history.mjs",
+    "sync:all": "npm run sync:cny && npm run sync:career && npm run sync:news",
+    "test:career": "node scripts/test-career-parser.mjs",
+    "test:offseason": "node scripts/test-offseason-parser.mjs"
   },
   "devDependencies": {
     "tailwindcss": "3.4.17"

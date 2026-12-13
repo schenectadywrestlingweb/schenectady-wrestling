@@ -1,7 +1,7 @@
 /**
  * Schenectady Patriots Wrestling — Ultra-Low-Credit CNY Auto-Sync (Netlify Functions v2)
  * - Normal public traffic NEVER scrapes CNY Wrestling live: serves the pre-synced Blobs snapshot
- *   (updated automatically at 6:00 AM & 2:00 PM ET by backup-cron) with a 6-hour Netlify Durable Edge Cache.
+ *   (updated by the scheduled Netlify snapshot function when a recent cloud snapshot is available) with a 6-hour Netlify Durable Edge Cache.
  * - Only scrapes CNY Wrestling live when ?force=1 is passed (Coach Setup Health Check).
  * - Hard 6.0s Promise.race deadline so 10s 502 timeouts are impossible.
  */
@@ -29,7 +29,8 @@ export default async (req) => {
   const corsBase = {
     'Content-Type': 'application/json; charset=utf-8',
     'Access-Control-Allow-Origin': '*',
-    'Access-Control-Allow-Methods': 'GET, OPTIONS'
+    'Access-Control-Allow-Methods': 'GET, OPTIONS',
+    'Access-Control-Allow-Headers': 'X-Coach-Pin'
   };
 
   if (req.method === 'OPTIONS') {
@@ -54,10 +55,23 @@ export default async (req) => {
       : `public, durable, max-age=${CDN_TTL_SECONDS}, stale-while-revalidate=86400`
   };
 
+  // Public visitors can read the cached snapshot, but only an authenticated coach
+  // may trigger a live upstream scrape that consumes server resources.
+  if (forceRefresh) {
+    const configuredPin = String(process.env.COACH_PIN || '').trim();
+    const providedPin = String(req.headers.get('x-coach-pin') || '').trim();
+    if (!configuredPin) {
+      return new Response(JSON.stringify({ ok: false, error: 'Live CNY refresh is disabled until COACH_PIN is configured in Netlify.' }), { status: 503, headers });
+    }
+    if (!providedPin || providedPin !== configuredPin) {
+      return new Response(JSON.stringify({ ok: false, error: 'Coach PIN required to force a live CNY refresh.' }), { status: 401, headers });
+    }
+  }
+
   const store = getVaultStore();
 
   try {
-    // Default (public visitors): serve pre-synced 6 AM / 2 PM Blobs snapshot directly (fast, zero CNY scraping)
+    // Default (public visitors): serve pre-synced Netlify Blobs snapshot directly (fast, zero CNY scraping)
     if (!forceRefresh) {
       const cloudCached = warmCache || await withTimeout(readJson(store, 'cny/latest', null), 2000, null);
       if (cloudCached && (cloudCached.boys || cloudCached.girls)) {
@@ -65,7 +79,7 @@ export default async (req) => {
         return new Response(
           JSON.stringify({
             ok: true,
-            source: 'scheduled-6am-2pm-cache',
+            source: 'scheduled-cloud-cache',
             syncedAt: cloudCached.syncedAt || new Date().toISOString(),
             ttlSeconds: CDN_TTL_SECONDS,
             boys: cloudCached.boys || null,
@@ -74,7 +88,7 @@ export default async (req) => {
           { status: 200, headers }
         );
       }
-      // If Blobs hasn't run its first 6 AM / 2 PM sync yet, return clean standby (site uses built-in stats)
+      // If Blobs does not yet contain a scheduled snapshot, return clean standby (site uses built-in stats)
       return new Response(
         JSON.stringify({
           ok: true,

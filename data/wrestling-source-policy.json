@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Document the public data sources used by existing wrestler career profiles and the existing News Wire. This is an internal source registry, not a new public-facing feature.",
+  "identityPolicy": "Only attach results to a roster profile when the source record names an existing site-rostered wrestler with an exact name match or a previously verified source profile URL. Do not infer an identity from a similar name.",
+  "deduplication": "Deduplicate article and off-season items by normalized source URL and normalized title. Keep school folkstyle season histories separate from freestyle/Greco/off-season event results.",
+  "sources": [
+    {
+      "name": "CNY Wrestling",
+      "domain": "cnywrestling.com",
+      "use": "Public athlete profile pages for prior-season school match-by-match history and current boys/girls team roster links.",
+      "refresh": "Daily rotating batch of up to 24 known public athlete profile URLs; new URLs are adopted from successful team roster syncs.",
+      "limits": "Only public pages. Preserve last good history if upstream blocks or fails. No captcha, login, or anti-bot bypass.",
+      "referenceUrl": "https://cnywrestling.com/ii/teams/?id=0258"
+    },
+    {
+      "name": "FloWrestling",
+      "domain": "flowrestling.org",
+      "use": "Public news articles, public event pages and indexed off-season performance reports.",
+      "refresh": "Included in the existing 10-hour News Wire athlete-name searches.",
+      "limits": "Detailed athlete results, match history and full rankings may require a subscription; never scrape or reproduce subscriber-only information.",
+      "referenceUrl": "https://www.flowrestling.org/articles/16186324-athlete-profiles-rankings-results-more"
+    },
+    {
+      "name": "Trackwrestling",
+      "domain": "trackwrestling.com",
+      "use": "Public viewer team reports where teams have explicitly made reports public; legacy event results where publicly indexed.",
+      "refresh": "Included in existing News Wire source searches; fan-facing event functionality is now part of FloWrestling event hubs.",
+      "limits": "Do not access association/team login-only data or unpublished team reports.",
+      "referenceUrl": "https://support.trackwrestling.com/en/article/22f6d5-view-season-matches-viewer"
+    },
+    {
+      "name": "USA Bracketing",
+      "domain": "usabracketing.com",
+      "use": "Public, indexed event pages and event-result mentions in public news coverage.",
+      "refresh": "Included in existing 10-hour News Wire searches.",
+      "limits": "No private account access, authenticated exports, undocumented API use, or access-control bypass.",
+      "referenceUrl": "https://www.usabracketing.com/"
+    },
+    {
+      "name": "New York USA Wrestling",
+      "domain": "ny-usaw.org",
+      "use": "Public state-level wrestling news, wrestler-of-the-week coverage, rankings, Fargo stories and event recaps.",
+      "refresh": "Included in existing 10-hour News Wire searches.",
+      "limits": "Only attach athlete achievements when the published item explicitly matches a rostered athlete.",
+      "referenceUrl": "https://www.ny-usaw.org/"
+    },
+    {
+      "name": "USA Wrestling / TheMat",
+      "domain": "usawrestling.org; themat.com",
+      "use": "Public national event news, results recaps, Fargo and national competition coverage.",
+      "refresh": "Included in existing 10-hour News Wire searches.",
+      "limits": "Publicly accessible material only.",
+      "referenceUrl": "https://themat.com/"
+    },
+    {
+      "name": "Regional wrestling and local press",
+      "domain": "grapplergold.com; newyorkwrestlingnews.com; matscouts.com; intermatwrestle.com; dailygazette.com; timesunion.com; news10.com; wnyt.com",
+      "use": "Public regional event coverage, team stories, wrestler honors and local program news.",
+      "refresh": "Existing 10-hour athlete-name and team-name News Wire searches.",
+      "limits": "News articles and public pages only; exclude college-only results and unrelated same-name athletes."
+    }
+  ]
+}

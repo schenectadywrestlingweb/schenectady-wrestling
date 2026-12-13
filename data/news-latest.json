@@ -5,5 +5,18 @@
   "syncedAt": null,
   "ttlSeconds": 36000,
   "achievementsByWrestler": {},
-  "articles": []
+  "articles": [],
+  "offseasonByWrestler": {},
+  "sourcesMonitored": [
+    "CNY Wrestling public athlete career pages",
+    "FloWrestling public news / event pages",
+    "Trackwrestling public viewer reports and FloWrestling event hubs",
+    "USA Bracketing public indexed event pages",
+    "New York USA Wrestling",
+    "USA Wrestling / TheMat",
+    "Grappler Gold",
+    "New York Wrestling News",
+    "The Daily Gazette",
+    "Times Union"
+  ]
 }

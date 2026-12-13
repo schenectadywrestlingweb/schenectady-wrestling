@@ -1,0 +1,10 @@
+{
+  "ok": true,
+  "source": "CNY Wrestling public athlete career pages",
+  "syncedAt": null,
+  "rosterCount": 84,
+  "linkedProfileCount": 38,
+  "cachedProfileCount": 0,
+  "coverageNote": "Initial archive index. Public profile histories will populate in rotating daily sync batches; no missing results are inferred.",
+  "profiles": {}
+}

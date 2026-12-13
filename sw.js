@@ -1,12 +1,23 @@
-/* Schenectady Patriots Wrestling — Service Worker v34
+/* Schenectady Patriots Wrestling — Service Worker v39
    Network-first for HTML + data JSON (fresh results), cache-first for static assets.
    Offline fallback returns the shell so the PWA still opens.
 */
-const CACHE_NAME = 'schenectady-wrestling-v36';
+const CACHE_NAME = 'schenectady-wrestling-v39';
 const CORE_ASSETS = [
   '/',
   '/index.html',
   '/tailwind.css',
+  '/assets/css/patriots.css',
+  '/assets/js/site-app.js',
+  '/assets/js/site-status.js',
+  '/assets/js/site-shell.js',
+  '/data/cny-latest.json',
+  '/data/cny-status.json',
+  '/data/wrestler-index.json',
+  '/data/wrestler-career-history.json',
+  '/data/wrestler-career-history-status.json',
+  '/data/wrestling-source-policy.json',
+  '/data/news-latest.json',
   '/manifest.json',
   '/icon-192.png',
   '/icon-512.png',

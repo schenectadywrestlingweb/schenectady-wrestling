@@ -9,6 +9,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { extractOffseasonPerformance } from '../netlify/functions/_lib/offseason-parser.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const CNY_FILE = path.resolve(__dirname, '../data/cny-latest.json');
@@ -18,7 +19,7 @@ const COLLEGE_NEWS_RE = /\b(ncaa|naia|njcaa|ncsa|collegiate|intercollegiate|coll
 const WRESTLING_ONLY_RE = /\b(wrestling|wrestler|wrestlers|freestyle|greco[\s\-]?roman|folkstyle|grappler|grappling|ny[\s\-]?usaw|usa\s+wrestling|themat|matscouts|intermat|cnywrestling|fargo|nhsca|super\s*32|journeymen|dual\s+meet|tech\s+fall|pinned|mat\s+classic|nysphsaa|section\s*(ii|2))\b/i;
 const BOYS_TEAM_RE = /\bschenectady\b[\s\S]{0,50}\b(wrestling|patriots)\b|\b(wrestling|patriots)\b[\s\S]{0,50}\bschenectady\b/i;
 const GIRLS_TEAM_RE = /\b(niskayuna[\s\-–]+schenectady|schenectady[\s\-–]+niskayuna)\b/i;
-const LOCAL_PRESS_RE = /(dailygazette\.com|timesunion\.com|news10\.com|wnyt\.com|cbs6albany\.com|themat\.com|grapplergold\.com|newyorkwrestlingnews|daily\s+gazette|times\s+union|news10|wnyt|cbs\s*6)/i;
+const TEAM_NEWS_SOURCE_RE = /(dailygazette\.com|timesunion\.com|news10\.com|wnyt\.com|cbs6albany\.com|ny-usaw\.org|new york usa wrestling|usawrestling\.org|usa wrestling|themat\.com|themat|cnywrestling\.com|cny wrestling|flowrestling\.com|flowrestling|trackwrestling\.com|trackwrestling|usabracketing\.com|usa bracketing|grapplergold\.com|grappler gold|newyorkwrestlingnews|daily\s+gazette|times\s+union|news10|wnyt|cbs\s*6)/i;
 
 // Reject basic FloWrestling / database profile pages (only real news articles allowed!)
 const BASIC_PROFILE_URL_RE = /(flowrestling\.org\/(people|teams|athletes|events|results|brackets|rankings|collections|signup)|^https?:\/\/(www\.)?flowrestling\.org\/?$|trackwrestling\.com|usabracketing\.com|matboss\.com|intermatwrestle\.com\/rankings)/i;
@@ -61,12 +62,17 @@ function isBasicFloOrProfileLink(title, source, url) {
   const u = String(url || '');
   const t = String(title || '').trim();
   const s = String(source || '').trim();
-  if (BASIC_PROFILE_URL_RE.test(u)) return true;
   if (BASIC_PROFILE_TITLE_RE.test(t)) return true;
-  // Block generic FloWrestling links unless they are an actual news article path
-  if (/flowrestling/i.test(s) || /flowrestling\.org/i.test(u)) {
-    if (!/flowrestling\.org\/articles\//i.test(u) && t.split(/\s+/).length < 6) return true;
+  const publicEventPath = /\/(?:events?|event-hub|live|results?|brackets?|tournaments?|articles?)\b/i.test(u) || /[?&](?:event|eventid|tournament|tournamentid|bracketid)=/i.test(u);
+  if (/flowrestling\.org/i.test(u) || /flowrestling/i.test(s)) {
+    if (!/flowrestling\.org\/articles\//i.test(u) && !publicEventPath && t.split(/\s+/).length < 6) return true;
   }
+  if (/trackwrestling\.com|usabracketing\.com/i.test(u)) {
+    // Only keep deep, public event/result pages; discard generic home, team directory and profile pages.
+    if (!publicEventPath) return true;
+  }
+  if (/matboss\.com/i.test(u) && !publicEventPath) return true;
+  if (/intermatwrestle\.com\/rankings/i.test(u)) return true;
   return false;
 }
 
@@ -131,6 +137,10 @@ async function fetchGoogleNewsRss(query, fallbackTeam) {
 }
 
 async function main() {
+  // Preserve good history and recent stories when a source is temporarily unavailable.
+  let previous = {};
+  try { previous = JSON.parse(await fs.readFile(OUT_FILE, 'utf8')); } catch { previous = {}; }
+
   // Build strict active roster + 12-month post-roster matcher map
   const matcherMap = new Map();
   const addRoster = (list, team) => {
@@ -162,16 +172,26 @@ async function main() {
   const queries = [
     { q: '(site:dailygazette.com OR site:timesunion.com) ("Schenectady" OR "Schenectady Patriots") wrestling -NCAA -collegiate', team: 'boys' },
     { q: '(site:dailygazette.com OR site:timesunion.com) ("Niskayuna-Schenectady" OR ("Niskayuna" "Schenectady" girls)) wrestling -NCAA -collegiate', team: 'girls' },
-    { q: '(site:flowrestling.org OR site:trackwrestling.com OR site:usabracketing.com OR site:themat.com OR site:newyorkwrestlingnews.com OR site:ny-usaw.org) ("Schenectady" OR "Niskayuna-Schenectady") wrestling when:1y -NCAA -collegiate', team: 'boys' },
-    { q: '("Aaliyah Pigeon" OR "Amy Erikson" OR "Hannah Eggert" OR "Annabella Pigeon" OR "Charlotte Blair" OR "Jade Hanton" OR "Davia Brown" OR "Ella Gregg") wrestling -site:flowrestling.org/people -NCAA', team: 'girls' },
-    { q: '("Bladge Letlough" OR "Ja\'son Deere" OR "Abdullah Monassar" OR "Malek Fittahey" OR "Yazeed Eltayeb" OR "Eliezer Ventura" OR "Kelvin Chattergoon") wrestling -site:flowrestling.org/people -NCAA', team: 'boys' }
+    { q: '(site:flowrestling.org OR site:trackwrestling.com OR site:usabracketing.com OR site:ny-usaw.org OR site:usawrestling.org OR site:themat.com OR site:cnywrestling.com OR site:grapplergold.com OR site:newyorkwrestlingnews.com) ("Schenectady" OR "Niskayuna-Schenectady") (wrestling OR freestyle OR Fargo OR "Greco-Roman") -NCAA -collegiate', team: 'boys' }
   ];
+
+  // Search by every current/recent athlete, not just a handful of preselected names.
+  // Batches are intentionally small so uncommon names remain discoverable by news search.
+  const nameBatches = [];
+  for (let i = 0; i < matchers.length; i += 10) nameBatches.push(matchers.slice(i, i + 10));
+  const eventTerms = '(wrestling OR freestyle OR "Greco-Roman" OR Fargo OR "USA Wrestling" OR NY-USAW OR "Northeast Regional" OR NHSCA OR "Super 32" OR Journeymen OR "National Duals")';
+  const sourceTerms = '(site:flowrestling.org OR site:trackwrestling.com OR site:usabracketing.com OR site:ny-usaw.org OR site:usawrestling.org OR site:themat.com OR site:cnywrestling.com OR site:grapplergold.com OR site:newyorkwrestlingnews.com OR site:matscouts.com OR site:intermatwrestle.com)';
+  for (const batch of nameBatches) {
+    const namesOr = '(' + batch.map((m) => '"' + m.name.replace(/"/g, '') + '"').join(' OR ') + ')';
+    queries.push({ q: namesOr + ' ' + eventTerms + ' ' + sourceTerms + ' -NCAA -collegiate -college', team: batch[0]?.team || 'boys' });
+  }
 
   const batches = await Promise.all(queries.map((x) => fetchGoogleNewsRss(x.q, x.team)));
   const seenUrl = new Set();
   const seenTitle = new Set();
   const verified = [];
   const achievementsByWrestler = {};
+  const offseasonByWrestler = {};
 
   for (const list of batches) {
     for (const it of list) {
@@ -181,7 +201,7 @@ async function main() {
       seenTitle.add(titleKey);
 
       const matched = girlsMatchers.find((m) => m.re.test(it.searchText)) || boysMatchers.find((m) => m.re.test(it.searchText)) || null;
-      const isTeamPress = !matched && LOCAL_PRESS_RE.test(it.source + ' ' + it.url) && (GIRLS_TEAM_RE.test(it.searchText) || BOYS_TEAM_RE.test(it.searchText));
+      const isTeamPress = !matched && TEAM_NEWS_SOURCE_RE.test(it.source + ' ' + it.url) && (GIRLS_TEAM_RE.test(it.searchText) || BOYS_TEAM_RE.test(it.searchText));
 
       // STRICT: Must match an active/12-month-recent rostered wrestler OR an explicit Schenectady/Niskayuna-Schenectady team press story
       if (!matched && !isTeamPress) continue;
@@ -191,6 +211,23 @@ async function main() {
         if (!achievementsByWrestler[matched.slug]) achievementsByWrestler[matched.slug] = [];
         if (!achievementsByWrestler[matched.slug].some((a) => a.label === ach.label && a.date === it.date)) {
           achievementsByWrestler[matched.slug].push({ label: ach.label, category: ach.category, date: it.date });
+        }
+      }
+
+      if (matched) {
+        const offseasonPerformance = extractOffseasonPerformance(it.searchText, it);
+        if (offseasonPerformance) {
+          if (!offseasonByWrestler[matched.slug]) offseasonByWrestler[matched.slug] = [];
+          const duplicate = offseasonByWrestler[matched.slug].some((entry) => entry.url === it.url || entry.title.toLowerCase() === it.title.toLowerCase());
+          if (!duplicate) offseasonByWrestler[matched.slug].push({
+            date: it.date, timestamp: it.timestamp, source: it.source, url: it.url,
+            title: it.title,
+            style: offseasonPerformance.style,
+            event: offseasonPerformance.event,
+            record: offseasonPerformance.record,
+            placement: offseasonPerformance.placement,
+            evidence: String(it.searchText || '').slice(0, 260)
+          });
         }
       }
 
@@ -211,7 +248,63 @@ async function main() {
     }
   }
 
-  verified.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+  // Retain a rolling recent-news window and a longer off-season result ledger.
+  // Career/off-season entries must not disappear just because an RSS query misses one run.
+  const now = Date.now();
+  const recentCutoff = now - (45 * 24 * 60 * 60 * 1000);
+  const priorArticles = (Array.isArray(previous.articles) ? previous.articles : []).filter((item) => {
+    const ts = Number(item.timestamp) || Date.parse(item.date || '') || 0;
+    return ts >= recentCutoff;
+  });
+  const articleMap = [];
+  const seenArticleUrls = new Set();
+  const seenArticleTitles = new Set();
+  for (const item of [...verified, ...priorArticles]) {
+    const urlKey = String(item.url || '').trim().toLowerCase();
+    const titleKey = String(item.title || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+    if ((urlKey && seenArticleUrls.has(urlKey)) || (titleKey && seenArticleTitles.has(titleKey))) continue;
+    if (urlKey) seenArticleUrls.add(urlKey);
+    if (titleKey) seenArticleTitles.add(titleKey);
+    articleMap.push(item);
+  }
+  const retainedArticles = articleMap.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+
+  const mergedAchievements = {};
+  for (const collection of [previous.achievementsByWrestler || {}, achievementsByWrestler]) {
+    for (const [slug, entries] of Object.entries(collection)) {
+      if (!Array.isArray(entries)) continue;
+      if (!mergedAchievements[slug]) mergedAchievements[slug] = [];
+      for (const entry of entries) {
+        const key = [entry.label, entry.category, entry.date].map((v) => String(v || '').toLowerCase()).join('|');
+        if (!mergedAchievements[slug].some((old) => [old.label, old.category, old.date].map((v) => String(v || '').toLowerCase()).join('|') === key)) {
+          mergedAchievements[slug].push(entry);
+        }
+      }
+    }
+  }
+
+  const mergedOffseason = {};
+  for (const collection of [previous.offseasonByWrestler || {}, offseasonByWrestler]) {
+    for (const [slug, entries] of Object.entries(collection)) {
+      if (!Array.isArray(entries)) continue;
+      if (!mergedOffseason[slug]) mergedOffseason[slug] = [];
+      for (const entry of entries) {
+        const urlKey = String(entry.url || '').trim().toLowerCase();
+        const titleKey = String(entry.title || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+        const sameEntry = mergedOffseason[slug].some((old) => {
+          const oldUrl = String(old.url || '').trim().toLowerCase();
+          const oldTitle = String(old.title || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+          return (urlKey && oldUrl && oldUrl === urlKey) ||
+            (titleKey && oldTitle && oldTitle === titleKey && String(old.date || '') === String(entry.date || ''));
+        });
+        if (!sameEntry && (urlKey || titleKey)) mergedOffseason[slug].push(entry);
+      }
+    }
+  }
+  for (const entries of Object.values(mergedOffseason)) {
+    entries.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+    entries.splice(60);
+  }
 
   const payload = {
     ok: true,
@@ -222,8 +315,10 @@ async function main() {
     eligibleWrestlerCount: matchers.length,
     syncedAt: new Date().toISOString(),
     ttlSeconds: 36000,
-    achievementsByWrestler,
-    articles: verified.slice(0, 28)
+    achievementsByWrestler: mergedAchievements,
+    offseasonByWrestler: mergedOffseason,
+    sourcesMonitored: ['CNY Wrestling public athlete history', 'FloWrestling public articles and public event pages', 'Trackwrestling public viewer reports / FloWrestling event hubs', 'USA Bracketing public event pages when indexed', 'New York USA Wrestling', 'USA Wrestling / TheMat', 'Grappler Gold', 'New York Wrestling News', 'The Daily Gazette', 'Times Union'],
+    articles: retainedArticles.slice(0, 28)
   };
 
   await fs.mkdir(path.dirname(OUT_FILE), { recursive: true });
