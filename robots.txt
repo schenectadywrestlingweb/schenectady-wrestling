@@ -2,3 +2,9 @@ User-agent: *
 Allow: /
 Disallow: /api/
 Disallow: /.netlify/
+Disallow: /data/
+Disallow: /scripts/
+Disallow: /src/
+
+# Prefer the canonical domain
+Host: https://schenectadywrestling.com

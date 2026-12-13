@@ -189,6 +189,26 @@ export default async (req) => {
     const state = await getVaultState(store);
     const nowIso = new Date().toISOString();
 
+    if (action === 'add_volunteer') {
+      const vol = body.volunteer || {};
+      const name = String(vol.name || '').trim().slice(0, 120);
+      const contact = String(vol.contact || '').trim().slice(0, 140);
+      if (!name || !contact) return json({ ok: false, error: 'Name and contact required' }, 400);
+      const entry = {
+        id: String(vol.id || ('vol-' + Date.now())).slice(0, 64),
+        name,
+        contact,
+        roles: Array.isArray(vol.roles) ? vol.roles.map((r) => String(r).slice(0, 80)).slice(0, 8) : ['General Volunteer Support'],
+        notes: String(vol.notes || '').trim().slice(0, 300),
+        createdAt: new Date().toISOString()
+      };
+      if (!Array.isArray(state.volunteers)) state.volunteers = [];
+      state.volunteers.unshift(entry);
+      state.volunteers = state.volunteers.slice(0, 200);
+      await saveVaultState(state);
+      return json({ ok: true, volunteer: entry });
+    }
+
     if (action === 'add_pledge') {
       const pledge = normalizePledge(body.pledge);
       if (!pledge) return jsonRes({ ok: false, error: 'Invalid pledge payload' }, 400);

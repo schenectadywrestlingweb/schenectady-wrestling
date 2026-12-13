@@ -44,6 +44,24 @@ const RSS_TIMEOUT_MS = 4200;
 const COLLEGE_NEWS_RE = /\b(ncaa|naia|njcaa|ncsa|collegiate|intercollegiate|college\s+wrestling|college\s+recruiting|university|redshirt|transfer\s+portal|big\s+ten|eiwa|ncsasports\.org)\b|\.edu\//i;
 const WRESTLING_ONLY_RE = /\b(wrestling|wrestler|wrestlers|freestyle|greco[\s\-]?roman|folkstyle|grappler|grappling|flowrestling|trackwrestling|usabracketing|ny[\s\-]?usaw|usa\s+wrestling|themat|matscouts|intermat|cnywrestling|fargo|nhsca|super\s*32|journeymen|dual\s+meet|tech\s+fall|pinned|mat\s+classic|nysphsaa)\b/i;
 const LOCAL_PAPER_RE = /(dailygazette\.com|timesunion\.com|\bdaily\s+gazette\b|\btimes\s+union\b)/i;
+const BASIC_PROFILE_URL_RE = /(flowrestling\.org\/(people|teams|athletes|events|results|brackets|rankings|collections|signup)|^https?:\/\/(www\.)?flowrestling\.org\/?$|trackwrestling\.com|usabracketing\.com|matboss\.com|intermatwrestle\.com\/rankings)/i;
+const BASIC_PROFILE_TITLE_RE = /^([A-Za-z'\-\.\s]+\s*[-|–—]\s*(FloWrestling|TrackWrestling|USA Bracketing|MatScouts)|FloWrestling\s*[-|–—]|(Wrestler\s+Profile|Team\s+Roster|Brackets|Results)\b)/i;
+const ACTIVE_BOYS_FALLBACK = ["Jayvion Baker", "Javion Briscoe", "Kazier Brown", "Raheem Brown", "Kelvin Chattergoon", "Kaimar Christmas", "Cassius Clay", "Mohammad Davi", "Syquel Dearaujo", "Ja'son Deere", "Calvin Dillard", "Dakota Downs", "Javier Drepaul", "Yazeed Eltayeb", "Joseph Epperson", "Malek Fittahey", "Jahnai Folds", "Daniel Gonzalez", "Randy Gonzalez", "Jonathan Horn", "Sean Jenkins", "Cheyshawn Jones", "Xzavion Jones", "Michael Kinne", "Ritesh Lalman", "Jhorwan Legreaux", "Bladge Letlough", "Michael Mercier", "Davi Mills", "Abdullah Monassar", "Joseph Moore", "Kevin Myers", "Sachin Omarao", "Josue Ortega", "Steven Persaud", "Modasir Rahman", "Vivek Ramkissoon", "Leandro Ramos", "Keyshawn Rowe", "Ahzamel Ruise", "Joshua Secharan", "Gamal Sharhan", "Ethan Sookraj", "Navier Sutherland", "Ahmari Tanner", "Aaron Thompson", "Immanuel Tolliver", "Eliezer Ventura", "Oliver Verret", "Jamelle Ward", "Darious White"];
+const ACTIVE_GIRLS_FALLBACK = ["Leilani Baez", "Charlotte Blair", "Davia Brown", "Mia Chisholm", "Iliana Cross", "Emillie Cuevas", "Khloe Dalberiste", "Josmary Davila", "Hannah Eggert", "Amy Erikson", "Anaya Figueroa", "Alexa Guzewski", "Lydia Guzman", "Jade Hanton", "Akshara Kumar", "Eva Meshkov", "Anaiece Montimore", "Natalie Neil", "Blessie Ngoto Waldo", "Caitlin Oppong", "Bhavya Pandey", "Santika Patrick", "Aaliyah Pigeon", "Annabella Pigeon", "Alexcya Polk", "Cheamoni Rawlins", "Mandeep Riar", "Maddie Salvi", "Natalie Santiago", "Va'jahnay Sturdivant", "Karalyn Villalongo", "Aniyah West", "Ni'yelli Woods"];
+const RECENT_12M_GIRLS = ["Ella Gregg"];
+const RECENT_12M_BOYS = [];
+
+function isBasicProfileOrNonNews(item) {
+  const u = String(item.url || '');
+  const t = String(item.title || '').trim();
+  const s = String(item.source || '').trim();
+  if (BASIC_PROFILE_URL_RE.test(u)) return true;
+  if (BASIC_PROFILE_TITLE_RE.test(t)) return true;
+  if (/flowrestling/i.test(s) || /flowrestling\.org/i.test(u)) {
+    if (!/flowrestling\.org\/articles\//i.test(u) && t.split(/\s+/).length < 6) return true;
+  }
+  return false;
+}
 const BOYS_TEAM_RE = /\bschenectady\b[\s\S]{0,60}\b(wrestling|wrestler|wrestlers|patriots)\b|\b(wrestling|wrestler|wrestlers|patriots)\b[\s\S]{0,60}\bschenectady\b/i;
 const GIRLS_TEAM_RE = /\b(niskayuna[\s\-–]+schenectady|schenectady[\s\-–]+niskayuna)\b|\b(niskayuna[\s\S]{0,80}schenectady|schenectady[\s\S]{0,80}niskayuna)\b[\s\S]{0,80}\b(girls|wrestling)\b/i;
 
@@ -281,25 +299,28 @@ async function fetchEligibleCnyNames() {
   const now = new Date();
   const year = now.getFullYear();
   const month = now.getMonth() + 1; // 1..12
-  const includeRecentGrads = month >= 7 && month <= 12;
-  const prevSeasonParam = String(year - 1);
+  // Keep graduates eligible for a full 12 months post-roster
+  const prevSeasonParam = String(month >= 7 ? year - 1 : year - 2);
 
   const [boysHtml, girlsHtml, prevBoysHtml, prevGirlsHtml] = await Promise.all([
     fetchTextSafe(BOYS_URL, CNY_TIMEOUT_MS),
     fetchTextSafe(GIRLS_URL, CNY_TIMEOUT_MS),
-    includeRecentGrads ? fetchTextSafe(BOYS_URL + '&s=' + prevSeasonParam, CNY_TIMEOUT_MS) : Promise.resolve(''),
-    includeRecentGrads ? fetchTextSafe(GIRLS_URL + '&s=' + prevSeasonParam, CNY_TIMEOUT_MS) : Promise.resolve('')
+    fetchTextSafe(BOYS_URL + '&s=' + prevSeasonParam, CNY_TIMEOUT_MS),
+    fetchTextSafe(GIRLS_URL + '&s=' + prevSeasonParam, CNY_TIMEOUT_MS)
   ]);
 
   const currentBoys = extractRosterNames(boysHtml, false);
   const currentGirls = extractRosterNames(girlsHtml, false);
-  const recentGradBoys = includeRecentGrads ? extractRosterNames(prevBoysHtml, true) : [];
-  const recentGradGirls = includeRecentGrads ? extractRosterNames(prevGirlsHtml, true) : [];
+  const recentGradBoys = extractRosterNames(prevBoysHtml, true);
+  const recentGradGirls = extractRosterNames(prevGirlsHtml, true);
+
+  const finalBoys = mergeUniqueNames(currentBoys.length ? currentBoys : ACTIVE_BOYS_FALLBACK, recentGradBoys.length ? recentGradBoys : RECENT_12M_BOYS);
+  const finalGirls = mergeUniqueNames(currentGirls.length ? currentGirls : ACTIVE_GIRLS_FALLBACK, recentGradGirls.length ? recentGradGirls : RECENT_12M_GIRLS);
 
   return {
-    boysNames: mergeUniqueNames(currentBoys, recentGradBoys),
-    girlsNames: mergeUniqueNames(currentGirls, recentGradGirls),
-    recentGradCount: recentGradBoys.length + recentGradGirls.length
+    boysNames: finalBoys,
+    girlsNames: finalGirls,
+    recentGradCount: (recentGradBoys.length || RECENT_12M_BOYS.length) + (recentGradGirls.length || RECENT_12M_GIRLS.length)
   };
 }
 
@@ -331,10 +352,11 @@ export default async (req) => {
       const tasks = [
         fetchGoogleNewsRss('(site:dailygazette.com OR site:timesunion.com) ("Schenectady" OR "Schenectady Patriots") wrestling -NCAA -collegiate -NCSA', 'boys', 'Local Press', 10, true),
         fetchGoogleNewsRss('(site:dailygazette.com OR site:timesunion.com) ("Niskayuna" "Schenectady" OR "Niskayuna-Schenectady") wrestling -NCAA -collegiate -NCSA', 'girls', 'Local Press', 10, true),
-        fetchGoogleNewsRss('(site:flowrestling.org OR site:trackwrestling.com OR site:ny-usaw.org OR site:themat.com OR site:matscouts.com OR site:intermatwrestle.com OR site:news10.com OR site:wnyt.com OR site:cbs6albany.com) (wrestling OR freestyle OR folkstyle) ("Schenectady" OR "Niskayuna" OR "Section 2" OR "New York") -NCAA -collegiate -NCSA', 'boys', 'Wrestling Wire', 14, false)
+        fetchGoogleNewsRss('(site:flowrestling.org OR site:trackwrestling.com OR site:usabracketing.com OR site:ny-usaw.org OR site:themat.com OR site:matscouts.com OR site:intermatwrestle.com OR site:newyorkwrestlingnews.com OR site:news10.com OR site:wnyt.com OR site:cbs6albany.com) (wrestling OR freestyle OR folkstyle) ("Schenectady" OR "Niskayuna" OR "Niskayuna-Schenectady" OR "Section 2" OR "Section II") -NCAA -collegiate -NCSA', 'boys', 'Wrestling Wire', 14, false),
+        fetchGoogleNewsRss('("Schenectady" OR "Niskayuna-Schenectady" OR "Niskayuna Schenectady") (wrestling OR wrestler) (site:newyorkwrestlingnews.com OR "New York Wrestling News" OR FloWrestling OR "USA Bracketing" OR TrackWrestling) when:1y -NCAA -collegiate', 'boys', 'NY Wrestling News', 12, true)
       ];
 
-      const styleClause = '(wrestling OR freestyle OR folkstyle OR "Greco-Roman" OR FloWrestling OR TrackWrestling OR "USA Bracketing" OR "NY-USAW" OR "New York USA Wrestling" OR TheMat OR MatScouts OR Fargo OR NHSCA OR Journeymen) -NCAA -collegiate -NCSA';
+      const styleClause = '(wrestling OR freestyle OR folkstyle OR "Greco-Roman" OR FloWrestling OR TrackWrestling OR "USA Bracketing" OR usabracketing OR "NY-USAW" OR "New York USA Wrestling" OR "New York Wrestling News" OR TheMat OR MatScouts OR Fargo OR NHSCA OR Journeymen) -NCAA -collegiate -NCSA';
 
       chunkNames(boysNames, 14).forEach(function (batch) {
         const namesOr = '(' + batch.map(function (n) { return '"' + n + '"'; }).join(' OR ') + ')';
@@ -360,6 +382,7 @@ export default async (req) => {
 
     rawResults.forEach(function (it) {
       if (isCollegeNews(it)) return;
+      if (isBasicProfileOrNonNews(it)) return;
       if (!isWrestlingNews(it)) return;
       const match = findMatchedRosterWrestler(it._searchText || it.title, rosterMatchers);
       const localTeam = !match && isLocalTeamArticle(it);
@@ -403,7 +426,7 @@ export default async (req) => {
       wrestlingOnly: true,
       rosterOnly: true,
       localPressIncluded: ['The Daily Gazette', 'Times Union'],
-      postGradWindowMonths: 6,
+      postGradWindowMonths: 12,
       eligibleWrestlerCount: rosterMatchers.length,
       recentGradCount: recentGradCount,
       syncedAt: new Date().toISOString(),

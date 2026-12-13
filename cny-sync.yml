@@ -1,0 +1,77 @@
+name: CNY Wrestling Auto-Sync
+
+on:
+  schedule:
+    # 10:30 PM ET (after duals wrap up) and 6:30 AM ET, daily. GitHub cron is UTC (this is EST; ET shifts 1h in summer).
+    # The script itself skips Mar 11 – Nov 14 except for a weekly Monday check.
+    - cron: '30 3,11 * * *'
+  workflow_dispatch:   # "Run workflow" button — always forces a sync
+
+permissions:
+  contents: write
+
+# Never let two syncs (or the news sync) push at the same time
+concurrency:
+  group: data-sync
+  cancel-in-progress: false
+
+jobs:
+  sync-cny:
+    # Default: GitHub's cloud runner. If cnywrestling.com blocks it, install a self-hosted runner on a
+    # home/school computer and set the repo variable CNY_RUNNER to: self-hosted   (see README).
+    runs-on: ${{ vars.CNY_RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Decide whether to run on this tick
+        id: gate
+        env:
+          FORCE_SYNC: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
+        run: |
+          node -e '
+            const force = process.env.FORCE_SYNC === "1";
+            const now = new Date();
+            const m = now.getUTCMonth() + 1, d = now.getUTCDate(), dow = now.getUTCDay(), hr = now.getUTCHours();
+            const inVarsity = (m === 11 && d >= 15) || m === 12 || m === 1 || m === 2 || (m === 3 && d <= 10);
+            const weeklyOffseasonSlot = (dow === 1 && hr < 17);
+            const run = force || inVarsity || weeklyOffseasonSlot;
+            console.log(`inVarsity=${inVarsity} dow=${dow} hr=${hr} run=${run}`);
+            require("fs").appendFileSync(process.env.GITHUB_OUTPUT, `run=${run}\n`);
+          '
+
+      - name: Install Playwright Chromium (browser fallback)
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          npm install --no-save playwright-core
+          npx playwright-core install --with-deps chromium
+
+      - name: Fetch & parse CNY Wrestling (fails loudly if blocked)
+        if: steps.gate.outputs.run == 'true'
+        env:
+          FORCE_SYNC: '1'
+          CNY_PROXY_SERVER: ${{ secrets.CNY_PROXY_SERVER }}
+          CNY_PROXY_USER: ${{ secrets.CNY_PROXY_USER }}
+          CNY_PROXY_PASS: ${{ secrets.CNY_PROXY_PASS }}
+        run: node scripts/sync-cny-static.mjs
+
+      # Runs even when the sync step failed, so the site's status badge can say "CNY is blocking us"
+      - name: Commit data + status if changed
+        if: always() && steps.gate.outputs.run == 'true'
+        run: |
+          git add data/cny-latest.json data/cny-status.json
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git config user.name "Schenectady Wrestling Bot"
+          git config user.email "actions@users.noreply.github.com"
+          git commit -m "chore: auto-sync CNY Wrestling results & status"
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+          git push

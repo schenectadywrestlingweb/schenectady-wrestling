@@ -27,45 +27,181 @@
   <meta name="description" content="Official hub for Schenectady Patriots Wrestling (Section II, Class A, Suburban Council): Varsity Boys, FREE Youth Grades 1–6, Niskayuna-Schenectady Girls Co-Op, individual wrestler stats, Supporters Wall, Hall of Champions, and booster donations." />
   <meta name="keywords" content="Schenectady Wrestling, Schenectady Patriots Wrestling, Section 2 Wrestling, Suburban Council Wrestling, Schenectady Youth Wrestling, Niskayuna Schenectady Girls Wrestling, Chad Languish" />
 
-  <!-- Schema.org SportsOrganization for Google Search Visibility -->
+  <!-- Advanced Schema.org @graph for Google Knowledge Panel, Events, and entity linking -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "SportsOrganization",
-    "name": "Schenectady Patriots Wrestling",
-    "sport": "Wrestling",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "1445 The Plaza",
-      "addressLocality": "Schenectady",
-      "addressRegion": "NY",
-      "postalCode": "12308",
-      "addressCountry": "US"
-    },
-    "telephone": "+1-518-881-2044"
+    "@graph": [
+      {
+        "@type": "SportsOrganization",
+        "@id": "https://schenectadywrestling.com/#organization",
+        "name": "Schenectady Patriots Wrestling",
+        "alternateName": [
+          "Schenectady Wrestling",
+          "Schenectady HS Wrestling",
+          "Patriots Wrestling",
+          "Schenectady High School Wrestling"
+        ],
+        "url": "https://schenectadywrestling.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://schenectadywrestling.com/icon-512.png",
+          "width": 512,
+          "height": 512
+        },
+        "image": "https://schenectadywrestling.com/og-share-card.png",
+        "description": "Official hub for Schenectady Patriots Wrestling (Section II, Class A, Suburban Council): Varsity Boys, FREE Youth Grades 1–6, Niskayuna–Schenectady Girls Co-Op, individual wrestler stats, Supporters Wall, Hall of Champions, and booster donations.",
+        "sport": "Wrestling",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "1445 The Plaza",
+          "addressLocality": "Schenectady",
+          "addressRegion": "NY",
+          "postalCode": "12308",
+          "addressCountry": "US"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 42.8142,
+          "longitude": -73.9396
+        },
+        "telephone": "+1-518-881-2044",
+        "email": "languishc@schenectadyschools.org",
+        "sameAs": [
+          "https://www.cnywrestling.com/ii/teams/?id=0258",
+          "https://www.cnywrestling.com/ii/teams/?id=0931"
+        ],
+        "memberOf": [
+          {
+            "@type": "SportsOrganization",
+            "name": "Section II",
+            "url": "https://www.section2athletics.org/"
+          },
+          {
+            "@type": "SportsOrganization",
+            "name": "Suburban Council"
+          }
+        ],
+        "parentOrganization": {
+          "@type": "EducationalOrganization",
+          "name": "Schenectady City School District",
+          "url": "https://www.schenectadyschools.org/"
+        },
+        "location": { "@id": "https://schenectadywrestling.com/#venue" },
+        "employee": { "@id": "https://schenectadywrestling.com/#coach-languish" }
+      },
+      {
+        "@type": "SportsTeam",
+        "@id": "https://schenectadywrestling.com/#boys-team",
+        "name": "Schenectady Patriots Boys Wrestling",
+        "alternateName": "Schenectady Varsity Wrestling",
+        "sport": "Wrestling",
+        "gender": "Male",
+        "url": "https://schenectadywrestling.com/#varsity",
+        "logo": "https://schenectadywrestling.com/icon-512.png",
+        "memberOf": { "@id": "https://schenectadywrestling.com/#organization" },
+        "coach": { "@id": "https://schenectadywrestling.com/#coach-languish" },
+        "location": { "@id": "https://schenectadywrestling.com/#venue" },
+        "sameAs": "https://www.cnywrestling.com/ii/teams/?id=0258"
+      },
+      {
+        "@type": "SportsTeam",
+        "@id": "https://schenectadywrestling.com/#girls-team",
+        "name": "Niskayuna–Schenectady Girls Wrestling Co-Op",
+        "alternateName": ["Niskayuna-Schenectady Girls Wrestling", "Girls Co-Op Wrestling"],
+        "sport": "Wrestling",
+        "gender": "Female",
+        "url": "https://schenectadywrestling.com/#girls",
+        "memberOf": { "@id": "https://schenectadywrestling.com/#organization" },
+        "sameAs": "https://www.cnywrestling.com/ii/teams/?id=0931"
+      },
+      {
+        "@type": "Person",
+        "@id": "https://schenectadywrestling.com/#coach-languish",
+        "name": "Chad Languish",
+        "jobTitle": "Head Coach",
+        "worksFor": { "@id": "https://schenectadywrestling.com/#organization" },
+        "email": "languishc@schenectadyschools.org",
+        "telephone": "+1-518-248-6176",
+        "url": "https://schenectadywrestling.com/#coaches"
+      },
+      {
+        "@type": ["SportsActivityLocation", "StadiumOrArena"],
+        "@id": "https://schenectadywrestling.com/#venue",
+        "name": "Pat Riley Sports Center / Schenectady High Wrestling Room",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "1445 The Plaza",
+          "addressLocality": "Schenectady",
+          "addressRegion": "NY",
+          "postalCode": "12308",
+          "addressCountry": "US"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 42.8142,
+          "longitude": -73.9396
+        },
+        "url": "https://schenectadywrestling.com/"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://schenectadywrestling.com/#website",
+        "url": "https://schenectadywrestling.com/",
+        "name": "Schenectady Patriots Wrestling",
+        "description": "Official 2026–27 program hub for Schenectady Patriots Wrestling — live CNY stats, schedules, Free Youth, Girls Co-Op, Hall of Champions.",
+        "publisher": { "@id": "https://schenectadywrestling.com/#organization" },
+        "inLanguage": "en-US",
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": {
+            "@type": "EntryPoint",
+            "urlTemplate": "https://schenectadywrestling.com/#home?q={search_term_string}"
+          },
+          "query-input": "required name=search_term_string"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://schenectadywrestling.com/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://schenectadywrestling.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Varsity & JV",
+            "item": "https://schenectadywrestling.com/#varsity"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Youth 1–6",
+            "item": "https://schenectadywrestling.com/#youth"
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "name": "Girls Co-Op",
+            "item": "https://schenectadywrestling.com/#girls"
+          }
+        ]
+      }
+    ]
   }
   </script>
 
   <!-- Tailwind CSS & Athletic Typography -->
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preload" href="/tailwind.css" as="style" />
+  <link rel="stylesheet" href="/tailwind.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
 
-  <script>
-    if (typeof tailwind !== 'undefined') {
-      tailwind.config = {
-        theme: {
-          extend: {
-            fontFamily: {
-              display: ['"Bebas Neue"', 'Impact', 'sans-serif'],
-              sans: ['Inter', 'system-ui', 'sans-serif']
-            }
-          }
-        }
-      };
-    }
-  </script>
 
   <style>
     /* ============================================================
@@ -116,6 +252,82 @@
     table td, table th, .tabular-nums {
       font-variant-numeric: tabular-nums;
     }
+
+    /* Accessible visually-hidden utility (screen readers only) */
+    .skip-link:focus {
+      position: fixed;
+      top: 0.75rem;
+      left: 0.75rem;
+      width: auto;
+      height: auto;
+      padding: 0.5rem 1rem;
+      margin: 0;
+      overflow: visible;
+      clip: auto;
+      white-space: normal;
+      z-index: 100;
+      border-radius: 0.5rem;
+      background: #fbbf24;
+      color: #020617;
+      font-weight: 800;
+      font-size: 0.875rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border-width: 0;
+    }
+    a.sr-only:focus {
+      position: absolute;
+      width: auto;
+      height: auto;
+      padding: 0.5rem 1rem;
+      margin: 0;
+      overflow: visible;
+      clip: auto;
+      white-space: normal;
+      z-index: 100;
+      top: 0.75rem;
+      left: 0.75rem;
+      background: #eab308;
+      color: #0f172a;
+      font-weight: 800;
+      border-radius: 0.5rem;
+      outline: none;
+    }
+
+    /* Skeleton loaders for dynamic panels */
+    .skeleton {
+      background: linear-gradient(90deg, rgba(148,163,184,0.08) 25%, rgba(148,163,184,0.16) 50%, rgba(148,163,184,0.08) 75%);
+      background-size: 200% 100%;
+      animation: skeleton-shimmer 1.4s ease-in-out infinite;
+      border-radius: 8px;
+    }
+    @keyframes skeleton-shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .skeleton { animation: none; background: rgba(148,163,184,0.12); }
+    }
+
+    /* Consistent empty-state card */
+    .empty-state {
+      border: 1px dashed rgba(148,163,184,0.28);
+      background: rgba(14,22,41,0.6);
+      border-radius: 1rem;
+      padding: 1.75rem 1.25rem;
+      text-align: center;
+      color: #94a3b8;
+    }
+    .empty-state strong { color: #e2e8f0; display: block; margin-bottom: 0.35rem; }
 
     /* Tactile Controls & Accessible Focus Rings */
     button, a, select, input, textarea {
@@ -253,9 +465,53 @@
     }
     .mat-hero-rings {
       background-image:
-        radial-gradient(circle at 50% 42%, transparent 0%, transparent 18%, rgba(217, 38, 38, 0.13) 18.4%, transparent 19.2%),
-        radial-gradient(circle at 50% 42%, transparent 0%, transparent 36%, rgba(30, 86, 197, 0.11) 36.4%, transparent 37.2%),
-        radial-gradient(circle at 50% 42%, transparent 0%, transparent 54%, rgba(234, 179, 8, 0.07) 54.3%, transparent 55%);
+        radial-gradient(ellipse 46% 52% at 14% 0%, rgba(220, 38, 38, 0.24), transparent 70%),
+        radial-gradient(ellipse 46% 52% at 86% 0%, rgba(37, 99, 235, 0.20), transparent 70%),
+        radial-gradient(circle at 50% 44%, transparent 0%, transparent 18%, rgba(217, 38, 38, 0.15) 18.4%, transparent 19.2%),
+        radial-gradient(circle at 50% 44%, transparent 0%, transparent 36%, rgba(30, 86, 197, 0.13) 36.4%, transparent 37.2%),
+        radial-gradient(circle at 50% 44%, transparent 0%, transparent 54%, rgba(234, 179, 8, 0.09) 54.3%, transparent 55%);
+    }
+
+    /* Championship Gold Metallic Light Sweep + Tab Micro-Transition + Broadcast Pulse */
+    @keyframes goldSweep {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    @keyframes tabFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes liveBeacon {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(248, 113, 113, 0.75); }
+      65% { box-shadow: 0 0 0 6px rgba(248, 113, 113, 0); }
+    }
+    .tab-pane:not(.hidden) {
+      animation: tabFadeIn 0.22s var(--ease-out-expo) both;
+    }
+    .ticker-live-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      background: #f87171;
+      animation: liveBeacon 1.9s ease-out infinite;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    /* Accessible Championship Focus Rings + Sleek Dark Scrollbars */
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid #f59e0b;
+      outline-offset: 2px;
+    }
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(148, 163, 184, 0.32) rgba(15, 23, 42, 0.5);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .gold-shimmer, .ticker-track, .ticker-live-dot, .tab-pane:not(.hidden) {
+        animation: none !important;
+      }
     }
 
     /* Refined Elevated Card System with Top-Edge Specular Bevel */
@@ -337,7 +593,9 @@
 
     /* Championship Gold & Heritage Card Surfaces */
     .gold-shimmer {
-      background: linear-gradient(120deg, #FDE68A 0%, #EAB308 45%, #FEF9C3 68%, #CA8A04 100%);
+      background: linear-gradient(115deg, #FDE68A 0%, #EAB308 32%, #FEF9C3 50%, #D97706 72%, #FDE68A 100%);
+      background-size: 220% auto;
+      animation: goldSweep 7s ease-in-out infinite;
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
@@ -409,6 +667,12 @@
   </style>
 </head>
 <body class="arena-bg min-h-screen flex flex-col selection:bg-red-600 selection:text-white">
+
+  <!-- Screen-reader live region for dynamic announcements (tab changes, status) -->
+  <div id="a11y-live-region" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Skip link for keyboard / screen-reader users -->
+  <a href="#main-content" class="sr-only skip-link">Skip to main content</a>
 
   <!-- ========================================================= -->
   <!-- TOP UTILITY BAR                                           -->
@@ -536,18 +800,18 @@
   <!-- ========================================================= -->
   <!-- MAIN CONTENT                                              -->
   <!-- ========================================================= -->
-  <main class="flex-1">
+  <main id="main-content" class="flex-1" role="main">
 
     <!-- ========================================================= -->
     <!-- TAB 1: REDESIGNED HOME COMMAND CENTER                     -->
     <!-- ========================================================= -->
-    <section id="tab-home" class="tab-pane">
+    <section id="tab-home" class="tab-pane" role="tabpanel" aria-hidden="false" data-tab-panel="home">
       <!-- Live Scrolling Broadcast Scoreboard Ticker -->
       <div class="border-b border-red-900/50 bg-gradient-to-r from-red-950/95 via-slate-950 to-blue-950/95">
         <div class="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8 py-2 flex items-center gap-3 text-[11px]">
           <button type="button" onclick="switchTab('scoreboard')" class="shrink-0 inline-flex items-center gap-1.5 rounded bg-red-600 px-2.5 py-1 text-[10px] font-black uppercase tracking-widest text-white shadow">
             <span class="h-1.5 w-1.5 rounded-full bg-white animate-pulse"></span>
-            MAT PULSE
+            <span class="ticker-live-dot" aria-hidden="true"></span>MAT PULSE
           </button>
           <div class="ticker-wrap relative flex-1 overflow-hidden">
             <div class="ticker-track items-center gap-6 whitespace-nowrap">
@@ -624,19 +888,19 @@
 
               <!-- Compact Headline Stats Bar -->
               <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2">
-                <button type="button" onclick="switchTab('varsity')" class="rounded-xl border border-slate-800 bg-slate-950/80 p-3 text-left hover:border-red-500/60 transition">
+                <button type="button" onclick="switchTab('varsity')" class="rounded-xl border border-slate-800 border-t-2 border-t-red-500/80 bg-slate-950/85 p-3 text-left hover:border-red-500/70 hover:bg-slate-900/90 transition shadow-md">
                   <div class="font-display text-3xl font-bold text-white leading-none"><span id="home-stat-varsity">51</span></div>
                   <div class="text-[10px] font-bold uppercase tracking-wider text-red-400 mt-1">Varsity Boys</div>
                 </button>
-                <button type="button" onclick="switchTab('girls')" class="rounded-xl border border-slate-800 bg-slate-950/80 p-3 text-left hover:border-sky-400/60 transition">
+                <button type="button" onclick="switchTab('girls')" class="rounded-xl border border-slate-800 border-t-2 border-t-sky-400/80 bg-slate-950/85 p-3 text-left hover:border-sky-400/70 hover:bg-slate-900/90 transition shadow-md">
                   <div class="font-display text-3xl font-bold text-white leading-none"><span id="home-stat-girls">33</span></div>
                   <div class="text-[10px] font-bold uppercase tracking-wider text-sky-400 mt-1">Girls Co-Op</div>
                 </button>
-                <button type="button" onclick="switchTab('history')" class="rounded-xl border border-slate-800 bg-slate-950/80 p-3 text-left hover:border-amber-400/60 transition">
+                <button type="button" onclick="switchTab('history')" class="rounded-xl border border-slate-800 border-t-2 border-t-amber-400/80 bg-slate-950/85 p-3 text-left hover:border-amber-400/70 hover:bg-slate-900/90 transition shadow-md">
                   <div class="font-display text-3xl font-bold gold-shimmer leading-none">18</div>
                   <div class="text-[10px] font-bold uppercase tracking-wider text-amber-300 mt-1">100-Win Club</div>
                 </button>
-                <button type="button" onclick="switchTab('youth')" class="rounded-xl border border-slate-800 bg-slate-950/80 p-3 text-left hover:border-emerald-400/60 transition">
+                <button type="button" onclick="switchTab('youth')" class="rounded-xl border border-slate-800 border-t-2 border-t-emerald-400/80 bg-slate-950/85 p-3 text-left hover:border-emerald-400/70 hover:bg-slate-900/90 transition shadow-md">
                   <div class="font-display text-3xl font-bold text-emerald-400 leading-none">$0</div>
                   <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-300 mt-1">Free Youth 1–6</div>
                 </button>
@@ -852,6 +1116,17 @@
             </form>
           </div>
 
+          <!-- Simple official results & coverage links (CNY, Flo, brackets, NY news) -->
+          <div class="flex flex-wrap gap-2">
+            <a href="https://www.cnywrestling.com/ii/teams/?id=0258" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-red-500/40 bg-red-600/15 px-2.5 py-1.5 text-[10px] font-bold uppercase text-red-200 hover:bg-red-600/30 transition">CNY Boys #0258</a>
+            <a href="https://www.cnywrestling.com/ii/teams/?id=0931" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-sky-400/40 bg-sky-500/15 px-2.5 py-1.5 text-[10px] font-bold uppercase text-sky-200 hover:bg-sky-500/30 transition">CNY Girls #0931</a>
+            <a href="https://www.flowrestling.org/search?q=Schenectady%20wrestling" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-[10px] font-bold uppercase text-slate-300 hover:border-blue-400 hover:text-white transition">FloWrestling</a>
+            <a href="https://www.trackwrestling.com/" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-[10px] font-bold uppercase text-slate-300 hover:border-blue-400 hover:text-white transition">TrackWrestling</a>
+            <a href="https://www.usabracketing.com/" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-[10px] font-bold uppercase text-slate-300 hover:border-blue-400 hover:text-white transition">USA Bracketed</a>
+            <a href="https://www.themat.com/" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-[10px] font-bold uppercase text-slate-300 hover:border-blue-400 hover:text-white transition">USA Wrestling</a>
+            <a href="https://news.google.com/search?q=%22Schenectady%22%20OR%20%22Niskayuna-Schenectady%22%20wrestling%20when%3A1y&hl=en-US&gl=US&ceid=US%3Aen" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-[10px] font-bold uppercase text-slate-300 hover:border-blue-400 hover:text-white transition">NY / Google News (1 yr)</a>
+          </div>
+
           <div id="news-feed-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
         </div>
 
@@ -968,7 +1243,7 @@
           </div>
           <div class="glass-card rounded-2xl p-4 border-t-2 border-t-emerald-400">
             <div class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Completed Events</div>
-            <div id="sb-stat-completed" class="font-display text-3xl font-bold text-emerald-400 mt-1">3</div>
+            <div id="sb-stat-completed" class="font-display text-3xl font-bold text-emerald-400 mt-1">9</div>
             <div class="text-[11px] font-semibold text-slate-400">Tap any card for bout breakdown</div>
           </div>
           <div class="glass-card rounded-2xl p-4 border-t-2 border-t-amber-400">
@@ -1231,14 +1506,13 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <span class="text-xs font-bold uppercase tracking-widest text-red-400">Dual Meets, Invitationals &amp; Sectionals</span>
-              <h2 class="font-display text-3xl font-bold uppercase text-white"><span class="season-label">2026–27</span> Varsity &amp; JV Schedule</h2>
+              <h2 class="font-display text-3xl font-bold uppercase text-white"><span class="season-label">2026–27</span> Varsity Schedule</h2>
             </div>
             <div class="flex flex-wrap gap-1.5">
               <button type="button" data-vsf="all" onclick="filterVarsitySchedule('all')" class="vsf-btn rounded-lg bg-red-600 px-3 py-1.5 text-xs font-bold uppercase text-white">All</button>
               <button type="button" data-vsf="home" onclick="filterVarsitySchedule('home')" class="vsf-btn rounded-lg bg-slate-800 px-3 py-1.5 text-xs font-bold uppercase text-slate-300 hover:text-white">Home</button>
               <button type="button" data-vsf="away" onclick="filterVarsitySchedule('away')" class="vsf-btn rounded-lg bg-slate-800 px-3 py-1.5 text-xs font-bold uppercase text-slate-300 hover:text-white">Away</button>
               <button type="button" data-vsf="tournament" onclick="filterVarsitySchedule('tournament')" class="vsf-btn rounded-lg bg-slate-800 px-3 py-1.5 text-xs font-bold uppercase text-slate-300 hover:text-white">Tournaments</button>
-              <button type="button" data-vsf="jv" onclick="filterVarsitySchedule('jv')" class="vsf-btn rounded-lg bg-slate-800 px-3 py-1.5 text-xs font-bold uppercase text-slate-300 hover:text-white">JV Events</button>
             </div>
           </div>
           <div class="flex justify-end mb-2"><button type="button" onclick="printTeamSchedule('varsity')" class="rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2 text-xs font-bold uppercase text-slate-200 hover:border-red-400 hover:text-white transition">&#128424; Print Fridge Schedule</button><button type="button" onclick="downloadScheduleIcs('boys')" class="rounded-xl border border-amber-400/60 bg-amber-500/15 px-3.5 py-2 text-xs font-extrabold uppercase text-amber-200 hover:bg-amber-500/30 hover:text-white transition">&#128197; Add to Phone Calendar (.ics)</button></div>
@@ -1628,53 +1902,49 @@
           </div>
         </div>
 
-        <!-- PASS-IT-DOWN WRESTLING SHOE & HEADGEAR EXCHANGE ($0 COMMUNITY EXCHANGE) -->
+        <!-- PASS-IT-DOWN WRESTLING SHOE & HEADGEAR EXCHANGE (PRIVATE • COACH DROP-OFF OR TEAM PICK-UP) -->
         <div id="gear-exchange-section" class="rounded-2xl border border-emerald-500/35 bg-gradient-to-br from-slate-900/95 via-slate-900/90 to-emerald-950/30 p-5 sm:p-7 space-y-6">
           <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-slate-800 pb-5">
             <div class="space-y-2">
               <div class="flex flex-wrap items-center gap-2">
-                <span class="rounded-full border border-emerald-400/50 bg-emerald-500/20 px-3 py-0.5 text-[11px] font-extrabold uppercase tracking-widest text-emerald-200">$0 Family-to-Family Exchange</span>
-                <span class="rounded-full border border-slate-700 bg-slate-950/80 px-3 py-0.5 text-[11px] font-bold text-slate-300" id="gear-exchange-count-badge">0 Items Available</span>
+                <span class="rounded-full border border-emerald-400/50 bg-emerald-500/20 px-3 py-0.5 text-[11px] font-extrabold uppercase tracking-widest text-emerald-200">100% Private • Coach-Coordinated</span>
+                <span class="rounded-full border border-slate-700 bg-slate-950/80 px-3 py-0.5 text-[11px] font-bold text-slate-300">Not Publicly Listed</span>
               </div>
               <h3 class="font-display text-3xl sm:text-4xl font-bold uppercase tracking-wide text-white">Pass-It-Down Wrestling Shoe &amp; Headgear Exchange</h3>
               <p class="text-xs sm:text-sm text-slate-300 max-w-3xl leading-relaxed">
-                Youth Wrestling is 100% free and the program does not loan shoes or headgear—so Schenectady families help each other out. Kids outgrow wrestling shoes every season. List outgrown shoes, headgear, or kneepads here for <strong class="text-emerald-300">$0</strong>, or request an available pair through Coach Chad for a safe, private handoff at practice.
+                Kids outgrow wrestling shoes every season. To protect every family's privacy, our Pass-It-Down Exchange is <strong class="text-emerald-300">never posted as a public board</strong>—all donations go directly to Coach Chad (by gym drop-off or team pick-up) and are quietly matched for <strong class="text-white">$0</strong> with Schenectady wrestlers who need them.
               </p>
             </div>
-            <div class="flex flex-wrap items-center gap-2 shrink-0">
-              <button type="button" onclick="document.getElementById('gear-donate-form-card').scrollIntoView({behavior:'smooth', block:'center'})" class="rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-extrabold uppercase tracking-wider text-white hover:bg-emerald-500 transition shadow-lg">
-                + List Outgrown Gear ($0)
-              </button>
+          </div>
+
+          <!-- Two Easy Ways to Donate Gear -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <div class="rounded-xl border border-emerald-500/35 bg-slate-950/80 p-5 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="rounded-full border border-emerald-400/50 bg-emerald-500/15 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-emerald-200">Option 1 • In Person</span>
+                <span class="text-emerald-300 font-bold">Door #26</span>
+              </div>
+              <h4 class="font-display text-2xl font-bold uppercase text-white">Drop Off to Coach</h4>
+              <p class="text-slate-300 leading-relaxed">Bring clean wrestling shoes, headgear, singlets, or kneepads to <strong class="text-white">Door #26 / Pat Riley Sports Center</strong> during any youth or varsity practice or home dual meet and hand them straight to a coach.</p>
+            </div>
+            <div class="rounded-xl border border-sky-400/40 bg-slate-950/80 p-5 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="rounded-full border border-sky-400/50 bg-sky-500/15 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-sky-200">Option 2 • We Come to You</span>
+                <span class="text-sky-300 font-bold">Schenectady Area</span>
+              </div>
+              <h4 class="font-display text-2xl font-bold uppercase text-white">Team Member Pick-Up</h4>
+              <p class="text-slate-300 leading-relaxed">Can't make it to the gym? Select <strong class="text-white">Team Member Pick-Up</strong> in the private form below and a coach or varsity team member will coordinate a quick, convenient porch pick-up.</p>
             </div>
           </div>
 
-          <!-- Category Filter Pills -->
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div class="flex flex-wrap items-center gap-2" id="gear-filter-bar">
-              <button type="button" data-gear-filter="All" onclick="setGearFilter('All')" class="gear-filter-btn rounded-lg border border-emerald-400/60 bg-emerald-500/20 px-3 py-1.5 text-xs font-extrabold uppercase text-emerald-200 transition">All Gear</button>
-              <button type="button" data-gear-filter="Wrestling Shoes" onclick="setGearFilter('Wrestling Shoes')" class="gear-filter-btn rounded-lg border border-slate-700 bg-slate-950/80 px-3 py-1.5 text-xs font-bold uppercase text-slate-300 hover:border-slate-500 transition">Wrestling Shoes</button>
-              <button type="button" data-gear-filter="Headgear" onclick="setGearFilter('Headgear')" class="gear-filter-btn rounded-lg border border-slate-700 bg-slate-950/80 px-3 py-1.5 text-xs font-bold uppercase text-slate-300 hover:border-slate-500 transition">Headgear</button>
-              <button type="button" data-gear-filter="Kneepads &amp; Gear" onclick="setGearFilter('Kneepads & Gear')" class="gear-filter-btn rounded-lg border border-slate-700 bg-slate-950/80 px-3 py-1.5 text-xs font-bold uppercase text-slate-300 hover:border-slate-500 transition">Kneepads &amp; Gear</button>
-            </div>
-            <div class="text-[11px] text-slate-400 flex items-center gap-1.5">
-              <span>&#128274;</span>
-              <span>Zero personal contact info is ever shown publicly.</span>
-            </div>
-          </div>
-
-          <!-- Available Gear Cards Grid -->
-          <div id="gear-exchange-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            <!-- Populated dynamically by renderGearExchange() -->
-          </div>
-
-          <!-- Pass Down Outgrown Gear Form -->
-          <div id="gear-donate-form-card" class="rounded-2xl border border-slate-700/80 bg-slate-950/85 p-5 space-y-4">
+          <!-- Private Gear Donation Form (Sent Only to Coach — Never Displayed Publicly) -->
+          <div id="gear-donate-form-card" class="rounded-2xl border border-slate-700/80 bg-slate-950/85 p-5 sm:p-6 space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
-                <h4 class="font-display text-2xl font-bold uppercase text-white">Have Outgrown Shoes or Headgear? Pass Them Down</h4>
-                <p class="text-xs text-slate-400 mt-0.5">Takes 20 seconds. Your family name &amp; phone/email stay strictly private with Coach Chad so he can coordinate a quick handoff at practice.</p>
+                <h4 class="font-display text-2xl font-bold uppercase text-white">Donate Outgrown Gear (Private to Coach)</h4>
+                <p class="text-xs text-slate-400 mt-0.5">Takes 20 seconds. Nothing submitted here is shown publicly—it goes straight to Coach Chad to coordinate drop-off or team pick-up.</p>
               </div>
-              <span class="self-start sm:self-auto rounded-lg border border-sky-500/40 bg-sky-500/15 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-sky-200">Coach-Mediated Handoff</span>
+              <span class="self-start sm:self-auto rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-emerald-200">&#128274; Strictly Private</span>
             </div>
 
             <form id="gear-exchange-form" onsubmit="submitGearExchangeItem(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
@@ -1684,6 +1954,7 @@
                   <option value="Wrestling Shoes">Wrestling Shoes</option>
                   <option value="Headgear">Headgear</option>
                   <option value="Kneepads & Gear">Kneepads &amp; Gear</option>
+                  <option value="Singlet / Practice Gear">Singlet / Practice Gear</option>
                 </select>
               </div>
               <div class="space-y-1">
@@ -1699,29 +1970,47 @@
                 </select>
               </div>
               <div class="space-y-1">
-                <label for="gear-notes" class="block text-[11px] font-bold uppercase tracking-wider text-slate-300">Brand / Color / Notes</label>
-                <input id="gear-notes" type="text" maxlength="200" placeholder="e.g. ASICS Matflex black/red, clean soles" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-xs text-white placeholder-slate-400 focus:border-emerald-400 focus:outline-none">
+                <label for="gear-handoff" class="block text-[11px] font-bold uppercase tracking-wider text-slate-300">Handoff Preference *</label>
+                <select id="gear-handoff" required class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-xs font-semibold text-white focus:border-emerald-400 focus:outline-none">
+                  <option value="Drop-Off to Coach (Door #26 / Practice)">Drop Off to Coach (Door #26)</option>
+                  <option value="Team Member Pick-Up Requested">Request Team Member Pick-Up</option>
+                </select>
               </div>
-              <div class="space-y-1 sm:col-span-1 lg:col-span-2">
+              <div class="space-y-1 sm:col-span-2 lg:col-span-2">
                 <label for="gear-donor-name" class="block text-[11px] font-bold uppercase tracking-wider text-slate-300">Your Name <span class="text-emerald-300 font-semibold">(Private — Coach Only)</span> *</label>
-                <input id="gear-donor-name" type="text" required maxlength="90" placeholder="Parent / Family Name (never posted publicly)" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-xs text-white placeholder-slate-400 focus:border-emerald-400 focus:outline-none">
+                <input id="gear-donor-name" type="text" required maxlength="90" placeholder="Parent / Family / Alumni Name" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-xs text-white placeholder-slate-400 focus:border-emerald-400 focus:outline-none">
               </div>
-              <div class="space-y-1 sm:col-span-1 lg:col-span-2">
+              <div class="space-y-1 sm:col-span-2 lg:col-span-2">
                 <label for="gear-donor-contact" class="block text-[11px] font-bold uppercase tracking-wider text-slate-300">Phone or Email <span class="text-emerald-300 font-semibold">(Private — Coach Only)</span> *</label>
-                <input id="gear-donor-contact" type="text" required maxlength="130" placeholder="Cell or email so Coach Chad can coordinate drop-off" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-xs text-white placeholder-slate-400 focus:border-emerald-400 focus:outline-none">
+                <input id="gear-donor-contact" type="text" required maxlength="130" placeholder="Cell or email for Coach / Team pick-up coordination" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-xs text-white placeholder-slate-400 focus:border-emerald-400 focus:outline-none">
+              </div>
+              <div class="space-y-1 sm:col-span-2 lg:col-span-4">
+                <label for="gear-notes" class="block text-[11px] font-bold uppercase tracking-wider text-slate-300">Brand / Neighborhood / Best Pick-Up or Drop-Off Window (Optional)</label>
+                <input id="gear-notes" type="text" maxlength="200" placeholder="e.g. ASICS Matflex, can drop off Tuesday at practice or porch pick-up near Upper Union" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-xs text-white placeholder-slate-400 focus:border-emerald-400 focus:outline-none">
               </div>
               <div class="sm:col-span-2 lg:col-span-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
-                <p class="text-[11px] text-slate-400">&#128274; Privacy guaranteed: Only the <strong class="text-slate-200">Item Type, Size, Condition, and Notes</strong> appear on the board. Your name &amp; contact are stripped from public view.</p>
+                <p class="text-[11px] text-slate-400">&#128274; 100% confidential: Never posted on a public list. Sent privately to Coach Chad's gear intake.</p>
                 <button type="submit" class="shrink-0 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-500 px-5 py-2.5 text-xs font-extrabold uppercase tracking-wider text-white hover:from-emerald-500 hover:to-teal-400 transition shadow-lg">
-                  Post Gear to Exchange ($0)
+                  Send Private Gear Donation Note
                 </button>
               </div>
             </form>
+
+            <div id="gear-donate-confirm" class="hidden rounded-xl border border-emerald-500/40 bg-emerald-500/15 p-3.5 text-xs text-emerald-200 space-y-1">
+              <div class="font-extrabold uppercase text-emerald-300">Private Gear Donation Received!</div>
+              <p id="gear-donate-confirm-text" class="text-emerald-200"></p>
+            </div>
+          </div>
+
+          <!-- Private Family Gear Request Note -->
+          <div class="rounded-xl border border-slate-800 bg-slate-950/75 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+            <div class="space-y-0.5">
+              <div class="font-extrabold uppercase text-amber-300">Need Shoes or Headgear for Your Wrestler?</div>
+              <p class="text-slate-300">No forms or public claims needed—just pull Coach Chad aside at practice or reach out privately. If we have your wrestler's size, it's yours for <strong class="text-white">$0</strong>.</p>
+            </div>
+            <button type="button" onclick="switchTab('coaches')" class="shrink-0 rounded-xl border border-amber-400/50 bg-amber-500/15 px-4 py-2 text-xs font-extrabold uppercase text-amber-200 hover:bg-amber-500/25 transition">Contact Coach Privately &rarr;</button>
           </div>
         </div>
-
-
-
       </div>
     </section>
 
@@ -2278,86 +2567,6 @@
           </div>
         </div>
 
-        <!-- Off-Season & Club Readiness Tracker (Freestyle/Greco Calendar + 100-Mat-Hours Club) -->
-        <div id="offseason-club-tracker" class="glass-card rounded-2xl p-6 sm:p-7 space-y-6 border-t-4 border-t-emerald-400">
-          <div class="flex flex-wrap items-end justify-between gap-3">
-            <div>
-              <span class="text-[10px] font-extrabold uppercase tracking-widest text-emerald-300">March – October • Champions Are Built in the Off-Season</span>
-              <h2 class="font-display text-2xl sm:text-3xl font-bold uppercase text-white">Off-Season &amp; Club Readiness Tracker</h2>
-              <p class="text-xs text-slate-400">Spring/Summer Freestyle &amp; Greco roadmap plus our 100-Mat-Hours Club leaderboard. Team fundraising directly helps cover club practice fees, tournament registrations, and travel.</p>
-            </div>
-            <button type="button" onclick="openDonate('club')" class="rounded-xl bg-emerald-600 px-4 py-2 text-[11px] font-extrabold uppercase text-white hover:bg-emerald-500 transition">Sponsor Club Fees</button>
-          </div>
-
-          <!-- Spring/Summer Freestyle & Greco Calendar -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
-            <div class="rounded-xl border border-slate-800 bg-slate-950/75 p-4 space-y-1.5">
-              <div class="text-[10px] font-extrabold uppercase text-sky-300">March – April</div>
-              <div class="font-display text-lg font-bold uppercase text-white">Spring Freestyle &amp; Greco</div>
-              <p class="text-[11px] text-slate-400">USA Wrestling card activation, Section 2 Freestyle/Greco qualifiers, and weekly club practices.</p>
-            </div>
-            <div class="rounded-xl border border-slate-800 bg-slate-950/75 p-4 space-y-1.5">
-              <div class="text-[10px] font-extrabold uppercase text-emerald-300">May</div>
-              <div class="font-display text-lg font-bold uppercase text-white">NY USA States &amp; Duals</div>
-              <p class="text-[11px] text-slate-400">NYS Freestyle/Greco State Championships &amp; Northeast Regional qualifiers (Boys &amp; Girls).</p>
-            </div>
-            <div class="rounded-xl border border-slate-800 bg-slate-950/75 p-4 space-y-1.5">
-              <div class="text-[10px] font-extrabold uppercase text-amber-300">June – August</div>
-              <div class="font-display text-lg font-bold uppercase text-white">Summer Club &amp; Camps</div>
-              <p class="text-[11px] text-slate-400">Summer duals, technique camps, Fargo prep, and steady mat hours + strength blocks.</p>
-            </div>
-            <div class="rounded-xl border border-slate-800 bg-slate-950/75 p-4 space-y-1.5">
-              <div class="text-[10px] font-extrabold uppercase text-red-300">Sept – October</div>
-              <div class="font-display text-lg font-bold uppercase text-white">Preseason Open Mats</div>
-              <p class="text-[11px] text-slate-400">Fall preseason tournaments (Journeymen / Super 32 prep) &amp; November weigh-in readiness.</p>
-            </div>
-          </div>
-
-          <!-- 100-Mat-Hours Club Leaderboard & Logger -->
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-            <form id="mat-hours-form" onsubmit="submitMatHours(event)" class="lg:col-span-5 rounded-xl border border-slate-800 bg-slate-950/80 p-4 space-y-3 text-xs">
-              <div class="font-extrabold uppercase text-emerald-300">Log 100-Mat-Hours Session</div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <div>
-                  <label for="mh-wrestler" class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Wrestler Name *</label>
-                  <input id="mh-wrestler" type="text" required placeholder="e.g., Jordan Smith" class="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-white focus:border-emerald-400 focus:outline-none" />
-                </div>
-                <div>
-                  <label for="mh-division" class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Division</label>
-                  <select id="mh-division" class="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-white focus:border-emerald-400 focus:outline-none">
-                    <option value="Boys Varsity/JV">Boys Varsity/JV</option>
-                    <option value="Girls Co-Op">Girls Co-Op</option>
-                    <option value="Youth (Grades 1–6)">Youth (Grades 1–6)</option>
-                  </select>
-                </div>
-                <div>
-                  <label for="mh-activity" class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Session Type</label>
-                  <select id="mh-activity" class="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-white focus:border-emerald-400 focus:outline-none">
-                    <option value="Club Practice">Club Practice</option>
-                    <option value="Freestyle / Greco Tournament">Freestyle / Greco Tournament</option>
-                    <option value="Open Mat / Live Go's">Open Mat / Live Go's</option>
-                    <option value="Summer Camp / Clinic">Summer Camp / Clinic</option>
-                  </select>
-                </div>
-                <div>
-                  <label for="mh-hours" class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Hours *</label>
-                  <input id="mh-hours" type="number" step="0.5" min="0.5" max="12" value="1.5" required class="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-white font-bold focus:border-emerald-400 focus:outline-none" />
-                </div>
-              </div>
-              <button type="submit" class="w-full rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-extrabold uppercase tracking-wider text-white hover:bg-emerald-500 transition shadow">+ Add to 100-Mat-Hours Club</button>
-              <div class="text-[10px] text-slate-400">Milestones: <strong>25h Bronze</strong> • <strong>50h Silver</strong> • <strong>75h Gold</strong> • <strong>100h Patriot Ironman</strong></div>
-            </form>
-
-            <div class="lg:col-span-7 space-y-2.5">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div class="text-xs font-extrabold uppercase text-slate-300">100-Mat-Hours Summer Leaderboard</div>
-                <span id="mh-team-total" class="rounded-full border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-0.5 text-[10px] font-extrabold uppercase text-emerald-300">0 Total Team Hours</span>
-              </div>
-              <div id="mat-hours-leaderboard" class="space-y-2 max-h-[300px] overflow-y-auto pr-1"></div>
-            </div>
-          </div>
-        </div>
-
                 <!-- Expert Sources Footnote -->
         <div class="rounded-xl border border-slate-800 bg-slate-950/60 p-4 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
           <span><strong>Expert Guidance Sources:</strong> USOPC Performance Nutrition, USA Wrestling (TheMat.com), NSCA (National Strength &amp; Conditioning Association), ACSM &amp; Academy of Nutrition and Dietetics, TrueSport.</span>
@@ -2383,6 +2592,127 @@
           <div class="flex flex-wrap gap-2">
             <button type="button" onclick="switchTab('nutrition')" class="rounded-xl border border-emerald-500/40 bg-emerald-600/15 px-4 py-2 text-xs font-bold uppercase text-emerald-200 hover:bg-emerald-600/30 transition">Fuel &amp; Hydration &rarr;</button>
             <button type="button" onclick="switchTab('varsity')" class="rounded-xl border border-slate-700 bg-slate-900 px-4 py-2 text-xs font-bold uppercase text-slate-200 hover:border-red-500 transition">Varsity &amp; JV Hub &rarr;</button>
+          </div>
+        </div>
+
+        <!-- Olympic-Grade Patriot Combat Readiness & P4P Strength Lab + Mat IQ Match-Prep -->
+        <div id="patriot-strength-lab" class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-7 glass-card rounded-2xl p-5 sm:p-6 border-t-4 border-t-red-500 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-[10px] font-extrabold uppercase tracking-widest text-red-400">Pound-for-Pound Benchmarks • Section II &amp; State Standards</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold uppercase text-white">Combat Readiness &amp; Strength Lab</h2>
+              </div>
+              <span id="sl-tier-badge" class="rounded-lg border border-amber-400/50 bg-amber-500/15 px-3 py-1.5 text-[11px] font-extrabold uppercase text-amber-300">Section II Contender</span>
+            </div>
+
+            <!-- Interactive Metric Inputs -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3 space-y-1.5">
+                <div class="flex items-center justify-between text-[11px] font-bold uppercase text-slate-300">
+                  <label for="sl-bw">Bodyweight (lbs)</label>
+                  <span id="sl-bw-val" class="font-extrabold text-white">144 lbs</span>
+                </div>
+                <input id="sl-bw" type="range" min="95" max="285" step="1" value="144" oninput="updateStrengthLab()" class="w-full accent-red-500 cursor-pointer">
+              </div>
+
+              <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3 space-y-1.5">
+                <div class="flex items-center justify-between text-[11px] font-bold uppercase text-slate-300">
+                  <label for="sl-pullups">Strict Pull-Ups (Max)</label>
+                  <span id="sl-pullups-val" class="font-extrabold text-emerald-300">15 reps</span>
+                </div>
+                <input id="sl-pullups" type="range" min="0" max="35" step="1" value="15" oninput="updateStrengthLab()" class="w-full accent-emerald-500 cursor-pointer">
+              </div>
+
+              <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3 space-y-1.5">
+                <div class="flex items-center justify-between text-[11px] font-bold uppercase text-slate-300">
+                  <label for="sl-pushups">2-Min Push-Ups</label>
+                  <span id="sl-pushups-val" class="font-extrabold text-sky-300">55 reps</span>
+                </div>
+                <input id="sl-pushups" type="range" min="5" max="120" step="1" value="55" oninput="updateStrengthLab()" class="w-full accent-sky-500 cursor-pointer">
+              </div>
+
+              <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3 space-y-1.5">
+                <div class="flex items-center justify-between text-[11px] font-bold uppercase text-slate-300">
+                  <label for="sl-squat">Squat / Trap-Bar DL (lbs)</label>
+                  <span id="sl-squat-val" class="font-extrabold text-amber-300">245 lbs (1.70&times; BW)</span>
+                </div>
+                <input id="sl-squat" type="range" min="95" max="550" step="5" value="245" oninput="updateStrengthLab()" class="w-full accent-amber-400 cursor-pointer">
+              </div>
+
+              <div class="sm:col-span-2 rounded-xl border border-slate-800 bg-slate-950/80 p-3 space-y-1.5">
+                <div class="flex items-center justify-between text-[11px] font-bold uppercase text-slate-300">
+                  <label for="sl-mile">1-Mile Conditioning Run</label>
+                  <span id="sl-mile-val" class="font-extrabold text-violet-300">6:15</span>
+                </div>
+                <input id="sl-mile" type="range" min="300" max="660" step="5" value="375" oninput="updateStrengthLab()" class="w-full accent-violet-400 cursor-pointer">
+              </div>
+            </div>
+
+            <!-- Live Readiness Score & Pillar Bars -->
+            <div class="rounded-2xl border border-slate-800 bg-slate-950/90 p-4 space-y-3">
+              <div class="flex items-center justify-between gap-3">
+                <div>
+                  <div class="text-[10px] font-extrabold uppercase tracking-widest text-slate-400">Patriot Combat Readiness Index</div>
+                  <div class="text-xs text-slate-300">Scored against NYSPHSAA State Contender P4P benchmarks</div>
+                </div>
+                <div class="text-right">
+                  <span id="sl-score-num" class="font-display text-4xl font-bold text-white leading-none">82</span>
+                  <span class="text-xs font-extrabold text-slate-400">/100</span>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-[11px]">
+                <div class="space-y-1">
+                  <div class="flex justify-between font-bold"><span class="text-slate-400">Pull Power</span><span id="sl-p-pull" class="text-emerald-300">75%</span></div>
+                  <div class="h-1.5 rounded-full bg-slate-800 overflow-hidden"><div id="sl-b-pull" class="h-full bg-emerald-400 transition-all duration-300" style="width:75%"></div></div>
+                </div>
+                <div class="space-y-1">
+                  <div class="flex justify-between font-bold"><span class="text-slate-400">Mat Stamina</span><span id="sl-p-push" class="text-sky-300">79%</span></div>
+                  <div class="h-1.5 rounded-full bg-slate-800 overflow-hidden"><div id="sl-b-push" class="h-full bg-sky-400 transition-all duration-300" style="width:79%"></div></div>
+                </div>
+                <div class="space-y-1">
+                  <div class="flex justify-between font-bold"><span class="text-slate-400">Leg Drive</span><span id="sl-p-legs" class="text-amber-300">85%</span></div>
+                  <div class="h-1.5 rounded-full bg-slate-800 overflow-hidden"><div id="sl-b-legs" class="h-full bg-amber-400 transition-all duration-300" style="width:85%"></div></div>
+                </div>
+                <div class="space-y-1">
+                  <div class="flex justify-between font-bold"><span class="text-slate-400">Gas Tank</span><span id="sl-p-gas" class="text-violet-300">88%</span></div>
+                  <div class="h-1.5 rounded-full bg-slate-800 overflow-hidden"><div id="sl-b-gas" class="h-full bg-violet-400 transition-all duration-300" style="width:88%"></div></div>
+                </div>
+              </div>
+              <div id="sl-coach-focus" class="rounded-xl border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-100">
+                <span class="font-extrabold uppercase text-amber-300">Priority Focus:</span> Add 3&times;max towel pull-ups &amp; rope climbs after practice to build dominant wrist-control pulling power.
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 glass-card rounded-2xl p-5 sm:p-6 border-t-4 border-t-amber-400 flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <span class="text-[10px] font-extrabold uppercase tracking-widest text-amber-400">Championship Mindset • First Whistle to Final Horn</span>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold uppercase text-white">Olympic Mat IQ Checklist</h2>
+              <p class="text-xs text-slate-400">Five non-negotiable habits that win tight matches at Sectionals, States, and Fargo:</p>
+            </div>
+            <div class="space-y-2 text-xs">
+              <div class="rounded-xl border border-slate-800 bg-slate-950/75 p-3 flex items-start gap-2.5">
+                <span class="shrink-0 rounded bg-red-600/20 px-2 py-0.5 text-[10px] font-extrabold text-red-300">01</span>
+                <div><strong class="text-white">Win First Contact:</strong> Establish head position, inside tie, and level changes in the first 10 seconds—never reach flat-footed.</div>
+              </div>
+              <div class="rounded-xl border border-slate-800 bg-slate-950/75 p-3 flex items-start gap-2.5">
+                <span class="shrink-0 rounded bg-amber-500/20 px-2 py-0.5 text-[10px] font-extrabold text-amber-300">02</span>
+                <div><strong class="text-white">First Takedown Rule:</strong> Athletes who score first win over 75% of tight postseason bouts. Chain-wrestle through the finish.</div>
+              </div>
+              <div class="rounded-xl border border-slate-800 bg-slate-950/75 p-3 flex items-start gap-2.5">
+                <span class="shrink-0 rounded bg-emerald-500/20 px-2 py-0.5 text-[10px] font-extrabold text-emerald-300">03</span>
+                <div><strong class="text-white">Escape Under 15 Seconds:</strong> First move on the whistle—hand control, hips out, seal off, and face your opponent immediately.</div>
+              </div>
+              <div class="rounded-xl border border-slate-800 bg-slate-950/75 p-3 flex items-start gap-2.5">
+                <span class="shrink-0 rounded bg-sky-500/20 px-2 py-0.5 text-[10px] font-extrabold text-sky-300">04</span>
+                <div><strong class="text-white">Own Short Time (Last 0:15):</strong> Never coast at the edge of the mat—score at the end of every period to break your opponent's rhythm.</div>
+              </div>
+              <div class="rounded-xl border border-slate-800 bg-slate-950/75 p-3 flex items-start gap-2.5">
+                <span class="shrink-0 rounded bg-purple-500/20 px-2 py-0.5 text-[10px] font-extrabold text-purple-300">05</span>
+                <div><strong class="text-white">Top Pressure &amp; Wrist Control:</strong> Drive forward off your toes, break them flat before hunting turns, and chase bonus points.</div>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -2748,84 +3078,72 @@
 
     <section id="tab-donate" class="tab-pane hidden">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 space-y-10">
-        <div class="border-b border-slate-800 pb-6 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-          <div class="space-y-2">
-            <span class="rounded-full border border-amber-500/40 bg-amber-500/15 px-3 py-0.5 text-[11px] font-extrabold uppercase tracking-widest text-amber-300">Stand in Their Corner • Supporting Schenectady Wrestling &amp; Youth</span>
-            <h1 class="font-display text-4xl sm:text-5xl font-bold uppercase text-white">Support Schenectady Wrestling</h1>
-            <p class="text-xs sm:text-sm text-slate-300 max-w-3xl">Every evening, Schenectady kids walk through Door #26 looking for belonging, mentorship, and a safe place to fight for their future. Your donation or business sponsorship covers youth tournament registration costs, team travel, and club wrestling practice opportunities while backing our Boys Varsity/JV &amp; Girls Co-Op athletes all season.</p>
-          </div>
-        </div>
 
-        <!-- Campaign Progress Bar -->
-        <div class="glass-card rounded-2xl p-6 border-t-4 border-t-amber-400 space-y-3">
-          <div class="flex flex-wrap items-end justify-between gap-2">
-            <div>
-              <div class="text-[10px] font-extrabold uppercase tracking-widest text-amber-300"><span class="season-label">2026–27</span> Community Booster Goal</div>
-              <div class="font-display text-3xl sm:text-4xl font-bold text-white"><span id="campaign-raised">$0</span> <span class="text-slate-400 text-xl font-normal">raised of <span id="campaign-goal">$10,000</span></span></div>
+        <!-- 1. EDITORIAL HERO + LIVE SEASON GOAL -->
+        <div class="glass-card rounded-2xl p-6 sm:p-8  border-t-4 border-t-amber-400 space-y-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 space-y-4">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="rounded-full border border-amber-500/40 bg-amber-500/15 px-3 py-1 text-[11px] font-extrabold uppercase tracking-widest text-amber-300">Stand in Their Corner</span>
+                <span class="rounded-full border border-emerald-400/40 bg-emerald-500/15 px-3 py-1 text-[11px] font-extrabold uppercase tracking-widest text-emerald-300">100% Fee-Free Giving</span>
+              </div>
+              <h1 class="font-display text-4xl sm:text-5xl  font-bold uppercase text-white leading-none">Keep Door #26 Open for Every Kid</h1>
+              <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl">Every evening, Schenectady kids walk into our wrestling room for mentorship, discipline, and a team that believes in them. Whether you chip in financially or lend a hand at a home dual, you directly fuel free youth wrestling and championship seasons for our Boys Varsity and Girls Co-Op athletes.</p>
+              <div class="grid grid-cols-3 gap-3 pt-2 max-w-lg">
+                <div class="border-l-2 border-emerald-400 px-3">
+                  <div class="font-display text-2xl sm:text-3xl font-bold text-white leading-none">$0</div>
+                  <div class="text-[11px] text-slate-400 mt-1">Youth Fees (Gr. 1–6)</div>
+                </div>
+                <div class="border-l-2 border-amber-400 px-3">
+                  <div class="font-display text-2xl sm:text-3xl font-bold text-white leading-none">84</div>
+                  <div class="text-[11px] text-slate-400 mt-1">HS Boys &amp; Girls</div>
+                </div>
+                <div class="border-l-2 border-sky-400 px-3">
+                  <div class="font-display text-2xl sm:text-3xl font-bold text-white leading-none">100%</div>
+                  <div class="text-[11px] text-slate-400 mt-1">Goes to Wrestlers</div>
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-3 pt-2">
+                <button type="button" onclick="var el=document.getElementById('donate-pledge-card');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});" class="rounded-xl bg-gradient-to-r from-red-600 to-amber-500 px-5 py-3 text-xs font-extrabold uppercase tracking-wider text-white shadow-lg hover:from-red-500 hover:to-amber-400 transition">Make a Gift &darr;</button>
+                <button type="button" onclick="var el=document.getElementById('volunteer-hub');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});" class="rounded-xl border border-sky-400/50 bg-sky-500/15 px-5 py-3 text-xs font-extrabold uppercase tracking-wider text-sky-200 hover:bg-sky-500/25 hover:text-white transition">Volunteer Time or Gear &darr;</button>
+                <button type="button" onclick="switchRallyTab('challenges');var el=document.getElementById('rally-fundraisers-section');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});" class="rounded-xl border border-amber-400/50 bg-amber-500/15 px-5 py-3 text-xs font-extrabold uppercase tracking-wider text-amber-200 hover:bg-amber-500/25 hover:text-white transition">Team Challenges &amp; Alumni Clash &darr;</button>
+              </div>
             </div>
-            <span id="campaign-pct" class="rounded-full bg-emerald-500/20 border border-emerald-500/40 px-3 py-1 text-xs font-extrabold text-emerald-300">0%</span>
-          </div>
-          <div class="h-3 w-full rounded-full bg-slate-800 overflow-hidden">
-            <div id="campaign-bar" class="h-full rounded-full bg-gradient-to-r from-red-600 via-amber-500 to-emerald-400 transition-all duration-500" style="width: 0%"></div>
-          </div>
-        </div>
 
-        <!-- Official Zeffy 100% Fee-Free Giving Banner (auto-activates when Coach pastes Zeffy URL in Coach Setup Tab 2) -->
-        <div class="glass-card rounded-2xl p-5 sm:p-6 border border-emerald-500/40 bg-gradient-to-r from-emerald-950/35 via-slate-950/90 to-slate-950 flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div class="space-y-1">
-            <span class="inline-block rounded-full border border-emerald-400/40 bg-emerald-500/15 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-widest text-emerald-300">100% Fee-Free Online Giving via Zeffy</span>
-            <h2 class="font-display text-2xl sm:text-3xl font-bold uppercase text-white">Every Dollar Goes Straight to Our Wrestlers</h2>
-            <p id="zeffy-status-text" class="text-xs text-slate-300">Zero platform fees—every cent supports Free Youth Wrestling, Boys Varsity &amp; JV, and Girls Co-Op athletes.</p>
-          </div>
-          <div class="shrink-0 flex flex-wrap items-center gap-2">
-            <a id="zeffy-direct-link-btn" href="#donate-pledge-card" onclick="if(this.getAttribute('href')==='#donate-pledge-card'){event.preventDefault();var el=document.getElementById('donate-pledge-card');if(el)el.scrollIntoView({behavior:'smooth',block:'center'});}" class="rounded-xl bg-emerald-600 px-5 py-3 text-xs font-extrabold uppercase tracking-wider text-white shadow-lg hover:bg-emerald-500 transition">Online Giving Link Coming Soon &darr;</a>
-          </div>
-        </div>
-
-        <!-- Option 1: Individual & Local Business Sponsorship Tiers -->
-        <div class="space-y-5">
-          <div class="flex flex-wrap items-end justify-between gap-2">
-            <div>
-              <span class="text-[10px] font-extrabold uppercase tracking-widest text-amber-400">Option 1 • Direct Giving &amp; Business Partnerships</span>
-              <h2 class="font-display text-2xl sm:text-3xl font-bold uppercase text-white">Choose a Giving or Business Sponsorship Level</h2>
-              <p class="text-xs text-slate-400">Tap any level below to pre-fill your pledge, or enter any custom amount. Looking for a fun season-long option? Scroll down for Option 2: Pin-a-Thon.</p>
+            <!-- Live Season Goal Card -->
+            <div id="campaign-goal-card" class="lg:col-span-5 rounded-2xl border border-slate-800 bg-slate-950/90 p-6 space-y-4">
+              <div class="flex items-end justify-between gap-2">
+                <div>
+                  <div class="text-[10px] font-extrabold uppercase tracking-widest text-amber-300"><span class="season-label">2026–27</span> Booster Goal</div>
+                  <div class="font-display text-4xl font-bold text-white leading-tight mt-0.5"><span id="campaign-raised">$0</span> <span class="text-slate-400 text-lg font-normal">of <span id="campaign-goal">$10,000</span></span></div>
+                </div>
+                <span id="campaign-pct" class="rounded-full bg-emerald-500/20 border border-emerald-500/40 px-3 py-1 text-xs font-extrabold text-emerald-300">Kickoff</span>
+              </div>
+              <div class="h-3 w-full rounded-full bg-slate-800 overflow-hidden">
+                <div id="campaign-bar" class="h-full rounded-full bg-gradient-to-r from-red-600 via-amber-500 to-emerald-400 transition-all duration-500" style="width: 0%"></div>
+              </div>
+              <p id="zeffy-status-text" class="text-xs text-slate-400 leading-relaxed">Zero platform fees via Zeffy—every cent supports Free Youth Wrestling, Boys Varsity, and Girls Co-Op.</p>
+              <a id="zeffy-direct-link-btn" href="#donate-pledge-card" onclick="if(this.getAttribute('href')==='#donate-pledge-card'){event.preventDefault();var el=document.getElementById('donate-pledge-card');if(el)el.scrollIntoView({behavior:'smooth',block:'center'});}" class="block text-center rounded-xl bg-emerald-600 px-4 py-3 text-xs font-extrabold uppercase tracking-wider text-white shadow-lg hover:bg-emerald-500 transition">Give Online Fee-Free &darr;</a>
             </div>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
-            <button type="button" onclick="selectSupportTier(25, 'Youth Tournament Sponsor ($25)', 'youth')" class="glass-card text-left rounded-2xl p-4 border-t-2 border-t-emerald-400 hover:border-amber-400 transition space-y-1.5">
-              <div class="flex items-center justify-between"><span class="font-extrabold uppercase text-emerald-300">Youth Tournament</span><span class="font-display text-2xl font-bold text-white">$25</span></div>
-              <p class="text-[11px] text-slate-400">Covers the registration cost of a youth wrestler tournament.</p>
+          <!-- Spacious 4-Tile "What Your Gift Unlocks" Bar -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-4 border-t border-slate-800/80">
+            <button type="button" onclick="selectSupportTier(25, 'Youth Tournament Sponsor ($25)', 'youth')" class="text-left rounded-xl border border-slate-800 bg-slate-950/70 p-4 hover:border-emerald-400 transition space-y-1">
+              <div class="flex items-center justify-between"><span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-300">Youth Entry</span><span class="font-display text-2xl font-bold text-white">$25</span></div>
+              <p class="text-xs text-slate-400 leading-snug">Puts a Schenectady youth wrestler on the mat at a weekend tournament.</p>
             </button>
-            <button type="button" onclick="selectSupportTier(50, 'Club Practice Backer ($50)', 'youth')" class="glass-card text-left rounded-2xl p-4 border-t-2 border-t-sky-400 hover:border-amber-400 transition space-y-1.5">
-              <div class="flex items-center justify-between"><span class="font-extrabold uppercase text-sky-300">Club Practice Backer</span><span class="font-display text-2xl font-bold text-white">$50</span></div>
-              <p class="text-[11px] text-slate-400">Helps fund club wrestling practice fees and extra mat time for a wrestler.</p>
+            <button type="button" onclick="selectSupportTier(50, 'Club Mat Time Backer ($50)', 'youth')" class="text-left rounded-xl border border-slate-800 bg-slate-950/70 p-4 hover:border-sky-400 transition space-y-1">
+              <div class="flex items-center justify-between"><span class="text-[11px] font-extrabold uppercase tracking-wider text-sky-300">Club Mat Time</span><span class="font-display text-2xl font-bold text-white">$50</span></div>
+              <p class="text-xs text-slate-400 leading-snug">Covers extra club wrestling practice access and essential gear.</p>
             </button>
-            <button type="button" onclick="selectSupportTier(100, 'Travel &amp; Tournament Supporter ($100)', 'boys')" class="glass-card text-left rounded-2xl p-4 border-t-2 border-t-red-500 hover:border-amber-400 transition space-y-1.5">
-              <div class="flex items-center justify-between"><span class="font-extrabold uppercase text-red-300">Travel &amp; Tournaments</span><span class="font-display text-2xl font-bold text-white">$100</span></div>
-              <p class="text-[11px] text-slate-400">Covers weekend tournament entry fees and team travel expenses.</p>
+            <button type="button" onclick="selectSupportTier(100, 'Weekend Travel Supporter ($100)', 'boys')" class="text-left rounded-xl border border-slate-800 bg-slate-950/70 p-4 hover:border-red-500 transition space-y-1">
+              <div class="flex items-center justify-between"><span class="text-[11px] font-extrabold uppercase tracking-wider text-red-300">Road Trip Fuel</span><span class="font-display text-2xl font-bold text-white">$100</span></div>
+              <p class="text-xs text-slate-400 leading-snug">Funds Boys Varsity &amp; Girls Co-Op tournament entries and travel.</p>
             </button>
-            <button type="button" onclick="selectSupportTier(250, 'Patriot Champion Donor ($250)', 'boys')" class="glass-card text-left rounded-2xl p-4 border-t-2 border-t-amber-400 hover:border-amber-300 transition space-y-1.5">
-              <div class="flex items-center justify-between"><span class="font-extrabold uppercase text-amber-300">Patriot Champion</span><span class="font-display text-2xl font-bold text-white">$250</span></div>
-              <p class="text-[11px] text-slate-400">Funds tournaments, travel, club practice access &amp; season recognition across all teams.</p>
-            </button>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-            <button type="button" onclick="selectSupportTier(250, 'Community Mat Supporter ($250)', 'youth')" class="glass-card text-left rounded-2xl p-4 border border-amber-700/50 bg-amber-950/15 hover:border-amber-400 transition space-y-1.5">
-              <div class="flex items-center justify-between"><span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300">Local Business • Community</span><span class="font-display text-2xl font-bold text-white">$250</span></div>
-              <div class="font-bold text-white">Community Mat Supporter</div>
-              <p class="text-[11px] text-slate-400">Helps cover youth tournament entries &amp; club practice access for local kids, recognized on our Community Sponsors page.</p>
-            </button>
-            <button type="button" onclick="selectSupportTier(500, 'Electric City Team Partner ($500)', 'boys')" class="glass-card text-left rounded-2xl p-4 border border-slate-400/50 bg-slate-900/60 hover:border-amber-400 transition space-y-1.5">
-              <div class="flex items-center justify-between"><span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-200">Local Business • Partner</span><span class="font-display text-2xl font-bold text-white">$500</span></div>
-              <div class="font-bold text-white">Electric City Team Partner</div>
-              <p class="text-[11px] text-slate-400">Funds weekend tournament travel, entry fees &amp; club training for Schenectady wrestlers, featured on our Community Sponsors page.</p>
-            </button>
-            <button type="button" onclick="selectSupportTier(1000, 'Patriot Legacy Sponsor ($1,000)', 'boys')" class="glass-card text-left rounded-2xl p-4 border border-yellow-400/60 bg-yellow-500/10 hover:border-yellow-300 transition space-y-1.5">
-              <div class="flex items-center justify-between"><span class="text-[10px] font-extrabold uppercase tracking-wider text-yellow-300">Local Business • Legacy</span><span class="font-display text-2xl font-bold text-yellow-300">$1,000+</span></div>
-              <div class="font-bold text-white">Patriot Legacy Sponsor</div>
-              <p class="text-[11px] text-slate-300">Invests directly in Schenectady youth &amp; high school wrestlers all year—tournaments, travel &amp; club mat time—with top recognition on our Community Sponsors page.</p>
+            <button type="button" onclick="selectSupportTier(250, 'Community Mat Partner ($250)', 'youth')" class="text-left rounded-xl border border-amber-500/35 bg-amber-950/15 p-4 hover:border-amber-400 transition space-y-1">
+              <div class="flex items-center justify-between"><span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-300">Business Partner</span><span class="font-display text-2xl font-bold text-amber-300">$250+</span></div>
+              <p class="text-xs text-slate-300 leading-snug">Featured on our Business Sponsors Wall &amp; home-dual shoutouts all year.</p>
             </button>
           </div>
         </div>
@@ -2836,69 +3154,106 @@
           <iframe loading="lazy" id="live-donation-iframe" title="Online Donation Form" class="w-full h-[520px] rounded-xl border border-slate-800 bg-white"></iframe>
         </div>
 
+        <!-- 2. STREAMLINED FINANCIAL GIVING STUDIO + LIVE SUPPORTER WALL -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <!-- Interactive Pledge & Voucher Builder -->
-          <div id="donate-pledge-card" class="lg:col-span-7 glass-card rounded-2xl p-6 sm:p-7 space-y-5 border-t-4 border-t-red-600">
-            <div id="donate-selected-banner" class="hidden rounded-xl border border-amber-400/50 bg-amber-500/15 px-3.5 py-2.5 text-xs flex items-center justify-between gap-2">
+          <div id="donate-pledge-card" class="lg:col-span-7 glass-card rounded-2xl p-6 sm:p-8 space-y-6 border-t-4 border-t-red-600">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div class="text-[10px] font-extrabold uppercase tracking-widest text-amber-400">Financial Support • Fast 30-Second Pledge</div>
+                <h2 class="font-display text-3xl font-bold uppercase text-white">Make a Gift or Sponsorship</h2>
+              </div>
+              <span class="rounded-full border border-slate-700 bg-slate-900 px-3 py-1 text-[10px] font-bold uppercase text-slate-300">Private Receipt Available</span>
+            </div>
+
+            <div id="donate-selected-banner" class="hidden rounded-xl border border-amber-400/50 bg-amber-500/15 px-4 py-2.5 text-xs flex items-center justify-between gap-2">
               <span id="donate-selected-text" class="font-bold text-amber-200"></span>
-              <button type="button" onclick="document.getElementById('donate-selected-banner').classList.add('hidden')" class="text-[10px] font-bold uppercase text-slate-300 hover:text-white">&times;</button>
+              <button type="button" onclick="document.getElementById('donate-selected-banner').classList.add('hidden')" class="text-xs font-bold uppercase text-slate-300 hover:text-white">&times;</button>
             </div>
 
-            <!-- Donor Type Selector -->
-            <div class="space-y-1.5">
-              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-300">Supporter Type</div>
-              <input id="donor-type" type="hidden" value="individual" />
-              <div class="grid grid-cols-2 gap-2">
-                <button id="dtype-individual" type="button" onclick="setDonorType('individual')" class="rounded-xl border border-emerald-400 bg-emerald-500/20 py-2.5 text-xs font-extrabold uppercase text-emerald-200 transition">Individual / Family</button>
-                <button id="dtype-business" type="button" onclick="setDonorType('business')" class="rounded-xl border border-slate-700 bg-slate-900 py-2.5 text-xs font-bold uppercase text-slate-300 hover:border-amber-400 transition">Business / Sponsor</button>
+            <!-- Clean Single-Row Controls: Individual/Business + One-Time/Monthly -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="space-y-1.5">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Giving As</div>
+                <input id="donor-type" type="hidden" value="individual" />
+                <div class="grid grid-cols-2 gap-1.5">
+                  <button id="dtype-individual" type="button" onclick="setDonorType('individual')" class="rounded-xl border border-emerald-400 bg-emerald-500/20 py-2.5 text-xs font-extrabold uppercase text-emerald-200 transition">Individual</button>
+                  <button id="dtype-business" type="button" onclick="setDonorType('business')" class="rounded-xl border border-slate-700 bg-slate-900 py-2.5 text-xs font-bold uppercase text-slate-300 hover:border-amber-400 transition">Business</button>
+                </div>
+              </div>
+              <div class="space-y-1.5">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Frequency</div>
+                <div class="grid grid-cols-2 gap-1.5">
+                  <button id="freq-once" type="button" onclick="setDonateFreq('once')" class="rounded-xl bg-red-600 py-2.5 text-xs font-extrabold uppercase text-white">One-Time</button>
+                  <button id="freq-monthly" type="button" onclick="setDonateFreq('monthly')" class="rounded-xl border border-slate-700 bg-slate-900 py-2.5 text-xs font-bold uppercase text-slate-300">Monthly</button>
+                </div>
               </div>
             </div>
 
-            <div class="grid grid-cols-2 gap-2">
-              <button id="freq-once" type="button" onclick="setDonateFreq('once')" class="rounded-xl bg-red-600 py-2.5 text-xs font-extrabold uppercase text-white">One-Time Gift</button>
-              <button id="freq-monthly" type="button" onclick="setDonateFreq('monthly')" class="rounded-xl border border-slate-700 bg-slate-900 py-2.5 text-xs font-bold uppercase text-slate-300">Monthly Backer</button>
+            <!-- Business Partnership Quick-Picks (Only when Business selected) -->
+            <div id="business-sponsor-picks" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+              <button type="button" onclick="selectSupportTier(250, 'Community Mat Supporter ($250)', 'youth')" class="text-left rounded-xl border border-amber-700/50 bg-amber-950/20 p-3.5 hover:border-amber-400 transition">
+                <div class="font-display text-2xl font-bold text-white">$250</div>
+                <div class="font-bold text-amber-300 text-xs">Community Mat</div>
+                <div class="text-[11px] text-slate-400">Sponsors page listing</div>
+              </button>
+              <button type="button" onclick="selectSupportTier(500, 'Electric City Team Partner ($500)', 'boys')" class="text-left rounded-xl border border-slate-400/50 bg-slate-900/80 p-3.5 hover:border-amber-400 transition">
+                <div class="font-display text-2xl font-bold text-white">$500</div>
+                <div class="font-bold text-sky-300 text-xs">Electric City Partner</div>
+                <div class="text-[11px] text-slate-400">Featured logo &amp; travel fund</div>
+              </button>
+              <button type="button" onclick="selectSupportTier(1000, 'Patriot Legacy Sponsor ($1,000)', 'boys')" class="text-left rounded-xl border border-yellow-400/60 bg-yellow-500/10 p-3.5 hover:border-yellow-300 transition">
+                <div class="font-display text-2xl font-bold text-yellow-300">$1,000+</div>
+                <div class="font-bold text-white text-xs">Legacy Sponsor</div>
+                <div class="text-[11px] text-slate-300">Top year-round recognition</div>
+              </button>
             </div>
 
-            <div class="grid grid-cols-3 sm:grid-cols-5 gap-2">
-              <button type="button" onclick="setDonateAmount(25)" class="amt-btn rounded-xl border border-slate-700 bg-slate-900 py-2.5 text-xs font-bold text-white hover:border-amber-400">$25</button>
-              <button type="button" onclick="setDonateAmount(50)" class="amt-btn rounded-xl border border-amber-400 bg-amber-500/20 py-2.5 text-xs font-extrabold text-amber-300">$50</button>
-              <button type="button" onclick="setDonateAmount(100)" class="amt-btn rounded-xl border border-slate-700 bg-slate-900 py-2.5 text-xs font-bold text-white hover:border-amber-400">$100</button>
-              <button type="button" onclick="setDonateAmount(250)" class="amt-btn rounded-xl border border-slate-700 bg-slate-900 py-2.5 text-xs font-bold text-white hover:border-amber-400">$250</button>
-              <button type="button" onclick="setDonateAmount(500)" class="amt-btn rounded-xl border border-slate-700 bg-slate-900 py-2.5 text-xs font-bold text-white hover:border-amber-400">$500</button>
+            <!-- Amount Pills + Live Impact Sentence -->
+            <div class="space-y-3">
+              <div class="grid grid-cols-3 sm:grid-cols-5 gap-2">
+                <button type="button" onclick="setDonateAmount(25)" class="amt-btn rounded-xl border border-slate-700 bg-slate-900 py-3 text-sm font-bold text-white hover:border-amber-400">$25</button>
+                <button type="button" onclick="setDonateAmount(50)" class="amt-btn rounded-xl border border-amber-400 bg-amber-500/20 py-3 text-sm font-extrabold text-amber-300">$50</button>
+                <button type="button" onclick="setDonateAmount(100)" class="amt-btn rounded-xl border border-slate-700 bg-slate-900 py-3 text-sm font-bold text-white hover:border-amber-400">$100</button>
+                <button type="button" onclick="setDonateAmount(250)" class="amt-btn rounded-xl border border-slate-700 bg-slate-900 py-3 text-sm font-bold text-white hover:border-amber-400">$250</button>
+                <button type="button" onclick="setDonateAmount(500)" class="amt-btn rounded-xl border border-slate-700 bg-slate-900 py-3 text-sm font-bold text-white hover:border-amber-400">$500</button>
+              </div>
+              <div id="donate-impact-preview" class="rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-2.5 text-xs text-emerald-200">
+                <strong>Your $50 impact:</strong> Funds extra club wrestling mat time and practice gear for a Schenectady athlete.
+              </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
               <div>
-                <label for="donate-custom" class="block font-bold uppercase text-slate-300 mb-1">Custom Amount ($ USD)</label>
-                <input id="donate-custom" type="number" min="1" value="50" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2.5 text-white focus:border-amber-400 focus:outline-none" />
+                <label for="donate-custom" class="block font-bold uppercase text-slate-300 mb-1.5">Custom Amount ($ USD)</label>
+                <input id="donate-custom" type="number" min="1" value="50" oninput="updateDonateImpactPreview(this.value)" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-4 py-3 text-sm text-white focus:border-amber-400 focus:outline-none" />
               </div>
               <div>
-                <label for="donate-fund" class="block font-bold uppercase text-slate-300 mb-1">Designate Fund</label>
-                <select id="donate-fund" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2.5 text-white focus:border-amber-400 focus:outline-none">
+                <label for="donate-fund" class="block font-bold uppercase text-slate-300 mb-1.5">Direct My Gift To</label>
+                <select id="donate-fund" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-4 py-3 text-sm text-white focus:border-amber-400 focus:outline-none">
+                  <option value="youth">Free Youth Program (Grades 1–6)</option>
                   <option value="boys">Boys Varsity</option>
-                  <option value="girls">Varsity Girls</option>
-                  <option value="youth">Free Youth Program</option>
+                  <option value="girls">Varsity Girls Co-Op</option>
                 </select>
               </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
               <div>
-                <label id="donor-name-label" for="donor-name" class="block font-bold uppercase text-slate-300 mb-1">Your Name / Family</label>
-                <input id="donor-name" type="text" placeholder="e.g., Smith Family or Alumni '04" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2.5 text-white placeholder-slate-400 focus:border-amber-400 focus:outline-none" />
+                <label id="donor-name-label" for="donor-name" class="block font-bold uppercase text-slate-300 mb-1.5">Your Name / Family</label>
+                <input id="donor-name" type="text" placeholder="e.g., Smith Family or Alumni '04" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-4 py-3 text-sm text-white placeholder-slate-400 focus:border-amber-400 focus:outline-none" />
               </div>
               <div>
-                <label for="donor-note" class="block font-bold uppercase text-slate-300 mb-1">Shoutout Note (Optional)</label>
-                <input id="donor-note" type="text" placeholder="Go Patriots!" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2.5 text-white placeholder-slate-400 focus:border-amber-400 focus:outline-none" />
+                <label for="donor-note" class="block font-bold uppercase text-slate-300 mb-1.5">Shoutout Note (Optional)</label>
+                <input id="donor-note" type="text" placeholder="Go Patriots!" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-4 py-3 text-sm text-white placeholder-slate-400 focus:border-amber-400 focus:outline-none" />
               </div>
             </div>
 
             <div class="space-y-2 text-xs">
               <div>
-                <label id="donor-contact-label" for="donor-contact" class="block font-bold uppercase text-slate-300 mb-1">Contact Info (Optional • Coach Receipt Only)</label>
-                <input id="donor-contact" type="text" placeholder="Email or phone for Coach receipt (kept strictly private)" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2.5 text-white placeholder-slate-400 focus:border-amber-400 focus:outline-none" />
+                <label id="donor-contact-label" for="donor-contact" class="block font-bold uppercase text-slate-300 mb-1.5">Contact Info (Optional • Private Coach Receipt)</label>
+                <input id="donor-contact" type="text" placeholder="Email or phone for receipt (never shown publicly)" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-4 py-3 text-sm text-white placeholder-slate-400 focus:border-amber-400 focus:outline-none" />
               </div>
-              <p id="donor-privacy-note" class="text-[11px] text-slate-400">Privacy Guarantee: Individual donor contact details are never shared publicly on the Supporter Wall.</p>
+              <p id="donor-privacy-note" class="text-[11px] text-slate-400">Privacy Guarantee: Individual contact details are never shared publicly.</p>
               <label id="donor-show-contact-wrap" class="hidden flex items-start gap-2.5 rounded-xl border border-amber-500/35 bg-amber-500/10 p-3 cursor-pointer">
                 <input id="donor-show-contact" type="checkbox" class="mt-0.5 h-4 w-4 rounded border-slate-600 bg-slate-900 text-amber-500 focus:ring-amber-400" />
                 <span class="text-[11px] text-amber-100 leading-snug">
@@ -2909,18 +3264,18 @@
 
             <div id="quickpay-buttons" class="flex flex-wrap gap-2"></div>
 
-            <div class="flex flex-wrap gap-2.5 pt-1">
-              <button type="button" onclick="recordLocalPledge()" class="flex-1 rounded-xl bg-gradient-to-r from-red-600 to-amber-500 px-5 py-3 text-xs font-extrabold uppercase tracking-wider text-white shadow-lg hover:from-red-500 hover:to-amber-400 transition">
-                Add Pledge to Supporter Wall
+            <div class="flex flex-col sm:flex-row items-center gap-3 pt-1">
+              <button type="button" onclick="recordLocalPledge()" class="flex-1 rounded-xl bg-gradient-to-r from-red-600 to-amber-500 px-6 py-3.5 text-xs font-extrabold uppercase tracking-wider text-white shadow-lg hover:from-red-500 hover:to-amber-400 transition">
+                Complete Pledge &amp; Join Supporter Wall
               </button>
-              <button type="button" onclick="printCheckVoucher()" class="rounded-xl border border-slate-700 bg-slate-900 px-4 py-3 text-xs font-bold uppercase text-slate-200 hover:border-white transition">
+              <button type="button" onclick="printCheckVoucher()" class="rounded-xl border border-slate-700 bg-slate-900 px-4 py-3.5 text-xs font-bold uppercase text-slate-300 hover:border-white hover:text-white transition">
                 Print Check Voucher
               </button>
             </div>
           </div>
 
-          <!-- Compact Patriot Supporter Wall Preview (Donate Tab) -->
-          <div class="lg:col-span-5 glass-card rounded-2xl p-5 sm:p-6 border-t-4 border-t-emerald-400 space-y-4">
+          <!-- Live Patriot Supporter Wall Preview -->
+          <div class="lg:col-span-5 glass-card rounded-2xl p-6 border-t-4 border-t-emerald-400 space-y-4">
             <div class="flex items-start justify-between gap-2 border-b border-slate-800 pb-3">
               <div>
                 <span class="text-[10px] font-extrabold uppercase tracking-widest text-emerald-400">Businesses First • Synced Live</span>
@@ -2937,10 +3292,197 @@
           </div>
         </div>
 
-        <!-- Printable Check / Sponsorship Mail-In Voucher -->
+        <!-- 3. DEDICATED VOLUNTEER & GEAR HUB (100% SEPARATE FROM DONATIONS — ZERO DOLLAR FIELDS) -->
+        <div id="volunteer-hub" class="glass-card rounded-2xl p-6 sm:p-8 border-t-4 border-t-sky-400 space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-6 space-y-5">
+              <div class="space-y-2">
+                <span class="rounded-full border border-sky-400/40 bg-sky-500/15 px-3 py-0.5 text-[11px] font-extrabold uppercase tracking-widest text-sky-300">Give Time, Gear, or Energy • $0 Required</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase text-white">Show Up for Schenectady Kids</h2>
+                <p class="text-sm text-slate-300 leading-relaxed">Not every way to help involves opening a wallet. Our wrestling family runs on parents, alumni, and neighbors who run the clock, pass down outgrown shoes, and bring snacks on tournament Saturdays.</p>
+              </div>
 
-        <!-- Competitive Fundraising Arena (Weight Class Board, Alumni Clash, Mat War & 1-31 Calendar) -->
-        <div id="competitive-fundraiser-arena" class="glass-card rounded-2xl p-6 sm:p-7 border-t-4 border-t-red-500 space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                <button type="button" onclick="toggleVolunteerRole('Home Dual Table &amp; Concessions')" data-vrole="Home Dual Table &amp; Concessions" class="vrole-card text-left rounded-xl border border-slate-800 bg-slate-950/75 p-4 hover:border-sky-400 transition space-y-1">
+                  <div class="font-extrabold uppercase text-sky-300">Scoring Table &amp; Home Duals</div>
+                  <p class="text-slate-400 leading-snug">Help run mat clocks, scoreboards, or concessions at Pat Riley Sports Center.</p>
+                </button>
+                <button type="button" onclick="toggleVolunteerRole('Team Meals &amp; Tournament Fuel')" data-vrole="Team Meals &amp; Tournament Fuel" class="vrole-card text-left rounded-xl border border-slate-800 bg-slate-950/75 p-4 hover:border-amber-400 transition space-y-1">
+                  <div class="font-extrabold uppercase text-amber-300">Team Meals &amp; Fuel Boxes</div>
+                  <p class="text-slate-400 leading-snug">Drop off fruit, bagels, or hydration packs for Boys &amp; Girls tournament weekends.</p>
+                </button>
+                <button type="button" onclick="toggleVolunteerRole('Pass-It-Down Gear Drop-Off')" data-vrole="Pass-It-Down Gear Drop-Off" class="vrole-card text-left rounded-xl border border-slate-800 bg-slate-950/75 p-4 hover:border-emerald-400 transition space-y-1">
+                  <div class="font-extrabold uppercase text-emerald-300">Pass-It-Down Gear Drop-Off</div>
+                  <p class="text-slate-400 leading-snug">Donate clean wrestling shoes, headgear, or singlets for our $0 Gear Exchange.</p>
+                </button>
+                <button type="button" onclick="toggleVolunteerRole('Youth Practice &amp; Invitational Helper')" data-vrole="Youth Practice &amp; Invitational Helper" class="vrole-card text-left rounded-xl border border-slate-800 bg-slate-950/75 p-4 hover:border-red-400 transition space-y-1">
+                  <div class="font-extrabold uppercase text-red-300">Youth &amp; Invitational Crew</div>
+                  <p class="text-slate-400 leading-snug">Help check in Grades 1–6 youth athletes or volunteer at the Schenectady Invitational.</p>
+                </button>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-3 pt-1">
+                <button type="button" onclick="switchTab('youth');setTimeout(function(){var el=document.getElementById('gear-exchange-section');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});},80);" class="rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-2 text-xs font-extrabold uppercase text-emerald-200 hover:bg-emerald-500/25 transition">Donate Gear (Drop-Off or Pick-Up) &rarr;</button>
+                <button type="button" onclick="switchTab('varsity')" class="rounded-xl border border-slate-700 bg-slate-900 px-4 py-2 text-xs font-bold uppercase text-slate-300 hover:text-white transition">See Home Dual Dates &rarr;</button>
+              </div>
+            </div>
+
+            <!-- Standalone Zero-Dollar Volunteer Sign-Up Form -->
+            <div class="lg:col-span-6 rounded-2xl border border-slate-800 bg-slate-950/90 p-6 space-y-4">
+              <div>
+                <div class="text-[10px] font-extrabold uppercase tracking-widest text-sky-400">Zero-Dollar Community Crew Sign-Up</div>
+                <h3 class="font-display text-2xl font-bold uppercase text-white">Join the Patriot Volunteer Crew</h3>
+                <p class="text-xs text-slate-400 mt-0.5">Tap any roles on the left (or type your own below) so Coach can plug you in—no donation required.</p>
+              </div>
+
+              <div id="vol-selected-chips" class="flex flex-wrap gap-1.5 py-1">
+                <span class="text-[11px] text-slate-500 italic">Tap one or more volunteer roles on the left to select...</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                <div>
+                  <label for="vol-name" class="block font-bold uppercase text-slate-300 mb-1">Your Name</label>
+                  <input id="vol-name" type="text" placeholder="e.g., Jordan Rivera" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2.5 text-sm text-white placeholder-slate-400 focus:border-sky-400 focus:outline-none" />
+                </div>
+                <div>
+                  <label for="vol-contact" class="block font-bold uppercase text-slate-300 mb-1">Email or Cell (Coach Only)</label>
+                  <input id="vol-contact" type="text" placeholder="518-555-0199 or email" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2.5 text-sm text-white placeholder-slate-400 focus:border-sky-400 focus:outline-none" />
+                </div>
+              </div>
+
+              <div class="text-xs">
+                <label for="vol-notes" class="block font-bold uppercase text-slate-300 mb-1">Availability or Gear Details (Optional)</label>
+                <input id="vol-notes" type="text" placeholder="e.g., Free for home duals / Have 2 pairs of youth size 5 shoes" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2.5 text-sm text-white placeholder-slate-400 focus:border-sky-400 focus:outline-none" />
+              </div>
+
+              <button type="button" onclick="submitVolunteerSignup()" class="w-full rounded-xl bg-sky-500 px-5 py-3 text-xs font-extrabold uppercase tracking-wider text-slate-950 shadow-lg hover:bg-sky-400 transition">
+                I'm In — Send Volunteer Note to Coach
+              </button>
+
+              <div id="vol-confirm-box" class="hidden rounded-xl border border-emerald-500/40 bg-emerald-500/15 p-3.5 text-xs text-emerald-200 space-y-1">
+                <div class="font-extrabold uppercase text-emerald-300">You're on the Patriot Crew!</div>
+                <p id="vol-confirm-text" class="text-emerald-200"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. INTERACTIVE SEASON FUNDRAISERS: PIN-A-THON & TEAM CHALLENGES -->
+        <div id="rally-fundraisers-section" class="space-y-5">
+          <div class="space-y-1">
+            <span class="text-[10px] font-extrabold uppercase tracking-widest text-amber-400">Fun Season-Long Campaigns • Choose One Below</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase text-white">Pin-a-Thon &amp; Patriot Team Challenges</h2>
+            <p class="text-xs sm:text-sm text-slate-400">Tie your support to live mat action—either pledge per 2026–27 pin or jump into our 4 interactive Team Challenges.</p>
+          </div>
+
+          <!-- Big Side-by-Side Campaign Selector Cards (Impossible to Overlook) -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4" role="tablist" aria-label="Interactive Season Campaigns">
+            <button id="rally-tab-pinathon" type="button" onclick="switchRallyTab('pinathon')" class="text-left rounded-2xl border-2 border-amber-400 bg-amber-500/15 p-5 shadow-lg transition space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="rounded-full border border-amber-400/50 bg-amber-500/20 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-amber-200">Option A • Live Pin Tracker</span>
+                <span id="rally-badge-pinathon" class="text-[11px] font-extrabold uppercase text-amber-300">Active View &darr;</span>
+              </div>
+              <div class="font-display text-2xl sm:text-3xl font-bold uppercase text-white leading-tight">Season Pin-a-Thon</div>
+              <p class="text-xs text-slate-200 leading-relaxed">Pledge $1–$10+ for every Schenectady Boys &amp; Girls pin this season with your own optional max cap.</p>
+            </button>
+
+            <button id="rally-tab-challenges" type="button" onclick="switchRallyTab('challenges')" class="text-left rounded-2xl border-2 border-red-500/60 bg-slate-900/90 p-5 shadow-lg hover:border-red-400 transition space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="rounded-full border border-red-500/50 bg-red-500/20 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-red-200">Option B • 4 Interactive Games</span>
+                <span id="rally-badge-challenges" class="text-[11px] font-extrabold uppercase text-red-300">Open Challenges &rarr;</span>
+              </div>
+              <div class="font-display text-2xl sm:text-3xl font-bold uppercase text-white leading-tight">Patriot Team Challenges</div>
+              <p class="text-xs text-slate-300 leading-relaxed">Adopt Your Old Weight Class &bull; Linton vs. Mont Pleasant vs. SHS Alumni Clash &bull; Mat War Bounties &bull; Fill-the-Calendar 1–31.</p>
+            </button>
+          </div>
+
+          <div id="rally-panel-pinathon">
+            <div id="pin-a-thon-section" class="glass-card rounded-2xl p-6 sm:p-7 border-t-4 border-t-amber-400 space-y-5">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+            <div class="space-y-1.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="rounded-full border border-amber-400/50 bg-amber-500/20 px-3 py-0.5 text-[10px] font-extrabold uppercase tracking-widest text-amber-200">Season-Long Fundraiser • Boys &amp; Girls</span>
+                <span class="rounded-full border border-emerald-500/40 bg-emerald-500/15 px-3 py-0.5 text-[10px] font-bold uppercase text-emerald-300">Coach-Approved Supporter Wall</span>
+              </div>
+              <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase text-white">Schenectady Wrestling Pin-a-Thon Pledge</h2>
+              <p class="text-xs sm:text-sm text-slate-300 max-w-2xl">Sponsor an <strong>individual Boys or Girls wrestler</strong> (pledging per pin for that athlete) OR pledge for the whole team—with an optional season cap. Check back every week as our live pin counter updates automatically!</p>
+            </div>
+            <div class="flex flex-wrap gap-2 shrink-0">
+              <button type="button" onclick="downloadPinAThonFlyer()" class="rounded-xl border border-amber-400/50 bg-amber-500/15 px-4 py-2.5 text-xs font-extrabold uppercase text-amber-200 hover:bg-amber-500/30 transition">Download Flyer &darr;</button>
+            </div>
+          </div>
+
+          <!-- Live Auto-Computed 2026-27 Team Pin Counter -->
+          <div class="grid grid-cols-3 gap-3 text-center">
+            <div class="rounded-xl border border-red-500/35 bg-red-950/25 p-3.5">
+              <div class="text-[10px] font-extrabold uppercase tracking-wider text-red-300">Boys Varsity Pins</div>
+              <div id="pat-boys-pins" class="font-display text-3xl sm:text-4xl font-bold tabular-nums text-white mt-0.5">0</div>
+            </div>
+            <div class="rounded-xl border border-sky-400/35 bg-sky-950/25 p-3.5">
+              <div class="text-[10px] font-extrabold uppercase tracking-wider text-sky-300">Girls Co-Op Pins</div>
+              <div id="pat-girls-pins" class="font-display text-3xl sm:text-4xl font-bold tabular-nums text-white mt-0.5">0</div>
+            </div>
+            <div class="rounded-xl border border-amber-400/45 bg-amber-500/15 p-3.5">
+              <div class="text-[10px] font-extrabold uppercase tracking-wider text-amber-200">Combined Pins</div>
+              <div id="pat-total-pins" class="font-display text-3xl sm:text-4xl font-bold tabular-nums text-amber-300 mt-0.5">0</div>
+            </div>
+          </div>
+
+          <!-- Separate Pin-a-Thon Pledge Form -->
+          <form onsubmit="submitPinAThonPledge(event)" class="rounded-xl border border-slate-800 bg-slate-950/75 p-5 space-y-4 text-xs">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <div>
+                <label class="block font-bold uppercase text-slate-300 mb-1.5">Pledge Per Pin *</label>
+                <div class="grid grid-cols-4 gap-1.5">
+                  <button type="button" data-patamt="1" onclick="setPinAThonAmt(1)" class="pat-amt-btn rounded-lg border border-slate-700 bg-slate-900 py-2 font-extrabold text-white hover:border-amber-400">$1</button>
+                  <button type="button" data-patamt="2" onclick="setPinAThonAmt(2)" class="pat-amt-btn rounded-lg border border-amber-400 bg-amber-500/20 py-2 font-extrabold text-amber-300">$2</button>
+                  <button type="button" data-patamt="5" onclick="setPinAThonAmt(5)" class="pat-amt-btn rounded-lg border border-slate-700 bg-slate-900 py-2 font-extrabold text-white hover:border-amber-400">$5</button>
+                  <input id="pat-custom-amt" type="number" min="1" step="0.5" value="2" oninput="updatePinAThonPreview()" aria-label="Custom pledge per pin" class="rounded-lg border border-slate-700 bg-slate-900 px-2 py-2 text-center font-bold text-white focus:border-amber-400 focus:outline-none" />
+                </div>
+              </div>
+              <div>
+                <label for="pat-target-select" class="block font-bold uppercase text-slate-300 mb-1.5">Sponsor Individual Wrestler or Team *</label>
+                <select id="pat-target-select" onchange="updatePinAThonPreview()" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-white font-bold focus:border-amber-400 focus:outline-none">
+                  <optgroup label="Whole Program / Team">
+                    <option value="team:both">Both Teams Combined (Boys &amp; Girls)</option>
+                    <option value="team:boys">Schenectady Patriots Boys Varsity (Team)</option>
+                    <option value="team:girls">Niskayuna–Schenectady Girls Co-Op (Team)</option>
+                  </optgroup>
+                  <optgroup id="pat-boys-optgroup" label="Sponsor an Individual Boys Wrestler"></optgroup>
+                  <optgroup id="pat-girls-optgroup" label="Sponsor an Individual Girls Wrestler"></optgroup>
+                </select>
+              </div>
+              <div>
+                <label for="pat-cap-input" class="block font-bold uppercase text-slate-300 mb-1.5">Optional Season Cap ($)</label>
+                <input id="pat-cap-input" type="number" min="10" step="5" placeholder="e.g., 100 (optional)" oninput="updatePinAThonPreview()" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-white placeholder-slate-400 focus:border-amber-400 focus:outline-none" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <div>
+                <label for="pat-donor-name" class="block font-bold uppercase text-slate-300 mb-1">Your Name / Business *</label>
+                <input id="pat-donor-name" type="text" required placeholder="e.g., Alumni Class of 2012" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-white placeholder-slate-400 focus:border-amber-400 focus:outline-none" />
+              </div>
+              <div>
+                <label for="pat-donor-contact" class="block font-bold uppercase text-slate-300 mb-1">Email or Phone *</label>
+                <input id="pat-donor-contact" type="text" required placeholder="For end-of-season pin tally" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-white placeholder-slate-400 focus:border-amber-400 focus:outline-none" />
+              </div>
+              <div>
+                <label for="pat-donor-note" class="block font-bold uppercase text-slate-300 mb-1">Wrestler Shoutout (Optional)</label>
+                <input id="pat-donor-note" type="text" placeholder="e.g., Go Patriots! Pin to win!" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-white placeholder-slate-400 focus:border-amber-400 focus:outline-none" />
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+              <div id="pat-live-preview" class="text-xs font-bold text-amber-200"></div>
+              <button type="submit" class="shrink-0 rounded-xl bg-gradient-to-r from-amber-500 to-red-600 px-6 py-3 text-xs font-extrabold uppercase tracking-wider text-white shadow-lg hover:from-amber-400 hover:to-red-500 transition">Submit Pin-a-Thon Pledge &rarr;</button>
+            </div>
+          </form>
+        </div>
+          </div>
+
+          <div id="rally-panel-challenges" class="hidden">
+            <div id="competitive-fundraiser-arena" class="glass-card rounded-2xl p-6 sm:p-7 border-t-4 border-t-red-500 space-y-5">
           <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
             <div class="space-y-1.5">
               <div class="flex flex-wrap items-center gap-2">
@@ -3077,89 +3619,23 @@
             <div id="fill-calendar-grid" class="grid grid-cols-4 sm:grid-cols-7 gap-2"></div>
           </div>
         </div>
-
-        <!-- Dedicated Pin-a-Thon Season Pledge (Separate from One-Time Donations • Coach Approved) -->
-        <div id="pin-a-thon-section" class="glass-card rounded-2xl p-6 sm:p-7 border-t-4 border-t-amber-400 space-y-5">
-          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-            <div class="space-y-1.5">
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="rounded-full border border-amber-400/50 bg-amber-500/20 px-3 py-0.5 text-[10px] font-extrabold uppercase tracking-widest text-amber-200">Season-Long Fundraiser • Boys &amp; Girls</span>
-                <span class="rounded-full border border-emerald-500/40 bg-emerald-500/15 px-3 py-0.5 text-[10px] font-bold uppercase text-emerald-300">Coach-Approved Supporter Wall</span>
-              </div>
-              <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase text-white">Schenectady Wrestling Pin-a-Thon Pledge</h2>
-              <p class="text-xs sm:text-sm text-slate-300 max-w-2xl">Sponsor an <strong>individual Boys or Girls wrestler</strong> (pledging per pin for that athlete) OR pledge for the whole team—with an optional season cap. Check back every week as our live pin counter updates automatically!</p>
-            </div>
-            <div class="flex flex-wrap gap-2 shrink-0">
-              <button type="button" onclick="downloadPinAThonFlyer()" class="rounded-xl border border-amber-400/50 bg-amber-500/15 px-4 py-2.5 text-xs font-extrabold uppercase text-amber-200 hover:bg-amber-500/30 transition">Download Flyer &darr;</button>
-            </div>
           </div>
+        </div>
 
-          <!-- Live Auto-Computed 2026-27 Team Pin Counter -->
-          <div class="grid grid-cols-3 gap-3 text-center">
-            <div class="rounded-xl border border-red-500/35 bg-red-950/25 p-3.5">
-              <div class="text-[10px] font-extrabold uppercase tracking-wider text-red-300">Boys Varsity Pins</div>
-              <div id="pat-boys-pins" class="font-display text-3xl sm:text-4xl font-bold tabular-nums text-white mt-0.5">0</div>
-            </div>
-            <div class="rounded-xl border border-sky-400/35 bg-sky-950/25 p-3.5">
-              <div class="text-[10px] font-extrabold uppercase tracking-wider text-sky-300">Girls Co-Op Pins</div>
-              <div id="pat-girls-pins" class="font-display text-3xl sm:text-4xl font-bold tabular-nums text-white mt-0.5">0</div>
-            </div>
-            <div class="rounded-xl border border-amber-400/45 bg-amber-500/15 p-3.5">
-              <div class="text-[10px] font-extrabold uppercase tracking-wider text-amber-200">Combined Pins</div>
-              <div id="pat-total-pins" class="font-display text-3xl sm:text-4xl font-bold tabular-nums text-amber-300 mt-0.5">0</div>
-            </div>
+        <!-- 5. TRANSPARENCY & TRUST FOOTER -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+          <div class="rounded-2xl border border-slate-800 bg-slate-950/75 p-5 space-y-1.5">
+            <div class="font-extrabold uppercase tracking-wider text-emerald-300">Where Every Dollar Goes</div>
+            <p class="text-slate-400 leading-relaxed">100% stays right here in Schenectady—covering Grades 1–6 youth tournament entries, extra club practice access, gear exchange stock, and Boys Varsity &amp; Girls Co-Op travel.</p>
           </div>
-
-          <!-- Separate Pin-a-Thon Pledge Form -->
-          <form onsubmit="submitPinAThonPledge(event)" class="rounded-xl border border-slate-800 bg-slate-950/75 p-5 space-y-4 text-xs">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-              <div>
-                <label class="block font-bold uppercase text-slate-300 mb-1.5">Pledge Per Pin *</label>
-                <div class="grid grid-cols-4 gap-1.5">
-                  <button type="button" data-patamt="1" onclick="setPinAThonAmt(1)" class="pat-amt-btn rounded-lg border border-slate-700 bg-slate-900 py-2 font-extrabold text-white hover:border-amber-400">$1</button>
-                  <button type="button" data-patamt="2" onclick="setPinAThonAmt(2)" class="pat-amt-btn rounded-lg border border-amber-400 bg-amber-500/20 py-2 font-extrabold text-amber-300">$2</button>
-                  <button type="button" data-patamt="5" onclick="setPinAThonAmt(5)" class="pat-amt-btn rounded-lg border border-slate-700 bg-slate-900 py-2 font-extrabold text-white hover:border-amber-400">$5</button>
-                  <input id="pat-custom-amt" type="number" min="1" step="0.5" value="2" oninput="updatePinAThonPreview()" aria-label="Custom pledge per pin" class="rounded-lg border border-slate-700 bg-slate-900 px-2 py-2 text-center font-bold text-white focus:border-amber-400 focus:outline-none" />
-                </div>
-              </div>
-              <div>
-                <label for="pat-target-select" class="block font-bold uppercase text-slate-300 mb-1.5">Sponsor Individual Wrestler or Team *</label>
-                <select id="pat-target-select" onchange="updatePinAThonPreview()" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-white font-bold focus:border-amber-400 focus:outline-none">
-                  <optgroup label="Whole Program / Team">
-                    <option value="team:both">Both Teams Combined (Boys &amp; Girls)</option>
-                    <option value="team:boys">Schenectady Patriots Boys Varsity (Team)</option>
-                    <option value="team:girls">Niskayuna–Schenectady Girls Co-Op (Team)</option>
-                  </optgroup>
-                  <optgroup id="pat-boys-optgroup" label="Sponsor an Individual Boys Wrestler"></optgroup>
-                  <optgroup id="pat-girls-optgroup" label="Sponsor an Individual Girls Wrestler"></optgroup>
-                </select>
-              </div>
-              <div>
-                <label for="pat-cap-input" class="block font-bold uppercase text-slate-300 mb-1.5">Optional Season Cap ($)</label>
-                <input id="pat-cap-input" type="number" min="10" step="5" placeholder="e.g., 100 (optional)" oninput="updatePinAThonPreview()" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-white placeholder-slate-400 focus:border-amber-400 focus:outline-none" />
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-              <div>
-                <label for="pat-donor-name" class="block font-bold uppercase text-slate-300 mb-1">Your Name / Business *</label>
-                <input id="pat-donor-name" type="text" required placeholder="e.g., Alumni Class of 2012" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-white placeholder-slate-400 focus:border-amber-400 focus:outline-none" />
-              </div>
-              <div>
-                <label for="pat-donor-contact" class="block font-bold uppercase text-slate-300 mb-1">Email or Phone *</label>
-                <input id="pat-donor-contact" type="text" required placeholder="For end-of-season pin tally" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-white placeholder-slate-400 focus:border-amber-400 focus:outline-none" />
-              </div>
-              <div>
-                <label for="pat-donor-note" class="block font-bold uppercase text-slate-300 mb-1">Wrestler Shoutout (Optional)</label>
-                <input id="pat-donor-note" type="text" placeholder="e.g., Go Patriots! Pin to win!" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-white placeholder-slate-400 focus:border-amber-400 focus:outline-none" />
-              </div>
-            </div>
-
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
-              <div id="pat-live-preview" class="text-xs font-bold text-amber-200"></div>
-              <button type="submit" class="shrink-0 rounded-xl bg-gradient-to-r from-amber-500 to-red-600 px-6 py-3 text-xs font-extrabold uppercase tracking-wider text-white shadow-lg hover:from-amber-400 hover:to-red-500 transition">Submit Pin-a-Thon Pledge &rarr;</button>
-            </div>
-          </form>
+          <div class="rounded-2xl border border-slate-800 bg-slate-950/75 p-5 space-y-1.5">
+            <div class="font-extrabold uppercase tracking-wider text-amber-300">Zero Platform Fees</div>
+            <p class="text-slate-400 leading-relaxed">Online giving runs through Zeffy with 0% transaction fees, and check or local booster pledges go directly to the program with a printable voucher receipt.</p>
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-950/75 p-5 space-y-1.5">
+            <div class="font-extrabold uppercase tracking-wider text-sky-300">Local Business Recognition</div>
+            <p class="text-slate-400 leading-relaxed">Local businesses that back Schenectady Wrestling are highlighted first on our live Supporters Wall with an optional public link so Patriot families can support you back.</p>
+          </div>
         </div>
 
         <div id="printable-voucher" class="hidden print:block rounded-2xl border border-slate-700 bg-white text-slate-900 p-8 space-y-4">
@@ -4159,7 +4635,7 @@
         tag: "HOME SHOWCASE",
         date: "Dec 10 & Dec 29",
         title: "Pack Pat Riley Sports Center This December",
-        body: "Come support the Patriots at our Home Opener vs. Saratoga Springs (Dec 10, 6 PM) and the Joe Bena Schenectady County Duals (Dec 29, 9 AM)."
+        body: "Patriots rolled past Saratoga Springs 46–23 in the Home Opener to jump to 6–2 (3–0 Suburban Council)! Next up: Thomas Chickanis Memorial (Dec 19) and Joe Bena Schenectady County Duals at home (Dec 29, 9 AM)."
       }
     ];
 
@@ -4351,19 +4827,24 @@
       {
         season: "2026–27",
         dualRecord: "6-2",
-        leagueRecord: "1-0",
+        leagueRecord: "3-0",
         rosterSize: 51,
-        highlight: "5th @ Ballston Spa Duals (3-2) • W 51-19 @ Albany",
-        finishes: ["Albany Dual: W 51-19", "Ballston Spa Duals: 5th (3-2)"],
+        highlight: "3-0 Suburban Council • W 46–23 vs. Saratoga • W 46–36 @ CBA • W 51–19 @ Albany • 5th @ Ballston Spa Duals (3–2)",
+        finishes: [
+          "Saratoga Springs Dual: W 46–23",
+          "CBA League Dual: W 46–36",
+          "Albany League Dual: W 51–19",
+          "Ballston Spa Duals: 5th (3–2)"
+        ],
         leaders: [
-          { name: "Monassar, Abdullah", grade: 11, weight: "144", record: "5-0", active: true },
-          { name: "Fittahey, Malek", grade: 12, weight: "190", record: "5-1", active: true },
-          { name: "Letlough, Bladge", grade: 10, weight: "144", record: "5-1", active: true },
-          { name: "Eltayeb, Yazeed", grade: 11, weight: "126", record: "5-1", active: true },
-          { name: "Chattergoon, Kelvin", grade: 11, weight: "118", record: "4-2", active: true },
-          { name: "Tolliver, Immanuel", grade: 11, weight: "175", record: "4-2", active: true },
-          { name: "Ventura, Eliezer", grade: 11, weight: "215", record: "4-2", active: true },
-          { name: "Verret, Oliver", grade: 11, weight: "132", record: "4-2", active: true }
+          { name: "Monassar, Abdullah", grade: 11, weight: "144", record: "7-0", active: true },
+          { name: "Fittahey, Malek", grade: 12, weight: "190", record: "7-1", active: true },
+          { name: "Letlough, Bladge", grade: 10, weight: "144", record: "7-1", active: true },
+          { name: "Chattergoon, Kelvin", grade: 11, weight: "118", record: "6-2", active: true },
+          { name: "Eltayeb, Yazeed", grade: 11, weight: "126", record: "6-2", active: true },
+          { name: "Ventura, Eliezer", grade: 11, weight: "215", record: "6-2", active: true },
+          { name: "Tolliver, Immanuel", grade: 11, weight: "175", record: "4-3", active: true },
+          { name: "Deere, Ja'son", grade: 12, weight: "165", record: "4-4", active: true }
         ]
       },
       {
@@ -4737,11 +5218,11 @@
         leaders: [
           { name: "Blair, Charlotte", grade: 8, weight: "110", record: "1-0", active: true },
           { name: "Brown, Davia", grade: 12, weight: "155", record: "1-0", active: true },
-          { name: "Dalberiste, Khloe", grade: 11, weight: "135", record: "1-0", active: true },
+          { name: "Dalberiste, Khloe", grade: 11, weight: "140", record: "1-0", active: true },
           { name: "Erikson, Amy", grade: 12, weight: "140", record: "1-0", active: true },
           { name: "Hanton, Jade", grade: 12, weight: "235", record: "1-0", active: true },
           { name: "Neil, Natalie", grade: 10, weight: "145", record: "1-0", active: true },
-          { name: "Pigeon, Aaliyah", grade: 8, weight: "130", record: "1-0", active: true },
+          { name: "Pigeon, Aaliyah", grade: 8, weight: "135", record: "1-0", active: true },
           { name: "Pigeon, Annabella", grade: 9, weight: "120", record: "1-0", active: true },
           { name: "Riar, Mandeep", grade: 10, weight: "190", record: "1-0", active: true },
           { name: "Eggert, Hannah", grade: 12, weight: "105", record: "0-1", active: true },
@@ -5079,14 +5560,7 @@
     ];
 
     // 2026-27 JV Boys Schedule (Suburban Council JV Duals + Section II CNY Wrestling JV Tournament Circuit)
-    let jvSchedule = [
-      { eventId: "jv-albany-1202", date: "Wed, Dec 2", time: "6:00 PM", opponent: "@ Albany High School (JV)", venue: "Albany HS", kind: "dual", tag: "JV League Dual", status: "completed", result: "Results Pending CNY Upload", boxScoreUrl: "https://www.cnywrestling.com/ii/teams/?id=0258" },
-      { eventId: "jv-cba-1208", date: "Tue, Dec 8", time: "6:00 PM", opponent: "@ Christian Brothers Academy (JV)", venue: "Ned McGraw Gymnasium (CBA)", kind: "dual", tag: "JV League Dual" },
-      { eventId: "jv-saratoga-1210", date: "Thu, Dec 10", time: "6:00 PM", opponent: "Saratoga Springs High School (JV)", venue: "Pat Riley Sports Center — Home", kind: "dual", tag: "Home JV Dual" },
-      { eventId: "jv-shaker-0106", date: "Wed, Jan 6", time: "6:00 PM", opponent: "@ Shaker High School (JV)", venue: "Shaker HS — H Gym", kind: "dual", tag: "JV League Dual" },
-      { eventId: "jv-colonie-0113", date: "Wed, Jan 13", time: "6:00 PM", opponent: "Colonie High School (JV)", venue: "Pat Riley Sports Center — Home", kind: "dual", tag: "Home JV Dual" },
-      { eventId: "jv-shen-0121", date: "Thu, Jan 21", time: "6:00 PM", opponent: "Shenendehowa High School (JV)", venue: "Pat Riley Sports Center — Home", kind: "dual", tag: "Home JV Dual" }
-    ];
+    let jvSchedule = [];
 
     // 33 Real 2026-27 Girls Wrestling Co-Op Athletes (CNY Wrestling #0931)
     let girlsRoster = [
@@ -5166,11 +5640,18 @@
     }
 
     function switchTab(tabId, skipHashUpdate) {
+      // Hide all panes and mark inactive for a11y
       document.querySelectorAll('.tab-pane').forEach(function (p) {
         p.classList.add('hidden');
+        p.setAttribute('aria-hidden', 'true');
+        p.removeAttribute('tabindex');
       });
       const activePane = document.getElementById('tab-' + tabId);
-      if (activePane) activePane.classList.remove('hidden');
+      if (activePane) {
+        activePane.classList.remove('hidden');
+        activePane.setAttribute('aria-hidden', 'false');
+        activePane.setAttribute('tabindex', '-1');
+      }
 
       let navHighlight = tabId;
       if (tabId === 'wrestler') {
@@ -5185,6 +5666,7 @@
 
       document.querySelectorAll('.nav-btn').forEach(function (btn) {
         const isCurrent = btn.dataset.tab === navHighlight;
+        btn.setAttribute('aria-current', isCurrent ? 'page' : 'false');
         if (btn.dataset.tab === 'donate') {
           btn.className = isCurrent
             ? 'nav-btn whitespace-nowrap rounded-lg bg-gradient-to-r from-amber-500 to-red-600 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-white ring-2 ring-amber-300 transition'
@@ -5198,6 +5680,7 @@
 
       document.querySelectorAll('.mnav-btn').forEach(function (mb) {
         const active = mb.dataset.mtab === navHighlight;
+        mb.setAttribute('aria-current', active ? 'page' : 'false');
         mb.className = active
           ? 'mnav-btn flex flex-col items-center justify-center py-2 gap-0.5 text-red-400'
           : 'mnav-btn flex flex-col items-center justify-center py-2 gap-0.5 text-slate-400 hover:text-white';
@@ -5205,6 +5688,7 @@
 
       document.querySelectorAll('.mqtab-btn').forEach(function (qb) {
         const active = qb.dataset.qtab === navHighlight;
+        qb.setAttribute('aria-current', active ? 'page' : 'false');
         if (active) {
           qb.className = 'mqtab-btn shrink-0 rounded-full px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-wider bg-red-600 text-white shadow transition';
           try { qb.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); } catch (_) {}
@@ -5223,6 +5707,13 @@
         try { window.history.replaceState(null, '', '#' + tabId); } catch (e) {}
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      // Announce tab change for screen readers
+      var live = document.getElementById('a11y-live-region');
+      if (live) {
+        var labels = { home: 'Home', scoreboard: 'Scoreboard', varsity: 'Varsity and JV', youth: 'Youth Grades 1 to 6', girls: 'Girls Co-Op', nutrition: 'Fuel and Nutrition', strength: 'Strength and Conditioning', history: 'Hall of Champions', supporters: 'Supporters Wall', donate: 'Support the Program', coaches: 'Coaches and Staff', wrestler: 'Wrestler Profile', school: 'School Heritage' };
+        live.textContent = 'Viewing ' + (labels[tabId] || tabId);
+      }
     }
 
     function openDonate(fundKey) {
@@ -6514,13 +7005,9 @@
     function renderVarsitySchedule() {
       const grid = document.getElementById('varsity-schedule-grid');
       if (!grid) return;
-      const jvMapped = jvSchedule.map(function (j) {
-        return { date: j.date, time: j.time, opponent: j.opponent, venue: j.venue, type: 'jv', tag: j.tag || 'JV Event', result: j.result || '', boxScoreUrl: j.boxScoreUrl || '' };
-      });
-      const combined = currentVarsityFilter === 'jv'
-        ? jvMapped
-        : (currentVarsityFilter === 'all' ? varsitySchedule.concat(jvMapped) : varsitySchedule.filter(function (e) { return e.type === currentVarsityFilter; }));
-      const list = combined;
+      const list = currentVarsityFilter === 'all'
+        ? varsitySchedule
+        : varsitySchedule.filter(function (e) { return e.type === currentVarsityFilter; });
       grid.innerHTML = list.map(function (e) {
         const isHome = e.type === 'home';
         const isTourn = e.type === 'tournament';
@@ -6540,7 +7027,7 @@
               '<span class="rounded-md px-2 py-0.5 text-[10px] font-bold uppercase ' + badgeCls + '">' + escapeHtml(e.tag) + '</span>' +
             '</div>' +
             '<div class="font-display text-xl font-bold uppercase text-white">' + escapeHtml(e.opponent) + '</div>' +
-            '<div class="text-xs text-slate-400">' + escapeHtml(e.venue) + '</div>' +
+            '<div class="text-xs text-slate-400">' + escapeHtml(e.venue) + venueDirectionsHtml(e) + '</div>' +
             resultHtml +
           '</div>'
         );
@@ -6598,7 +7085,89 @@
       }).join('');
     }
 
+    function syncCurrentSeasonArchives() {
+      function parseWL(rec) {
+        const m = String(rec || '0-0').match(/(\d+)\s*-\s*(\d+)/);
+        return m ? { w: parseInt(m[1], 10), l: parseInt(m[2], 10) } : { w: 0, l: 0 };
+      }
+      if (typeof boysSeasonArchive !== 'undefined' && boysSeasonArchive[0] && Array.isArray(varsityRoster)) {
+        const b0 = boysSeasonArchive[0];
+        b0.rosterSize = varsityRoster.length;
+        const sortedBoys = varsityRoster.slice().sort(function (a, b) {
+          const aw = parseWL(a.record), bw = parseWL(b.record);
+          if (bw.w !== aw.w) return bw.w - aw.w;
+          if (aw.l !== bw.l) return aw.l - bw.l;
+          return String(a.name).localeCompare(String(b.name));
+        });
+        const topBoys = sortedBoys.filter(function (w) { return parseWL(w.record).w > 0; }).slice(0, 8);
+        if (topBoys.length) {
+          b0.leaders = topBoys.map(function (w) {
+            return { name: w.name, grade: w.grade, weight: w.weight || '—', record: w.record || '0-0', active: true };
+          });
+        }
+        if (Array.isArray(varsitySchedule)) {
+          let wAll = 0, lAll = 0, wLg = 0, lLg = 0;
+          const bFinishes = [];
+          let addedBspa = false;
+          varsitySchedule.forEach(function (ev) {
+            if (ev.status !== 'completed' || !ev.result) return;
+            const res = String(ev.result).trim();
+            const isWin = /^W\b/i.test(res);
+            const isLoss = /^L\b/i.test(res);
+            const isLeague = /league/i.test(ev.tag || '');
+            if (isWin) { wAll++; if (isLeague) wLg++; }
+            else if (isLoss) { lAll++; if (isLeague) lLg++; }
+            if (/ballston spa duals/i.test(ev.tag || '') || /ballston spa duals/i.test(ev.opponent || '')) {
+              if (!addedBspa) { bFinishes.push('Ballston Spa Duals: 5th (3–2)'); addedBspa = true; }
+            } else {
+              const oppShort = String(ev.opponent || '').replace(/^@\s*/, '').replace(/\s*High School/i, '').trim();
+              bFinishes.push(oppShort + ': ' + res);
+            }
+          });
+          if (wAll + lAll > 0) {
+            b0.dualRecord = wAll + '-' + lAll;
+            b0.leagueRecord = wLg + '-' + lLg;
+          }
+          if (bFinishes.length) {
+            b0.finishes = bFinishes.slice().reverse();
+            b0.highlight = wLg + '-' + lLg + ' Suburban Council • ' + bFinishes.slice().reverse().slice(0, 4).join(' • ');
+          }
+        }
+      }
+      if (typeof girlsSeasonArchive !== 'undefined' && girlsSeasonArchive[0] && Array.isArray(girlsRoster)) {
+        const g0 = girlsSeasonArchive[0];
+        g0.rosterSize = girlsRoster.length;
+        const sortedGirls = girlsRoster.slice().sort(function (a, b) {
+          const aw = parseWL(a.record), bw = parseWL(b.record);
+          if (bw.w !== aw.w) return bw.w - aw.w;
+          if (aw.l !== bw.l) return aw.l - bw.l;
+          return String(a.name).localeCompare(String(b.name));
+        });
+        g0.leaders = sortedGirls.map(function (w) {
+          return { name: w.name, grade: w.grade, weight: w.weight || '—', record: w.record || '0-0', active: true };
+        });
+        if (Array.isArray(girlsSchedule)) {
+          let gw = 0, gl = 0;
+          const gFinishes = [];
+          girlsSchedule.forEach(function (ev) {
+            if (ev.status !== 'completed' || !ev.result) return;
+            const res = String(ev.result).trim();
+            if (/^W\b/i.test(res)) gw++;
+            else if (/^L\b/i.test(res)) gl++;
+            const evName = String(ev.event || '').replace(/^@\s*/, '').trim();
+            gFinishes.push(evName + ': ' + res);
+          });
+          if (gw + gl > 0) g0.dualRecord = gw + '-' + gl;
+          if (gFinishes.length) {
+            const upcomingCnt = girlsSchedule.filter(function (ev) { return ev.status !== 'completed'; }).length;
+            g0.finishes = gFinishes.concat(upcomingCnt ? [upcomingCnt + ' Upcoming Duals, Classics & MVP Arena States'] : []);
+          }
+        }
+      }
+    }
+
     function renderBoysArchive() {
+      try { syncCurrentSeasonArchives(); } catch (_) {}
       const pills = document.getElementById('boys-archive-pills');
       const detail = document.getElementById('boys-archive-detail');
       const overview = document.getElementById('boys-archive-overview');
@@ -6616,7 +7185,7 @@
 
       const cur = boysSeasonArchive.find(function (s) { return s.season === selectedArchiveSeason; }) || boysSeasonArchive[0];
       const finishesHtml = cur.finishes.map(function (f) {
-        const isTop3 = /(1st|2nd|3rd|W 51-19)/.test(f);
+        const isTop3 = /\b(1st|2nd|3rd)\b|W\s+\d+/.test(f);
         return '<span class="rounded-lg border px-2.5 py-1 text-[11px] font-bold ' + (isTop3 ? 'border-amber-400/50 bg-amber-500/15 text-amber-200' : 'border-slate-800 bg-slate-950/70 text-slate-300') + '">' + escapeHtml(f) + '</span>';
       }).join('');
 
@@ -6795,7 +7364,7 @@
               '<span class="rounded px-2 py-0.5 text-[10px] font-bold uppercase ' + (isPost ? 'bg-amber-500/20 text-amber-300' : 'bg-sky-500/20 text-sky-300') + '">' + escapeHtml(e.type) + '</span>' +
             '</div>' +
             '<div class="font-display text-xl font-bold uppercase text-white">' + escapeHtml(e.event) + '</div>' +
-            '<div class="text-xs text-slate-400">' + escapeHtml(e.venue) + '</div>' +
+            '<div class="text-xs text-slate-400">' + escapeHtml(e.venue) + venueDirectionsHtml(e) + '</div>' +
             resultHtml +
           '</div>'
         );
@@ -6820,6 +7389,7 @@
     }
 
     function renderGirlsArchive() {
+      try { syncCurrentSeasonArchives(); } catch (_) {}
       const pills = document.getElementById('girls-archive-pills');
       const detail = document.getElementById('girls-archive-detail');
       const overview = document.getElementById('girls-archive-overview');
@@ -7054,14 +7624,7 @@
       const hrs = getConfiguredSyncHours();
       lastSyncedDate = now;
       nextSyncDate = new Date(now.getTime() + hrs * 60 * 60 * 1000);
-      const statusEl = document.getElementById('live-sync-status');
-      if (statusEl) {
-        statusEl.textContent = 'Auto-Updates: Weekly (Mon 6 AM)';
-      }
-      const metaEl = document.getElementById('sb-sync-meta');
-      if (metaEl) {
-        metaEl.textContent = 'Updates Weekly (Mondays 6 AM ET during Varsity Season)';
-      }
+      if (typeof window.__renderCnyFreshness === 'function') window.__renderCnyFreshness();
     }
 
     function resetAutoSyncInterval() {
@@ -7128,30 +7691,6 @@
         });
       });
 
-      jvSchedule.forEach(function (e, idx) {
-        const isCompleted = e.status === 'completed' || Boolean(e.result);
-        const bouts = e.eventId
-          ? matchLogs.filter(function (m) { return m.division === 'jv' && m.eventId === e.eventId; })
-          : [];
-        items.push({
-          id: 'sb-j-' + idx,
-          division: 'jv',
-          divLabel: 'JV Boys',
-          teamName: 'Schenectady JV',
-          opponent: e.opponent,
-          date: e.date,
-          time: e.time,
-          venue: e.venue,
-          tag: e.tag || 'JV Event',
-          status: isCompleted ? 'completed' : 'upcoming',
-          result: e.result || '',
-          teamScore: e.teamScore || '',
-          oppScore: e.oppScore || '',
-          summaryNotes: e.summaryNotes || [],
-          boxScoreUrl: e.boxScoreUrl || 'https://www.cnywrestling.com/ii/teams/?id=0258',
-          bouts: bouts
-        });
-      });
 
       girlsSchedule.forEach(function (e, idx) {
         const isCompleted = e.status === 'completed' || Boolean(e.result);
@@ -7294,7 +7833,7 @@
                   '<span class="text-slate-400">' + escapeHtml(ev.date) + ' • ' + escapeHtml(ev.time) + '</span>' +
                 '</div>' +
                 '<div class="font-display text-2xl sm:text-3xl font-bold uppercase text-white leading-tight">' + escapeHtml(ev.teamName) + ' <span class="text-slate-300">vs</span> ' + escapeHtml(ev.opponent.replace(/^vs\.\s*/i, '')) + '</div>' +
-                '<div class="text-xs text-slate-400">' + escapeHtml(ev.venue) + '</div>' +
+                '<div class="text-xs text-slate-400">' + escapeHtml(ev.venue) + venueDirectionsHtml(ev) + '</div>' +
               '</div>' +
               '<div class="flex flex-wrap items-center gap-3 shrink-0">' +
                 scoreBoxHtml +
@@ -7443,11 +7982,55 @@
       renderNewsFeed();
     }
 
+    const RECENT_12M_GIRLS_SLUGS = new Set(['ella-gregg']);
+    const RECENT_12M_BOYS_SLUGS = new Set([]);
+
+    function sanitizeNewsArticles(list) {
+      if (!Array.isArray(list)) return [];
+      const girlsSet = new Set(girlsRoster.map(function (w) { return getWrestlerSlug(w.name); }));
+      const boysSet = new Set(varsityRoster.map(function (w) { return getWrestlerSlug(w.name); }));
+      RECENT_12M_GIRLS_SLUGS.forEach(function (s) { girlsSet.add(s); });
+      RECENT_12M_BOYS_SLUGS.forEach(function (s) { boysSet.add(s); });
+
+      const basicFloUrlRe = /(flowrestling\.org\/(people|teams|athletes|events|results|brackets|rankings|collections|signup)|^https?:\/\/(www\.)?flowrestling\.org\/?$|trackwrestling\.com|usabracketing\.com)/i;
+      const basicFloTitleRe = /^([A-Za-z'\-\.\s]+\s*[-|–—]\s*(FloWrestling|TrackWrestling|USA Bracketing|MatScouts)|FloWrestling\s*[-|–—]|(Wrestler\s+Profile|Team\s+Roster|Brackets)\b)/i;
+
+      return list.reduce(function (acc, raw) {
+        if (!raw || !raw.title || !raw.url) return acc;
+        const u = String(raw.url || '');
+        const t = String(raw.title || '').trim();
+        const s = String(raw.source || '').trim();
+        // Reject basic FloWrestling / database profile links — real news only!
+        if (basicFloUrlRe.test(u) || basicFloTitleRe.test(t)) return acc;
+        if ((/flowrestling/i.test(s) || /flowrestling\.org/i.test(u)) && !/flowrestling\.org\/articles\//i.test(u) && t.split(/\s+/).length < 6) return acc;
+
+        const wName = String(raw.matchedWrestler || '').trim();
+        let resolvedTeam = String(raw.team || 'boys').toLowerCase();
+        if (wName) {
+          const slug = getWrestlerSlug(wName);
+          if (girlsSet.has(slug)) {
+            resolvedTeam = 'girls';
+          } else if (boysSet.has(slug)) {
+            resolvedTeam = 'boys';
+          } else {
+            // Wrestler is NOT on active roster or 12-month post-roster list — exclude!
+            return acc;
+          }
+        } else {
+          // Team-level article: normalize Girls vs Boys accurately
+          if (/girls|niskayuna[\s\-–]+schenectady/i.test(t + ' ' + s)) resolvedTeam = 'girls';
+          else resolvedTeam = resolvedTeam === 'girls' ? 'girls' : 'boys';
+        }
+        acc.push(Object.assign({}, raw, { team: resolvedTeam }));
+        return acc;
+      }, []);
+    }
+
     async function refreshNewsFeed(silent, customQuery) {
       if (silent && !customQuery) {
-        const cachedNews = safeGet('scsd_news_cache_v1', null);
+        const cachedNews = safeGet('scsd_news_cache_v2', null);
         if (cachedNews && cachedNews.ts && (Date.now() - cachedNews.ts) < 10 * 60 * 60 * 1000 && Array.isArray(cachedNews.articles) && cachedNews.articles.length) {
-          newsArticles = cachedNews.articles;
+          newsArticles = sanitizeNewsArticles(cachedNews.articles);
           if (cachedNews.achievementsByWrestler) mergeLiveAchievements(cachedNews.achievementsByWrestler);
           renderNewsFeed();
           return;
@@ -7468,8 +8051,8 @@
                 window.__scsdHealth.honorsDetected = sData.achievementsByWrestler ? Object.keys(sData.achievementsByWrestler).length : 0;
               }
               if (sData.achievementsByWrestler) mergeLiveAchievements(sData.achievementsByWrestler);
-              newsArticles = sData.articles;
-              safeSet('scsd_news_cache_v1', { ts: Date.now(), articles: sData.articles, achievementsByWrestler: sData.achievementsByWrestler || {} });
+              const cleanStatic = sanitizeNewsArticles(sData.articles); if (cleanStatic.length) newsArticles = cleanStatic;
+              safeSet('scsd_news_cache_v2', { ts: Date.now(), articles: sData.articles, achievementsByWrestler: sData.achievementsByWrestler || {} });
               renderNewsFeed();
               return;
             }
@@ -7489,9 +8072,9 @@
             if (window.__scsdHealth) { window.__scsdHealth.newsOk = true; window.__scsdHealth.newsLastRun = formatShortTime(new Date()); window.__scsdHealth.honorsDetected = data.achievementsByWrestler ? Object.keys(data.achievementsByWrestler).length : 0; }
             if (data.achievementsByWrestler) mergeLiveAchievements(data.achievementsByWrestler);
             if (Array.isArray(data.articles) && data.articles.length) {
-              newsArticles = data.articles;
+              const cleanLive = sanitizeNewsArticles(data.articles); if (cleanLive.length) newsArticles = cleanLive;
               if (!customQuery) {
-                safeSet('scsd_news_cache_v1', { ts: Date.now(), articles: data.articles, achievementsByWrestler: data.achievementsByWrestler || {} });
+                safeSet('scsd_news_cache_v2', { ts: Date.now(), articles: data.articles, achievementsByWrestler: data.achievementsByWrestler || {} });
               }
               updated = true;
               break;
@@ -7514,13 +8097,23 @@
       const grid = document.getElementById('news-feed-grid');
       if (!grid) return;
       const q = getElVal('news-search-input', '').toLowerCase().trim();
-      const filtered = newsArticles.filter(function (a) {
-        const okTeam = newsFilter === 'all' || a.team === newsFilter;
+      const filtered = sanitizeNewsArticles(newsArticles).filter(function (a) {
+        const okTeam = newsFilter === 'all' || String(a.team || '').toLowerCase() === newsFilter;
         const okQ = !q || (a.title + ' ' + a.source + ' ' + a.date + ' ' + (a.matchedWrestler || '')).toLowerCase().indexOf(q) !== -1;
         return okTeam && okQ;
       });
       if (!filtered.length) {
-        grid.innerHTML = '<div class="col-span-full rounded-xl border border-slate-800 bg-slate-950/60 p-4 text-center text-xs text-slate-400">No news articles currently mention an active rostered wrestler' + (q ? (' matching "' + escapeHtml(q) + '"') : '') + '.</div>';
+        grid.innerHTML =
+          '<div class="col-span-full rounded-xl border border-slate-800 bg-slate-950/60 p-4 space-y-3 text-center">' +
+            '<p class="text-xs text-slate-400">No roster news articles loaded right now' + (q ? (' for “' + escapeHtml(q) + '”') : '') + '. Check official results and coverage:</p>' +
+            '<div class="flex flex-wrap justify-center gap-2">' +
+              '<a href="https://www.cnywrestling.com/ii/teams/?id=0258" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-red-500/40 bg-red-600/15 px-2.5 py-1.5 text-[10px] font-bold uppercase text-red-200 hover:bg-red-600/30">CNY Boys</a>' +
+              '<a href="https://www.cnywrestling.com/ii/teams/?id=0931" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-sky-400/40 bg-sky-500/15 px-2.5 py-1.5 text-[10px] font-bold uppercase text-sky-200 hover:bg-sky-500/30">CNY Girls</a>' +
+              '<a href="https://www.flowrestling.org/search?q=Schenectady%20wrestling" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-[10px] font-bold uppercase text-slate-300 hover:text-white">FloWrestling</a>' +
+              '<a href="https://www.usabracketing.com/" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-[10px] font-bold uppercase text-slate-300 hover:text-white">USA Bracketed</a>' +
+              '<a href="https://news.google.com/search?q=%22Schenectady%22%20OR%20%22Niskayuna-Schenectady%22%20wrestling%20when%3A1y&hl=en-US&gl=US&ceid=US%3Aen" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-[10px] font-bold uppercase text-slate-300 hover:text-white">Past year news</a>' +
+            '</div>' +
+          '</div>';
         return;
       }
       grid.innerHTML = filtered.map(function (a) {
@@ -8807,10 +9400,125 @@
 
 
     let currentDonorType = 'individual';
+    function switchRallyTab(tab) {
+      const target = tab === 'challenges' ? 'challenges' : 'pinathon';
+      const pPin = document.getElementById('rally-panel-pinathon');
+      const pCh = document.getElementById('rally-panel-challenges');
+      const bPin = document.getElementById('rally-tab-pinathon');
+      const bCh = document.getElementById('rally-tab-challenges');
+      const gPin = document.getElementById('rally-badge-pinathon');
+      const gCh = document.getElementById('rally-badge-challenges');
+      if (pPin) pPin.classList.toggle('hidden', target !== 'pinathon');
+      if (pCh) pCh.classList.toggle('hidden', target !== 'challenges');
+      if (bPin) {
+        bPin.className = target === 'pinathon'
+          ? 'text-left rounded-2xl border-2 border-amber-400 bg-amber-500/15 p-5 shadow-lg transition space-y-2'
+          : 'text-left rounded-2xl border-2 border-amber-500/40 bg-slate-900/90 p-5 shadow-lg hover:border-amber-400 transition space-y-2';
+      }
+      if (bCh) {
+        bCh.className = target === 'challenges'
+          ? 'text-left rounded-2xl border-2 border-red-500 bg-red-600/15 p-5 shadow-lg transition space-y-2'
+          : 'text-left rounded-2xl border-2 border-red-500/60 bg-slate-900/90 p-5 shadow-lg hover:border-red-400 transition space-y-2';
+      }
+      if (gPin) gPin.innerHTML = target === 'pinathon' ? 'Active View &darr;' : 'Open Pin-a-Thon &rarr;';
+      if (gCh) gCh.innerHTML = target === 'challenges' ? 'Active View &darr;' : 'Open Challenges &rarr;';
+    }
+    function switchSupportMode(mode) {
+      if (mode === 'pinathon' || mode === 'challenges') switchRallyTab(mode);
+    }
+
+    function updateDonateImpactPreview(rawAmt) {
+      const el = document.getElementById('donate-impact-preview');
+      if (!el) return;
+      const amt = Math.max(1, parseInt(rawAmt, 10) || 0);
+      let msg = 'Every dollar goes straight to keeping Schenectady Youth Wrestling free and backing our student-athletes.';
+      if (amt >= 1000) msg = 'Patriot Legacy level—funds year-round tournaments, travel, and club mat time with top sponsor recognition.';
+      else if (amt >= 500) msg = 'Electric City Partner level—covers weekend road trips, tournament fees, and featured sponsor recognition.';
+      else if (amt >= 250) msg = 'Community Champion level—funds multiple tournament entries, club access, and full-season recognition.';
+      else if (amt >= 100) msg = 'Covers weekend tournament entry fees and team travel expenses for our wrestlers.';
+      else if (amt >= 50) msg = 'Funds extra club wrestling mat time and practice gear for a Schenectady athlete.';
+      else if (amt >= 25) msg = 'Covers the full registration cost of a Schenectady youth wrestler tournament.';
+      el.innerHTML = '<strong>Your $' + amt.toLocaleString() + ' impact:</strong> ' + msg;
+    }
+
+    // Standalone Zero-Dollar Volunteer Crew Hub (never touches donation form)
+    let selectedVolunteerRoles = [];
+    function toggleVolunteerRole(role) {
+      const idx = selectedVolunteerRoles.indexOf(role);
+      if (idx === -1) selectedVolunteerRoles.push(role);
+      else selectedVolunteerRoles.splice(idx, 1);
+      document.querySelectorAll('.vrole-card').forEach(function (card) {
+        const isSel = selectedVolunteerRoles.indexOf(card.getAttribute('data-vrole')) !== -1;
+        card.classList.toggle('border-sky-400', isSel);
+        card.classList.toggle('bg-sky-500/15', isSel);
+        card.classList.toggle('border-slate-800', !isSel);
+        card.classList.toggle('bg-slate-950/75', !isSel);
+      });
+      const chips = document.getElementById('vol-selected-chips');
+      if (chips) {
+        if (!selectedVolunteerRoles.length) {
+          chips.innerHTML = '<span class="text-[11px] text-slate-500 italic">Tap one or more volunteer roles on the left to select...</span>';
+        } else {
+          chips.innerHTML = selectedVolunteerRoles.map(function (r) {
+            return '<span class="rounded-full border border-sky-400/50 bg-sky-500/15 px-2.5 py-1 text-[11px] font-bold text-sky-200">&#10003; ' + escapeHtml(r) + '</span>';
+          }).join('');
+        }
+      }
+    }
+
+    function submitVolunteerSignup() {
+      const nameEl = document.getElementById('vol-name');
+      const contactEl = document.getElementById('vol-contact');
+      const notesEl = document.getElementById('vol-notes');
+      const name = (nameEl ? nameEl.value : '').trim();
+      const contact = (contactEl ? contactEl.value : '').trim();
+      const notes = (notesEl ? notesEl.value : '').trim();
+      if (!name || !contact) {
+        if (typeof showToast === 'function') showToast('Please add your name and email or cell so Coach can reach you.');
+        return;
+      }
+      const roles = selectedVolunteerRoles.length ? selectedVolunteerRoles.slice() : ['General Volunteer Support'];
+      const entry = { id: 'vol-' + Date.now(), name: name, contact: contact, roles: roles, notes: notes, createdAt: new Date().toISOString() };
+      try {
+        const list = safeGet('scsd_volunteers_v1', []);
+        list.unshift(entry);
+        safeSet('scsd_volunteers_v1', list.slice(0, 100));
+      } catch (_) {}
+      // Also notify cloud vault if hosted
+      try {
+        if (window.location && window.location.protocol === 'https:') {
+          fetch(window.location.origin + '/api/vault', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'add_volunteer', volunteer: entry })
+          }).catch(function () {});
+        }
+      } catch (_) {}
+      const box = document.getElementById('vol-confirm-box');
+      const txt = document.getElementById('vol-confirm-text');
+      if (txt) txt.textContent = 'Thank you, ' + name + '! Coach has your note for: ' + roles.join(', ') + '. We will reach out at ' + contact + '.';
+      if (box) box.classList.remove('hidden');
+      if (nameEl) nameEl.value = '';
+      if (contactEl) contactEl.value = '';
+      if (notesEl) notesEl.value = '';
+      selectedVolunteerRoles = [];
+      toggleVolunteerRole('__reset__');
+      selectedVolunteerRoles = [];
+      document.querySelectorAll('.vrole-card').forEach(function (c) {
+        c.classList.remove('border-sky-400', 'bg-sky-500/15');
+        c.classList.add('border-slate-800', 'bg-slate-950/75');
+      });
+      const chips = document.getElementById('vol-selected-chips');
+      if (chips) chips.innerHTML = '<span class="text-[11px] text-slate-500 italic">Tap one or more volunteer roles on the left to select...</span>';
+      if (typeof showToast === 'function') showToast('Thank you for stepping up for Schenectady Wrestling!');
+    }
+
     function setDonorType(type) {
       currentDonorType = type === 'business' ? 'business' : 'individual';
       const hidden = document.getElementById('donor-type');
       if (hidden) hidden.value = currentDonorType;
+      const bizPicks = document.getElementById('business-sponsor-picks');
+      if (bizPicks) bizPicks.classList.toggle('hidden', currentDonorType !== 'business');
       const bInd = document.getElementById('dtype-individual');
       const bBiz = document.getElementById('dtype-business');
       if (bInd && bBiz) {
@@ -8847,6 +9555,7 @@
     }
 
     function selectSupportTier(amt, tierLabel, fundKey) {
+      switchSupportMode('direct');
       setDonateAmount(amt);
       const customInp = document.getElementById('donate-custom');
       if (customInp) customInp.value = amt;
@@ -8868,6 +9577,7 @@
     function setDonateAmount(amt) {
       const inp = document.getElementById('donate-custom');
       if (inp) inp.value = amt;
+      updateDonateImpactPreview(amt);
       document.querySelectorAll('.amt-btn').forEach(function (btn) {
         const isSel = parseInt(btn.textContent.replace('$', ''), 10) === amt;
         btn.className = isSel
@@ -9542,7 +10252,7 @@
       return String(name || '')
         .toLowerCase()
         .replace(/^(@|vs\.?|at)\s+/i, '')
-        .replace(/(high school|hs|central school|academy)/gi, function (m) { return m.toLowerCase() === 'academy' ? 'academy' : ''; })
+        .replace(/\b(high school|hs|central school|academy)\b/gi, function (m) { return m.toLowerCase() === 'academy' ? 'academy' : ''; })
         .replace(/[^a-z0-9]/g, '');
     }
 
@@ -9741,7 +10451,7 @@
           applyLiveCnyPayload(cachedSnap.boys, cachedSnap.girls, cachedSnap.syncedAt, false, false, cachedSnap.bouts);
         }
       } catch (e) {}
-      if (!force) {
+      if (!force && !(window.location && window.location.protocol === 'https:')) {
         const lastTs = Number(safeGet('scsd_cny_synced_ts_v1', 0)) || 0;
         const _nowD = new Date();
         const _m = _nowD.getMonth() + 1;
@@ -9758,7 +10468,7 @@
       // Try static GitHub Actions JSON first (0 Netlify function credits!), then fall back to /api/cny-sync
       if (isHttpsHosted && !force) {
         try {
-          const staticRes = await fetch(window.location.origin + '/data/cny-latest.json', { cache: 'default' });
+          const staticRes = await fetch(window.location.origin + '/data/cny-latest.json', { cache: 'no-cache' });
           if (staticRes.ok) {
             const sData = await staticRes.json();
             if (sData && sData.ok && (sData.boys || sData.girls)) {
@@ -9777,9 +10487,10 @@
           }
         } catch (e) {}
       }
-      const baseCandidates = configured
-        ? [configured]
-        : (isHttpsHosted ? [window.location.origin + '/api/cny-sync'] : []);
+      // Polite fetching: never call live /api/cny-sync on normal visitor page loads (only static /data/cny-latest.json or explicit Coach force check)
+      const baseCandidates = force
+        ? (configured ? [configured] : (isHttpsHosted ? [window.location.origin + '/api/cny-sync'] : []))
+        : [];
       let lastHttpStatus = 0;
       for (let i = 0; i < baseCandidates.length; i++) {
         try {
@@ -9994,6 +10705,9 @@
       if (schoolPane && !schoolPane.classList.contains('hidden')) {
         renderSchoolProfile(getSchoolProfileBySlug(activeSchoolSlug));
       }
+
+      // Keep structured data in sync with whatever schedules we just rendered
+      try { injectDynamicSportsEventSchema(); } catch (_) {}
 
       const _hrs = getConfiguredSyncHours(); if (!silent) showToast(connectedCount > 0 ? ('Live CNY sync complete! Next auto-sync in ' + _hrs + 'h.') : 'Snapshot refreshed (live CNY auto-sync requires Netlify Functions via GitHub deploy).');
     }
@@ -10635,7 +11349,6 @@
           safeSet('scsd_gear_exchange_v1', data.gearExchange);
         }
         renderAlumniDirectory();
-        renderMatHoursLeaderboard();
         populateOffSeasonRosterList();
         renderGearExchange();
         renderCloudBackupHistory(data.backups || []);
@@ -11009,7 +11722,9 @@
       const category = getElVal('gear-category', 'Wrestling Shoes');
       const size = getElVal('gear-size', '').trim();
       const condition = getElVal('gear-condition', 'Good');
-      const notes = getElVal('gear-notes', '').trim();
+      const handoff = getElVal('gear-handoff', 'Drop-Off to Coach (Door #26 / Practice)');
+      const rawNotes = getElVal('gear-notes', '').trim();
+      const notes = '[' + handoff + ']' + (rawNotes ? (' ' + rawNotes) : '');
       const donorName = getElVal('gear-donor-name', '').trim();
       const donorContact = getElVal('gear-donor-contact', '').trim();
 
@@ -11047,7 +11762,11 @@
       const form = document.getElementById('gear-exchange-form');
       if (form) form.reset();
 
-      showToast('Thank you! ' + category + ' (Size ' + size + ') is now live on the $0 Pass-It-Down Exchange.');
+      const confirmBox = document.getElementById('gear-donate-confirm');
+      const confirmTxt = document.getElementById('gear-donate-confirm-text');
+      if (confirmTxt) confirmTxt.textContent = 'Thank you, ' + donorName + '! Coach Chad has your private note for ' + category + ' (Size ' + size + ') via ' + handoff + '. Nothing is posted publicly.';
+      if (confirmBox) confirmBox.classList.remove('hidden');
+      showToast('Thank you! Your private gear donation note was sent to Coach Chad.');
 
       // Sync full item (with private donor contact for Coach Chad's CSV) to Cloud Vault
       postVaultAction('add_gear_item', { item: newItem });
@@ -11115,6 +11834,245 @@
     function formatIcsLocalDt(year, month, day, hour, minute) {
       const p = function (n) { return String(n).padStart(2, '0'); };
       return '' + year + p(month) + p(day) + 'T' + p(hour) + p(minute) + '00';
+    }
+
+    // =========================================================
+    // DYNAMIC SportsEvent SCHEMA (from live schedule arrays)
+    // Injects a separate JSON-LD block so Google always sees
+    // upcoming + recent meets that match the on-page schedule.
+    // =========================================================
+    function toIsoEastern(dt) {
+      if (!dt) return null;
+      const p = function (n) { return String(n).padStart(2, '0'); };
+      // Wrestling season is mostly EST/EDT; use fixed -05:00 for stable schema
+      return dt.year + '-' + p(dt.month) + '-' + p(dt.day) + 'T' + p(dt.hour) + ':' + p(dt.minute) + ':00-05:00';
+    }
+
+    function cleanOpponentName(raw) {
+      return String(raw || '')
+        .replace(/^@\s*/, '')
+        .replace(/\s*\(Home\)\s*$/i, '')
+        .replace(/\s*—\s*Home.*$/i, '')
+        .trim();
+    }
+
+    function buildSportsEventFromScheduleItem(ev, division) {
+      if (!ev) return null;
+      const dt = parseWrestlingEventDate(ev.date || ev.matchKey, ev.time);
+      if (!dt) return null;
+
+      const isGirls = division === 'girls';
+      const teamId = isGirls
+        ? 'https://schenectadywrestling.com/#girls-team'
+        : 'https://schenectadywrestling.com/#boys-team';
+      const teamLabel = isGirls
+        ? 'Niskayuna–Schenectady Girls'
+        : 'Schenectady Patriots';
+
+      const titleCore = cleanOpponentName(ev.event || ev.opponent || 'Wrestling Meet');
+      if (!titleCore || titleCore === 'Wrestling Meet') return null;
+
+      const isTourn = /tourney|tournament|duals|classic|invitational|championship|sectional|state|headlocks|memorial/i.test(
+        String(ev.type || '') + ' ' + String(ev.tag || '') + ' ' + titleCore
+      );
+      const isHome = /home/i.test(String(ev.type || '')) || /home/i.test(String(ev.venue || ''));
+      const isAway = /away|^@/i.test(String(ev.type || '')) || /^\s*@/.test(String(ev.opponent || ev.event || ''));
+      const completed = String(ev.status || '').toLowerCase() === 'completed' || Boolean(ev.result);
+
+      const startIso = toIsoEastern(dt);
+      if (!startIso) return null;
+
+      // Tournaments often run several hours; duals ~2h
+      const endHour = Math.min(23, dt.hour + (isTourn ? 6 : 2));
+      const endIso = toIsoEastern({ year: dt.year, month: dt.month, day: dt.day, hour: endHour, minute: dt.minute });
+
+      let venueName = String(ev.venue || '')
+        .split(/[•(–—]/)[0]
+        .replace(/\s+-\s+.*$/, '')
+        .replace(/\s*—\s*.*$/, '')
+        .trim();
+      if (!venueName || /^tbd$/i.test(venueName)) {
+        venueName = isHome ? 'Pat Riley Sports Center' : 'Section II Venue';
+      }
+
+      const isHomeVenue = isHome || /pat riley|schenectady hs|schenectady high|schenectady high school/i.test(venueName);
+
+      // Google Event rich results require location as Place WITH address (PostalAddress).
+      // Always inline a complete Place — do not rely on @id resolution for eligibility.
+      const locationPlace = isHomeVenue
+        ? {
+            '@type': 'Place',
+            'name': 'Pat Riley Sports Center',
+            'address': {
+              '@type': 'PostalAddress',
+              'streetAddress': '1445 The Plaza',
+              'addressLocality': 'Schenectady',
+              'addressRegion': 'NY',
+              'postalCode': '12308',
+              'addressCountry': 'US'
+            }
+          }
+        : {
+            '@type': 'Place',
+            'name': venueName,
+            'address': {
+              '@type': 'PostalAddress',
+              'addressLocality': venueName
+                .replace(/\s+HS.*$/i, '')
+                .replace(/\s+High School.*$/i, '')
+                .replace(/\s+Gym.*$/i, '')
+                .trim() || venueName,
+              'addressRegion': 'NY',
+              'addressCountry': 'US'
+            }
+          };
+
+      const slugBase = (ev.eventId || (division + '-' + titleCore + '-' + dt.year + '-' + dt.month + '-' + dt.day))
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-|-$/g, '')
+        .slice(0, 72);
+
+      const eventName = isTourn
+        ? titleCore
+        : (teamLabel + (isAway ? ' at ' : ' vs ') + titleCore);
+
+      const eventObj = {
+        '@type': 'SportsEvent',
+        '@id': 'https://schenectadywrestling.com/#event-' + slugBase,
+        'name': eventName,
+        'description': (completed && ev.result
+          ? (teamLabel + ' ' + String(ev.result) + (ev.tag ? ' (' + ev.tag + ')' : ''))
+          : ((isTourn ? 'Tournament: ' : 'Dual meet: ') + titleCore + (ev.tag ? ' — ' + ev.tag : ''))
+        ).slice(0, 300),
+        'sport': 'Wrestling',
+        'startDate': startIso,
+        'endDate': endIso,
+        'eventStatus': 'https://schema.org/EventScheduled',
+        'eventAttendanceMode': 'https://schema.org/OfflineEventAttendanceMode',
+        'location': locationPlace,
+        'organizer': {
+          '@type': 'SportsOrganization',
+          'name': 'Schenectady Patriots Wrestling',
+          'url': 'https://schenectadywrestling.com/'
+        },
+        'url': isGirls
+          ? 'https://schenectadywrestling.com/#girls'
+          : 'https://schenectadywrestling.com/#varsity',
+        'image': [
+          'https://schenectadywrestling.com/og-share-card.png'
+        ]
+      };
+
+      // Teams / competitors (inline minimal SportsTeam so validators don't need graph resolution)
+      const ourTeam = {
+        '@type': 'SportsTeam',
+        '@id': teamId,
+        'name': isGirls ? 'Niskayuna–Schenectady Girls Wrestling Co-Op' : 'Schenectady Patriots Boys Wrestling',
+        'sport': 'Wrestling'
+      };
+      if (isTourn) {
+        eventObj.competitor = [ourTeam];
+      } else if (isHome) {
+        eventObj.homeTeam = ourTeam;
+        eventObj.awayTeam = { '@type': 'SportsTeam', 'name': titleCore, 'sport': 'Wrestling' };
+      } else {
+        eventObj.awayTeam = ourTeam;
+        eventObj.homeTeam = { '@type': 'SportsTeam', 'name': titleCore, 'sport': 'Wrestling' };
+      }
+
+      if (ev.boxScoreUrl || ev.cnyUrl) {
+        eventObj.sameAs = String(ev.boxScoreUrl || ev.cnyUrl);
+      }
+
+      // Internal sort helpers (stripped before publish)
+      eventObj._sortTs = Date.UTC(dt.year, dt.month - 1, dt.day, dt.hour, dt.minute);
+      eventObj._completed = completed;
+
+      return eventObj;
+    }
+
+    function isValidSportsEventNode(node) {
+      if (!node || node['@type'] !== 'SportsEvent') return false;
+      if (!node.name || !node.startDate) return false;
+      if (!node.location || node.location['@type'] !== 'Place') return false;
+      if (!node.location.address || node.location.address['@type'] !== 'PostalAddress') return false;
+      if (!node.location.address.addressCountry) return false;
+      return true;
+    }
+
+    function injectDynamicSportsEventSchema() {
+      try {
+        const boys = Array.isArray(varsitySchedule) ? varsitySchedule : [];
+        const girls = Array.isArray(girlsSchedule) ? girlsSchedule : [];
+
+        const all = [];
+        boys.forEach(function (ev) {
+          const node = buildSportsEventFromScheduleItem(ev, 'boys');
+          if (node && isValidSportsEventNode(node)) all.push(node);
+        });
+        girls.forEach(function (ev) {
+          const node = buildSportsEventFromScheduleItem(ev, 'girls');
+          if (node && isValidSportsEventNode(node)) all.push(node);
+        });
+
+        if (!all.length) return;
+
+        const now = Date.now();
+        // Upcoming first (Google Event rich results favor future dates), then recent completed
+        const upcoming = all
+          .filter(function (e) { return !e._completed && e._sortTs >= now - 12 * 3600 * 1000; })
+          .sort(function (a, b) { return a._sortTs - b._sortTs; })
+          .slice(0, 8);
+        const recent = all
+          .filter(function (e) { return e._completed; })
+          .sort(function (a, b) { return b._sortTs - a._sortTs; })
+          .slice(0, 3);
+
+        const selected = upcoming.concat(recent);
+
+        // Strip internal fields; keep only schema.org properties
+        const graph = selected.map(function (e) {
+          const copy = {};
+          Object.keys(e).forEach(function (k) {
+            if (k.charAt(0) !== '_') copy[k] = e[k];
+          });
+          return copy;
+        }).filter(isValidSportsEventNode);
+
+        if (!graph.length) return;
+
+        const payload = {
+          '@context': 'https://schema.org',
+          '@graph': graph
+        };
+
+        // Validate JSON round-trip before writing to DOM
+        const jsonText = JSON.stringify(payload);
+        JSON.parse(jsonText);
+
+        let el = document.getElementById('dynamic-sports-events-schema');
+        if (!el) {
+          el = document.createElement('script');
+          el.type = 'application/ld+json';
+          el.id = 'dynamic-sports-events-schema';
+          document.head.appendChild(el);
+        }
+        el.textContent = jsonText;
+      } catch (err) {
+        console.warn('Dynamic SportsEvent schema inject failed:', err);
+      }
+    }
+
+    // Directions link for upcoming (not yet completed) events — opens Maps with the venue name
+    function venueDirectionsHtml(ev) {
+      try {
+        if (!ev || ev.status === 'completed' || !ev.venue) return '';
+        var q = String(ev.venue).split(/[•(–—]/)[0].replace(/\s+-\s+.*$/, '').trim();
+        if (!q || /^(tbd|home)$/i.test(q)) return '';
+        var url = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q + ', New York');
+        return ' <a href="' + url + '" target="_blank" rel="noopener noreferrer" class="dir-link ml-1 font-bold text-sky-400 hover:underline" aria-label="Directions to ' + String(q).replace(/"/g, '') + '">\ud83d\udccd Directions</a>';
+      } catch (e) { return ''; }
     }
 
     function downloadScheduleIcs(division) {
@@ -11265,7 +12223,7 @@
       ctx.font = '900 72px sans-serif';
       ctx.fillText('SCHENECTADY PATRIOTS', W / 2, 195);
 
-      const isWin = /^W/i.test(ev.result || '');
+      const isWin = /^W\b/i.test(ev.result || '');
       ctx.fillStyle = isWin ? '#10b981' : '#f59e0b';
       ctx.font = '900 36px sans-serif';
       ctx.fillText(isWin ? 'FINAL SCORE  •  PATRIOTS VICTORY' : 'FINAL SCORE', W / 2, 260);
@@ -11837,6 +12795,8 @@
         initCnyBookmarklet();
         initMatsideFormOptions();
         updatePinAThonPreview();
+        // Seed schema from embedded schedules immediately (before async CNY sync)
+        try { injectDynamicSportsEventSchema(); } catch (_) {}
         syncAllLiveData(true);
 
         const validTabs = ['home', 'scoreboard', 'varsity', 'youth', 'girls', 'nutrition', 'strength', 'coaches', 'history', 'supporters', 'donate'];
@@ -11862,6 +12822,7 @@
           if (hash === 'pinathon' || hash === 'pin-a-thon') {
             openDonate('boys');
             setTimeout(function () {
+              if (typeof switchSupportMode === 'function') switchSupportMode('pinathon');
               const patEl = document.getElementById('pin-a-thon-section');
               if (patEl) patEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }, 120);
@@ -11916,6 +12877,203 @@
         const diag = document.getElementById('maint-diag-log');
         if (diag) diag.textContent = (diag.textContent ? diag.textContent + '\n' : '') + msg;
       } catch (_) {}
+    });
+
+
+    /* ===== PATRIOT COMBAT READINESS & P4P STRENGTH LAB + CTRL+K COMMAND PALETTE ===== */
+    function updateStrengthLab() {
+      const bwEl = document.getElementById('sl-bw');
+      const pullEl = document.getElementById('sl-pullups');
+      const pushEl = document.getElementById('sl-pushups');
+      const squatEl = document.getElementById('sl-squat');
+      const mileEl = document.getElementById('sl-mile');
+      if (!bwEl || !pullEl || !pushEl || !squatEl || !mileEl) return;
+
+      const bw = Math.max(95, Number(bwEl.value) || 144);
+      const pull = Number(pullEl.value) || 0;
+      const push = Number(pushEl.value) || 0;
+      const squat = Number(squatEl.value) || 95;
+      const mileSec = Number(mileEl.value) || 375;
+
+      const ratio = squat / bw;
+      const mins = Math.floor(mileSec / 60);
+      const secs = mileSec % 60;
+      const mileFmt = mins + ':' + (secs < 10 ? '0' : '') + secs;
+
+      document.getElementById('sl-bw-val').textContent = bw + ' lbs';
+      document.getElementById('sl-pullups-val').textContent = pull + ' reps';
+      document.getElementById('sl-pushups-val').textContent = push + ' reps';
+      document.getElementById('sl-squat-val').textContent = squat + ' lbs (' + ratio.toFixed(2) + '× BW)';
+      document.getElementById('sl-mile-val').textContent = mileFmt;
+
+      // Weight-adjusted NYSPHSAA State Contender targets (heavier weights scale pull/run slightly)
+      const pullTarget = bw >= 215 ? 12 : (bw >= 175 ? 16 : 20);
+      const pushTarget = bw >= 215 ? 55 : 70;
+      const legTarget = bw >= 215 ? 1.85 : 2.0; // 2.0x BW squat/trap-bar DL
+      const mileTarget = bw >= 215 ? 405 : (bw >= 175 ? 370 : 345); // 5:45 for light/mid, 6:45 for HWT
+      const mileFloor = mileTarget + 180;
+
+      const pullPct = Math.max(0, Math.min(100, Math.round((pull / pullTarget) * 100)));
+      const pushPct = Math.max(0, Math.min(100, Math.round((push / pushTarget) * 100)));
+      const legsPct = Math.max(0, Math.min(100, Math.round((ratio / legTarget) * 100)));
+      const gasPct = Math.max(0, Math.min(100, Math.round(((mileFloor - mileSec) / (mileFloor - mileTarget)) * 100)));
+
+      const overall = Math.round((pullPct * 0.28) + (pushPct * 0.22) + (legsPct * 0.28) + (gasPct * 0.22));
+
+      document.getElementById('sl-score-num').textContent = overall;
+      document.getElementById('sl-p-pull').textContent = pullPct + '%';
+      document.getElementById('sl-b-pull').style.width = pullPct + '%';
+      document.getElementById('sl-p-push').textContent = pushPct + '%';
+      document.getElementById('sl-b-push').style.width = pushPct + '%';
+      document.getElementById('sl-p-legs').textContent = legsPct + '%';
+      document.getElementById('sl-b-legs').style.width = legsPct + '%';
+      document.getElementById('sl-p-gas').textContent = gasPct + '%';
+      document.getElementById('sl-b-gas').style.width = gasPct + '%';
+
+      const badge = document.getElementById('sl-tier-badge');
+      if (overall >= 90) {
+        badge.textContent = '★ NY State Contender';
+        badge.className = 'rounded-lg border border-amber-400/60 bg-amber-500/20 px-3 py-1.5 text-[11px] font-extrabold uppercase text-amber-300';
+      } else if (overall >= 75) {
+        badge.textContent = 'Section II Podium Pace';
+        badge.className = 'rounded-lg border border-emerald-400/50 bg-emerald-500/15 px-3 py-1.5 text-[11px] font-extrabold uppercase text-emerald-300';
+      } else if (overall >= 55) {
+        badge.textContent = 'Varsity Starter Standard';
+        badge.className = 'rounded-lg border border-sky-400/50 bg-sky-500/15 px-3 py-1.5 text-[11px] font-extrabold uppercase text-sky-300';
+      } else {
+        badge.textContent = 'Patriot Builder Tier';
+        badge.className = 'rounded-lg border border-slate-600 bg-slate-800/80 px-3 py-1.5 text-[11px] font-extrabold uppercase text-slate-300';
+      }
+
+      const pillars = [
+        { key: 'pull', pct: pullPct, tip: 'Add 3×max towel pull-ups & rope climbs after practice to build dominant wrist-control pulling power.' },
+        { key: 'legs', pct: legsPct, tip: 'Build explosive penetration-step drive with trap-bar deadlifts (4×5), Bulgarian split squats, and box jumps.' },
+        { key: 'gas', pct: gasPct, tip: 'Upgrade 3rd-period recovery with 6×400m track repeats (90s rest) and 2-minute shadow-wrestling sprints.' },
+        { key: 'push', pct: pushPct, tip: 'Build hand-fighting stamina with 3 sets of tempo push-ups, med-ball slams, and 45-second sprawl intervals.' }
+      ].sort(function (a, b) { return a.pct - b.pct; });
+
+      const focusEl = document.getElementById('sl-coach-focus');
+      if (focusEl) {
+        focusEl.innerHTML = '<span class="font-extrabold uppercase text-amber-300">Priority Focus:</span> ' + pillars[0].tip;
+      }
+    }
+    document.addEventListener('DOMContentLoaded', function () { try { updateStrengthLab(); } catch (_) {} });
+
+    // Pro Quick-Jump Command Palette (Ctrl+K or /)
+    let cmdItems = [];
+    let cmdActiveIdx = 0;
+
+    function openCommandPalette() {
+      const modal = document.getElementById('patriot-cmd-modal');
+      const input = document.getElementById('patriot-cmd-input');
+      if (!modal || !input) return;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      input.value = '';
+      cmdActiveIdx = 0;
+      renderCommandPaletteResults();
+      setTimeout(function () { input.focus(); }, 20);
+    }
+
+    function closeCommandPalette() {
+      const modal = document.getElementById('patriot-cmd-modal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function buildCommandPaletteIndex() {
+      const list = [
+        { type: 'Tab', title: 'Live Scoreboard & Stat Leaders', sub: 'Dual scores, 14-bout box scores, Tale of the Tape', run: function () { switchTab('scoreboard'); } },
+        { type: 'Tab', title: 'Boys Varsity Hub (6–2, 3–0 League)', sub: '51 athletes, schedule, 20-year archive', run: function () { switchTab('varsity'); } },
+        { type: 'Tab', title: 'Niskayuna–Schenectady Girls Co-Op', sub: '33 athletes, schedule & state medalists', run: function () { switchTab('girls'); } },
+        { type: 'Tab', title: '100% Free Youth Wrestling (Grades 1–6)', sub: 'Free signup, gear exchange & practice info', run: function () { switchTab('youth'); } },
+        { type: 'Tool', title: 'Launch Combat Readiness & P4P Strength Lab', sub: 'Pound-for-Pound Section II & NY State Wrestling Benchmarks', run: function () { switchTab('strength'); setTimeout(function () { var el = document.getElementById('patriot-strength-lab'); if (el) el.scrollIntoView({ behavior: 'smooth' }); }, 80); } },
+        { type: 'Action', title: 'Add Boys Schedule to Phone Calendar (.ics)', sub: '1-tap Apple & Google Calendar download', run: function () { downloadScheduleIcs('boys'); } },
+        { type: 'Action', title: 'Add Girls Schedule to Phone Calendar (.ics)', sub: '1-tap Apple & Google Calendar download', run: function () { downloadScheduleIcs('girls'); } },
+        { type: 'Admin', title: 'Open Coach Setup & Matside Box Score Entry', sub: 'Bookmarklet, Matside entry, CNY sync & backups', run: function () { openCoachSetup(); } }
+      ];
+      if (Array.isArray(varsityRoster)) {
+        varsityRoster.forEach(function (w) {
+          list.push({
+            type: 'Boys',
+            title: formatDisplayName(w.name),
+            sub: 'Boys Varsity • ' + (w.weight || '—') + ' lbs • ' + (w.record || '0-0'),
+            run: function () { openWrestlerProfile('varsity', getWrestlerSlug(w.name)); }
+          });
+        });
+      }
+      if (Array.isArray(girlsRoster)) {
+        girlsRoster.forEach(function (w) {
+          list.push({
+            type: 'Girls',
+            title: formatDisplayName(w.name),
+            sub: 'Girls Co-Op • ' + (w.weight || '—') + ' lbs • ' + (w.record || '0-0'),
+            run: function () { openWrestlerProfile('girls', getWrestlerSlug(w.name)); }
+          });
+        });
+      }
+      return list;
+    }
+
+    function renderCommandPaletteResults() {
+      const wrap = document.getElementById('patriot-cmd-results');
+      const input = document.getElementById('patriot-cmd-input');
+      if (!wrap || !input) return;
+      const q = String(input.value || '').toLowerCase().trim();
+      const all = buildCommandPaletteIndex();
+      cmdItems = q
+        ? all.filter(function (it) { return (it.title + ' ' + it.sub + ' ' + it.type).toLowerCase().indexOf(q) !== -1; }).slice(0, 12)
+        : all.slice(0, 8);
+      if (cmdActiveIdx >= cmdItems.length) cmdActiveIdx = 0;
+      if (!cmdItems.length) {
+        wrap.innerHTML = '<div class="p-4 text-center text-xs text-slate-400">No wrestlers, tabs, or actions match "' + escapeHtml(q) + '".</div>';
+        return;
+      }
+      wrap.innerHTML = cmdItems.map(function (it, idx) {
+        const active = idx === cmdActiveIdx ? 'bg-slate-800/90 border-l-2 border-l-amber-400' : 'hover:bg-slate-900/80';
+        const tagCls = it.type === 'Girls' ? 'bg-sky-500/20 text-sky-300' : (it.type === 'Boys' ? 'bg-red-600/20 text-red-300' : 'bg-amber-500/20 text-amber-300');
+        return '<button type="button" onclick="execCommandPaletteItem(' + idx + ')" class="w-full text-left px-3 py-2.5 rounded-lg flex items-center justify-between gap-3 transition ' + active + '">' +
+          '<div><div class="text-xs font-bold text-white">' + escapeHtml(it.title) + '</div><div class="text-[11px] text-slate-400">' + escapeHtml(it.sub) + '</div></div>' +
+          '<span class="shrink-0 rounded px-2 py-0.5 text-[10px] font-extrabold uppercase ' + tagCls + '">' + escapeHtml(it.type) + '</span>' +
+        '</button>';
+      }).join('');
+    }
+
+    function execCommandPaletteItem(idx) {
+      const item = cmdItems[idx];
+      closeCommandPalette();
+      if (item && typeof item.run === 'function') item.run();
+    }
+
+    function handleCommandPaletteKey(ev) {
+      if (ev.key === 'ArrowDown') {
+        ev.preventDefault();
+        if (cmdItems.length) { cmdActiveIdx = (cmdActiveIdx + 1) % cmdItems.length; renderCommandPaletteResults(); }
+      } else if (ev.key === 'ArrowUp') {
+        ev.preventDefault();
+        if (cmdItems.length) { cmdActiveIdx = (cmdActiveIdx - 1 + cmdItems.length) % cmdItems.length; renderCommandPaletteResults(); }
+      } else if (ev.key === 'Enter') {
+        ev.preventDefault();
+        execCommandPaletteItem(cmdActiveIdx);
+      } else if (ev.key === 'Escape') {
+        ev.preventDefault();
+        closeCommandPalette();
+      }
+    }
+
+    window.addEventListener('keydown', function (ev) {
+      const tag = ev.target && ev.target.tagName ? ev.target.tagName.toLowerCase() : '';
+      const isTyping = tag === 'input' || tag === 'textarea' || tag === 'select' || (ev.target && ev.target.isContentEditable);
+      if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'k') {
+        ev.preventDefault();
+        openCommandPalette();
+      } else if (!isTyping && ev.key === '/') {
+        ev.preventDefault();
+        openCommandPalette();
+      } else if (ev.key === 'Escape') {
+        closeCommandPalette();
+      }
     });
 
     // Subtle Scroll-Reveal Observer for Elevated Cards (respects prefers-reduced-motion)
@@ -11977,5 +13135,132 @@
       <button type="button" onclick="closeInstallModal()" class="w-full rounded-xl bg-blue-600 py-2.5 text-xs font-extrabold uppercase text-white hover:bg-blue-500 transition">Got It</button>
     </div>
   </div>
+
+<!-- Pro Power-User Quick-Jump Command Palette (Ctrl+K or /) -->
+  <div id="patriot-cmd-modal" onclick="if(event.target===this) closeCommandPalette()" class="fixed inset-0 z-50 hidden items-start justify-center bg-slate-950/85 backdrop-blur-sm p-4 pt-16 sm:pt-24">
+    <div class="glass-card w-full max-w-xl rounded-2xl border border-slate-700 overflow-hidden shadow-2xl">
+      <div class="flex items-center gap-2.5 border-b border-slate-800 px-4 py-3 bg-slate-950/80">
+        <span class="text-amber-400 font-extrabold text-sm">&#9889;</span>
+        <input id="patriot-cmd-input" type="text" oninput="renderCommandPaletteResults()" onkeydown="handleCommandPaletteKey(event)" placeholder="Jump to any wrestler, legend, tab, or action... (Esc to close)" class="w-full bg-transparent text-sm text-white placeholder-slate-400 focus:outline-none" autocomplete="off" />
+        <kbd class="hidden sm:inline-block rounded border border-slate-700 bg-slate-900 px-1.5 py-0.5 text-[10px] font-bold text-slate-400">ESC</kbd>
+      </div>
+      <div id="patriot-cmd-results" class="max-h-80 overflow-y-auto divide-y divide-slate-800/70 p-2"></div>
+      <div class="flex items-center justify-between border-t border-slate-800 bg-slate-950/90 px-4 py-2 text-[10px] text-slate-400">
+        <span>Tip: Press <kbd class="rounded border border-slate-700 bg-slate-900 px-1 py-0.5 font-bold text-slate-300">/</kbd> or <kbd class="rounded border border-slate-700 bg-slate-900 px-1 py-0.5 font-bold text-slate-300">Ctrl+K</kbd> anywhere</span>
+        <span>&uarr;&darr; Navigate &bull; Enter to Open</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live results freshness badge: reads data/cny-status.json written by the auto-sync -->
+  <script>
+  (function () {
+    var state = { status: null, latest: null };
+    function inSeason(d) { var m = d.getMonth() + 1, day = d.getDate(); return (m === 11 && day >= 15) || m === 12 || m === 1 || m === 2 || (m === 3 && day <= 10); }
+    function fmt(d) { try { return d.toLocaleDateString([], { month: 'short', day: 'numeric' }); } catch (e) { return ''; } }
+    var TONES = {
+      ok:   ['border-emerald-500/30', 'bg-emerald-500/10', 'text-emerald-300'],
+      warn: ['border-amber-500/40', 'bg-amber-500/10', 'text-amber-300'],
+      idle: ['border-slate-700', 'bg-slate-900', 'text-slate-300']
+    };
+    var ALL = [].concat(TONES.ok, TONES.warn, TONES.idle);
+    function paint(el, text, tone, title) {
+      if (!el) return;
+      ALL.forEach(function (c) { el.classList.remove(c); });
+      TONES[tone].forEach(function (c) { el.classList.add(c); });
+      el.textContent = text;
+      if (title) el.title = title; else el.removeAttribute('title');
+    }
+    window.__renderCnyFreshness = function () {
+      var st = state.status || {}, lt = state.latest || {};
+      var stamp = st.verifiedAt || st.lastSuccess || lt.syncedAt;
+      var when = stamp ? new Date(stamp) : null;
+      var ageH = when && !isNaN(when) ? (Date.now() - when.getTime()) / 36e5 : null;
+      var text, tone, title = '';
+      if (!inSeason(new Date())) {
+        text = 'Off-season • results post when the season starts'; tone = 'idle';
+      } else if (ageH === null) {
+        text = 'Auto-updates after each dual meet'; tone = 'idle';
+      } else if (ageH <= 30 && st.ok !== false) {
+        text = 'Results verified ' + (ageH < 1 ? 'just now' : ageH < 20 ? 'today' : 'yesterday') + ' • ' + fmt(when); tone = 'ok';
+      } else {
+        text = 'Results as of ' + fmt(when) + ' • update pending'; tone = 'warn';
+        title = st.message || 'The latest results from CNY Wrestling have not been pulled in yet.';
+      }
+      paint(document.getElementById('live-sync-status'), text, tone, title);
+      paint(document.getElementById('sb-sync-meta'), text, tone, title);
+      window.__scsdCnyStatus = { status: st, ageHours: ageH };
+    };
+    function load() {
+      var bust = '?t=' + Math.floor(Date.now() / 3e5);
+      Promise.all([
+        fetch('/data/cny-status.json' + bust, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
+        fetch('/data/cny-latest.json' + bust, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+      ]).then(function (res) { state.status = res[0]; state.latest = res[1]; window.__renderCnyFreshness(); });
+    }
+    if (location.protocol === 'https:' || location.protocol === 'http:') load(); else window.__renderCnyFreshness();
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) load(); });
+  })();
+  </script>
+
+  <!-- ===== v2.2 UX layer: mobile header fit, tap targets, auto-hiding tab strip, kickoff goal, ways-to-help ===== -->
+  <style>
+    /* Phones: if the brand text is ever too wide (slow/missing web font), it truncates instead of pushing Support/Menu off-screen */
+    @media (max-width: 1023px) {
+      header button.group { flex-shrink: 1; min-width: 0; }
+      header button.group > div.leading-tight { min-width: 0; white-space: normal !important; line-height: 1; }
+      header button.group > div.leading-tight > div:first-child { white-space: normal; }
+    }
+    @media (max-width: 400px) { header .font-display.text-xl { font-size: 1rem; } }
+    /* Quick-tab strip tucks away while reading, returns on scroll up */
+    #mobile-quick-tabs { transition: max-height .25s ease, opacity .2s ease, padding .25s ease; max-height: 64px; overflow: hidden; }
+    body.qt-hidden #mobile-quick-tabs { max-height: 0; opacity: 0; padding-top: 0; padding-bottom: 0; border-top-width: 0; pointer-events: none; }
+    /* Touch devices: comfortable tap targets for small chips & inline links */
+    @media (pointer: coarse) {
+      .tab-pane button[class*="py-1"], .tab-pane button[class*="py-0.5"] { min-height: 40px; }
+      .tab-pane a.hover\:underline, .tab-pane .dir-link { display: inline-block; padding-block: .55rem; }
+    }
+    .way-card { transition: transform .2s var(--ease-out-expo, ease), border-color .2s; }
+    .way-card:hover { transform: translateY(-2px); border-color: rgba(56,189,248,.5); }
+    @media (prefers-reduced-motion: reduce) { .way-card, #mobile-quick-tabs { transition: none; } .way-card:hover { transform: none; } }
+  </style>
+  <script>
+  (function () {
+    // 1) Hide the quick-tab strip when scrolling down, show on scroll up (phones only)
+    var lastY = window.scrollY, ticking = false;
+    window.addEventListener('scroll', function () {
+      if (ticking) return; ticking = true;
+      requestAnimationFrame(function () {
+        var y = window.scrollY, d = y - lastY;
+        if (window.innerWidth < 1024) {
+          if (y > 160 && d > 6) document.body.classList.add('qt-hidden');
+          else if (d < -6 || y < 80) document.body.classList.remove('qt-hidden');
+        }
+        lastY = y; ticking = false;
+      });
+    }, { passive: true });
+
+    // 2) Goal bar at $0 reads as a launch, not a failure
+    function kickoff() {
+      var raised = document.getElementById('campaign-raised'), pct = document.getElementById('campaign-pct');
+      if (!raised || !pct) return;
+      var zero = /^\$?0$/.test(raised.textContent.replace(/[,\s]/g, ''));
+      var note = document.getElementById('campaign-kickoff');
+      if (zero) {
+        pct.textContent = 'Kickoff';
+        if (!note) {
+          note = document.createElement('p');
+          note.id = 'campaign-kickoff';
+          note.className = 'text-xs text-amber-200';
+          note.textContent = 'Be the first Patriot to put us on the board — every gift, big or small, starts the climb.';
+          (document.getElementById('campaign-goal-card') || pct.closest('.glass-card')).appendChild(note);
+        }
+      } else if (note) { note.remove(); }
+    }
+    var goalCard = document.getElementById('campaign-raised');
+    if (goalCard && window.MutationObserver) new MutationObserver(kickoff).observe(goalCard, { childList: true, characterData: true, subtree: true });
+    kickoff();
+  })();
+  </script>
 </body>
 </html>

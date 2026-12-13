@@ -6,6 +6,43 @@
   directory = "netlify/functions"
   node_bundler = "esbuild"
 
+# Don't publish source/config files that live in the same folder as the site
+[[redirects]]
+  from = "/README.txt"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/package.json"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/tailwind.config.cjs"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/scripts/*"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/src/*"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/netlify/*"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/.github/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
 [[redirects]]
   from = "/api/cny-sync"
   to = "/.netlify/functions/cny-sync"
@@ -39,6 +76,8 @@
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "geolocation=(), microphone=(), camera=()"
+    X-XSS-Protection = "1; mode=block"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains; preload"
 
 [[headers]]
   for = "/sw.js"
@@ -50,19 +89,36 @@
   [headers.values]
     Cache-Control = "no-cache, must-revalidate"
 
+# Tailwind stylesheet (not fingerprinted, so always revalidate)
+[[headers]]
+  for = "/tailwind.css"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
 # Long-lived caching for static images & icons (cuts Netlify bandwidth & speeds up mobile)
 [[headers]]
   for = "/*.png"
   [headers.values]
-    Cache-Control = "public, max-age=2592000"
+    Cache-Control = "public, max-age=2592000, immutable"
 
 [[headers]]
   for = "/*.jpg"
   [headers.values]
-    Cache-Control = "public, max-age=2592000"
+    Cache-Control = "public, max-age=2592000, immutable"
+
+[[headers]]
+  for = "/*.jpeg"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000, immutable"
+
+[[headers]]
+  for = "/*.webp"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000, immutable"
 
 # Keep GitHub Actions static sync JSON fresh across mobile & desktop CDNs
 [[headers]]
   for = "/data/*.json"
   [headers.values]
     Cache-Control = "public, max-age=300, must-revalidate"
+    Access-Control-Allow-Origin = "*"

@@ -1,9 +1,17 @@
 {
   "name": "schenectady-patriots-wrestling-hub",
-  "version": "2.0.0",
+  "version": "2.3.0",
   "private": true,
-  "description": "Schenectady Patriots Wrestling official hub with CNY auto-sync, Netlify Blobs donor/stats vault, and 12-hour automatic scheduled backups.",
+  "description": "Schenectady Patriots Wrestling official hub with CNY auto-sync, Netlify Blobs donor/stats vault, PWA, rich Schema.org, and accessibility upgrades.",
   "dependencies": {
     "@netlify/blobs": "^8.1.0"
+  },
+  "scripts": {
+    "sync:cny": "FORCE_SYNC=1 node scripts/sync-cny-static.mjs",
+    "sync:news": "node scripts/sync-news-static.mjs",
+    "build:css": "tailwindcss -c tailwind.config.cjs -i src/tailwind.css -o tailwind.css --minify"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.17"
   }
 }
