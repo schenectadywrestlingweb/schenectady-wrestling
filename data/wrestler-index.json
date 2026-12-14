@@ -1,8 +1,8 @@
 {
   "ok": true,
   "season": "2026-27",
-  "source": "Site roster + current CNY team roster + verified athlete profile links",
-  "syncedAt": "2026-12-14T07:30:30.016Z",
+  "source": "Existing site active roster and previously verified CNY profile links",
+  "syncedAt": null,
   "wrestlers": [
     {
       "name": "Baker, Jayvion",
@@ -16,9 +16,7 @@
       "division": "boys",
       "grade": 10,
       "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=445528",
-      "slug": "javion-briscoe",
-      "weight": "285",
-      "currentRecord": "3-3"
+      "slug": "javion-briscoe"
     },
     {
       "name": "Brown, Kazier",
@@ -31,19 +29,15 @@
       "name": "Brown, Raheem",
       "division": "boys",
       "grade": 12,
-      "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=451995",
-      "slug": "raheem-brown",
-      "weight": "138",
-      "currentRecord": "1-1"
+      "cnyUrl": "",
+      "slug": "raheem-brown"
     },
     {
       "name": "Chattergoon, Kelvin",
       "division": "boys",
       "grade": 11,
       "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=439042",
-      "slug": "kelvin-chattergoon",
-      "weight": "118",
-      "currentRecord": "6-2"
+      "slug": "kelvin-chattergoon"
     },
     {
       "name": "Christmas, Kaimar",
@@ -56,10 +50,8 @@
       "name": "Clay, Cassius",
       "division": "boys",
       "grade": 11,
-      "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=432817",
-      "slug": "cassius-clay",
-      "weight": "157",
-      "currentRecord": "1-0"
+      "cnyUrl": "",
+      "slug": "cassius-clay"
     },
     {
       "name": "Davi, Mohammad",
@@ -79,10 +71,8 @@
       "name": "Deere, Ja'son",
       "division": "boys",
       "grade": 12,
-      "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=439023",
-      "slug": "ja-son-deere",
-      "weight": "165",
-      "currentRecord": "4-4"
+      "cnyUrl": "https://www.cnywrestling.com/x/results/wrestler.php?id=439023",
+      "slug": "ja-son-deere"
     },
     {
       "name": "Dillard, Calvin",
@@ -110,9 +100,7 @@
       "division": "boys",
       "grade": 11,
       "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=439006",
-      "slug": "yazeed-eltayeb",
-      "weight": "126",
-      "currentRecord": "9-3"
+      "slug": "yazeed-eltayeb"
     },
     {
       "name": "Epperson, Joseph",
@@ -126,9 +114,7 @@
       "division": "boys",
       "grade": 12,
       "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=439047",
-      "slug": "malek-fittahey",
-      "weight": "190",
-      "currentRecord": "7-1"
+      "slug": "malek-fittahey"
     },
     {
       "name": "Folds, Jahnai",
@@ -163,9 +149,7 @@
       "division": "boys",
       "grade": 11,
       "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=439046",
-      "slug": "sean-jenkins",
-      "weight": "285",
-      "currentRecord": "1-1"
+      "slug": "sean-jenkins"
     },
     {
       "name": "Jones, Cheyshawn",
@@ -193,9 +177,7 @@
       "division": "boys",
       "grade": 11,
       "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=445514",
-      "slug": "ritesh-lalman",
-      "weight": "103",
-      "currentRecord": "1-2"
+      "slug": "ritesh-lalman"
     },
     {
       "name": "Legreaux, Jhorwan",
@@ -209,18 +191,14 @@
       "division": "boys",
       "grade": 10,
       "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=445518",
-      "slug": "bladge-letlough",
-      "weight": "144",
-      "currentRecord": "10-2"
+      "slug": "bladge-letlough"
     },
     {
       "name": "Mercier, Michael",
       "division": "boys",
       "grade": 12,
       "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=432826",
-      "slug": "michael-mercier",
-      "weight": "157",
-      "currentRecord": "1-1"
+      "slug": "michael-mercier"
     },
     {
       "name": "Mills, Davi",
@@ -234,9 +212,7 @@
       "division": "boys",
       "grade": 11,
       "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=439009",
-      "slug": "abdullah-monassar",
-      "weight": "144",
-      "currentRecord": "9-2"
+      "slug": "abdullah-monassar"
     },
     {
       "name": "Moore, Joseph",
@@ -271,9 +247,7 @@
       "division": "boys",
       "grade": 10,
       "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=445515",
-      "slug": "steven-persaud",
-      "weight": "118",
-      "currentRecord": "0-1"
+      "slug": "steven-persaud"
     },
     {
       "name": "Rahman, Modasir",
@@ -301,9 +275,7 @@
       "division": "boys",
       "grade": 12,
       "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=445519",
-      "slug": "keyshawn-rowe",
-      "weight": "132",
-      "currentRecord": "3-2"
+      "slug": "keyshawn-rowe"
     },
     {
       "name": "Ruise, Ahzamel",
@@ -351,46 +323,36 @@
       "name": "Thompson, Aaron",
       "division": "boys",
       "grade": 9,
-      "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=451989",
-      "slug": "aaron-thompson",
-      "weight": "118",
-      "currentRecord": "1-0"
+      "cnyUrl": "",
+      "slug": "aaron-thompson"
     },
     {
       "name": "Tolliver, Immanuel",
       "division": "boys",
       "grade": 11,
-      "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=439034",
-      "slug": "immanuel-tolliver",
-      "weight": "175",
-      "currentRecord": "4-3"
+      "cnyUrl": "https://www.cnywrestling.com/x/results/wrestler.php?id=439034",
+      "slug": "immanuel-tolliver"
     },
     {
       "name": "Ventura, Eliezer",
       "division": "boys",
       "grade": 11,
-      "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=439029",
-      "slug": "eliezer-ventura",
-      "weight": "215",
-      "currentRecord": "9-3"
+      "cnyUrl": "https://www.cnywrestling.com/x/results/wrestler.php?id=439029",
+      "slug": "eliezer-ventura"
     },
     {
       "name": "Verret, Oliver",
       "division": "boys",
       "grade": 11,
       "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=439003",
-      "slug": "oliver-verret",
-      "weight": "132",
-      "currentRecord": "4-4"
+      "slug": "oliver-verret"
     },
     {
       "name": "Ward, Jamelle",
       "division": "boys",
       "grade": 11,
-      "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=439014",
-      "slug": "jamelle-ward",
-      "weight": "165",
-      "currentRecord": "0-1"
+      "cnyUrl": "",
+      "slug": "jamelle-ward"
     },
     {
       "name": "White, Darious",
@@ -404,297 +366,231 @@
       "division": "girls",
       "grade": 12,
       "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=445414",
-      "slug": "leilani-baez",
-      "weight": "170",
-      "currentRecord": "0-0"
+      "slug": "leilani-baez"
     },
     {
       "name": "Blair, Charlotte",
       "division": "girls",
       "grade": 8,
       "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=445400",
-      "slug": "charlotte-blair",
-      "weight": "110",
-      "currentRecord": "1-0"
+      "slug": "charlotte-blair"
     },
     {
       "name": "Brown, Davia",
       "division": "girls",
       "grade": 12,
       "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=428626",
-      "slug": "davia-brown",
-      "weight": "155",
-      "currentRecord": "1-0"
+      "slug": "davia-brown"
     },
     {
       "name": "Chisholm, Mia",
       "division": "girls",
       "grade": 10,
-      "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=451888",
-      "slug": "mia-chisholm",
-      "weight": "155",
-      "currentRecord": "0-0"
+      "cnyUrl": "",
+      "slug": "mia-chisholm"
     },
     {
       "name": "Cross, Iliana",
       "division": "girls",
       "grade": 12,
       "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=439246",
-      "slug": "iliana-cross",
-      "weight": "125",
-      "currentRecord": "0-0"
+      "slug": "iliana-cross"
     },
     {
       "name": "Cuevas, Emillie",
       "division": "girls",
       "grade": 9,
-      "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=451889",
-      "slug": "emillie-cuevas",
-      "weight": "155",
-      "currentRecord": "0-0"
+      "cnyUrl": "",
+      "slug": "emillie-cuevas"
     },
     {
       "name": "Dalberiste, Khloe",
       "division": "girls",
       "grade": 11,
       "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=445410",
-      "slug": "khloe-dalberiste",
-      "weight": "135",
-      "currentRecord": "1-0"
+      "slug": "khloe-dalberiste"
     },
     {
       "name": "Davila, Josmary",
       "division": "girls",
       "grade": 12,
-      "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=451895",
-      "slug": "josmary-davila",
-      "weight": "—",
-      "currentRecord": "0-0"
+      "cnyUrl": "",
+      "slug": "josmary-davila"
     },
     {
       "name": "Eggert, Hannah",
       "division": "girls",
       "grade": 12,
       "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=432691",
-      "slug": "hannah-eggert",
-      "weight": "105",
-      "currentRecord": "0-1"
+      "slug": "hannah-eggert"
     },
     {
       "name": "Erikson, Amy",
       "division": "girls",
       "grade": 12,
       "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=428621",
-      "slug": "amy-erikson",
-      "weight": "140",
-      "currentRecord": "1-0"
+      "slug": "amy-erikson"
     },
     {
       "name": "Figueroa, Anaya",
       "division": "girls",
       "grade": 10,
       "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=445834",
-      "slug": "anaya-figueroa",
-      "weight": "135",
-      "currentRecord": "0-0"
+      "slug": "anaya-figueroa"
     },
     {
       "name": "Guzewski, Alexa",
       "division": "girls",
       "grade": 9,
-      "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=451887",
-      "slug": "alexa-guzewski",
-      "weight": "140",
-      "currentRecord": "0-0"
+      "cnyUrl": "",
+      "slug": "alexa-guzewski"
     },
     {
       "name": "Guzman, Lydia",
       "division": "girls",
       "grade": 12,
       "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=439256",
-      "slug": "lydia-guzman",
-      "weight": "235",
-      "currentRecord": "0-0"
+      "slug": "lydia-guzman"
     },
     {
       "name": "Hanton, Jade",
       "division": "girls",
       "grade": 12,
       "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=439257",
-      "slug": "jade-hanton",
-      "weight": "235",
-      "currentRecord": "1-0"
+      "slug": "jade-hanton"
     },
     {
       "name": "Kumar, Akshara",
       "division": "girls",
       "grade": 10,
-      "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=451884",
-      "slug": "akshara-kumar",
-      "weight": "115",
-      "currentRecord": "0-0"
+      "cnyUrl": "",
+      "slug": "akshara-kumar"
     },
     {
       "name": "Meshkov, Eva",
       "division": "girls",
       "grade": 12,
       "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=428628",
-      "slug": "eva-meshkov",
-      "weight": "135",
-      "currentRecord": "0-0"
+      "slug": "eva-meshkov"
     },
     {
       "name": "Montimore, Anaiece",
       "division": "girls",
       "grade": 9,
-      "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=451891",
-      "slug": "anaiece-montimore",
-      "weight": "190",
-      "currentRecord": "0-0"
+      "cnyUrl": "",
+      "slug": "anaiece-montimore"
     },
     {
       "name": "Neil, Natalie",
       "division": "girls",
       "grade": 10,
       "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=445411",
-      "slug": "natalie-neil",
-      "weight": "145",
-      "currentRecord": "1-0"
+      "slug": "natalie-neil"
     },
     {
       "name": "Ngoto Waldo, Blessie",
       "division": "girls",
       "grade": 11,
       "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=445412",
-      "slug": "blessie-ngoto-waldo",
-      "weight": "145",
-      "currentRecord": "0-0"
+      "slug": "blessie-ngoto-waldo"
     },
     {
       "name": "Oppong, Caitlin",
       "division": "girls",
       "grade": 7,
-      "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=451892",
-      "slug": "caitlin-oppong",
-      "weight": "190",
-      "currentRecord": "0-0"
+      "cnyUrl": "",
+      "slug": "caitlin-oppong"
     },
     {
       "name": "Pandey, Bhavya",
       "division": "girls",
       "grade": 10,
       "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=445401",
-      "slug": "bhavya-pandey",
-      "weight": "125",
-      "currentRecord": "0-1"
+      "slug": "bhavya-pandey"
     },
     {
       "name": "Patrick, Santika",
       "division": "girls",
       "grade": 10,
       "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=445419",
-      "slug": "santika-patrick",
-      "weight": "235",
-      "currentRecord": "0-0"
+      "slug": "santika-patrick"
     },
     {
       "name": "Pigeon, Aaliyah",
       "division": "girls",
       "grade": 8,
       "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=445404",
-      "slug": "aaliyah-pigeon",
-      "weight": "130",
-      "currentRecord": "1-0"
+      "slug": "aaliyah-pigeon"
     },
     {
       "name": "Pigeon, Annabella",
       "division": "girls",
       "grade": 9,
       "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=445403",
-      "slug": "annabella-pigeon",
-      "weight": "120",
-      "currentRecord": "1-0"
+      "slug": "annabella-pigeon"
     },
     {
       "name": "Polk, Alexcya",
       "division": "girls",
       "grade": 8,
       "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=445405",
-      "slug": "alexcya-polk",
-      "weight": "120",
-      "currentRecord": "0-0"
+      "slug": "alexcya-polk"
     },
     {
       "name": "Rawlins, Cheamoni",
       "division": "girls",
       "grade": 8,
-      "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=451894",
-      "slug": "cheamoni-rawlins",
-      "weight": "235",
-      "currentRecord": "0-0"
+      "cnyUrl": "",
+      "slug": "cheamoni-rawlins"
     },
     {
       "name": "Riar, Mandeep",
       "division": "girls",
       "grade": 10,
-      "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=439252",
-      "slug": "mandeep-riar",
-      "weight": "190",
-      "currentRecord": "1-0"
+      "cnyUrl": "https://www.cnywrestling.com/x/results/wrestler.php?id=439252",
+      "slug": "mandeep-riar"
     },
     {
       "name": "Salvi, Maddie",
       "division": "girls",
       "grade": 8,
-      "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=451883",
-      "slug": "maddie-salvi",
-      "weight": "105",
-      "currentRecord": "0-0"
+      "cnyUrl": "",
+      "slug": "maddie-salvi"
     },
     {
       "name": "Santiago, Natalie",
       "division": "girls",
       "grade": 9,
       "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=451890",
-      "slug": "natalie-santiago",
-      "weight": "170",
-      "currentRecord": "0-1"
+      "slug": "natalie-santiago"
     },
     {
       "name": "Sturdivant, Va'jahnay",
       "division": "girls",
       "grade": 9,
-      "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=451893",
-      "slug": "va-jahnay-sturdivant",
-      "weight": "235",
-      "currentRecord": "0-0"
+      "cnyUrl": "",
+      "slug": "va-jahnay-sturdivant"
     },
     {
       "name": "Villalongo, Karalyn",
       "division": "girls",
       "grade": 9,
-      "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=451885",
-      "slug": "karalyn-villalongo",
-      "weight": "120",
-      "currentRecord": "0-0"
+      "cnyUrl": "",
+      "slug": "karalyn-villalongo"
     },
     {
       "name": "West, Aniyah",
       "division": "girls",
       "grade": 9,
-      "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=451896",
-      "slug": "aniyah-west",
-      "weight": "—",
-      "currentRecord": "0-0"
+      "cnyUrl": "",
+      "slug": "aniyah-west"
     },
     {
       "name": "Woods, Ni'yelli",
       "division": "girls",
       "grade": 9,
-      "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=451886",
-      "slug": "ni-yelli-woods",
-      "weight": "135",
-      "currentRecord": "0-0"
+      "cnyUrl": "",
+      "slug": "ni-yelli-woods"
     }
   ]
 }

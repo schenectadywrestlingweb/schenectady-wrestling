@@ -4310,19 +4310,6 @@
       if (token !== careerProfileLoadToken) return;
       if (archive) mergeArchiveIntoSeasonState(archive, wrestlerName, cnyUrl || archive.sourceUrl || '');
 
-      const archiveTime = archive && archive.syncedAt ? Date.parse(archive.syncedAt) : 0;
-      const shouldRefresh = Boolean(cnyUrl) && (!archiveTime || (Date.now() - archiveTime) > 7 * 24 * 60 * 60 * 1000);
-      if (shouldRefresh) {
-        try {
-          const endpoint = '/api/wrestler-history?url=' + encodeURIComponent(cnyUrl);
-          const response = await fetch(endpoint, { cache: 'no-store' });
-          const live = response.ok ? await response.json() : null;
-          if (token !== careerProfileLoadToken) return;
-          if (live && live.ok && Array.isArray(live.seasons) && live.seasons.length) {
-            mergeArchiveIntoSeasonState(live, wrestlerName, cnyUrl);
-          }
-        } catch (e) {}
-      }
 
       try {
         const newsResponse = await fetch('/data/news-latest.json', { cache: 'no-cache' });
@@ -5628,7 +5615,7 @@
 
     function manualSyncNow() {
       resetAutoSyncInterval();
-      syncAllLiveData(false, true);
+      refreshNewsFeed(false);
     }
 
     function setScoreboardFilter(kind, value) {
@@ -8552,110 +8539,7 @@
     }
 
     async function syncFromCnyEndpoint(force) {
-      // Always restore any newer Coach-imported or synced CNY snapshot cached locally before TTL check
-      try {
-        const cachedSnap = safeGet('scsd_cny_snapshot_v1', null);
-        if (cachedSnap && (cachedSnap.boys || cachedSnap.girls)) {
-          applyLiveCnyPayload(cachedSnap.boys, cachedSnap.girls, cachedSnap.syncedAt, false, false, cachedSnap.bouts);
-        }
-      } catch (e) {}
-      if (!force && !(window.location && window.location.protocol === 'https:')) {
-        const lastTs = Number(safeGet('scsd_cny_synced_ts_v1', 0)) || 0;
-        const _nowD = new Date();
-        const _m = _nowD.getMonth() + 1;
-        const _d = _nowD.getDate();
-        const _inVarsity = (_m === 11 && _d >= 15) || _m === 12 || _m === 1 || _m === 2 || (_m === 3 && _d <= 10);
-        const _cnyTtlMs = _inVarsity ? (12 * 60 * 60 * 1000) : (7 * 24 * 60 * 60 * 1000);
-        if (lastTs && (Date.now() - lastTs) < _cnyTtlMs) {
-          if (window.__scsdHealth) { window.__scsdHealth.cnyOk = true; window.__scsdHealth.cnyHttpStatus = 200; }
-          return true;
-        }
-      }
-      const configured = (window.SITE_CONFIG.cnySyncUrl || '').trim();
-      const isHttpsHosted = window.location && window.location.protocol === 'https:';
-      // Try static GitHub Actions JSON first (0 Netlify function credits!), then fall back to /api/cny-sync
-      if (isHttpsHosted && !force) {
-        try {
-          const staticRes = await fetch(window.location.origin + '/data/cny-latest.json', { cache: 'no-cache' });
-          if (staticRes.ok) {
-            const sData = await staticRes.json();
-            if (sData && sData.ok && (sData.boys || sData.girls)) {
-              applyLiveCnyPayload(sData.boys, sData.girls, sData.syncedAt, true, false, sData.bouts);
-              safeSet('scsd_cny_synced_ts_v1', Date.now());
-              if (window.__scsdHealth) {
-                window.__scsdHealth.cnyOk = true;
-                window.__scsdHealth.cnyChecked = true;
-                window.__scsdHealth.cnyBlocked = false;
-                window.__scsdHealth.cnyHttpStatus = 200;
-                window.__scsdHealth.cnyError = 'GitHub Auto-Sync (0 credits)';
-                window.__scsdHealth.cnyLastRun = sData.syncedAt ? new Date(sData.syncedAt).toLocaleString() : new Date().toLocaleTimeString();
-              }
-              return true;
-            }
-          }
-        } catch (e) {}
-      }
-      // Polite fetching: never call live /api/cny-sync on normal visitor page loads (only static /data/cny-latest.json or explicit Coach force check)
-      const baseCandidates = force
-        ? (configured ? [configured] : (isHttpsHosted ? [window.location.origin + '/api/cny-sync'] : []))
-        : [];
-      let lastHttpStatus = 0;
-      for (let i = 0; i < baseCandidates.length; i++) {
-        try {
-          const sep = baseCandidates[i].indexOf('?') === -1 ? '?' : '&';
-          const url = force ? (baseCandidates[i] + sep + 'force=1&t=' + Date.now()) : baseCandidates[i];
-          const requestOptions = force ? { cache: 'no-store' } : {};
-          if (force) {
-            try {
-              const targetOrigin = new URL(url, window.location.origin).origin;
-              if (targetOrigin === window.location.origin) {
-                const coachPin = sessionStorage.getItem('scsd_coach_pin_v1') || '';
-                if (!coachPin) throw new Error('Unlock Coach Setup before forcing a CNY refresh.');
-                requestOptions.headers = { 'X-Coach-Pin': coachPin };
-              }
-            } catch (authError) {
-              if (authError && /Unlock Coach Setup/.test(String(authError.message || authError))) {
-                lastHttpStatus = 401;
-                if (window.__scsdHealth) { window.__scsdHealth.cnyChecked = true; window.__scsdHealth.cnyHttpStatus = 401; window.__scsdHealth.cnyError = authError.message; }
-                continue;
-              }
-            }
-          }
-          const res = await fetch(url, requestOptions);
-          lastHttpStatus = res.status;
-          if (!res.ok) {
-            if (res.status === 401 || res.status === 503) {
-              const authData = await res.json().catch(function () { return {}; });
-              if (window.__scsdHealth && authData && authData.error) window.__scsdHealth.cnyError = String(authData.error);
-            }
-            continue;
-          }
-          const data = await res.json();
-          if (!data || !data.ok) {
-            if (window.__scsdHealth) {
-              window.__scsdHealth.cnyChecked = true;
-              window.__scsdHealth.cnyError = (data && data.error) ? String(data.error) : 'CNY returned empty response';
-            }
-            continue;
-          }
-          applyLiveCnyPayload(data.boys, data.girls, data.syncedAt, true, false, data.bouts);
-          safeSet('scsd_cny_synced_ts_v1', Date.now());
-          if (window.__scsdHealth) {
-            window.__scsdHealth.cnyOk = true;
-            window.__scsdHealth.cnyChecked = true;
-            window.__scsdHealth.cnyBlocked = Boolean(data.cnyBlocked);
-            window.__scsdHealth.cnyError = data.warning ? String(data.warning) : '';
-            window.__scsdHealth.cnyHttpStatus = 200;
-            window.__scsdHealth.cnyLastRun = formatShortTime(new Date());
-          }
-          return true;
-        } catch (e) {}
-      }
-      if (window.__scsdHealth) {
-        window.__scsdHealth.cnyOk = false;
-        window.__scsdHealth.cnyChecked = true;
-        window.__scsdHealth.cnyHttpStatus = lastHttpStatus;
-      }
+      // Roster & stats auto-updates are disabled; only Live News updates automatically.
       return false;
     }
 
@@ -8779,17 +8663,7 @@
       } catch (e) {}
 
       updateSyncMetaUI(connectedCount);
-
-      if (cnySynced) {
-        syncRetryCount = 0;
-        if (syncRetryTimerId) { clearTimeout(syncRetryTimerId); syncRetryTimerId = null; }
-      } else if (window.location && window.location.protocol === 'https:' && syncRetryCount < 3) {
-        syncRetryCount++;
-        if (syncRetryTimerId) clearTimeout(syncRetryTimerId);
-        syncRetryTimerId = setTimeout(function () {
-          syncAllLiveData(true, true);
-        }, 60 * 1000);
-      }
+      if (syncRetryTimerId) { clearTimeout(syncRetryTimerId); syncRetryTimerId = null; }
 
       renderHomeSpotlightAndSchools();
       renderAnnouncements();
@@ -8986,7 +8860,7 @@
       const isHttps = window.location && window.location.protocol === 'https:';
       const cards = [
         {
-          title: 'CNY Auto-Roster & Stats (/api/cny-sync)',
+          title: 'Rosters & Stats (Manual Verified — Auto-Update Disabled)',
           ok: h.cnyOk || !isHttps,
           badge: h.cnyOk ? (h.cnyBlocked ? 'ONLINE • CNY 511 STANDBY' : 'LIVE OK') : (!isHttps ? 'PREVIEW MODE' : (h.cnyChecked ? ('ISSUE (' + (h.cnyHttpStatus || 'RETRY') + ')') : 'CHECKING')),
           detail: 'Boys: ' + varsityRoster.length + ' • Girls: ' + girlsRoster.length + ' • Last: ' + (h.cnyLastRun || '—') + (h.cnyError ? (' • ' + h.cnyError) : '')
@@ -9351,7 +9225,7 @@
       addLog('Starting full live diagnostics check...');
       const t0 = Date.now();
       const cnyOk = await syncFromCnyEndpoint(true);
-      addLog('CNY Auto-Sync (/api/cny-sync): ' + (cnyOk ? 'PASS (' + (Date.now() - t0) + 'ms)' : (window.__scsdHealth.cnyHttpStatus === 404 ? 'ERROR 404 — Netlify Functions not deployed! Deploy via GitHub (with netlify.toml + netlify/functions), not drag-and-drop.' : 'CNY Sync Warning (HTTP ' + (window.__scsdHealth.cnyHttpStatus || 'offline') + (window.__scsdHealth.cnyError ? ' — ' + window.__scsdHealth.cnyError : '') + ')')));
+      addLog('CNY Auto-Sync (static verified rosters): ' + (cnyOk ? 'PASS (' + (Date.now() - t0) + 'ms)' : (window.__scsdHealth.cnyHttpStatus === 404 ? 'ERROR 404 — Netlify Functions not deployed! Deploy via GitHub (with netlify.toml + netlify/functions), not drag-and-drop.' : 'CNY Sync Warning (HTTP ' + (window.__scsdHealth.cnyHttpStatus || 'offline') + (window.__scsdHealth.cnyError ? ' — ' + window.__scsdHealth.cnyError : '') + ')')));
       const t1 = Date.now();
       await refreshNewsFeed(true);
       addLog('Wrestling News Wire (/api/news-feed): ' + (window.__scsdHealth.newsOk ? 'PASS (' + (Date.now() - t1) + 'ms, ' + newsArticles.length + ' articles)' : 'Standby / Offline preview (auto-runs on live Netlify HTTPS)'));
@@ -11038,6 +10912,7 @@
         updatePinAThonPreview();
         // Seed schema from embedded schedules immediately (before async CNY sync)
         try { injectDynamicSportsEventSchema(); } catch (_) {}
+        try { renderAnnouncements(); renderNewsFeed(); } catch (_) {}
         syncAllLiveData(true);
 
         const validTabs = ['home', 'scoreboard', 'offseason', 'varsity', 'youth', 'girls', 'nutrition', 'strength', 'coaches', 'history', 'supporters', 'donate'];

@@ -34,3 +34,5 @@
     if (goalCard && window.MutationObserver) new MutationObserver(kickoff).observe(goalCard, { childList: true, characterData: true, subtree: true });
     kickoff();
   })();
+/* pw-desktop-drawer-sync */
+window.addEventListener('resize', function () { if (window.innerWidth >= 768 && typeof window.toggleMobileMenu === 'function') window.toggleMobileMenu(false); });

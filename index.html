@@ -582,10 +582,7 @@
     }
 
     /* Subtle Scroll-Reveal Micro-Transition */
-    .reveal-pending {
-      opacity: 0;
-      transform: translateY(10px);
-    }
+    .reveal-pending { opacity: 1; transform: none; }
     .reveal-visible {
       opacity: 1;
       transform: translateY(0);
@@ -678,7 +675,7 @@
   <!-- PATRIOTS SITE SHELL: season status, primary navigation and mobile menu -->
   <div class="pw-topline">
     <div class="pw-shell pw-topline-inner">
-      <div class="pw-season-line"><span class="pw-live-dot" aria-hidden="true"></span><span class="season-label">2026–27</span> Season <span class="pw-top-separator">/</span> Section II <span class="pw-top-separator">/</span> Suburban Council <span id="live-sync-status" class="pw-freshness">Checking results freshness…</span></div>
+      <div class="pw-season-line"><span class="pw-live-dot" aria-hidden="true"></span><span class="season-label">2026–27</span> Season <span class="pw-top-separator">/</span> Section II <span class="pw-top-separator">/</span> Suburban Council <span id="live-sync-status" class="pw-freshness">Verified 2026–27 Rosters • Live News</span></div>
       <div class="pw-top-links">
         <a href="https://www.cnywrestling.com/ii/teams/?id=0258" target="_blank" rel="noopener noreferrer">Boys CNY #0258 <span aria-hidden="true">↗</span></a>
         <a href="https://www.cnywrestling.com/ii/teams/?id=0931" target="_blank" rel="noopener noreferrer">Girls CNY #0931 <span aria-hidden="true">↗</span></a>
@@ -696,7 +693,7 @@
           <span class="pw-brand-copy"><span class="pw-brand-title">SCHENECTADY <b>WRESTLING</b></span><span class="pw-brand-subtitle">PATRIOTS · YOUTH · VARSITY · GIRLS CO-OP</span></span>
         </button>
         <div class="pw-header-actions">
-          <button type="button" onclick="openDonate('boys')" class="pw-support-action">Support the Program <span aria-hidden="true">↗</span></button>
+          <button type="button" onclick="openDonate('boys')" class="pw-support-action"><span class="pw-support-full">Support the Program</span><span class="pw-support-short">Support</span> <span aria-hidden="true">↗</span></button>
           <button id="mobile-menu-toggle" type="button" onclick="toggleMobileMenu()" class="pw-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span></button>
         </div>
       </div>
@@ -825,7 +822,7 @@
                 <div class="pw-panel-label">LATEST RESULT</div>
                 <div id="hero-last-title" class="pw-panel-opponent">Loading latest completed match…</div>
                 <div id="hero-last-result" class="pw-panel-score">Results are being checked</div>
-                <div id="hero-last-overall" class="pw-panel-record">Season record updates with the latest CNY snapshot</div>
+                <div id="hero-last-overall" class="pw-panel-record">Verified 2026–27 Patriots Wrestling season record</div>
                 <a id="hero-boxscore-link" href="#scoreboard" onclick="switchTab('scoreboard'); return false;" class="pw-panel-link">View match details <span aria-hidden="true">↗</span></a>
               </div>
               <div class="pw-panel-next">
@@ -994,7 +991,7 @@
               <button type="button" data-nfilter="girls" onclick="setNewsFilter('girls')" class="nfilter-btn shrink-0 rounded-lg bg-slate-800 px-3 py-2 text-xs font-bold uppercase text-slate-300 hover:text-white whitespace-nowrap">Nisk–Schen Girls</button>
             </div>
             <form onsubmit="runCustomNewsSearch(event)" class="flex flex-1 min-w-0 gap-2">
-              <input id="news-search-input" type="text" oninput="renderNewsFeed()" placeholder="Search roster news (e.g., Erikson, Section II)..." class="flex-1 min-w-0 rounded-xl border border-slate-700 bg-slate-950/90 px-3.5 py-2 text-xs text-white placeholder-slate-400 focus:border-blue-400 focus:outline-none" aria-label="Search roster news (e.g., Erikson, Section II)..." />
+              <input id="news-search-input" type="text" autocomplete="off" oninput="renderNewsFeed()" placeholder="Search roster news (e.g., Erikson, Section II)..." class="flex-1 min-w-0 rounded-xl border border-slate-700 bg-slate-950/90 px-3.5 py-2 text-xs text-white placeholder-slate-400 focus:border-blue-400 focus:outline-none" aria-label="Search roster news (e.g., Erikson, Section II)..." />
               <button type="submit" class="rounded-xl bg-slate-800 border border-slate-700 px-3.5 py-2 text-xs font-bold uppercase text-slate-200 hover:border-blue-400 hover:text-white transition shrink-0">Search</button>
             </form>
           </div>
@@ -3967,8 +3964,8 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <!-- Live CNY Wrestling Auto-Sync + Google Sheets -->
           <div class="space-y-2.5 rounded-xl border border-slate-800 bg-slate-950/70 p-4">
-            <div class="font-bold uppercase text-emerald-300">CNY Wrestling Auto-Sync Endpoint (Automatic on Netlify)</div>
-            <input id="adm-cnySyncUrl" type="url" placeholder="https://your-cny-sync-worker.example (optional CNY sync endpoint)" class="w-full rounded-xl border border-emerald-500/40 bg-slate-900 px-3 py-2 text-xs text-white" aria-label="Coach setting: cny Sync  URL" />
+            <div class="hidden font-bold uppercase text-emerald-300">CNY Wrestling Auto-Sync Disabled</div>
+            <input id="adm-cnySyncUrl" type="url" placeholder="" class="hidden w-full rounded-xl border border-emerald-500/40 bg-slate-900 px-3 py-2 text-xs text-white" aria-label="Coach setting: cny Sync  URL" />
             <div class="font-bold uppercase text-amber-300 pt-2">Optional Google Sheets Auto-Sync URLs</div>
             <input id="adm-varsityRosterCsv" type="url" placeholder="Varsity Roster Google Sheet / CSV URL" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white" aria-label="Coach setting: varsity roster  CSV" />
             <input id="adm-girlsRosterCsv" type="url" placeholder="Girls Roster Google Sheet / CSV URL" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white" aria-label="Coach setting: girls roster  CSV" />
@@ -4117,18 +4114,7 @@
           <div id="cny-import-status" class="text-[11px] text-slate-400 hidden"></div>
         </div>
 
-        <!-- 1-Tap Browser Bookmarklet (Zero Copy-Paste CNY Sync) -->
-        <div class="rounded-xl border border-emerald-500/35 bg-slate-950/80 p-4 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <div class="font-bold uppercase text-emerald-300">&#9889; 1-Tap "Send to Site" Browser Bookmarklet</div>
-              <p class="text-[11px] text-slate-400">Drag the button below to your Chrome/Safari bookmarks bar (or copy the code on mobile). Whenever you are viewing <strong class="text-slate-200">cnywrestling.com</strong> (#0258, #0931, or any dual box score), tap the bookmark once—it sends the page straight from <em>your</em> browser (never blocked!) and updates every tab live.</p>
-            </div>
-          </div>
-          <div class="flex flex-wrap items-center gap-2.5">
-            <a id="cny-bookmarklet-link" href="#" onclick="event.preventDefault(); showToast('Drag this button to your bookmarks bar, or click Copy Bookmarklet Code for mobile!');" class="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-extrabold uppercase text-white hover:bg-emerald-500 transition shadow cursor-grab">&#9889; Send CNY &rarr; Schenectady Wrestling</a>
-            <button type="button" onclick="copyCnyBookmarklet()" class="rounded-xl border border-emerald-400/50 bg-emerald-500/15 px-3.5 py-2 text-xs font-extrabold uppercase text-emerald-200 hover:bg-emerald-500/25 transition">Copy Bookmarklet Code (Mobile)</button>
-          </div>
+        </div>
         </div>
 
         <!-- Matside 30-Second Dual & Box Score Quick-Entry Form -->
@@ -4271,7 +4257,7 @@
         </div>
 
         <div id="maint-diag-log" class="rounded-xl border border-slate-800 bg-slate-950/90 p-3.5 font-mono text-[11px] text-slate-300 space-y-1 max-h-40 overflow-y-auto">
-          <div>[Ready] Click “Run Live Health Check” to verify /api/cny-sync, /api/news-feed, and storage health.</div>
+          <div>[Ready] Click “Run Live Health Check” to verify Live News (/api/news-feed) and Cloud Vault storage health.</div>
         </div>
       </div>
 
@@ -4281,7 +4267,7 @@
   <!-- ========================================================= -->
   <!-- STICKY MOBILE BOTTOM APP NAVIGATION BAR                   -->
   <!-- ========================================================= -->
-  <nav id="mobile-bottom-nav" aria-label="Mobile Bottom Navigation" class="lg:hidden fixed bottom-0 inset-x-0 z-40 border-t border-slate-800/95 bg-slate-950/95 backdrop-blur-md mobile-safe-pb">
+  <nav id="mobile-bottom-nav" aria-label="Mobile Bottom Navigation" class="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-slate-800/95 bg-slate-950/95 backdrop-blur-md mobile-safe-pb">
     <div class="grid grid-cols-5 text-[10px] font-bold uppercase tracking-wider">
       <button type="button" data-mtab="home" onclick="switchTab('home')" class="mnav-btn flex flex-col items-center justify-center py-2 gap-0.5 text-red-400">
         <span class="text-base leading-none">&#8962;</span>
@@ -4374,9 +4360,6 @@
       </div>
     </div>
   </div>
-
-  <!-- Live results freshness badge: reads data/cny-status.json written by the auto-sync -->
-  <script src="/assets/js/site-status.js"></script>
 
   <!-- ===== v3.0 mobile UX layer: compact navigation, tap targets, auto-hiding tab strip, kickoff goal, ways-to-help ===== -->
   <style>
