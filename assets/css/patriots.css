@@ -396,8 +396,6 @@ footer a, footer button { transition: color .18s ease; }
   #mobile-menu-toggle,
   .pw-menu-toggle {
     display: inline-flex !important;
-    flex-direction: column !important;
-    gap: 5px !important;
     align-items: center !important;
     justify-content: center !important;
     width: 38px !important;
@@ -445,7 +443,90 @@ footer a, footer button { transition: color .18s ease; }
   .pw-brand-title { font-size: 17px !important; }
 }
 
+/* === v63 Zero-Overlap Mobile Support Button & Brand Row === */
 @media (max-width: 767.98px) {
-  footer { padding-bottom: 84px !important; }
-  .pw-topline { display: none !important; }
+  .pw-support-full { display: none !important; }
+  .pw-support-short { display: inline !important; }
+  .pw-brand-row {
+    min-height: 58px !important;
+    gap: 8px !important;
+    flex-wrap: nowrap !important;
+  }
+  .pw-brand {
+    flex: 1 1 0% !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+    gap: 8px !important;
+  }
+  .pw-brand-copy {
+    flex: 1 1 0% !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+  }
+  .pw-brand-title {
+    display: block !important;
+    font-size: clamp(14.5px, 4.2vw, 20px) !important;
+    line-height: 1 !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+  }
+  .pw-brand-subtitle {
+    display: block !important;
+    font-size: 6.5px !important;
+    letter-spacing: 0.1em !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+  }
+  .pw-header-actions {
+    flex: 0 0 auto !important;
+    gap: 6px !important;
+  }
+  .pw-support-action {
+    height: 36px !important;
+    min-height: 36px !important;
+    padding: 0 10px !important;
+    gap: 4px !important;
+    font-size: 9.5px !important;
+    letter-spacing: 0.04em !important;
+    border-radius: 9px !important;
+  }
+  #mobile-menu-toggle,
+  .pw-menu-toggle {
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    min-height: 36px !important;
+    border-radius: 9px !important;
+  }
+}
+
+@media (max-width: 430px) {
+  .pw-brand-mark {
+    width: 34px !important;
+    height: 34px !important;
+    flex: 0 0 34px !important;
+    border-radius: 10px !important;
+  }
+  .pw-brand-mark svg { width: 24px !important; height: 24px !important; }
+  .pw-brand-subtitle { display: none !important; }
+  .pw-brand-title { font-size: clamp(14px, 4.1vw, 17.5px) !important; }
+  .pw-support-action {
+    height: 34px !important;
+    min-height: 34px !important;
+    padding: 0 8px !important;
+    font-size: 9px !important;
+  }
+  #mobile-menu-toggle,
+  .pw-menu-toggle {
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+    min-height: 34px !important;
+  }
+}
+
+@media (max-width: 345px) {
+  .pw-support-action { display: none !important; }
 }

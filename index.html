@@ -4267,7 +4267,7 @@
   <!-- ========================================================= -->
   <!-- STICKY MOBILE BOTTOM APP NAVIGATION BAR                   -->
   <!-- ========================================================= -->
-  <nav id="mobile-bottom-nav" aria-label="Mobile Bottom Navigation" class="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-slate-800/95 bg-slate-950/95 backdrop-blur-md mobile-safe-pb">
+  <nav id="mobile-bottom-nav" aria-label="Mobile Bottom Navigation" class="lg:hidden fixed bottom-0 inset-x-0 z-40 border-t border-slate-800/95 bg-slate-950/95 backdrop-blur-md mobile-safe-pb">
     <div class="grid grid-cols-5 text-[10px] font-bold uppercase tracking-wider">
       <button type="button" data-mtab="home" onclick="switchTab('home')" class="mnav-btn flex flex-col items-center justify-center py-2 gap-0.5 text-red-400">
         <span class="text-base leading-none">&#8962;</span>
@@ -4370,8 +4370,9 @@
       header button.group > div.leading-tight > div:first-child { white-space: normal; }
     }
     @media (max-width: 400px) { header .font-display.text-xl { font-size: 1rem; } }
-    /* Mobile quick-tab strip stays cleanly scrollable without jumping on scroll */
-    #mobile-quick-tabs { overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; }
+    /* Quick-tab strip tucks away while reading, returns on scroll up */
+    #mobile-quick-tabs { transition: max-height .25s ease, opacity .2s ease, padding .25s ease; max-height: 64px; overflow: hidden; }
+    body.qt-hidden #mobile-quick-tabs { max-height: 0; opacity: 0; padding-top: 0; padding-bottom: 0; border-top-width: 0; pointer-events: none; }
     /* Touch devices: comfortable tap targets for small chips & inline links */
     @media (pointer: coarse) {
       .tab-pane button[class*="py-1"], .tab-pane button[class*="py-0.5"] { min-height: 40px; }

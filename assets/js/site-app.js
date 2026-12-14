@@ -6068,33 +6068,6 @@
             "url": "https://www.cnywrestling.com/vii/results/tournament.php?sid=316&s=2025"
       }
 ];
-    const CURATED_NEWS_ARTICLES = newsArticles.slice();
-    function parseNewsDateMs(d) {
-      const t = Date.parse(String(d || ''));
-      return Number.isNaN(t) ? 0 : t;
-    }
-    function mergeNewsArticles(incoming) {
-      const combined = CURATED_NEWS_ARTICLES.concat(Array.isArray(incoming) ? incoming : []);
-      const clean = sanitizeNewsArticles(combined);
-      const seen = new Set();
-      const deduped = [];
-      for (let i = 0; i < clean.length; i++) {
-        const a = clean[i];
-        const key = String(a.url || '').toLowerCase().replace(/\/$|#.*/g, '') + '|' + String(a.title || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
-        const urlKey = String(a.url || '').toLowerCase().replace(/\/$|#.*/g, '');
-        if (seen.has(key) || (urlKey && seen.has(urlKey))) continue;
-        seen.add(key);
-        if (urlKey) seen.add(urlKey);
-        deduped.push(a);
-      }
-      deduped.sort(function (a, b) { return parseNewsDateMs(b.date) - parseNewsDateMs(a.date); });
-      return deduped;
-    }
-    try {
-      localStorage.removeItem('scsd_news_cache_v2');
-      localStorage.removeItem('scsd_news_cache_v63');
-    } catch (_) {}
-
 
     function setNewsFilter(team) {
       newsFilter = team;
@@ -6152,9 +6125,9 @@
 
     async function refreshNewsFeed(silent, customQuery) {
       if (silent && !customQuery) {
-        const cachedNews = safeGet('scsd_news_cache_v63', null);
+        const cachedNews = safeGet('scsd_news_cache_v59', null);
         if (cachedNews && cachedNews.ts && (Date.now() - cachedNews.ts) < 10 * 60 * 60 * 1000 && Array.isArray(cachedNews.articles) && cachedNews.articles.length) {
-          newsArticles = mergeNewsArticles(cachedNews.articles);
+          newsArticles = sanitizeNewsArticles(cachedNews.articles);
           if (cachedNews.achievementsByWrestler) mergeLiveAchievements(cachedNews.achievementsByWrestler);
           renderNewsFeed();
           return;
@@ -6175,8 +6148,8 @@
                 window.__scsdHealth.honorsDetected = sData.achievementsByWrestler ? Object.keys(sData.achievementsByWrestler).length : 0;
               }
               if (sData.achievementsByWrestler) mergeLiveAchievements(sData.achievementsByWrestler);
-              newsArticles = mergeNewsArticles(sData.articles);
-              safeSet('scsd_news_cache_v63', { ts: Date.now(), articles: sData.articles, achievementsByWrestler: sData.achievementsByWrestler || {} });
+              const cleanStatic = sanitizeNewsArticles(sData.articles); if (cleanStatic.length) newsArticles = cleanStatic;
+              safeSet('scsd_news_cache_v59', { ts: Date.now(), articles: sData.articles, achievementsByWrestler: sData.achievementsByWrestler || {} });
               renderNewsFeed();
               return;
             }
@@ -6196,9 +6169,9 @@
             if (window.__scsdHealth) { window.__scsdHealth.newsOk = true; window.__scsdHealth.newsLastRun = formatShortTime(new Date()); window.__scsdHealth.honorsDetected = data.achievementsByWrestler ? Object.keys(data.achievementsByWrestler).length : 0; }
             if (data.achievementsByWrestler) mergeLiveAchievements(data.achievementsByWrestler);
             if (Array.isArray(data.articles) && data.articles.length) {
-              newsArticles = mergeNewsArticles(data.articles);
+              const cleanLive = sanitizeNewsArticles(data.articles); if (cleanLive.length) newsArticles = cleanLive;
               if (!customQuery) {
-                safeSet('scsd_news_cache_v63', { ts: Date.now(), articles: data.articles, achievementsByWrestler: data.achievementsByWrestler || {} });
+                safeSet('scsd_news_cache_v59', { ts: Date.now(), articles: data.articles, achievementsByWrestler: data.achievementsByWrestler || {} });
               }
               updated = true;
               break;
