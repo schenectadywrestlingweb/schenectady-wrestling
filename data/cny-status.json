@@ -1,7 +1,11 @@
 {
   "ok": true,
   "blocked": false,
-  "message": "Updated Dec 13, 2026: Varsity Wrangle on the Plains (11–5), 2026 BH-BL JV Tournament (37–26) & Ballston Spa JV Round Robin (39–23).",
-  "verifiedAt": "2026-12-13T17:20:00.000Z",
-  "lastSuccess": "2026-12-13T17:20:00.000Z"
+  "partial": true,
+  "message": "Partial sync: Boys: HTTP 511",
+  "verifiedAt": "2026-12-14T05:19:29.792Z",
+  "lastSuccess": "2026-12-14T05:19:29.792Z",
+  "errors": [
+    "Boys: HTTP 511"
+  ]
 }
