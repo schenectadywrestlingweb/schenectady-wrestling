@@ -2,7 +2,7 @@
   "ok": true,
   "source": "verified-news-sync-2026-12-13",
   "wrestlingOnly": true,
-  "syncedAt": "2026-12-13T19:15:00-05:00",
+  "syncedAt": "2026-12-13T22:20:00-05:00",
   "ttlSeconds": 36000,
   "achievementsByWrestler": {
     "amy-erikson": [
@@ -34,6 +34,18 @@
       "source": "CNY Wrestling Tournament Results",
       "date": "Dec 12, 2026",
       "url": "https://www.cnywrestling.com/iii/results/tournament.php?sid=491"
+    },
+    {
+      "team": "girls",
+      "matchedWrestler": "Amy Erikson",
+      "achievement": {
+        "label": "SI National Rankings (Dec 12)",
+        "category": "National Place"
+      },
+      "title": "Amy Erikson Featured in Sports Illustrated Dec. 12 Girls High School Wrestling National Rankings",
+      "source": "Sports Illustrated (High School On SI)",
+      "date": "Dec 12, 2026",
+      "url": "https://www.si.com/high-school/wrestling/2026-27-girls-high-school-wrestling-national-rankings-dec-12-2026-01m9n57kbkpt"
     },
     {
       "team": "girls",

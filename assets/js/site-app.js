@@ -466,7 +466,7 @@
         tag: "GIRLS CO-OP • NATIONAL & NYS",
         date: "Dec 11, 2026",
         title: "Amy Erikson Ranked #3 in NYS (135 lbs) & Featured in SI National Rankings",
-        body: "Senior Amy Erikson climbed to #3 in New York State at 135 lbs (Grappler Gold Dec. 11) and earned recognition in Sports Illustrated's 2026–27 National Rankings (Dec. 3), while Erikson (#16) and senior Jade Hanton (HM) both made the NY Girls Class of 2027 Big Board."
+        body: "Senior Amy Erikson climbed to #3 in New York State at 135 lbs (Grappler Gold Dec. 11) and earned recognition in Sports Illustrated's 2026–27 National Rankings (Dec. 3 &amp; Dec. 12), while Erikson (#16) and senior Jade Hanton (HM) both made the NY Girls Class of 2027 Big Board."
       },
       {
         tag: "YOUTH FREE SIGN-UP",
@@ -5952,6 +5952,18 @@
             "team": "girls",
             "matchedWrestler": "Amy Erikson",
             "achievement": {
+                  "label": "SI National Rankings (Dec 12)",
+                  "category": "National Place"
+            },
+            "title": "Amy Erikson Featured in Sports Illustrated Dec. 12 Girls High School Wrestling National Rankings",
+            "source": "Sports Illustrated (High School On SI)",
+            "date": "Dec 12, 2026",
+            "url": "https://www.si.com/high-school/wrestling/2026-27-girls-high-school-wrestling-national-rankings-dec-12-2026-01m9n57kbkpt"
+      },
+      {
+            "team": "girls",
+            "matchedWrestler": "Amy Erikson",
+            "achievement": {
                   "label": "NYS #3 Ranked (135 lbs)",
                   "category": "State Place"
             },
@@ -6126,7 +6138,7 @@
 
     async function refreshNewsFeed(silent, customQuery) {
       if (silent && !customQuery) {
-        const cachedNews = safeGet('scsd_news_cache_v2', null);
+        const cachedNews = safeGet('scsd_news_cache_v59', null);
         if (cachedNews && cachedNews.ts && (Date.now() - cachedNews.ts) < 10 * 60 * 60 * 1000 && Array.isArray(cachedNews.articles) && cachedNews.articles.length) {
           newsArticles = sanitizeNewsArticles(cachedNews.articles);
           if (cachedNews.achievementsByWrestler) mergeLiveAchievements(cachedNews.achievementsByWrestler);
@@ -6142,7 +6154,7 @@
           const sRes = await fetch(window.location.origin + '/data/news-latest.json', { cache: 'default' });
           if (sRes.ok) {
             const sData = await sRes.json();
-            if (sData && sData.ok && Array.isArray(sData.articles) && sData.articles.length) {
+            if (sData && sData.ok && Array.isArray(sData.articles) && sData.articles.length && (!sData.syncedAt || Date.parse(sData.syncedAt) >= Date.parse('2026-12-13T22:20:00-05:00'))) {
               if (window.__scsdHealth) {
                 window.__scsdHealth.newsOk = true;
                 window.__scsdHealth.newsLastRun = sData.syncedAt ? formatShortTime(new Date(sData.syncedAt)) : formatShortTime(new Date());
@@ -6150,7 +6162,7 @@
               }
               if (sData.achievementsByWrestler) mergeLiveAchievements(sData.achievementsByWrestler);
               const cleanStatic = sanitizeNewsArticles(sData.articles); if (cleanStatic.length) newsArticles = cleanStatic;
-              safeSet('scsd_news_cache_v2', { ts: Date.now(), articles: sData.articles, achievementsByWrestler: sData.achievementsByWrestler || {} });
+              safeSet('scsd_news_cache_v59', { ts: Date.now(), articles: sData.articles, achievementsByWrestler: sData.achievementsByWrestler || {} });
               renderNewsFeed();
               return;
             }
@@ -6172,7 +6184,7 @@
             if (Array.isArray(data.articles) && data.articles.length) {
               const cleanLive = sanitizeNewsArticles(data.articles); if (cleanLive.length) newsArticles = cleanLive;
               if (!customQuery) {
-                safeSet('scsd_news_cache_v2', { ts: Date.now(), articles: data.articles, achievementsByWrestler: data.achievementsByWrestler || {} });
+                safeSet('scsd_news_cache_v59', { ts: Date.now(), articles: data.articles, achievementsByWrestler: data.achievementsByWrestler || {} });
               }
               updated = true;
               break;
