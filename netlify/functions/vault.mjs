@@ -6,6 +6,8 @@
  */
 
 import { fetchBothCnyTeams, fetchWithRetry, parseTeamPage, parseDualMeetBoxScore } from './_lib/cny-parser.mjs';
+import { checkRateLimit } from './_lib/rate-limit.mjs';
+import { coachPinIsConfigured, isValidCoachPin } from './_lib/coach-auth.mjs';
 import {
   getVaultStore,
   getVaultState,
@@ -32,6 +34,7 @@ const CORS_HEADERS = {
   'Access-Control-Allow-Headers': 'Content-Type, X-Coach-Pin'
 };
 
+
 function jsonRes(obj, status = 200, cacheHeaders = null) {
   return new Response(JSON.stringify(obj), {
     status,
@@ -43,7 +46,7 @@ function jsonRes(obj, status = 200, cacheHeaders = null) {
   });
 }
 
-export default async (req) => {
+async function handleVaultRequest(req) {
   if (req.method === 'OPTIONS') {
     return new Response('', { status: 204, headers: CORS_HEADERS });
   }
@@ -63,11 +66,15 @@ export default async (req) => {
     const downloadKey = url.searchParams.get('download');
     const fmt = url.searchParams.get('format');
     const privateExport = Boolean(downloadKey) || ['csv', 'alumni_csv', 'offseason_csv', 'gear_csv'].includes(fmt);
+    const rate = await checkRateLimit(store, req, {
+      scope: privateExport ? 'vault-private-export' : 'vault-public-read',
+      limit: privateExport ? 6 : 120,
+      windowMs: privateExport ? 60 * 60 * 1000 : 5 * 60 * 1000
+    });
+    if (!rate.ok) return jsonRes({ ok: false, error: 'Too many requests. Please try again later.' }, 429, { 'Retry-After': String(rate.retryAfterSeconds) });
     if (privateExport) {
-      const configuredPin = String(process.env.COACH_PIN || '').trim();
-      const providedPin = String(req.headers.get('x-coach-pin') || '').trim();
-      if (!configuredPin) return jsonRes({ ok: false, error: 'Private exports are disabled until COACH_PIN is configured in Netlify.' }, 503);
-      if (!providedPin || providedPin !== configuredPin) return jsonRes({ ok: false, error: 'Coach PIN required for this download.' }, 401);
+      if (!coachPinIsConfigured()) return jsonRes({ ok: false, error: 'Private exports are disabled until a 12+ character COACH_PIN is configured in Netlify.' }, 503);
+      if (!isValidCoachPin(req.headers.get('x-coach-pin'))) return jsonRes({ ok: false, error: 'Coach PIN required for this download.' }, 401);
     }
     if (downloadKey) {
       const targetKey = downloadKey === 'latest' ? 'backups/latest' : downloadKey;
@@ -118,7 +125,7 @@ export default async (req) => {
 
     if (fmt === 'offseason_csv') {
       const csv = buildOffSeasonCsv(state.offSeasonMatches);
-      const fname = `schenectady-wrestling-offseason-matches-${new Date().toISOString().slice(0, 10)}.csv`;
+      const fname = `schenectady-wrestling-year-round-results-${new Date().toISOString().slice(0, 10)}.csv`;
       return new Response(csv, {
         status: 200,
         headers: {
@@ -165,6 +172,7 @@ export default async (req) => {
       alumni: publicAlumni,
       matHours: state.matHours,
       gearExchange: publicGear,
+      volunteerCount: Array.isArray(state.volunteers) ? state.volunteers.length : 0,
       offSeasonMatches: state.offSeasonMatches,
       cnySyncedAt: state.cnyLatest ? state.cnyLatest.syncedAt : null,
       cnyLatest: state.cnyLatest || null,
@@ -174,28 +182,53 @@ export default async (req) => {
   }
 
   if (req.method === 'POST') {
+    const declaredLength = Number(req.headers.get('content-length') || 0);
+    if (declaredLength > 2 * 1024 * 1024) return jsonRes({ ok: false, error: 'Submission is too large.' }, 413);
     let body = {};
     try {
       body = await req.json();
     } catch {
       return jsonRes({ ok: false, error: 'Invalid JSON body' }, 400);
     }
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
+      return jsonRes({ ok: false, error: 'A JSON object is required.' }, 400);
+    }
+    const actualBodyBytes = new TextEncoder().encode(JSON.stringify(body)).byteLength;
+    if (actualBodyBytes > 2 * 1024 * 1024) {
+      return jsonRes({ ok: false, error: 'Submission is too large.' }, 413);
+    }
 
     const action = String(body.action || '');
+    if (String(body.website || body._hp || body.companyWebsite || '').trim()) {
+      return jsonRes({ ok: false, error: 'Submission could not be processed.' }, 400);
+    }
+    const rateRules = {
+      add_pledge: [6, 60 * 60 * 1000],
+      add_volunteer: [4, 60 * 60 * 1000],
+      add_alumni: [4, 60 * 60 * 1000],
+      add_gear_item: [5, 60 * 60 * 1000],
+      log_mat_hours: [12, 60 * 60 * 1000],
+      log_offseason_matches: [20, 60 * 60 * 1000],
+      remove_offseason_match: [20, 60 * 60 * 1000],
+      coach_auth: [6, 15 * 60 * 1000]
+    };
+    const rule = rateRules[action] || [30, 10 * 60 * 1000];
+    const rate = await checkRateLimit(store, req, { scope: 'vault-post-' + action, limit: rule[0], windowMs: rule[1] });
+    if (!rate.ok) return jsonRes({ ok: false, error: 'Too many submissions. Please try again later.' }, 429, { 'Retry-After': String(rate.retryAfterSeconds) });
+
     const COACH_ONLY_ACTIONS = new Set([
       'approve_pledge', 'decline_pledge', 'remove_approved', 'sync_donors',
-      'remove_gear_item', 'import_cny_snapshot', 'import_cny_url', 'save_matside_dual', 'backup_now', 'restore_backup'
+      'remove_gear_item', 'import_cny_snapshot', 'import_cny_url', 'save_matside_dual', 'backup_now', 'restore_backup',
+      'log_offseason_matches', 'remove_offseason_match'
     ]);
-    const configuredPin = String(process.env.COACH_PIN || '').trim();
-    const providedPin = String(req.headers.get('x-coach-pin') || '').trim();
     if (action === 'coach_auth') {
-      if (!configuredPin) return jsonRes({ ok: false, error: 'Coach access is not configured yet. Set COACH_PIN in Netlify environment variables.' }, 503);
-      if (!providedPin || providedPin !== configuredPin) return jsonRes({ ok: false, error: 'That Coach PIN was not accepted.' }, 401);
+      if (!coachPinIsConfigured()) return jsonRes({ ok: false, error: 'Coach access is disabled until a 12+ character COACH_PIN is configured in Netlify.' }, 503);
+      if (!isValidCoachPin(req.headers.get('x-coach-pin'))) return jsonRes({ ok: false, error: 'That Coach PIN was not accepted.' }, 401);
       return jsonRes({ ok: true, action: 'coach_auth' }, 200, { 'Cache-Control': 'no-store', 'Vary': 'X-Coach-Pin' });
     }
     if (COACH_ONLY_ACTIONS.has(action)) {
-      if (!configuredPin) return jsonRes({ ok: false, error: 'Coach actions are disabled until COACH_PIN is configured in Netlify.' }, 503);
-      if (!providedPin || providedPin !== configuredPin) return jsonRes({ ok: false, error: 'Coach PIN required for this action.' }, 401);
+      if (!coachPinIsConfigured()) return jsonRes({ ok: false, error: 'Coach actions are disabled until a 12+ character COACH_PIN is configured in Netlify.' }, 503);
+      if (!isValidCoachPin(req.headers.get('x-coach-pin'))) return jsonRes({ ok: false, error: 'Coach PIN required for this action.' }, 401);
     }
     const state = await getVaultState(store);
     const nowIso = new Date().toISOString();
@@ -204,20 +237,24 @@ export default async (req) => {
       const vol = body.volunteer || {};
       const name = String(vol.name || '').trim().slice(0, 120);
       const contact = String(vol.contact || '').trim().slice(0, 140);
-      if (!name || !contact) return json({ ok: false, error: 'Name and contact required' }, 400);
+      if (!name || !contact) return jsonRes({ ok: false, error: 'Name and contact required' }, 400);
       const entry = {
         id: String(vol.id || ('vol-' + Date.now())).slice(0, 64),
         name,
         contact,
         roles: Array.isArray(vol.roles) ? vol.roles.map((r) => String(r).slice(0, 80)).slice(0, 8) : ['General Volunteer Support'],
         notes: String(vol.notes || '').trim().slice(0, 300),
-        createdAt: new Date().toISOString()
+        createdAt: nowIso
       };
-      if (!Array.isArray(state.volunteers)) state.volunteers = [];
-      state.volunteers.unshift(entry);
-      state.volunteers = state.volunteers.slice(0, 200);
-      await saveVaultState(state);
-      return json({ ok: true, volunteer: entry });
+      const existingVolunteers = Array.isArray(state.volunteers) ? state.volunteers : [];
+      const nextVolunteers = [entry, ...existingVolunteers.filter((v) => v && v.id !== entry.id)].slice(0, 200);
+      await writeJson(store, 'volunteers/signups', nextVolunteers);
+      return jsonRes({
+        ok: true,
+        action,
+        volunteer: { id: entry.id, name: entry.name, roles: entry.roles, createdAt: entry.createdAt },
+        totalVolunteers: nextVolunteers.length
+      });
     }
 
     if (action === 'add_pledge') {
@@ -271,7 +308,7 @@ export default async (req) => {
     if (action === 'add_alumni') {
       const entry = normalizeAlumni(body.alumni);
       if (!entry) return jsonRes({ ok: false, error: 'Name is required' }, 400);
-      const nextAlumni = dedupeById([entry, ...state.alumni], normalizeAlumni);
+      const nextAlumni = dedupeById([entry, ...state.alumni], normalizeAlumni).slice(0, 2000);
       await writeJson(store, 'alumni/directory', nextAlumni);
       const { contact, ...pubEntry } = entry;
       return jsonRes({ ok: true, action, alumni: pubEntry, totalAlumni: nextAlumni.length });
@@ -280,23 +317,34 @@ export default async (req) => {
     if (action === 'log_mat_hours') {
       const entry = normalizeMatHour(body.entry);
       if (!entry) return jsonRes({ ok: false, error: 'Wrestler name and valid hours required' }, 400);
-      const nextEntries = dedupeById([entry, ...state.matHours], normalizeMatHour);
+      const nextEntries = dedupeById([entry, ...state.matHours], normalizeMatHour).slice(0, 4000);
       await writeJson(store, 'mat-hours/entries', nextEntries);
       return jsonRes({ ok: true, action, entry, totalEntries: nextEntries.length });
     }
 
     if (action === 'log_offseason_matches') {
       const entry = normalizeOffSeasonMatch(body.entry);
-      if (!entry) return jsonRes({ ok: false, error: 'Wrestler name and valid match count required' }, 400);
-      const nextEntries = dedupeById([entry, ...state.offSeasonMatches], normalizeOffSeasonMatch);
+      if (!entry) return jsonRes({ ok: false, error: 'Enter a wrestler, valid year, and a W-L line where matches are 1–100 and wins do not exceed matches.' }, 400);
+      // A deterministic entry ID lets a coach correct the same athlete/event/year
+      // without creating a second copy of the same event in the overall totals.
+      const nextEntries = dedupeById([entry, ...state.offSeasonMatches], normalizeOffSeasonMatch).slice(0, 2000);
       await writeJson(store, 'offseason/matches', nextEntries);
       return jsonRes({ ok: true, action, entry, totalEntries: nextEntries.length });
+    }
+
+    if (action === 'remove_offseason_match') {
+      const id = String(body.id || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64);
+      if (!id) return jsonRes({ ok: false, error: 'A result entry ID is required.' }, 400);
+      const nextEntries = state.offSeasonMatches.filter((entry) => entry.id !== id);
+      if (nextEntries.length === state.offSeasonMatches.length) return jsonRes({ ok: false, error: 'Off-season result entry not found.' }, 404);
+      await writeJson(store, 'offseason/matches', nextEntries);
+      return jsonRes({ ok: true, action, totalEntries: nextEntries.length });
     }
 
     if (action === 'add_gear_item') {
       const item = normalizeGearItem(body.item);
       if (!item) return jsonRes({ ok: false, error: 'Gear size is required' }, 400);
-      const nextGear = dedupeById([item, ...state.gearExchange], normalizeGearItem);
+      const nextGear = dedupeById([item, ...state.gearExchange], normalizeGearItem).slice(0, 500);
       await writeJson(store, 'gear/exchange', nextGear);
       return jsonRes({ ok: true, action, item: sanitizeGearForPublic(item), totalGear: nextGear.length });
     }
@@ -565,6 +613,7 @@ export default async (req) => {
       if (Array.isArray(snap.matHours)) await writeJson(store, 'mat-hours/entries', dedupeById(snap.matHours, normalizeMatHour));
       if (Array.isArray(snap.gearExchange)) await writeJson(store, 'gear/exchange', dedupeById(snap.gearExchange, normalizeGearItem));
       if (Array.isArray(snap.offSeasonMatches)) await writeJson(store, 'offseason/matches', dedupeById(snap.offSeasonMatches, normalizeOffSeasonMatch));
+      if (Array.isArray(snap.volunteers)) await writeJson(store, 'volunteers/signups', snap.volunteers);
       if (snap.cnySnapshot) await writeJson(store, 'cny/latest', snap.cnySnapshot);
 
       return jsonRes({
@@ -584,4 +633,13 @@ export default async (req) => {
   }
 
   return jsonRes({ ok: false, error: 'Method not allowed' }, 405);
+}
+
+export default async (req) => {
+  try {
+    return await handleVaultRequest(req);
+  } catch (error) {
+    console.error('Vault request failed:', error);
+    return jsonRes({ ok: false, error: 'The secure cloud vault is temporarily unavailable. No change was confirmed.' }, 503);
+  }
 };

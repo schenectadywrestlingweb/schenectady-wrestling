@@ -179,7 +179,7 @@ async function main() {
   // Batches are intentionally small so uncommon names remain discoverable by news search.
   const nameBatches = [];
   for (let i = 0; i < matchers.length; i += 10) nameBatches.push(matchers.slice(i, i + 10));
-  const eventTerms = '(wrestling OR freestyle OR "Greco-Roman" OR Fargo OR "USA Wrestling" OR NY-USAW OR "Northeast Regional" OR NHSCA OR "Super 32" OR Journeymen OR "National Duals")';
+  const eventTerms = '(wrestling OR freestyle OR folkstyle OR "Greco-Roman" OR Fargo OR "USA Wrestling" OR NY-USAW OR "Northeast Regional" OR NHSCA OR "Super 32" OR Journeymen OR "National Duals" OR "US Open" OR "World Team Trials" OR "Empire Nationals" OR "Freak Show" OR "Tulsa Nationals" OR MAWA OR "East Coast Classic")';
   const sourceTerms = '(site:flowrestling.org OR site:trackwrestling.com OR site:usabracketing.com OR site:ny-usaw.org OR site:usawrestling.org OR site:themat.com OR site:cnywrestling.com OR site:grapplergold.com OR site:newyorkwrestlingnews.com OR site:matscouts.com OR site:intermatwrestle.com)';
   for (const batch of nameBatches) {
     const namesOr = '(' + batch.map((m) => '"' + m.name.replace(/"/g, '') + '"').join(' OR ') + ')';
@@ -222,11 +222,21 @@ async function main() {
           if (!duplicate) offseasonByWrestler[matched.slug].push({
             date: it.date, timestamp: it.timestamp, source: it.source, url: it.url,
             title: it.title,
+            team: matched.team,
+            wrestler: matched.name,
             style: offseasonPerformance.style,
             event: offseasonPerformance.event,
             record: offseasonPerformance.record,
+            wins: offseasonPerformance.wins,
+            losses: offseasonPerformance.losses,
+            matches: offseasonPerformance.matches,
+            recordScope: offseasonPerformance.recordScope,
             placement: offseasonPerformance.placement,
-            evidence: String(it.searchText || '').slice(0, 260)
+            achievementType: offseasonPerformance.achievementType,
+            ageGroup: offseasonPerformance.ageGroup,
+            weightClass: offseasonPerformance.weightClass,
+            year: offseasonPerformance.year,
+            evidence: String(it.searchText || '').slice(0, 360)
           });
         }
       }
@@ -317,7 +327,7 @@ async function main() {
     ttlSeconds: 36000,
     achievementsByWrestler: mergedAchievements,
     offseasonByWrestler: mergedOffseason,
-    sourcesMonitored: ['CNY Wrestling public athlete history', 'FloWrestling public articles and public event pages', 'Trackwrestling public viewer reports / FloWrestling event hubs', 'USA Bracketing public event pages when indexed', 'New York USA Wrestling', 'USA Wrestling / TheMat', 'Grappler Gold', 'New York Wrestling News', 'The Daily Gazette', 'Times Union'],
+    sourcesMonitored: ['CNY Wrestling public athlete history', 'FloWrestling public articles and public event pages', 'Trackwrestling public viewer reports / FloWrestling event hubs', 'USA Bracketing public event pages when indexed', 'New York USA Wrestling', 'USA Wrestling / TheMat', 'Grappler Gold', 'New York Wrestling News', 'The Daily Gazette', 'Times Union', 'NHSCA, Fargo, Super 32, Journeymen, USA Wrestling Nationals and regional event coverage when publicly indexed'],
     articles: retainedArticles.slice(0, 28)
   };
 

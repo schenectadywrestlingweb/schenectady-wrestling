@@ -1,14 +1,17 @@
 {
   "name": "Schenectady Patriots Wrestling",
   "short_name": "Patriots Wrestling",
-  "description": "Official Schenectady Patriots Wrestling Hub — Live CNY stats, schedules, Free Youth (1-6), Girls Co-Op, Fuel & Strength, Hall of Champions.",
+  "description": "Official Schenectady Patriots Wrestling Hub \u2014 Live CNY stats, schedules, Free Youth (1-6), Girls Co-Op, Fuel & Strength, Hall of Champions.",
   "start_url": "/?utm_source=pwa",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
   "background_color": "#070b14",
   "theme_color": "#070b14",
-  "categories": ["sports", "education"],
+  "categories": [
+    "sports",
+    "education"
+  ],
   "lang": "en-US",
   "dir": "ltr",
   "icons": [
@@ -19,22 +22,17 @@
       "purpose": "any"
     },
     {
-      "src": "/icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "maskable"
-    },
-    {
       "src": "/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icon-512.png",
+      "src": "/icon-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
     }
-  ]
+  ],
+  "version": "4.3.1"
 }

@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "purpose": "Document the public data sources used by existing wrestler career profiles and the existing News Wire. This is an internal source registry, not a new public-facing feature.",
+  "purpose": "Document public data sources used by existing wrestler career profiles, the existing News Wire, and the Off-Season Performance Center. This is an internal source registry, not a claim of complete event coverage.",
   "identityPolicy": "Only attach results to a roster profile when the source record names an existing site-rostered wrestler with an exact name match or a previously verified source profile URL. Do not infer an identity from a similar name.",
-  "deduplication": "Deduplicate article and off-season items by normalized source URL and normalized title. Keep school folkstyle season histories separate from freestyle/Greco/off-season event results.",
+  "deduplication": "Deduplicate article and off-season items by normalized source URL and normalized title. Keep school folkstyle season histories separate from freestyle/Greco/off-season event results. Public article-reported season records remain citations, not additive event rows.",
   "sources": [
     {
       "name": "CNY Wrestling",
@@ -15,7 +15,7 @@
     {
       "name": "FloWrestling",
       "domain": "flowrestling.org",
-      "use": "Public news articles, public event pages and indexed off-season performance reports.",
+      "use": "Public news articles, public event pages and indexed off-season performance reports for Fargo, NHSCA, Super 32, national events and regional tournaments.",
       "refresh": "Included in the existing 10-hour News Wire athlete-name searches.",
       "limits": "Detailed athlete results, match history and full rankings may require a subscription; never scrape or reproduce subscriber-only information.",
       "referenceUrl": "https://www.flowrestling.org/articles/16186324-athlete-profiles-rankings-results-more"
@@ -23,7 +23,7 @@
     {
       "name": "Trackwrestling",
       "domain": "trackwrestling.com",
-      "use": "Public viewer team reports where teams have explicitly made reports public; legacy event results where publicly indexed.",
+      "use": "Public viewer team reports where teams have explicitly made reports public; legacy event results where publicly indexed. No login-only team/association data.",
       "refresh": "Included in existing News Wire source searches; fan-facing event functionality is now part of FloWrestling event hubs.",
       "limits": "Do not access association/team login-only data or unpublished team reports.",
       "referenceUrl": "https://support.trackwrestling.com/en/article/22f6d5-view-season-matches-viewer"
@@ -31,7 +31,7 @@
     {
       "name": "USA Bracketing",
       "domain": "usabracketing.com",
-      "use": "Public, indexed event pages and event-result mentions in public news coverage.",
+      "use": "Public, indexed event pages and public results mentions for age-group, freestyle, Greco-Roman and folkstyle events.",
       "refresh": "Included in existing 10-hour News Wire searches.",
       "limits": "No private account access, authenticated exports, undocumented API use, or access-control bypass.",
       "referenceUrl": "https://www.usabracketing.com/"
@@ -59,5 +59,6 @@
       "refresh": "Existing 10-hour athlete-name and team-name News Wire searches.",
       "limits": "News articles and public pages only; exclude college-only results and unrelated same-name athletes."
     }
-  ]
+  ],
+  "offSeasonLedgerPolicy": "Coach-entered event ledger records are the only source included in aggregate off-season W-L, win-rate, pin, and technical-fall totals. Publicly indexed report cards retain their source URL and are displayed separately. Do not scrape login-only, subscriber-only, captcha-protected, or unpublished bracket data."
 }

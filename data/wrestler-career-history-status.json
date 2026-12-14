@@ -1,11 +1,16 @@
 {
-  "ok": false,
+  "ok": true,
   "blocked": false,
-  "message": "Initial career-history index prepared for 84 active site roster entries; 38 previously verified CNY profile links are available. First scheduled history sync pending.",
+  "message": "Verified public CNY history archive currently retains 35 athlete profiles and 1,079 bout rows. Counts are derived from the bundled cache; coverage is limited to available published CNY records.",
   "rosterCount": 84,
   "linkedProfileCount": 38,
-  "cachedProfileCount": 0,
-  "processedThisRun": 0,
-  "verifiedAt": null,
-  "nextIndex": 0
+  "cachedProfileCount": 35,
+  "processedThisRun": 22,
+  "verifiedAt": "2026-12-13T18:50:00-05:00",
+  "nextIndex": 22,
+  "syncedAt": "2026-12-13T19:32:00-05:00",
+  "profilesSynced": 35,
+  "totalBouts": 1079,
+  "profileCount": 35,
+  "coverageNote": "35 verified public athlete histories / 1,079 cached bout rows. CNY high-school match history only; off-season results are tracked separately, and missing seasons are not inferred."
 }

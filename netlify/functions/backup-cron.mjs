@@ -25,46 +25,60 @@ function isVarsitySeason(date) {
 }
 
 export default async () => {
-  const store = getVaultStore();
-  if (!store) {
-    console.warn('[backup-cron] Netlify Blobs store unavailable; skipping scheduled weekly sync.');
-    return new Response(JSON.stringify({ ok: false, reason: 'store-unavailable' }), { status: 200 });
-  }
-
-  const now = new Date();
-  const nowIso = now.toISOString();
-  const inSeason = isVarsitySeason(now);
-  const prevCny = await readJson(store, 'cny/latest', null);
-
-  let freshCny = prevCny;
-  if (inSeason) {
-    try {
-      const { boys, girls } = await fetchBothCnyTeams();
-      if (boys || girls) {
-        freshCny = {
-          boys: boys || (prevCny && prevCny.boys) || null,
-          girls: girls || (prevCny && prevCny.girls) || null,
-          syncedAt: nowIso,
-          source: 'scheduled-weekly-varsity'
-        };
-        await writeJson(store, 'cny/latest', freshCny);
-      }
-    } catch (err) {
-      console.warn('[backup-cron] CNY weekly fetch warning (using last cached stats):', err);
+  try {
+    const store = getVaultStore();
+    if (!store) {
+      console.error('[backup-cron] Netlify Blobs store unavailable; scheduled backup was not completed.');
+      return new Response(JSON.stringify({ ok: false, reason: 'store-unavailable' }), {
+        status: 503, headers: { 'Content-Type': 'application/json; charset=utf-8' }
+      });
     }
-  } else {
-    console.log('[backup-cron] Off-season window (Mar 11 – Nov 14): skipping CNY Wrestling scrape.');
+
+    const now = new Date();
+    const nowIso = now.toISOString();
+    const inSeason = isVarsitySeason(now);
+    const prevCny = await readJson(store, 'cny/latest', null);
+
+    let freshCny = prevCny;
+    if (inSeason) {
+      try {
+        const { boys, girls } = await fetchBothCnyTeams();
+        if (boys || girls) {
+          freshCny = {
+            boys: boys || (prevCny && prevCny.boys) || null,
+            girls: girls || (prevCny && prevCny.girls) || null,
+            syncedAt: nowIso,
+            source: 'scheduled-weekly-varsity'
+          };
+          await writeJson(store, 'cny/latest', freshCny);
+        }
+      } catch (err) {
+        console.warn('[backup-cron] CNY weekly fetch warning (using last cached stats):', err);
+      }
+    } else {
+      console.log('[backup-cron] Off-season window (Mar 11 – Nov 14): skipping CNY Wrestling scrape.');
+    }
+
+    const result = await createFullBackupSnapshot(store, inSeason ? 'weekly-varsity' : 'weekly-offseason', freshCny, {
+      cadence: 'weekly-monday-6am-et',
+      cron: '0 11 * * 1',
+      varsitySeasonActive: inSeason
+    });
+
+    if (!result || result.ok !== true) {
+      throw new Error('Scheduled backup did not confirm a completed snapshot.');
+    }
+
+    console.log('[backup-cron] Completed weekly sync & backup:', JSON.stringify(result));
+    return new Response(JSON.stringify(result), {
+      status: 200,
+      headers: { 'Content-Type': 'application/json; charset=utf-8' }
+    });
+  } catch (err) {
+    console.error('[backup-cron] Scheduled backup failed:', err);
+    return new Response(JSON.stringify({ ok: false, reason: 'backup-failed' }), {
+      status: 503,
+      headers: { 'Content-Type': 'application/json; charset=utf-8' }
+    });
   }
-
-  const result = await createFullBackupSnapshot(store, inSeason ? 'weekly-varsity' : 'weekly-offseason', freshCny, {
-    cadence: 'weekly-monday-6am-et',
-    cron: '0 11 * * 1',
-    varsitySeasonActive: inSeason
-  });
-
-  console.log('[backup-cron] Completed weekly sync & backup:', JSON.stringify(result));
-  return new Response(JSON.stringify(result), {
-    status: 200,
-    headers: { 'Content-Type': 'application/json; charset=utf-8' }
-  });
 };

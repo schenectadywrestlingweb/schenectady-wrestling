@@ -8,6 +8,8 @@
 
 import { fetchBothCnyTeams } from './_lib/cny-parser.mjs';
 import { getVaultStore, readJson, writeJson } from './_lib/vault-store.mjs';
+import { checkRateLimit } from './_lib/rate-limit.mjs';
+import { coachPinIsConfigured, isValidCoachPin } from './_lib/coach-auth.mjs';
 
 const BROWSER_TTL_SECONDS = 86400;  // 24 hours browser cache
 const CDN_TTL_SECONDS = 604800;     // 7 days (weekly) Netlify Durable Edge Cache
@@ -58,22 +60,35 @@ export default async (req) => {
   // Public visitors can read the cached snapshot, but only an authenticated coach
   // may trigger a live upstream scrape that consumes server resources.
   if (forceRefresh) {
-    const configuredPin = String(process.env.COACH_PIN || '').trim();
-    const providedPin = String(req.headers.get('x-coach-pin') || '').trim();
-    if (!configuredPin) {
-      return new Response(JSON.stringify({ ok: false, error: 'Live CNY refresh is disabled until COACH_PIN is configured in Netlify.' }), { status: 503, headers });
+    if (!coachPinIsConfigured()) {
+      return new Response(JSON.stringify({ ok: false, error: 'Live CNY refresh is disabled until a 12+ character COACH_PIN is configured in Netlify.' }), { status: 503, headers });
     }
-    if (!providedPin || providedPin !== configuredPin) {
+    if (!isValidCoachPin(req.headers.get('x-coach-pin'))) {
       return new Response(JSON.stringify({ ok: false, error: 'Coach PIN required to force a live CNY refresh.' }), { status: 401, headers });
     }
   }
 
   const store = getVaultStore();
+  if (!store) {
+    return new Response(JSON.stringify({ ok: false, error: 'Persistent CNY snapshot storage is unavailable.' }), { status: 503, headers: { ...headers, 'Cache-Control': 'no-store', 'Netlify-CDN-Cache-Control': 'no-store' } });
+  }
 
   try {
+    const rate = await checkRateLimit(store, req, {
+      scope: forceRefresh ? 'cny-sync-force' : 'cny-sync-public',
+      limit: forceRefresh ? 3 : 120,
+      windowMs: forceRefresh ? 15 * 60 * 1000 : 5 * 60 * 1000
+    });
+    if (!rate.ok) {
+      return new Response(JSON.stringify({ ok: false, error: 'CNY sync is being requested too frequently. Please retry later.' }), {
+        status: 429,
+        headers: { ...headers, 'Retry-After': String(rate.retryAfterSeconds), 'Cache-Control': 'no-store', 'Netlify-CDN-Cache-Control': 'no-store' }
+      });
+    }
     // Default (public visitors): serve pre-synced Netlify Blobs snapshot directly (fast, zero CNY scraping)
     if (!forceRefresh) {
-      const cloudCached = warmCache || await withTimeout(readJson(store, 'cny/latest', null), 2000, null);
+      const cloudCached = warmCache || await withTimeout(readJson(store, 'cny/latest', null), 2000, { __readFailed: true });
+      if (cloudCached && cloudCached.__readFailed) throw new Error('Persistent CNY snapshot read timed out or failed.');
       if (cloudCached && (cloudCached.boys || cloudCached.girls)) {
         warmCache = cloudCached;
         return new Response(
@@ -112,10 +127,11 @@ export default async (req) => {
 
     const [cnyRes, cloudCached] = await Promise.all([
       withTimeout(fetchBothCnyTeams(), GLOBAL_FETCH_DEADLINE_MS, timedOutResult),
-      withTimeout(readJson(store, 'cny/latest', null), 2000, null)
+      withTimeout(readJson(store, 'cny/latest', null), 2000, { __readFailed: true })
     ]);
 
     const { boysFetch, girlsFetch, boys: liveBoys, girls: liveGirls } = cnyRes || timedOutResult;
+    if (cloudCached && cloudCached.__readFailed) throw new Error('Persistent CNY snapshot read timed out or failed.');
     const boys = liveBoys || (warmCache && warmCache.boys) || (cloudCached && cloudCached.boys) || null;
     const girls = liveGirls || (warmCache && warmCache.girls) || (cloudCached && cloudCached.girls) || null;
 
@@ -127,7 +143,7 @@ export default async (req) => {
 
       if (liveBoys || liveGirls) {
         warmCache = { boys, girls, syncedAt };
-        await withTimeout(writeJson(store, 'cny/latest', { boys, girls, syncedAt, source }), 1500, false);
+        await writeJson(store, 'cny/latest', { boys, girls, syncedAt, source });
       }
 
       return new Response(
@@ -155,8 +171,8 @@ export default async (req) => {
     );
   } catch (err) {
     return new Response(
-      JSON.stringify({ ok: false, error: 'CNY sync warning: ' + String(err && err.message ? err.message : err) }),
-      { status: 200, headers: { ...corsBase, 'Cache-Control': 'no-store' } }
+      JSON.stringify({ ok: false, error: 'CNY sync is temporarily unavailable. No new snapshot was confirmed.' }),
+      { status: 503, headers: { ...corsBase, 'Cache-Control': 'no-store', 'Netlify-CDN-Cache-Control': 'no-store' } }
     );
   }
 };

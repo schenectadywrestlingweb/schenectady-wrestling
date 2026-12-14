@@ -21,7 +21,18 @@ export default async () => {
     }), { status: 200, headers });
   }
 
-  const state = await getVaultState(store);
+  let state;
+  try {
+    state = await getVaultState(store);
+  } catch (error) {
+    console.error('[health] Vault check failed:', error);
+    return new Response(JSON.stringify({
+      ok: false,
+      vaultConnected: false,
+      error: 'Persistent storage health check failed.',
+      checkedAt: new Date().toISOString()
+    }), { status: 503, headers });
+  }
   const totalApprovedDollars = state.donors.approved.reduce((s, d) => s + (Number(d.amount) || 0), 0);
 
   return new Response(JSON.stringify({

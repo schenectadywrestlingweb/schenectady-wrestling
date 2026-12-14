@@ -193,6 +193,132 @@
       return 'schenectady-hs';
     }
 
+
+    // Verified End-of-Season / Postseason Tournament Match Results (CNY Wrestling Archives)
+    const legendPostseasonData = {
+      "gale-knull": {
+        bio: "Three-sport Mont Pleasant HS standout (wrestling, football, and track) who completed a perfect 27–0 senior season in 1968 to win both the Section II Championship (183 lbs) and the NYSPHSAA State Championship (180 lbs)—becoming the first NYSPHSAA State Wrestling Champion in Schenectady city history. Inducted into the Section II Wrestling Hall of Fame.",
+        sourceUrl: "https://www.cnywrestling.com/ii/results/sectionals/1968.htm",
+        matches: [
+          { event: "1968 Section II Championships (Final)", date: "1968", weight: "183", result: "W", opponent: "Pete Harrington", school: "Hoosick Falls", method: "DEC", score: "6-3", place: "1st" }
+        ]
+      },
+      "dick-patka": {
+        bio: "Back-to-back Section II Champion (1967 & 1968) in the middleweight division, capping his 1968 championship run with a dominant third-period fall in the Section II Finals.",
+        sourceUrl: "https://www.cnywrestling.com/ii/results/sectionals/1968.htm",
+        matches: [
+          { event: "1968 Section II Championships (Final)", date: "1968", weight: "157", result: "W", opponent: "Jim Gleason", school: "Columbia", method: "PIN", score: "3:07", place: "1st" }
+        ]
+      },
+      "mark-demeo": {
+        bio: "Mont Pleasant Red Raiders legend and 100-Win Club member (110 career victories) who won back-to-back Section II titles (126 lbs in 1977, 132 lbs in 1978). At the 1978 Section II Championships at Queensbury HS, he pinned Draper's Ric Alvarez in the final to earn Section II Most Outstanding Wrestler honors before capturing the 16th Annual NYSPHSAA State Championship at 132 lbs at Syracuse's Onondaga County War Memorial.",
+        sourceUrl: "https://www.cnywrestling.com/ii/results/sectionals/1978.htm",
+        matches: [
+          { event: "1978 Section II Championships (Final • MOW)", date: "03/04/78", weight: "132", result: "W", opponent: "Ric Alvarez", school: "Draper", method: "PIN", score: "4:59", place: "1st" }
+        ]
+      },
+      "pete-toporowski": {
+        bio: "Captured the 1978 Section II Championship at 145 lbs at Queensbury HS, edging Saratoga's Dan Mulligan 5–4 in a thrilling championship final to help power Schenectady wrestling's banner 1978 postseason.",
+        sourceUrl: "https://www.cnywrestling.com/ii/results/sectionals/1978.htm",
+        matches: [
+          { event: "1978 Section II Championships (Final)", date: "03/04/78", weight: "145", result: "W", opponent: "Dan Mulligan", school: "Saratoga", method: "DEC", score: "5-4", place: "1st" }
+        ]
+      },
+      "anthony-bellai": {
+        bio: "Mont Pleasant Red Raiders icon who compiled 122 career wins and swept the 1982 Class A, Section II, and NYSPHSAA State Championships at 105 lbs before returning to the 1983 Section II Finals at 112 lbs. Went on to win an NJCAA National Championship at SUNY Delhi and qualify for the NCAA Division I Championships at the University of Oklahoma before returning to serve as a high school teacher and wrestling coach. Inducted into the Section II Wrestling Hall of Fame.",
+        sourceUrl: "https://www.cnywrestling.com/ii/results/sectionals/1983.htm",
+        matches: [
+          { event: "1983 Section II Championships (Final)", date: "1983", weight: "112", result: "L", opponent: "Jeff Clark", school: "Voorheesville", method: "DEC", score: "3-0 OT", place: "2nd" }
+        ]
+      },
+      "rick-florio": {
+        bio: "Mont Pleasant Red Raiders 100-Win Club standout (108 career wins) who climbed the Section II podium three straight years: 1982 Class A Champion (98 lbs), 1983 Section II Finalist (105 lbs), and 1984 Section II Champion (119 lbs).",
+        sourceUrl: "https://www.cnywrestling.com/ii/results/sectionals/1983.htm",
+        matches: [
+          { event: "1983 Section II Championships (Final)", date: "1983", weight: "105", result: "L", opponent: "Shawn Sheldon", school: "Voorheesville", method: "DEC", score: "9-6", place: "2nd" }
+        ]
+      },
+      "jason-hall": {
+        bio: "Became the very first Section II Wrestling Champion for the newly consolidated Schenectady High School Patriots in 1993, sweeping the Class A and Section II titles at 167 lbs with a decisive 7–1 victory in the sectional final.",
+        sourceUrl: "https://www.cnywrestling.com/ii/results/sectionals/1993.htm",
+        matches: [
+          { event: "1993 Section II Championships (Final)", date: "1993", weight: "167", result: "W", opponent: "Chris Denisulk", school: "Galway", method: "DEC", score: "7-1", place: "1st" }
+        ]
+      },
+      "collin-derboghossian": {
+        bio: "Schenectady Patriots 100-Win Club member (104 career wins; 61–10 over his final two seasons) who captured the 2015 Section II Class A title (182 lbs), placed 2nd at the 2016 Section II Division I Championships (170 lbs), and stormed onto the state podium with a 4th-Place finish at the 2016 NYSPHSAA Division I State Championships.",
+        sourceUrl: "https://cnywrestling.com/iv/results/wrestler.php?id=19229",
+        matches: [
+          { event: "2016 Section 2 Div I Championships (Final)", date: "02/13/16", weight: "170", result: "L", opponent: "Tyler Barnes", school: "Ballston Spa", method: "DEC", score: "3-2", place: "2nd" },
+          { event: "2016 NYSPHSAA Div I State Championships", date: "02/26/16", weight: "170", result: "W", opponent: "Colin Goodrich", school: "Niagara Wheatfield", method: "DEC", score: "12-5", place: "4th NYS" },
+          { event: "2016 NYSPHSAA Div I State Championships", date: "02/26/16", weight: "170", result: "W", opponent: "Travis Race", school: "Fulton", method: "DEC", score: "7-2", place: "4th NYS" },
+          { event: "2016 NYSPHSAA Div I State Championships", date: "02/26/16", weight: "170", result: "L", opponent: "Marcus Bisono", school: "Hauppauge", method: "LOSS", score: "State Bracket", place: "4th NYS" }
+        ]
+      },
+      "deyker-edwards": {
+        bio: "Dynamic Schenectady Patriots lightweight (72–26 across 2014–17; 37–4 senior campaign) who dominated the 2017 postseason—sweeping both the Section II Class A and Section II Division I Championships at 132 lbs with bonus-point victories before picking up a win on the big stage at the 2017 NYSPHSAA State Championships.",
+        sourceUrl: "https://www.cnywrestling.com/iv/results/wrestler.php?id=19220",
+        matches: [
+          { event: "2017 Section 2 Class A Tournament", date: "02/04/17", weight: "132", result: "W", opponent: "Class A Quarterfinal", school: "Section 2", method: "TF", score: "22-3", place: "1st" },
+          { event: "2017 Section 2 Class A Tournament", date: "02/04/17", weight: "132", result: "W", opponent: "Class A Semifinal", school: "Section 2", method: "PIN", score: "3:54", place: "1st" },
+          { event: "2017 Section 2 Class A Tournament (Final)", date: "02/04/17", weight: "132", result: "W", opponent: "Guilderland Finalist", school: "Guilderland", method: "DEC", score: "12-5", place: "1st" },
+          { event: "2017 Section 2 Div I Championships", date: "02/11/17", weight: "132", result: "W", opponent: "Jared Park", school: "Mohonasen", method: "TF", score: "18-3", place: "1st" },
+          { event: "2017 Section 2 Div I Championships", date: "02/11/17", weight: "132", result: "W", opponent: "Willie Thacker", school: "Niskayuna", method: "MD", score: "19-6", place: "1st" },
+          { event: "2017 Section 2 Div I Championships (Final)", date: "02/11/17", weight: "132", result: "W", opponent: "Burnt Hills Finalist", school: "Burnt Hills", method: "DEC", score: "9-4", place: "1st" },
+          { event: "2017 NYSPHSAA Div I State Championships", date: "02/24/17", weight: "132", result: "W", opponent: "Valley Central Opponent", school: "Valley Central", method: "DEC", score: "10-3", place: "State Qual." },
+          { event: "2017 NYSPHSAA Div I State Championships", date: "02/24/17", weight: "132", result: "L", opponent: "Victor Opponent", school: "Victor", method: "DEC", score: "5-3", place: "State Qual." }
+        ]
+      },
+      "xavier-vargas": {
+        bio: "Four-year Schenectady Patriots varsity mainstay (93–39 career) who earned a 2024 NYSPHSAA Division I State Championship berth at 116 lbs as a junior, then closed his senior year in 2025 with a 3rd-place Section II Class A finish and 4th-place Section II Division I finish at 131 lbs.",
+        sourceUrl: "https://www.cnywrestling.com/x/results/wrestler.php?id=423588",
+        matches: [
+          { event: "2025 Section 2 Class A Tournament", date: "02/08/25", weight: "131", result: "W", opponent: "Class A Opponent", school: "Section 2", method: "PIN", score: "1:42", place: "3rd" },
+          { event: "2025 Section 2 Class A Tournament", date: "02/08/25", weight: "131", result: "W", opponent: "Class A Opponent", school: "Section 2", method: "PIN", score: "1:52", place: "3rd" },
+          { event: "2025 Section 2 Div I Championships", date: "02/16/25", weight: "131", result: "W", opponent: "Section 2 Opponent", school: "Section 2", method: "MD", score: "13-2", place: "4th" },
+          { event: "2025 Section 2 Div I Championships", date: "02/16/25", weight: "131", result: "W", opponent: "Section 2 Opponent", school: "Section 2", method: "TF", score: "3:58", place: "4th" }
+        ]
+      },
+      "jamel-johnson": {
+        bio: "Dominant Schenectady Patriots heavyweight (56–12 across 2023–25, including a 33–3 senior season) who pinned Shaker's Justin Corsi in 5:39 to win the 2025 Section II Class A Championship at 285 lbs and punch his ticket to the 2025 NYSPHSAA Division I State Championships.",
+        sourceUrl: "https://www.cnywrestling.com/iii/results/badges.php?id=427732",
+        matches: [
+          { event: "2025 Section 2 Class A Tournament (Final)", date: "02/08/25", weight: "285", result: "W", opponent: "Justin Corsi", school: "Shaker", method: "PIN", score: "5:39", place: "1st" }
+        ]
+      },
+      "ella-gregg": {
+        bio: "Trailblazing Niskayuna–Schenectady Girls Co-Op icon and 100-Win Club member (101–22 career: 10–7, 22–6, 32–6, 37–3). Qualified for NYSPHSAA States in 2023, earned back-to-back 3rd-Place NYSPHSAA State medals at 145 lbs in 2025 and 2026 at MVP Arena, and shut out Shenendehowa's Kaitlyn Young 8–0 in the 2026 Section II Girls Championship Final to lead the Co-Op to a 2nd-place Section II team finish.",
+        sourceUrl: "https://www.cnywrestling.com/vii/results/tournament.php?sid=4&s=2025",
+        matches: [
+          { event: "2026 Section 2 Girls Championship (Final)", date: "02/16/26", weight: "145", result: "W", opponent: "Kaitlyn Young", school: "Shenendehowa", method: "DEC", score: "8-0", place: "1st" }
+        ]
+      },
+      "amy-erikson": {
+        bio: "First active girl in Niskayuna–Schenectady Co-Op history to break the 100-win barrier (106–31 career across 2022–27, hitting win #100 at the 2026 Queen Bison Invitational). Captured the 2025 Section II Girls Championship (126 lbs), swept the 2026 Section II Class 1 Qualifier with three pins and a tech fall, placed 3rd at the 2026 Section II Championships, and stormed to 4th Place at the 2026 NYSPHSAA Girls State Championships at MVP Arena—avenging her sectional loss with a 2:19 fall over Glens Falls' Gabriella Frankian.",
+        sourceUrl: "https://www.cnywrestling.com/x/results/wrestler.php?id=428621",
+        matches: [
+          { event: "2026 Section 2 Class 1 Qualifier", date: "02/08/26", weight: "126", result: "W", opponent: "Isis Jackson", school: "Guilderland", method: "PIN", score: "0:38", place: "1st" },
+          { event: "2026 Section 2 Class 1 Qualifier", date: "02/08/26", weight: "126", result: "W", opponent: "Quincy Bruce", school: "Burnt Hills-Scotia-BSpa", method: "PIN", score: "0:20", place: "1st" },
+          { event: "2026 Section 2 Class 1 Qualifier", date: "02/08/26", weight: "126", result: "W", opponent: "Kenna Rolston", school: "Shaker", method: "PIN", score: "2:36", place: "1st" },
+          { event: "2026 Section 2 Class 1 Qualifier (Final)", date: "02/08/26", weight: "126", result: "W", opponent: "Vika Grovenger", school: "Averill Park", method: "TF", score: "11-0", place: "1st" },
+          { event: "2026 Section 2 Girls Championship", date: "02/16/26", weight: "126", result: "W", opponent: "Olivia Fox", school: "Shenendehowa", method: "PIN", score: "1:20", place: "3rd" },
+          { event: "2026 Section 2 Girls Championship", date: "02/16/26", weight: "126", result: "W", opponent: "Madison Myers", school: "Hoosick Falls", method: "PIN", score: "2:24", place: "3rd" },
+          { event: "2026 Section 2 Girls Championship", date: "02/16/26", weight: "126", result: "L", opponent: "Gabriella Frankian", school: "Glens Falls", method: "TF", score: "10-0", place: "3rd" },
+          { event: "2026 Section 2 Girls Championship (3rd Pl.)", date: "02/16/26", weight: "126", result: "W", opponent: "Angelian Rivera-Cardona", school: "Amsterdam", method: "PIN", score: "0:12", place: "3rd" },
+          { event: "2026 NYSPHSAA Girls State Championships", date: "02/26/26", weight: "126", result: "W", opponent: "Gabriella Frankian", school: "Glens Falls", method: "PIN", score: "2:19", place: "4th NYS" },
+          { event: "2026 NYSPHSAA Girls State Championships", date: "02/26/26", weight: "126", result: "W", opponent: "Olivia Phillips", school: "Orchard Park", method: "PIN", score: "0:29", place: "4th NYS" },
+          { event: "2026 NYSPHSAA Girls State Championships", date: "02/26/26", weight: "126", result: "W", opponent: "Allison Carman", school: "Port Jervis", method: "PIN", score: "1:20", place: "4th NYS" }
+        ]
+      },
+      "jade-hanton": {
+        bio: "Niskayuna–Schenectady Girls Co-Op heavyweight anchor (42–30 career entering her senior campaign) who advanced to the 2026 Section II Girls Championship Final at 235 lbs to earn a 2026 NYSPHSAA Girls State Championship berth at MVP Arena and help propel the Co-Op to 2nd place in Section II.",
+        sourceUrl: "https://www.cnywrestling.com/vii/results/tournament.php?sid=4&s=2025",
+        matches: [
+          { event: "2026 Section 2 Girls Championship (Final)", date: "02/16/26", weight: "235", result: "L", opponent: "Ava Gregg", school: "Shaker", method: "PIN", score: "1:13", place: "2nd" }
+        ]
+      }
+    };
+
     function getAllLegends() {
       const map = {};
       const order = [];
@@ -260,7 +386,18 @@
         }
       });
 
-      return order.map(function (k) { return map[k]; });
+      return order.map(function (k) {
+        const leg = map[k];
+        const extra = legendPostseasonData[k];
+        if (extra) {
+          if (extra.bio) leg.bio = extra.bio;
+          leg.postseasonMatches = extra.matches || [];
+          if (extra.sourceUrl) leg.postseasonSourceUrl = extra.sourceUrl;
+        } else {
+          leg.postseasonMatches = [];
+        }
+        return leg;
+      });
     }
 
     function safeGet(key, fallback) {
@@ -320,22 +457,22 @@
     // =========================================================
     let announcements = [
       {
-        tag: "BALLSTON SPA DUALS",
-        date: "Dec 5, 2026",
-        title: "Patriots Place 5th at Ballston Spa Duals (3–2), Improve to 4–2 Overall",
-        body: "Schenectady defeated Hudson Falls (60–12), Ravena-Coeymans-Selkirk (54–17), and Fonda-Johnstown (43–29)! Abdullah Monassar leads at 5–0 alongside 5–1 starts from Malek Fittahey, Bladge Letlough, and Yazeed Eltayeb."
+        tag: "BOYS VARSITY • 6–2 (3–0)",
+        date: "Dec 12, 2026",
+        title: "Patriots Roll to 3–0 in Suburban Council & 11–5 at Wrangle on the Plains",
+        body: "Schenectady defeated CBA (46–36) and Saratoga Springs (46–23) before going 11–5 at Wrangle on the Plains (Bladge Letlough 10–2, Abdullah Monassar 9–2, Yazeed Eltayeb 9–3, Eliezer Ventura 9–3). Boys JV also went 39–23 at Ballston Spa JV Round Robin (4 unbeaten). Next up: Dec 19 (Thomas Chickanis Varsity & Niskayuna JV)."
+      },
+      {
+        tag: "GIRLS CO-OP • NATIONAL & NYS",
+        date: "Dec 11, 2026",
+        title: "Amy Erikson Ranked #3 in NYS (135 lbs) & Featured in SI National Rankings",
+        body: "Senior Amy Erikson climbed to #3 in New York State at 135 lbs (Grappler Gold Dec. 11) and earned recognition in Sports Illustrated's 2026–27 National Rankings (Dec. 3), while Erikson (#16) and senior Jade Hanton (HM) both made the NY Girls Class of 2027 Big Board."
       },
       {
         tag: "YOUTH FREE SIGN-UP",
         date: "Now Open",
         title: "100% FREE Youth Wrestling for Grades 1–6",
-        body: "Open to all Schenectady City School District boys and girls. Zero cost to join—register directly in the Youth 1–6 tab."
-      },
-      {
-        tag: "HOME SHOWCASE",
-        date: "Dec 10 & Dec 29",
-        title: "Pack Pat Riley Sports Center This December",
-        body: "Patriots rolled past Saratoga Springs 46–23 in the Home Opener to jump to 6–2 (3–0 Suburban Council)! Next up: Thomas Chickanis Memorial (Dec 19) and Joe Bena Schenectady County Duals at home (Dec 29, 9 AM)."
+        body: "Open to all Schenectady City School District boys and girls. Zero cost to join—register directly in the Youth 1–6 tab. Pack Pat Riley Sports Center on Dec 29 for the Joe Bena Schenectady County Duals!"
       }
     ];
 
@@ -354,7 +491,7 @@
       { name: "Dillard, Calvin", grade: 12, weight: "285", record: "0-0" },
       { name: "Downs, Dakota", grade: 10, weight: "—", record: "0-0" },
       { name: "Drepaul, Javier", grade: 10, weight: "144", record: "0-0" },
-      { name: "Eltayeb, Yazeed", grade: 11, weight: "126", record: "6-2" },
+      { name: "Eltayeb, Yazeed", grade: 11, weight: "126", record: "9-3" },
       { name: "Epperson, Joseph", grade: 10, weight: "132", record: "0-0" },
       { name: "Fittahey, Malek", grade: 12, weight: "190", record: "7-1", honors: "Fastest 2026–27 Patriot Pin (0:22 @ Albany)" },
       { name: "Folds, Jahnai", grade: 11, weight: "285", record: "0-0" },
@@ -367,10 +504,10 @@
       { name: "Kinne, Michael", grade: 10, weight: "190", record: "0-0" },
       { name: "Lalman, Ritesh", grade: 11, weight: "103", record: "1-2" },
       { name: "Legreaux, Jhorwan", grade: 11, weight: "—", record: "0-0" },
-      { name: "Letlough, Bladge", grade: 10, weight: "144", record: "7-1", cnyUrl: "https://www.cnywrestling.com/ii/results/wrestler.php?id=445518" },
+      { name: "Letlough, Bladge", grade: 10, weight: "144", record: "10-2", cnyUrl: "https://www.cnywrestling.com/ii/results/wrestler.php?id=445518" },
       { name: "Mercier, Michael", grade: 12, weight: "157", record: "1-1", cnyUrl: "https://www.cnywrestling.com/ii/results/wrestler.php?id=432826" },
       { name: "Mills, Davi", grade: 9, weight: "150", record: "0-0" },
-      { name: "Monassar, Abdullah", grade: 11, weight: "144", record: "7-0", honors: "Undefeated 7–0 Start (2026–27)" },
+      { name: "Monassar, Abdullah", grade: 11, weight: "144", record: "9-2", honors: "9–2 Varsity Start • 2026 Wrangle on the Plains" },
       { name: "Moore, Joseph", grade: 12, weight: "285", record: "0-0" },
       { name: "Myers, Kevin", grade: 10, weight: "157", record: "0-0" },
       { name: "Omarao, Sachin", grade: 9, weight: "—", record: "0-0" },
@@ -388,7 +525,7 @@
       { name: "Tanner, Ahmari", grade: 11, weight: "285", record: "0-0" },
       { name: "Thompson, Aaron", grade: 9, weight: "118", record: "1-0" },
       { name: "Tolliver, Immanuel", grade: 11, weight: "175", record: "4-3", cnyUrl: "https://www.cnywrestling.com/x/results/wrestler.php?id=439034" },
-      { name: "Ventura, Eliezer", grade: 11, weight: "215", record: "6-2", cnyUrl: "https://www.cnywrestling.com/x/results/wrestler.php?id=439029" },
+      { name: "Ventura, Eliezer", grade: 11, weight: "215", record: "9-3", cnyUrl: "https://www.cnywrestling.com/x/results/wrestler.php?id=439029" },
       { name: "Verret, Oliver", grade: 11, weight: "132", record: "4-4" },
       { name: "Ward, Jamelle", grade: 11, weight: "165", record: "0-1" },
       { name: "White, Darious", grade: 12, weight: "157", record: "0-0" }
@@ -451,11 +588,45 @@
       "alexcya-polk": { cny: "https://www.cnywrestling.com/ii/results/wrestler.php?id=445405" }
     };
 
+    function getPriorSeasons(division, slug) {
+      const currentSeason = (window.SITE_CONFIG && window.SITE_CONFIG.seasonLabel) || '2026–27';
+      const bySeason = {};
+      const order = [];
+      const baseList = division === 'girls'
+        ? (typeof activeGirlsCareerHistory !== 'undefined' ? (activeGirlsCareerHistory[slug] || []) : [])
+        : (typeof activeCareerHistory !== 'undefined' ? (activeCareerHistory[slug] || []) : []);
+      baseList.forEach(function (s) {
+        if (!s || !s.season || s.season === currentSeason) return;
+        if (!bySeason[s.season]) {
+          bySeason[s.season] = { season: s.season, grade: s.grade, weight: s.weight || '—', wins: s.wins || 0, losses: s.losses || 0 };
+          order.push(s.season);
+        }
+      });
+      const archive = division === 'girls'
+        ? (typeof girlsSeasonArchive !== 'undefined' ? girlsSeasonArchive : [])
+        : (typeof boysSeasonArchive !== 'undefined' ? boysSeasonArchive : []);
+      archive.forEach(function (sec) {
+        if (!sec || !sec.season || sec.season === currentSeason || !Array.isArray(sec.leaders)) return;
+        const hit = sec.leaders.find(function (l) { return getWrestlerSlug(l.name) === slug; });
+        if (!hit) return;
+        const m = String(hit.record || '0-0').match(/(\d+)\s*[-–]\s*(\d+)/);
+        const wNum = m ? parseInt(m[1], 10) : 0;
+        const lNum = m ? parseInt(m[2], 10) : 0;
+        if (!bySeason[sec.season]) {
+          bySeason[sec.season] = { season: sec.season, grade: hit.grade || '', weight: hit.weight || '—', wins: wNum, losses: lNum };
+          order.push(sec.season);
+        } else if (bySeason[sec.season].wins === 0 && bySeason[sec.season].losses === 0 && (wNum > 0 || lNum > 0)) {
+          bySeason[sec.season].wins = wNum;
+          bySeason[sec.season].losses = lNum;
+        }
+      });
+      order.sort(function (a, b) { return String(b).localeCompare(String(a)); });
+      return order.map(function (k) { return bySeason[k]; });
+    }
+
     function getCareerTotals(division, w, currentStats) {
       const slug = getWrestlerSlug(w.name);
-      const prior = division === 'girls'
-        ? (activeGirlsCareerHistory[slug] || [])
-        : (activeCareerHistory[slug] || []);
+      const prior = getPriorSeasons(division, slug);
       const priorW = prior.reduce(function (a, s) { return a + (s.wins || 0); }, 0);
       const priorL = prior.reduce(function (a, s) { return a + (s.losses || 0); }, 0);
       const totalWins = currentStats.wins + priorW;
@@ -524,307 +695,1756 @@
 
     // Complete 15-Season Boys Wrestling Archive (2014–15 through 2026–27, CNY Wrestling #0258)
     const boysSeasonArchive = [
+  {
+    "season": "2026–27",
+    "dualRecord": "6-2",
+    "leagueRecord": "3-0",
+    "rosterSize": 51,
+    "highlight": "3-0 Suburban Council • W 46–23 vs. Saratoga • W 46–36 @ CBA • W 51–19 @ Albany • 5th @ Ballston Spa Duals (3–2)",
+    "finishes": [
+      "Wrangle on the Plains (Dec 12): 11–5 (Letlough 3–1, Eltayeb 3–1, Ventura 3–1, Monassar 2–2)",
+      "Saratoga Springs Dual: W 46–23",
+      "CBA League Dual: W 46–36",
+      "Albany League Dual: W 51–19",
+      "Ballston Spa Duals: 5th (3–2)",
+      "Ballston Spa JV Round Robin '26 (Dec 12): 39–23 • 4 Unbeaten (Ward 5–0, Tanner 5–0, Thompson 4–0, Briscoe 3–0)",
+      "2026 BH-BL JV Tournament (Dec 5): 37–26 • 4 Bracket Champs (Horn 4–0, Ward 3–0, Folds 3–0, Sutherland 3–0)"
+    ],
+    "leaders": [
       {
-        season: "2026–27",
-        dualRecord: "6-2",
-        leagueRecord: "3-0",
-        rosterSize: 51,
-        highlight: "3-0 Suburban Council • W 46–23 vs. Saratoga • W 46–36 @ CBA • W 51–19 @ Albany • 5th @ Ballston Spa Duals (3–2)",
-        finishes: [
-          "Saratoga Springs Dual: W 46–23",
-          "CBA League Dual: W 46–36",
-          "Albany League Dual: W 51–19",
-          "Ballston Spa Duals: 5th (3–2)"
-        ],
-        leaders: [
-          { name: "Monassar, Abdullah", grade: 11, weight: "144", record: "7-0", active: true },
-          { name: "Fittahey, Malek", grade: 12, weight: "190", record: "7-1", active: true },
-          { name: "Letlough, Bladge", grade: 10, weight: "144", record: "7-1", active: true },
-          { name: "Chattergoon, Kelvin", grade: 11, weight: "118", record: "6-2", active: true },
-          { name: "Eltayeb, Yazeed", grade: 11, weight: "126", record: "6-2", active: true },
-          { name: "Ventura, Eliezer", grade: 11, weight: "215", record: "6-2", active: true },
-          { name: "Tolliver, Immanuel", grade: 11, weight: "175", record: "4-3", active: true },
-          { name: "Deere, Ja'son", grade: 12, weight: "165", record: "4-4", active: true }
-        ]
+        "name": "Monassar, Abdullah",
+        "grade": 11,
+        "weight": "144",
+        "record": "7-0",
+        "active": true
       },
       {
-        season: "2025–26",
-        dualRecord: "9-8",
-        leagueRecord: "2-5",
-        rosterSize: 40,
-        highlight: "2nd @ Joe Bena County Duals • 4th @ Schenectady Invit.",
-        finishes: ["Ballston Spa Duals: 5th", "Thomas Chickanis Memorial: 9th", "Joe Bena County Duals: 2nd", "Jamie Mormile Invit.: 6th", "Schenectady Invit.: 4th", "King Bison Invit.: 7th", "Coach Ken Baker Classic: 17th", "Sec 2 Div 1 Class 1: 8th", "Sec 2 Div I Champs: 15th"],
-        leaders: [
-          { name: "Letlough, Bladge", grade: 9, weight: "126", record: "33-10", active: true },
-          { name: "Lopez, Daniel", grade: 12, weight: "110", record: "32-10" },
-          { name: "Hamza, Muhammad", grade: 10, weight: "157", record: "24-17" },
-          { name: "Monassar, Abdullah", grade: 10, weight: "132", record: "24-12", active: true },
-          { name: "Ventura, Eliezer", grade: 10, weight: "215", record: "21-11", active: true },
-          { name: "Irizarry, Sabi", grade: 12, weight: "118", record: "15-8" },
-          { name: "Jacksonbergin, Ajani", grade: 12, weight: "144", record: "13-3" },
-          { name: "Deere, Ja'son", grade: 11, weight: "157", record: "12-14", active: true }
-        ]
+        "name": "Fittahey, Malek",
+        "grade": 12,
+        "weight": "190",
+        "record": "7-1",
+        "active": true
       },
       {
-        season: "2024–25",
-        dualRecord: "9-7",
-        leagueRecord: "3-4",
-        rosterSize: 44,
-        highlight: "6th @ Sec 2 Div I • Jamel Johnson (33-3, State Qualifier)",
-        finishes: ["Thomas Chickanis Memorial: 12th", "Joe Bena County Duals: 3rd", "Jamie Mormile Invit.: 5th", "Schenectady Invit.: 3rd", "King Bison Invit.: 13th", "Coach Ken Baker Classic: 3rd", "Sec 2 Class A: 5th", "Sec 2 Div I Champs: 6th", "NYSPHSAA Div I: 105th"],
-        leaders: [
-          { name: "Johnson, Jamel", grade: 12, weight: "285", record: "33-3", legend: true },
-          { name: "Vargas, Xavier", grade: 12, weight: "124", record: "29-10", legend: true },
-          { name: "Jacksonbergin, Ajani", grade: 11, weight: "138", record: "26-7" },
-          { name: "Lopez, Daniel", grade: 11, weight: "116", record: "26-15" },
-          { name: "Waters, Amari", grade: 12, weight: "215", record: "20-14" },
-          { name: "Adams, Caedyn", grade: 12, weight: "190", record: "20-17" },
-          { name: "Sheroka, Jaden", grade: 10, weight: "152", record: "19-16" },
-          { name: "Ziemba, Tristan", grade: 12, weight: "124", record: "19-15" }
-        ]
+        "name": "Letlough, Bladge",
+        "grade": 10,
+        "weight": "144",
+        "record": "7-1",
+        "active": true
       },
       {
-        season: "2023–24",
-        dualRecord: "6-12",
-        leagueRecord: "0-8",
-        rosterSize: 35,
-        highlight: "1st @ Doug Jones Duals • 4th @ Class A • 2 State Qualifiers",
-        finishes: ["Doug Jones Duals: 1st", "Thomas Chickanis Memorial: 8th", "Joe Bena County Duals: 4th", "Jamie Mormile Invit.: 3rd", "Schenectady Invit.: 4th", "King Bison Invit.: 12th", "Coach Ken Baker Classic: 12th", "Sec 2 Class A: 4th", "Sec 2 Div I Champs: 6th", "NYSPHSAA Div I: 89th"],
-        leaders: [
-          { name: "Witko, Dominick", grade: 12, weight: "124", record: "39-8", legend: true },
-          { name: "Witko, Donovan", grade: 12, weight: "131", record: "34-9" },
-          { name: "Vargas, Xavier", grade: 11, weight: "116", record: "31-9", legend: true },
-          { name: "Morris, Ryley", grade: 12, weight: "138", record: "24-16" },
-          { name: "Johnson, Jamel", grade: 11, weight: "285", record: "23-9", legend: true },
-          { name: "Jacksonbergin, Ajani", grade: 10, weight: "131", record: "20-19" },
-          { name: "Paradine, Anthony", grade: 12, weight: "215", record: "16-13" },
-          { name: "Dimezza, Dominic", grade: 12, weight: "160", record: "12-16" }
-        ]
+        "name": "Chattergoon, Kelvin",
+        "grade": 11,
+        "weight": "118",
+        "record": "6-2",
+        "active": true
       },
       {
-        season: "2022–23",
-        dualRecord: "6-7",
-        leagueRecord: "3-5",
-        rosterSize: 30,
-        highlight: "2nd @ Mohonasen Invit. & County Duals • 5th @ Class A",
-        finishes: ["Mohonasen Invit.: 2nd", "Thomas Chickanis Memorial: 8th", "Joe Bena County Duals: 2nd", "Jamie Mormile Invit.: 7th", "Schenectady Invit.: 4th", "King Bison Invit.: 15th", "Coach Ken Baker Classic: 10th", "Sec 2 Class A: 5th", "Sec 2 Div I Champs: 9th"],
-        leaders: [
-          { name: "Witko, Donovan", grade: 11, weight: "126", record: "27-15" },
-          { name: "Ponzo, E-sonne", grade: 12, weight: "160", record: "26-13" },
-          { name: "Vargas, Xavier", grade: 10, weight: "110", record: "25-11", legend: true },
-          { name: "Witko, Dominick", grade: 11, weight: "118", record: "24-14", legend: true },
-          { name: "Harris, Jahiem", grade: 10, weight: "110", record: "22-11" },
-          { name: "Paradine, Anthony", grade: 11, weight: "189", record: "19-18" },
-          { name: "Waters, Amari", grade: 10, weight: "285", record: "18-14" },
-          { name: "Morris, Ryley", grade: 11, weight: "132", record: "9-21" }
-        ]
+        "name": "Eltayeb, Yazeed",
+        "grade": 11,
+        "weight": "126",
+        "record": "6-2",
+        "active": true
       },
       {
-        season: "2021–22",
-        dualRecord: "1-12",
-        leagueRecord: "0-5",
-        rosterSize: 19,
-        highlight: "Ayman Elsiddig (28-14 @ 215 lbs) leads rebuild",
-        finishes: ["Mohonasen Invit.: 8th", "Thomas Chickanis Memorial: 10th", "Joe Bena County Duals: 5th", "Saratoga Invit.: 17th", "Schenectady Invit.: 15th", "King Bison Invit.: 17th", "Coach Ken Baker Classic: 9th", "Sec 2 Class A: 8th", "Sec 2 Div I Champs: 15th"],
-        leaders: [
-          { name: "Elsiddig, Ayman", grade: 12, weight: "215", record: "28-14" },
-          { name: "Harris, Jahiem", grade: 9, weight: "110", record: "15-15" },
-          { name: "Ponzo, E-sonne", grade: 11, weight: "160", record: "14-19" },
-          { name: "Witko, Donovan", grade: 10, weight: "118", record: "9-18" },
-          { name: "Vargas, Xavier", grade: 9, weight: "110", record: "8-9", legend: true },
-          { name: "Paradine, Anthony", grade: 10, weight: "189", record: "8-15" },
-          { name: "Miranda, Julius", grade: 10, weight: "160", record: "7-15" },
-          { name: "Morris, Ryley", grade: 10, weight: "126", record: "5-7" }
-        ]
+        "name": "Ventura, Eliezer",
+        "grade": 11,
+        "weight": "215",
+        "record": "6-2",
+        "active": true
       },
       {
-        season: "2020–21",
-        dualRecord: "—",
-        leagueRecord: "—",
-        rosterSize: 18,
-        highlight: "COVID-19 abbreviated season (no duals recorded on CNY)",
-        finishes: ["No dual meets or tournaments recorded for 2020–21"],
-        leaders: []
+        "name": "Tolliver, Immanuel",
+        "grade": 11,
+        "weight": "175",
+        "record": "4-3",
+        "active": true
       },
       {
-        season: "2019–20",
-        dualRecord: "0-13",
-        leagueRecord: "0-5",
-        rosterSize: 22,
-        highlight: "Isiah Hughes (30-9) & Marquize Barmore (25-14)",
-        finishes: ["Mohonasen Invit.: 9th", "Thomas Chickanis Memorial: 10th", "Schenectady County Duals: 6th", "Schenectady Invit.: 16th", "Wasaren League Tourn.: 12th", "Sec 2 Class A: 9th", "Sec 2 Div I Champs: 15th"],
-        leaders: [
-          { name: "Hughes, Isiah", grade: 12, weight: "182", record: "30-9" },
-          { name: "Barmore, Marquize", grade: 11, weight: "220", record: "25-14" },
-          { name: "Ellrich, Giovanni", grade: 11, weight: "195", record: "10-16" },
-          { name: "Elsiddig, Ayman", grade: 10, weight: "195", record: "8-5" },
-          { name: "Wright, Javon", grade: 12, weight: "285", record: "7-11" },
-          { name: "Ponzo, E-sonne", grade: 9, weight: "132", record: "4-10" },
-          { name: "Kam, Mitchell", grade: 12, weight: "285", record: "3-6" },
-          { name: "Mosher, Damien", grade: 11, weight: "145", record: "2-13" }
-        ]
-      },
-      {
-        season: "2018–19",
-        dualRecord: "0-11",
-        leagueRecord: "0-4",
-        rosterSize: 31,
-        highlight: "Isiah Hughes (17-18) & Pau'lie Diegel (17-17) tie for team lead",
-        finishes: ["Mohonasen Invit.: 13th", "Thomas Chickanis Memorial: 10th", "Schenectady County Duals: 5th", "Jamie Mormile Invit.: 14th", "Schenectady Invit.: 16th", "Wasaren League Tourn.: 14th", "Sec 2 Class A: 10th"],
-        leaders: [
-          { name: "Hughes, Isiah", grade: 11, weight: "170", record: "17-18" },
-          { name: "Diegel, Pau'lie", grade: 12, weight: "120", record: "17-17" },
-          { name: "Barmore, Marquize", grade: 10, weight: "220", record: "15-17" },
-          { name: "Cafariella, Michael", grade: 10, weight: "132", record: "7-10" },
-          { name: "Mandsager, Zachary", grade: 12, weight: "132", record: "5-5" },
-          { name: "Elsiddig, Ayman", grade: 9, weight: "195", record: "4-11" },
-          { name: "Cruz, Carlos", grade: 10, weight: "138", record: "4-13" },
-          { name: "Ellrich, Giovanni", grade: 10, weight: "182", record: "4-13" }
-        ]
-      },
-      {
-        season: "2017–18",
-        dualRecord: "2-11",
-        leagueRecord: "0-6",
-        rosterSize: 28,
-        highlight: "Billal Zamani (22-6) wins Section II Div I Championship (132 lbs)",
-        finishes: ["Mohonasen Invit.: 6th", "Thomas Chickanis Memorial: 13th", "Schenectady County Duals: 3rd", "Saratoga Invit.: 14th", "Schenectady Invit.: 20th", "Wrangle in the Plains: 14th", "Wasaren League: 15th", "Sec 2 Class A: 9th", "Sec 2 Div I: 18th", "NYSPHSAA Div I: 108th"],
-        leaders: [
-          { name: "Zamani, Billal", grade: 11, weight: "132", record: "22-6", legend: true },
-          { name: "Diegel, Pau'lie", grade: 11, weight: "113", record: "19-13" },
-          { name: "Mandsager, Zachary", grade: 11, weight: "126", record: "19-17" },
-          { name: "Cafariella, Jacob", grade: 12, weight: "132", record: "8-18" },
-          { name: "Barmore, Marquize", grade: 9, weight: "285", record: "5-11" },
-          { name: "Cafariella, Michael", grade: 9, weight: "120", record: "4-4" },
-          { name: "Hill, Terrell", grade: 11, weight: "106", record: "4-8" },
-          { name: "Canal, Shamar", grade: 10, weight: "99", record: "3-6" }
-        ]
-      },
-      {
-        season: "2016–17",
-        dualRecord: "3-14",
-        leagueRecord: "1-5",
-        rosterSize: 28,
-        highlight: "Deyker Edwards (37-4) wins Section II & Class A Championship (132 lbs)",
-        finishes: ["Mohonasen Invit.: 8th", "Lee Van Slyke Duals: 5th", "Schenectady County Duals: 5th", "Saratoga Invit.: 12th", "Schenectady Invit.: 6th", "Sec 2 Class A: 8th", "Sec 2 Div I: 15th", "NYSPHSAA Div I: 97th"],
-        leaders: [
-          { name: "Edwards, Deyker", grade: 12, weight: "132", record: "37-4", legend: true },
-          { name: "Zamani, Billal", grade: 10, weight: "126", record: "21-5", legend: true },
-          { name: "Perreira, Neil", grade: 12, weight: "182", record: "20-12" },
-          { name: "Mandsager, Zachary", grade: 10, weight: "113", record: "20-16" },
-          { name: "Wagenbaugh, Alex", grade: 12, weight: "160", record: "17-20" },
-          { name: "Trantham, Shatique", grade: 12, weight: "120", record: "15-9" },
-          { name: "Diegel, Pau'lie", grade: 10, weight: "113", record: "7-9" },
-          { name: "Montgomery, Christian", grade: 12, weight: "132", record: "6-10" }
-        ]
-      },
-      {
-        season: "2015–16",
-        dualRecord: "8-10",
-        leagueRecord: "1-0",
-        rosterSize: 47,
-        highlight: "5th @ Sec 2 Div I • Collin Derboghossian 4th NYS • Antonio Zamora Sec II Champ",
-        finishes: ["Mohonasen Invit.: 2nd", "Lee Van Slyke Duals: 5th", "Schenectady County Duals: 4th", "Saratoga Invit.: 2nd", "Sec 2 Class A: 4th", "Sec 2 Div I Champs: 5th", "NYSPHSAA Div I: 46th"],
-        leaders: [
-          { name: "Derboghossian, Collin", grade: 12, weight: "170", record: "35-6", legend: true },
-          { name: "Zamora, Antonio", grade: 12, weight: "145", record: "29-6", legend: true },
-          { name: "Reed, Josh", grade: 12, weight: "126", record: "25-9", legend: true },
-          { name: "Edwards, Deyker", grade: 11, weight: "132", record: "19-10", legend: true },
-          { name: "Melendez, AJ", grade: 11, weight: "160", record: "18-9" },
-          { name: "Mandsager, Zachary", grade: 9, weight: "106", record: "15-9" },
-          { name: "Cafariella, Jacob", grade: 10, weight: "113", record: "13-16" },
-          { name: "Terry, Johnta", grade: 10, weight: "182", record: "12-10" }
-        ]
-      },
-      {
-        season: "2014–15",
-        dualRecord: "6-19",
-        leagueRecord: "3-0",
-        rosterSize: 26,
-        highlight: "1st @ Schenectady Invit. • 3rd @ Class A • 6th @ Sec 2 Div I",
-        finishes: ["Mohonasen Invit.: 6th", "Colonie Duals: 12th", "Schenectady County Duals: 5th", "Saratoga Invit.: 11th", "Schenectady Invit.: 1st", "Sec 2 Class A: 3rd", "Sec 2 Div I Champs: 6th"],
-        leaders: [
-          { name: "Reed, Josh", grade: 11, weight: "120", record: "27-4", legend: true },
-          { name: "Derboghossian, Collin", grade: 11, weight: "182", record: "26-4", legend: true },
-          { name: "Douglas, Ditaye", grade: 12, weight: "170", record: "23-9" },
-          { name: "Zamora, Antonio", grade: 11, weight: "152", record: "22-8", legend: true },
-          { name: "Norwood, Michael", grade: 12, weight: "160", record: "19-9" },
-          { name: "Barros, Musa", grade: 12, weight: "145", record: "18-6" },
-          { name: "Edwards, Deyker", grade: 10, weight: "120", record: "16-12", legend: true },
-          { name: "Trantham, Shatique", grade: 10, weight: "99", record: "11-21" }
-        ]
-      },
-      {
-        season: "2013–14",
-        dualRecord: "Sec II: 52.0 pts",
-        leagueRecord: "Suburban",
-        rosterSize: "—",
-        highlight: "12th @ Sec 2 Div I (52.0 pts) • 4 Section II Placewinners • 5th @ Rockwood Memorial",
-        finishes: [
-          "Section 2 Div I Championships: 12th (52.0 pts)",
-          "Rockwood Memorial Tournament: 5th (122.5 pts; Antonio Zamora 2nd @ 152)",
-          "4 Section II Div I Consolation Finalists (Douglas 3rd, Leonard 3rd, Reed 4th, Derboghossian 4th)"
-        ],
-        leaders: [
-          { name: "Douglas, Ditaye", grade: 11, weight: "170", record: "3rd Sec II" },
-          { name: "Leonard, Kevin", grade: 12, weight: "220", record: "3rd Sec II" },
-          { name: "Reed, Josh", grade: 10, weight: "120", record: "4th Sec II", legend: true },
-          { name: "Derboghossian, Collin", grade: 10, weight: "182", record: "4th Sec II", legend: true },
-          { name: "Zamora, Antonio", grade: 10, weight: "152", record: "2nd Rockwood", legend: true }
-        ]
-      },
-      {
-        season: "2012–13",
-        dualRecord: "Sec II Archive",
-        leagueRecord: "Suburban",
-        rosterSize: "—",
-        highlight: "Emanuel Zamora 3rd @ Sec 2 Div I (220 lbs) • David Wolanski 2nd @ NY Cadet Freestyle States",
-        finishes: [
-          "Section 2 Div I Championships: Emanuel Zamora 3rd @ 220 lbs (dec. Matt Holton, 4-2)",
-          "NY-USAW Freestyle States: David Wolanski 2nd Place (Cadet FS)",
-          "Varsity Lineup Core: Emanuel Zamora (220), Jerrel White (165), Nick Wagenbaugh (157)"
-        ],
-        leaders: [
-          { name: "Zamora, Emanuel", grade: 12, weight: "220", record: "3rd Sec II" },
-          { name: "Wolanski, David", grade: 9, weight: "Cadet", record: "2nd NY FS" },
-          { name: "White, Jerrel", grade: 12, weight: "165", record: "Varsity" },
-          { name: "Wagenbaugh, Nick", grade: 12, weight: "157", record: "Varsity" }
-        ]
-      },
-      {
-        season: "2011–12",
-        dualRecord: "Sec II Archive",
-        leagueRecord: "Suburban",
-        rosterSize: "—",
-        highlight: "Gus Clark NYSPHSAA State Qualifier (138 lbs) • Suburban Council Varsity",
-        finishes: [
-          "NYSPHSAA State Championships: Gus Clark (138 lbs) State Qualifier",
-          "Note: Full CNY Wrestling team dual logs begin in 2014–15; verified Section II & State honors shown"
-        ],
-        leaders: [
-          { name: "Clark, Gus", grade: 12, weight: "138", record: "State Qual.", legend: true }
-        ]
-      },
-      {
-        season: "2006–11",
-        dualRecord: "Heritage",
-        leagueRecord: "5 Seasons",
-        rosterSize: "—",
-        highlight: "Joe Popolizio (170 W), Scott Harvey (168 W), Gustavo Clark (3rd Sec II 2011), Isaiah Earing, Kyle DiCaprio",
-        finishes: [
-          "2010–11 Section II Div I: Gustavo Clark 3rd @ 135 lbs (pin 2:08)",
-          "2009–10 Section II Div I Finalist: Isaiah Earing (215 lbs)",
-          "2008–09 Mohonasen Invit. Champion: Kyle DiCaprio (119 lbs)",
-          "2006–07 Section II Div I Finalists: Joe Popolizio (152) & Scott Harvey (189) • Jahi Chandler (Class A Champ)"
-        ],
-        leaders: [
-          { name: "Popolizio, Joe", grade: 12, weight: "152", record: "170 Career W", legend: true },
-          { name: "Harvey, Scott", grade: 12, weight: "189", record: "168 Career W", legend: true },
-          { name: "Clark, Gus", grade: 11, weight: "135", record: "3rd Sec II '11", legend: true },
-          { name: "Chandler, Jahi", grade: 12, weight: "Varsity", record: "07 Class A", legend: true }
-        ]
+        "name": "Deere, Ja'son",
+        "grade": 12,
+        "weight": "165",
+        "record": "4-4",
+        "active": true
       }
-    ];
+    ]
+  },
+  {
+    "season": "2025–26",
+    "dualRecord": "9-8",
+    "leagueRecord": "2-5",
+    "rosterSize": 40,
+    "highlight": "2nd @ Joe Bena County Duals (5–1) • 4th @ Schenectady Invit. • Bladge Letlough 33–10 & Daniel Lopez 32–10",
+    "finishes": [
+      "Joe Bena County Duals: 2nd (W 70–9 Schalmont, W 65–18 Duanesburg, W 43–27 Guilderland, W 59–24 Mohonasen, W 54–11 Scotia, L 27–47 Niskayuna)",
+      "Schenectady Invitational: 4th",
+      "Ballston Spa Duals: 5th (W 48–23 Fonda-Johnstown, W 55–20 Hudson Falls, L 24–41 B-Spa, L 4–69 Iona Prep)",
+      "Jamie Mormile Tournament: 6th",
+      "King Bison Invitational: 7th",
+      "Section 2 Div I Class 1: 8th",
+      "Thomas Chickanis Memorial: 9th",
+      "Section 2 Div I Championships: 15th",
+      "Coach Ken Baker Classic: 17th",
+      "League Duals: W 46–24 Colonie, W 47–30 Albany, L 15–62 Shen, L 20–58 Shaker, L 17–53 Saratoga, L 33–43 CBA, L 28–40 Burnt Hills"
+    ],
+    "leaders": [
+      {
+        "name": "Letlough, Bladge",
+        "grade": 9,
+        "weight": "126",
+        "record": "33-10",
+        "active": true
+      },
+      {
+        "name": "Lopez, Daniel",
+        "grade": 12,
+        "weight": "110",
+        "record": "32-10"
+      },
+      {
+        "name": "Monassar, Abdullah",
+        "grade": 10,
+        "weight": "132",
+        "record": "24-12",
+        "active": true
+      },
+      {
+        "name": "Hamza, Muhammad",
+        "grade": 10,
+        "weight": "157",
+        "record": "24-17"
+      },
+      {
+        "name": "Ventura, Eliezer",
+        "grade": 10,
+        "weight": "215",
+        "record": "21-11",
+        "active": true
+      },
+      {
+        "name": "Irizarry, Sabi",
+        "grade": 12,
+        "weight": "118",
+        "record": "15-8"
+      },
+      {
+        "name": "Jacksonbergin, Ajani",
+        "grade": 12,
+        "weight": "144",
+        "record": "13-3"
+      },
+      {
+        "name": "Deere, Ja'son",
+        "grade": 11,
+        "weight": "157",
+        "record": "12-14",
+        "active": true
+      },
+      {
+        "name": "Fittahey, Malek",
+        "grade": 11,
+        "weight": "165",
+        "record": "10-11",
+        "active": true
+      },
+      {
+        "name": "Jenkins, Sean",
+        "grade": 10,
+        "weight": "285",
+        "record": "10-17",
+        "active": true
+      },
+      {
+        "name": "Chattergoon, Kelvin",
+        "grade": 10,
+        "weight": "110",
+        "record": "9-6",
+        "active": true
+      },
+      {
+        "name": "Nesmith, Jay'mar",
+        "grade": 10,
+        "weight": "138",
+        "record": "9-10"
+      },
+      {
+        "name": "Williams, Marcus",
+        "grade": 12,
+        "weight": "215",
+        "record": "6-1"
+      },
+      {
+        "name": "Al-kabir, Mu",
+        "grade": 12,
+        "weight": "175",
+        "record": "5-8"
+      },
+      {
+        "name": "Faulkner, Khaliyl",
+        "grade": 11,
+        "weight": "190",
+        "record": "5-18"
+      },
+      {
+        "name": "Eltayeb, Yazeed",
+        "grade": 10,
+        "weight": "118",
+        "record": "4-15",
+        "active": true
+      },
+      {
+        "name": "Cruz, Alyith",
+        "grade": 11,
+        "weight": "103",
+        "record": "3-5"
+      },
+      {
+        "name": "Moore, Joseph",
+        "grade": 11,
+        "weight": "285",
+        "record": "2-2",
+        "active": true
+      },
+      {
+        "name": "Lassiter, Nolan",
+        "grade": 12,
+        "weight": "150",
+        "record": "2-5"
+      },
+      {
+        "name": "Tolliver, Immanuel",
+        "grade": 10,
+        "weight": "165",
+        "record": "2-6",
+        "active": true
+      },
+      {
+        "name": "Briscoe, Javion",
+        "grade": 9,
+        "weight": "285",
+        "record": "1-0",
+        "active": true
+      },
+      {
+        "name": "Lalman, Ritesh",
+        "grade": 10,
+        "weight": "103",
+        "record": "1-0",
+        "active": true
+      },
+      {
+        "name": "Folds, Jahnai",
+        "grade": 10,
+        "weight": "215",
+        "record": "1-3",
+        "active": true
+      },
+      {
+        "name": "Ward, Jamelle",
+        "grade": 10,
+        "weight": "144",
+        "record": "1-3",
+        "active": true
+      },
+      {
+        "name": "Mercier, Michael",
+        "grade": 11,
+        "weight": "157",
+        "record": "1-8",
+        "active": true
+      },
+      {
+        "name": "Brown, Kazier",
+        "grade": 10,
+        "weight": "215",
+        "record": "0-0",
+        "active": true
+      },
+      {
+        "name": "Christmas, Kaimar",
+        "grade": 9,
+        "weight": "—",
+        "record": "0-0",
+        "active": true
+      },
+      {
+        "name": "Clay, Cassius",
+        "grade": 10,
+        "weight": "144",
+        "record": "0-0",
+        "active": true
+      },
+      {
+        "name": "Davi, Mohammad",
+        "grade": 10,
+        "weight": "—",
+        "record": "0-0",
+        "active": true
+      },
+      {
+        "name": "Drepaul, Javier",
+        "grade": 9,
+        "weight": "132",
+        "record": "0-0",
+        "active": true
+      },
+      {
+        "name": "Jones, Cheyshawn",
+        "grade": 10,
+        "weight": "126",
+        "record": "0-0",
+        "active": true
+      },
+      {
+        "name": "Jones, Xzavion",
+        "grade": 10,
+        "weight": "190",
+        "record": "0-0",
+        "active": true
+      },
+      {
+        "name": "Persaud, Steven",
+        "grade": 9,
+        "weight": "118",
+        "record": "0-0",
+        "active": true
+      },
+      {
+        "name": "Rowe, Keyshawn",
+        "grade": 11,
+        "weight": "132",
+        "record": "0-0",
+        "active": true
+      },
+      {
+        "name": "Ruise, Ahzamel",
+        "grade": 9,
+        "weight": "—",
+        "record": "0-0",
+        "active": true
+      },
+      {
+        "name": "Sutherland, Navier",
+        "grade": 10,
+        "weight": "215",
+        "record": "0-0",
+        "active": true
+      },
+      {
+        "name": "Tanner, Ahmari",
+        "grade": 10,
+        "weight": "—",
+        "record": "0-0",
+        "active": true
+      },
+      {
+        "name": "Vargas, Steven",
+        "grade": 12,
+        "weight": "138",
+        "record": "0-0"
+      },
+      {
+        "name": "Dearaujo, Syquel",
+        "grade": 11,
+        "weight": "138",
+        "record": "0-2",
+        "active": true
+      },
+      {
+        "name": "Verret, Oliver",
+        "grade": 10,
+        "weight": "118",
+        "record": "0-2",
+        "active": true
+      }
+    ]
+  },
+  {
+    "season": "2024–25",
+    "dualRecord": "9-7",
+    "leagueRecord": "3-4",
+    "rosterSize": 44,
+    "highlight": "3rd @ County Duals, Schenectady Invit. & Ken Baker Classic • 5th Class A / 6th Sec II Div I • Jamel Johnson 33–3",
+    "finishes": [
+      "Joe Bena County Duals: 3rd (W 47–12 Schalmont, W 46–20 Mohonasen, L 35–38 Scotia, L 30–31 Niskayuna)",
+      "Schenectady Invitational: 3rd",
+      "Coach Ken Baker Classic: 3rd",
+      "Jamie Mormile Tournament: 5th",
+      "Section 2 Class A Tournament: 5th",
+      "Section 2 Div I Championships: 6th",
+      "Thomas Chickanis Memorial: 12th",
+      "King Bison Invitational: 13th",
+      "NYSPHSAA Div I Championships: 105th",
+      "Duals: W 42–30 Colonie, W 67–3 Albany, W 39–24 CBA, W 71–6 Albany, W 50–23 Colonie, W 63–11 Mohonasen, W 65–12 Lansingburgh, L 11–53 Shen, L 30–41 Saratoga, L 25–38 Shaker, L 23–44 Niskayuna"
+    ],
+    "leaders": [
+      {
+        "name": "Johnson, Jamel",
+        "grade": 12,
+        "weight": "285",
+        "record": "33-3",
+        "legend": true
+      },
+      {
+        "name": "Vargas, Xavier",
+        "grade": 12,
+        "weight": "124",
+        "record": "29-10",
+        "legend": true
+      },
+      {
+        "name": "Jacksonbergin, Ajani",
+        "grade": 11,
+        "weight": "138",
+        "record": "26-7"
+      },
+      {
+        "name": "Lopez, Daniel",
+        "grade": 11,
+        "weight": "116",
+        "record": "26-15"
+      },
+      {
+        "name": "Waters, Amari",
+        "grade": 12,
+        "weight": "215",
+        "record": "20-14"
+      },
+      {
+        "name": "Adams, Caedyn",
+        "grade": 12,
+        "weight": "190",
+        "record": "20-17"
+      },
+      {
+        "name": "Ziemba, Tristan",
+        "grade": 12,
+        "weight": "124",
+        "record": "19-15"
+      },
+      {
+        "name": "Sheroka, Jaden",
+        "grade": 10,
+        "weight": "152",
+        "record": "19-16"
+      },
+      {
+        "name": "Verret, Oliver",
+        "grade": 9,
+        "weight": "101",
+        "record": "12-10",
+        "active": true
+      },
+      {
+        "name": "Hargraves, Joseph",
+        "grade": 11,
+        "weight": "138",
+        "record": "9-3"
+      },
+      {
+        "name": "Rowe, Nasir",
+        "grade": 12,
+        "weight": "170",
+        "record": "8-10"
+      },
+      {
+        "name": "Flynn, Gavin",
+        "grade": 12,
+        "weight": "160",
+        "record": "8-11"
+      },
+      {
+        "name": "Gentile, Jaydin",
+        "grade": 11,
+        "weight": "145",
+        "record": "7-20"
+      },
+      {
+        "name": "Chattergoon, Kelvin",
+        "grade": 9,
+        "weight": "108",
+        "record": "5-6",
+        "active": true
+      },
+      {
+        "name": "Ruiz, Ryan",
+        "grade": 9,
+        "weight": "101",
+        "record": "4-4"
+      },
+      {
+        "name": "Mercier, Michael",
+        "grade": 10,
+        "weight": "152",
+        "record": "2-2",
+        "active": true
+      },
+      {
+        "name": "Jones, Cheyshawn",
+        "grade": 9,
+        "weight": "124",
+        "record": "1-0",
+        "active": true
+      },
+      {
+        "name": "Carrasco, Jose",
+        "grade": 11,
+        "weight": "152",
+        "record": "1-1"
+      },
+      {
+        "name": "Vargas, Steven",
+        "grade": 11,
+        "weight": "131",
+        "record": "1-2"
+      },
+      {
+        "name": "Irizarry, Sabi",
+        "grade": 11,
+        "weight": "124",
+        "record": "1-3"
+      },
+      {
+        "name": "Al-kabir, Mu",
+        "grade": 11,
+        "weight": "170",
+        "record": "0-0"
+      },
+      {
+        "name": "Angehr, Eden",
+        "grade": 11,
+        "weight": "215",
+        "record": "0-0"
+      },
+      {
+        "name": "Bollacker, Noah",
+        "grade": 12,
+        "weight": "285",
+        "record": "0-0"
+      },
+      {
+        "name": "Dearaujo, Syquel",
+        "grade": 10,
+        "weight": "—",
+        "record": "0-0",
+        "active": true
+      },
+      {
+        "name": "Deere, Ja'son",
+        "grade": 10,
+        "weight": "170",
+        "record": "0-0",
+        "active": true
+      },
+      {
+        "name": "Eltayeb, Yazeed",
+        "grade": 9,
+        "weight": "116",
+        "record": "0-0",
+        "active": true
+      },
+      {
+        "name": "Faulkner, Khaliyl",
+        "grade": 10,
+        "weight": "190",
+        "record": "0-0"
+      },
+      {
+        "name": "Fittahey, Malek",
+        "grade": 10,
+        "weight": "—",
+        "record": "0-0",
+        "active": true
+      },
+      {
+        "name": "Folds, Jahnai",
+        "grade": 9,
+        "weight": "190",
+        "record": "0-0",
+        "active": true
+      },
+      {
+        "name": "Gonzalez, Randy",
+        "grade": 10,
+        "weight": "138",
+        "record": "0-0",
+        "active": true
+      },
+      {
+        "name": "Jenkins, Sean",
+        "grade": 9,
+        "weight": "—",
+        "record": "0-0",
+        "active": true
+      },
+      {
+        "name": "Lassiter, Nolan",
+        "grade": 11,
+        "weight": "152",
+        "record": "0-0"
+      },
+      {
+        "name": "Monassar, Abdullah",
+        "grade": 9,
+        "weight": "131",
+        "record": "0-0",
+        "active": true
+      },
+      {
+        "name": "Moore, Joseph",
+        "grade": 10,
+        "weight": "285",
+        "record": "0-0",
+        "active": true
+      },
+      {
+        "name": "Moore, Kaden",
+        "grade": 12,
+        "weight": "170",
+        "record": "0-0"
+      },
+      {
+        "name": "Nesmith, Jay'mar",
+        "grade": 9,
+        "weight": "145",
+        "record": "0-0"
+      },
+      {
+        "name": "Steele, Romek",
+        "grade": 12,
+        "weight": "—",
+        "record": "0-0"
+      },
+      {
+        "name": "Tolliver, Immanuel",
+        "grade": 9,
+        "weight": "—",
+        "record": "0-0",
+        "active": true
+      },
+      {
+        "name": "Ward, Jamelle",
+        "grade": 9,
+        "weight": "145",
+        "record": "0-0",
+        "active": true
+      },
+      {
+        "name": "Yakim, Abdool",
+        "grade": 12,
+        "weight": "131",
+        "record": "0-0"
+      },
+      {
+        "name": "Clay, Cassius",
+        "grade": 9,
+        "weight": "145",
+        "record": "0-1",
+        "active": true
+      },
+      {
+        "name": "Ventura, Eliezer",
+        "grade": 9,
+        "weight": "215",
+        "record": "0-1",
+        "active": true
+      },
+      {
+        "name": "Williams, Marcus",
+        "grade": 11,
+        "weight": "285",
+        "record": "0-1"
+      },
+      {
+        "name": "Hamza, Muhammad",
+        "grade": 9,
+        "weight": "152",
+        "record": "0-2"
+      }
+    ]
+  },
+  {
+    "season": "2023–24",
+    "dualRecord": "6-12",
+    "leagueRecord": "0-8",
+    "rosterSize": 35,
+    "highlight": "1st @ Doug Jones Duals • 3rd @ Jamie Mormile • 4th Class A / 6th Sec II Div I • Dominick Witko 39–8, Donovan Witko 34–9, Xavier Vargas 31–9",
+    "finishes": [
+      "Doug Jones Duals: 1st (W 45–22 Mohonasen, W 52–12 Lansingburgh, W 39–22 Canajoharie-Fort Plain, W 42–27 Albany, L 24–54 Colonie)",
+      "Jamie Mormile Tournament: 3rd",
+      "Joe Bena County Duals: 4th (W 43–10 Mohonasen, W 47–18 Schalmont, L 27–44 Niskayuna, L 27–42 Scotia, L 30–39 Duanesburg)",
+      "Schenectady Invitational: 4th",
+      "Section 2 Class A Tournament: 4th",
+      "Section 2 Div I Championships: 6th",
+      "Thomas Chickanis Memorial: 8th",
+      "King Bison Invitational: 12th",
+      "Coach Ken Baker Classic: 12th",
+      "NYSPHSAA Div I Championships: 89th",
+      "League Duals: L 25–39 Bethlehem, L 19–51 Averill Park, L 27–39 B-Spa, L 31–40 Columbia, L 27–42 Burnt Hills, L 24–46 Saratoga, L 34–36 Niskayuna, L 30–45 Colonie"
+    ],
+    "leaders": [
+      {
+        "name": "Witko, Dominick",
+        "grade": 12,
+        "weight": "124",
+        "record": "39-8",
+        "legend": true
+      },
+      {
+        "name": "Witko, Donovan",
+        "grade": 12,
+        "weight": "131",
+        "record": "34-9"
+      },
+      {
+        "name": "Vargas, Xavier",
+        "grade": 11,
+        "weight": "116",
+        "record": "31-9",
+        "legend": true
+      },
+      {
+        "name": "Morris, Ryley",
+        "grade": 12,
+        "weight": "138",
+        "record": "24-16"
+      },
+      {
+        "name": "Johnson, Jamel",
+        "grade": 11,
+        "weight": "285",
+        "record": "23-9",
+        "legend": true
+      },
+      {
+        "name": "Jacksonbergin, Ajani",
+        "grade": 10,
+        "weight": "131",
+        "record": "20-19"
+      },
+      {
+        "name": "Paradine, Anthony",
+        "grade": 12,
+        "weight": "215",
+        "record": "16-13"
+      },
+      {
+        "name": "Dimezza, Dominic",
+        "grade": 12,
+        "weight": "160",
+        "record": "12-16"
+      },
+      {
+        "name": "Harris, Jahiem",
+        "grade": 11,
+        "weight": "116",
+        "record": "9-7"
+      },
+      {
+        "name": "Hargraves, Joseph",
+        "grade": 10,
+        "weight": "116",
+        "record": "7-0"
+      },
+      {
+        "name": "Miranda, Julius",
+        "grade": 12,
+        "weight": "160",
+        "record": "5-1"
+      },
+      {
+        "name": "Harris, Tyquan",
+        "grade": 10,
+        "weight": "108",
+        "record": "3-2"
+      },
+      {
+        "name": "Steele, Romek",
+        "grade": 11,
+        "weight": "190",
+        "record": "3-3"
+      },
+      {
+        "name": "Adams, Caedyn",
+        "grade": 11,
+        "weight": "190",
+        "record": "3-4"
+      },
+      {
+        "name": "Ziemba, Tristan",
+        "grade": 11,
+        "weight": "131",
+        "record": "3-4"
+      },
+      {
+        "name": "Flynn, Gavin",
+        "grade": 11,
+        "weight": "160",
+        "record": "2-5"
+      },
+      {
+        "name": "Waters, Amari",
+        "grade": 11,
+        "weight": "285",
+        "record": "2-5"
+      },
+      {
+        "name": "Mercier, Michael",
+        "grade": 9,
+        "weight": "160",
+        "record": "1-0",
+        "active": true
+      },
+      {
+        "name": "Al-kabir, Mu",
+        "grade": 10,
+        "weight": "170",
+        "record": "0-0"
+      },
+      {
+        "name": "Ali, Mohammed",
+        "grade": 12,
+        "weight": "116",
+        "record": "0-0"
+      },
+      {
+        "name": "Angehr, Eden",
+        "grade": 10,
+        "weight": "285",
+        "record": "0-0"
+      },
+      {
+        "name": "Birch, Christian",
+        "grade": 9,
+        "weight": "190",
+        "record": "0-0"
+      },
+      {
+        "name": "Bollacker, Noah",
+        "grade": 11,
+        "weight": "285",
+        "record": "0-0"
+      },
+      {
+        "name": "Clay, Cassius",
+        "grade": 8,
+        "weight": "145",
+        "record": "0-0",
+        "active": true
+      },
+      {
+        "name": "Faulkner, Khaliyl",
+        "grade": 9,
+        "weight": "190",
+        "record": "0-0"
+      },
+      {
+        "name": "Gentile, Jaydin",
+        "grade": 10,
+        "weight": "160",
+        "record": "0-0"
+      },
+      {
+        "name": "Gonzalez, Randy",
+        "grade": 9,
+        "weight": "124",
+        "record": "0-0",
+        "active": true
+      },
+      {
+        "name": "Irizarry, Sabi",
+        "grade": 10,
+        "weight": "131",
+        "record": "0-0"
+      },
+      {
+        "name": "Lopez, Daniel",
+        "grade": 10,
+        "weight": "124",
+        "record": "0-0"
+      },
+      {
+        "name": "Martinez, Luis",
+        "grade": 10,
+        "weight": "160",
+        "record": "0-0"
+      },
+      {
+        "name": "Sheroka, Jaden",
+        "grade": 9,
+        "weight": "152",
+        "record": "0-0"
+      },
+      {
+        "name": "Vargas, Steven",
+        "grade": 10,
+        "weight": "124",
+        "record": "0-0"
+      },
+      {
+        "name": "Yakim, Abdool",
+        "grade": 11,
+        "weight": "170",
+        "record": "0-0"
+      },
+      {
+        "name": "Young, Moses",
+        "grade": 10,
+        "weight": "215",
+        "record": "0-0"
+      },
+      {
+        "name": "Carrasco, Jose",
+        "grade": 10,
+        "weight": "145",
+        "record": "0-1"
+      }
+    ]
+  },
+  {
+    "season": "2022–23",
+    "dualRecord": "6-7",
+    "leagueRecord": "3-5",
+    "rosterSize": 30,
+    "highlight": "2nd @ Mohonasen Invit. & Joe Bena County Duals • 4th @ Schenectady Invit. • 5th Class A • Donovan Witko 27–15 & E-sonne Ponzo 26–13",
+    "finishes": [
+      "Mohonasen Invitational: 2nd",
+      "Joe Bena County Duals: 2nd (W 33–26 Mohonasen, W 52–18 Scotia, W 34–33 Niskayuna, L 30–36 Duanesburg, L 28–33 Schalmont)",
+      "Schenectady Invitational: 4th",
+      "Section 2 Class A Tournament: 5th",
+      "Jamie Mormile Tournament: 7th",
+      "Thomas Chickanis Memorial: 8th",
+      "Section 2 Div I Championships: 9th",
+      "Coach Ken Baker Classic: 10th",
+      "King Bison Invitational: 15th",
+      "League Duals: W 41–30 Guilderland, W 39–36 Bethlehem, W 53–18 Shenendehowa, L 21–51 Shaker, L 5–69 B-Spa, L 24–48 Averill Park, L 9–60 Burnt Hills, L 26–45 Columbia"
+    ],
+    "leaders": [
+      {
+        "name": "Witko, Donovan",
+        "grade": 11,
+        "weight": "126",
+        "record": "27-15"
+      },
+      {
+        "name": "Ponzo, E-sonne",
+        "grade": 12,
+        "weight": "160",
+        "record": "26-13"
+      },
+      {
+        "name": "Vargas, Xavier",
+        "grade": 10,
+        "weight": "110",
+        "record": "25-11",
+        "legend": true
+      },
+      {
+        "name": "Witko, Dominick",
+        "grade": 11,
+        "weight": "118",
+        "record": "24-14",
+        "legend": true
+      },
+      {
+        "name": "Harris, Jahiem",
+        "grade": 10,
+        "weight": "110",
+        "record": "22-11"
+      },
+      {
+        "name": "Paradine, Anthony",
+        "grade": 11,
+        "weight": "189",
+        "record": "19-18"
+      },
+      {
+        "name": "Waters, Amari",
+        "grade": 10,
+        "weight": "285",
+        "record": "18-14"
+      },
+      {
+        "name": "Morris, Ryley",
+        "grade": 11,
+        "weight": "132",
+        "record": "9-21"
+      },
+      {
+        "name": "Miranda, Julius",
+        "grade": 11,
+        "weight": "160",
+        "record": "6-4"
+      },
+      {
+        "name": "Wilson, Iain",
+        "grade": 11,
+        "weight": "138",
+        "record": "4-9"
+      },
+      {
+        "name": "Dimezza, Dominic",
+        "grade": 11,
+        "weight": "145",
+        "record": "4-22"
+      },
+      {
+        "name": "Young, Moses",
+        "grade": 9,
+        "weight": "215",
+        "record": "3-3"
+      },
+      {
+        "name": "Ziemba, Tristan",
+        "grade": 10,
+        "weight": "132",
+        "record": "2-0"
+      },
+      {
+        "name": "Angehr, Eden",
+        "grade": 9,
+        "weight": "215",
+        "record": "2-1"
+      },
+      {
+        "name": "Hotaling, Ben",
+        "grade": 12,
+        "weight": "215",
+        "record": "1-4"
+      },
+      {
+        "name": "Dodd, Beck",
+        "grade": 11,
+        "weight": "126",
+        "record": "1-5"
+      },
+      {
+        "name": "Carrasco, Jose",
+        "grade": 9,
+        "weight": "138",
+        "record": "0-0"
+      },
+      {
+        "name": "Gentile, Jaydin",
+        "grade": 9,
+        "weight": "160",
+        "record": "0-0"
+      },
+      {
+        "name": "Jacksonbergin, Ajani",
+        "grade": 9,
+        "weight": "118",
+        "record": "0-0"
+      },
+      {
+        "name": "Lopez, Daniel",
+        "grade": 9,
+        "weight": "126",
+        "record": "0-0"
+      },
+      {
+        "name": "Miranda, Lorenzo",
+        "grade": 10,
+        "weight": "118",
+        "record": "0-0"
+      },
+      {
+        "name": "Steele, Romek",
+        "grade": 10,
+        "weight": "189",
+        "record": "0-0"
+      },
+      {
+        "name": "Vargas, Steven",
+        "grade": 9,
+        "weight": "118",
+        "record": "0-0"
+      },
+      {
+        "name": "Bollacker, Noah",
+        "grade": 10,
+        "weight": "285",
+        "record": "0-1"
+      },
+      {
+        "name": "Persad, Andrew",
+        "grade": 12,
+        "weight": "132",
+        "record": "0-1"
+      },
+      {
+        "name": "Flynn, Gavin",
+        "grade": 10,
+        "weight": "145",
+        "record": "0-2"
+      },
+      {
+        "name": "Hargraves, Joseph",
+        "grade": 9,
+        "weight": "110",
+        "record": "0-2"
+      },
+      {
+        "name": "Johnson, Jamel",
+        "grade": 10,
+        "weight": "285",
+        "record": "0-3",
+        "legend": true
+      },
+      {
+        "name": "Rivera, Isaiah",
+        "grade": 10,
+        "weight": "126",
+        "record": "0-3"
+      },
+      {
+        "name": "Adams, Caedyn",
+        "grade": 10,
+        "weight": "172",
+        "record": "0-5"
+      }
+    ]
+  },
+  {
+    "season": "2021–22",
+    "dualRecord": "1-12",
+    "leagueRecord": "0-5",
+    "rosterSize": 19,
+    "highlight": "Ayman Elsiddig (28-14 @ 215 lbs) leads rebuild",
+    "finishes": [
+      "Mohonasen Invit.: 8th",
+      "Thomas Chickanis Memorial: 10th",
+      "Joe Bena County Duals: 5th",
+      "Saratoga Invit.: 17th",
+      "Schenectady Invit.: 15th",
+      "King Bison Invit.: 17th",
+      "Coach Ken Baker Classic: 9th",
+      "Sec 2 Class A: 8th",
+      "Sec 2 Div I Champs: 15th"
+    ],
+    "leaders": [
+      {
+        "name": "Elsiddig, Ayman",
+        "grade": 12,
+        "weight": "215",
+        "record": "28-14"
+      },
+      {
+        "name": "Harris, Jahiem",
+        "grade": 9,
+        "weight": "110",
+        "record": "15-15"
+      },
+      {
+        "name": "Ponzo, E-sonne",
+        "grade": 11,
+        "weight": "160",
+        "record": "14-19"
+      },
+      {
+        "name": "Witko, Donovan",
+        "grade": 10,
+        "weight": "118",
+        "record": "9-18"
+      },
+      {
+        "name": "Vargas, Xavier",
+        "grade": 9,
+        "weight": "110",
+        "record": "8-9",
+        "legend": true
+      },
+      {
+        "name": "Paradine, Anthony",
+        "grade": 10,
+        "weight": "189",
+        "record": "8-15"
+      },
+      {
+        "name": "Miranda, Julius",
+        "grade": 10,
+        "weight": "160",
+        "record": "7-15"
+      },
+      {
+        "name": "Morris, Ryley",
+        "grade": 10,
+        "weight": "126",
+        "record": "5-7"
+      }
+    ]
+  },
+  {
+    "season": "2020–21",
+    "dualRecord": "—",
+    "leagueRecord": "—",
+    "rosterSize": 18,
+    "highlight": "COVID-19 abbreviated season (no duals recorded on CNY)",
+    "finishes": [
+      "No dual meets or tournaments recorded for 2020–21"
+    ],
+    "leaders": []
+  },
+  {
+    "season": "2019–20",
+    "dualRecord": "0-13",
+    "leagueRecord": "0-5",
+    "rosterSize": 22,
+    "highlight": "Isiah Hughes (30-9) & Marquize Barmore (25-14)",
+    "finishes": [
+      "Mohonasen Invit.: 9th",
+      "Thomas Chickanis Memorial: 10th",
+      "Schenectady County Duals: 6th",
+      "Schenectady Invit.: 16th",
+      "Wasaren League Tourn.: 12th",
+      "Sec 2 Class A: 9th",
+      "Sec 2 Div I Champs: 15th"
+    ],
+    "leaders": [
+      {
+        "name": "Hughes, Isiah",
+        "grade": 12,
+        "weight": "182",
+        "record": "30-9"
+      },
+      {
+        "name": "Barmore, Marquize",
+        "grade": 11,
+        "weight": "220",
+        "record": "25-14"
+      },
+      {
+        "name": "Ellrich, Giovanni",
+        "grade": 11,
+        "weight": "195",
+        "record": "10-16"
+      },
+      {
+        "name": "Elsiddig, Ayman",
+        "grade": 10,
+        "weight": "195",
+        "record": "8-5"
+      },
+      {
+        "name": "Wright, Javon",
+        "grade": 12,
+        "weight": "285",
+        "record": "7-11"
+      },
+      {
+        "name": "Ponzo, E-sonne",
+        "grade": 9,
+        "weight": "132",
+        "record": "4-10"
+      },
+      {
+        "name": "Kam, Mitchell",
+        "grade": 12,
+        "weight": "285",
+        "record": "3-6"
+      },
+      {
+        "name": "Mosher, Damien",
+        "grade": 11,
+        "weight": "145",
+        "record": "2-13"
+      }
+    ]
+  },
+  {
+    "season": "2018–19",
+    "dualRecord": "0-11",
+    "leagueRecord": "0-4",
+    "rosterSize": 31,
+    "highlight": "Isiah Hughes (17-18) & Pau'lie Diegel (17-17) tie for team lead",
+    "finishes": [
+      "Mohonasen Invit.: 13th",
+      "Thomas Chickanis Memorial: 10th",
+      "Schenectady County Duals: 5th",
+      "Jamie Mormile Invit.: 14th",
+      "Schenectady Invit.: 16th",
+      "Wasaren League Tourn.: 14th",
+      "Sec 2 Class A: 10th"
+    ],
+    "leaders": [
+      {
+        "name": "Hughes, Isiah",
+        "grade": 11,
+        "weight": "170",
+        "record": "17-18"
+      },
+      {
+        "name": "Diegel, Pau'lie",
+        "grade": 12,
+        "weight": "120",
+        "record": "17-17"
+      },
+      {
+        "name": "Barmore, Marquize",
+        "grade": 10,
+        "weight": "220",
+        "record": "15-17"
+      },
+      {
+        "name": "Cafariella, Michael",
+        "grade": 10,
+        "weight": "132",
+        "record": "7-10"
+      },
+      {
+        "name": "Mandsager, Zachary",
+        "grade": 12,
+        "weight": "132",
+        "record": "5-5"
+      },
+      {
+        "name": "Elsiddig, Ayman",
+        "grade": 9,
+        "weight": "195",
+        "record": "4-11"
+      },
+      {
+        "name": "Cruz, Carlos",
+        "grade": 10,
+        "weight": "138",
+        "record": "4-13"
+      },
+      {
+        "name": "Ellrich, Giovanni",
+        "grade": 10,
+        "weight": "182",
+        "record": "4-13"
+      }
+    ]
+  },
+  {
+    "season": "2017–18",
+    "dualRecord": "2-11",
+    "leagueRecord": "0-6",
+    "rosterSize": 28,
+    "highlight": "Billal Zamani (22-6) wins Section II Div I Championship (132 lbs)",
+    "finishes": [
+      "Mohonasen Invit.: 6th",
+      "Thomas Chickanis Memorial: 13th",
+      "Schenectady County Duals: 3rd",
+      "Saratoga Invit.: 14th",
+      "Schenectady Invit.: 20th",
+      "Wrangle in the Plains: 14th",
+      "Wasaren League: 15th",
+      "Sec 2 Class A: 9th",
+      "Sec 2 Div I: 18th",
+      "NYSPHSAA Div I: 108th"
+    ],
+    "leaders": [
+      {
+        "name": "Zamani, Billal",
+        "grade": 11,
+        "weight": "132",
+        "record": "22-6",
+        "legend": true
+      },
+      {
+        "name": "Diegel, Pau'lie",
+        "grade": 11,
+        "weight": "113",
+        "record": "19-13"
+      },
+      {
+        "name": "Mandsager, Zachary",
+        "grade": 11,
+        "weight": "126",
+        "record": "19-17"
+      },
+      {
+        "name": "Cafariella, Jacob",
+        "grade": 12,
+        "weight": "132",
+        "record": "8-18"
+      },
+      {
+        "name": "Barmore, Marquize",
+        "grade": 9,
+        "weight": "285",
+        "record": "5-11"
+      },
+      {
+        "name": "Cafariella, Michael",
+        "grade": 9,
+        "weight": "120",
+        "record": "4-4"
+      },
+      {
+        "name": "Hill, Terrell",
+        "grade": 11,
+        "weight": "106",
+        "record": "4-8"
+      },
+      {
+        "name": "Canal, Shamar",
+        "grade": 10,
+        "weight": "99",
+        "record": "3-6"
+      }
+    ]
+  },
+  {
+    "season": "2016–17",
+    "dualRecord": "3-14",
+    "leagueRecord": "1-5",
+    "rosterSize": 28,
+    "highlight": "Deyker Edwards (37-4) wins Section II & Class A Championship (132 lbs)",
+    "finishes": [
+      "Mohonasen Invit.: 8th",
+      "Lee Van Slyke Duals: 5th",
+      "Schenectady County Duals: 5th",
+      "Saratoga Invit.: 12th",
+      "Schenectady Invit.: 6th",
+      "Sec 2 Class A: 8th",
+      "Sec 2 Div I: 15th",
+      "NYSPHSAA Div I: 97th"
+    ],
+    "leaders": [
+      {
+        "name": "Edwards, Deyker",
+        "grade": 12,
+        "weight": "132",
+        "record": "37-4",
+        "legend": true
+      },
+      {
+        "name": "Zamani, Billal",
+        "grade": 10,
+        "weight": "126",
+        "record": "21-5",
+        "legend": true
+      },
+      {
+        "name": "Perreira, Neil",
+        "grade": 12,
+        "weight": "182",
+        "record": "20-12"
+      },
+      {
+        "name": "Mandsager, Zachary",
+        "grade": 10,
+        "weight": "113",
+        "record": "20-16"
+      },
+      {
+        "name": "Wagenbaugh, Alex",
+        "grade": 12,
+        "weight": "160",
+        "record": "17-20"
+      },
+      {
+        "name": "Trantham, Shatique",
+        "grade": 12,
+        "weight": "120",
+        "record": "15-9"
+      },
+      {
+        "name": "Diegel, Pau'lie",
+        "grade": 10,
+        "weight": "113",
+        "record": "7-9"
+      },
+      {
+        "name": "Montgomery, Christian",
+        "grade": 12,
+        "weight": "132",
+        "record": "6-10"
+      }
+    ]
+  },
+  {
+    "season": "2015–16",
+    "dualRecord": "8-10",
+    "leagueRecord": "1-0",
+    "rosterSize": 47,
+    "highlight": "5th @ Sec 2 Div I • Collin Derboghossian 4th NYS • Antonio Zamora Sec II Champ",
+    "finishes": [
+      "Mohonasen Invit.: 2nd",
+      "Lee Van Slyke Duals: 5th",
+      "Schenectady County Duals: 4th",
+      "Saratoga Invit.: 2nd",
+      "Sec 2 Class A: 4th",
+      "Sec 2 Div I Champs: 5th",
+      "NYSPHSAA Div I: 46th"
+    ],
+    "leaders": [
+      {
+        "name": "Derboghossian, Collin",
+        "grade": 12,
+        "weight": "170",
+        "record": "35-6",
+        "legend": true
+      },
+      {
+        "name": "Zamora, Antonio",
+        "grade": 12,
+        "weight": "145",
+        "record": "29-6",
+        "legend": true
+      },
+      {
+        "name": "Reed, Josh",
+        "grade": 12,
+        "weight": "126",
+        "record": "25-9",
+        "legend": true
+      },
+      {
+        "name": "Edwards, Deyker",
+        "grade": 11,
+        "weight": "132",
+        "record": "19-10",
+        "legend": true
+      },
+      {
+        "name": "Melendez, AJ",
+        "grade": 11,
+        "weight": "160",
+        "record": "18-9"
+      },
+      {
+        "name": "Mandsager, Zachary",
+        "grade": 9,
+        "weight": "106",
+        "record": "15-9"
+      },
+      {
+        "name": "Cafariella, Jacob",
+        "grade": 10,
+        "weight": "113",
+        "record": "13-16"
+      },
+      {
+        "name": "Terry, Johnta",
+        "grade": 10,
+        "weight": "182",
+        "record": "12-10"
+      }
+    ]
+  },
+  {
+    "season": "2014–15",
+    "dualRecord": "6-19",
+    "leagueRecord": "3-0",
+    "rosterSize": 26,
+    "highlight": "1st @ Schenectady Invit. • 3rd @ Class A • 6th @ Sec 2 Div I",
+    "finishes": [
+      "Mohonasen Invit.: 6th",
+      "Colonie Duals: 12th",
+      "Schenectady County Duals: 5th",
+      "Saratoga Invit.: 11th",
+      "Schenectady Invit.: 1st",
+      "Sec 2 Class A: 3rd",
+      "Sec 2 Div I Champs: 6th"
+    ],
+    "leaders": [
+      {
+        "name": "Reed, Josh",
+        "grade": 11,
+        "weight": "120",
+        "record": "27-4",
+        "legend": true
+      },
+      {
+        "name": "Derboghossian, Collin",
+        "grade": 11,
+        "weight": "182",
+        "record": "26-4",
+        "legend": true
+      },
+      {
+        "name": "Douglas, Ditaye",
+        "grade": 12,
+        "weight": "170",
+        "record": "23-9"
+      },
+      {
+        "name": "Zamora, Antonio",
+        "grade": 11,
+        "weight": "152",
+        "record": "22-8",
+        "legend": true
+      },
+      {
+        "name": "Norwood, Michael",
+        "grade": 12,
+        "weight": "160",
+        "record": "19-9"
+      },
+      {
+        "name": "Barros, Musa",
+        "grade": 12,
+        "weight": "145",
+        "record": "18-6"
+      },
+      {
+        "name": "Edwards, Deyker",
+        "grade": 10,
+        "weight": "120",
+        "record": "16-12",
+        "legend": true
+      },
+      {
+        "name": "Trantham, Shatique",
+        "grade": 10,
+        "weight": "99",
+        "record": "11-21"
+      }
+    ]
+  },
+  {
+    "season": "2013–14",
+    "dualRecord": "Sec II: 52.0 pts",
+    "leagueRecord": "Suburban",
+    "rosterSize": "—",
+    "highlight": "12th @ Sec 2 Div I (52.0 pts) • 4 Section II Placewinners • 5th @ Rockwood Memorial",
+    "finishes": [
+      "Section 2 Div I Championships: 12th (52.0 pts)",
+      "Rockwood Memorial Tournament: 5th (122.5 pts; Antonio Zamora 2nd @ 152)",
+      "4 Section II Div I Consolation Finalists (Douglas 3rd, Leonard 3rd, Reed 4th, Derboghossian 4th)"
+    ],
+    "leaders": [
+      {
+        "name": "Douglas, Ditaye",
+        "grade": 11,
+        "weight": "170",
+        "record": "3rd Sec II"
+      },
+      {
+        "name": "Leonard, Kevin",
+        "grade": 12,
+        "weight": "220",
+        "record": "3rd Sec II"
+      },
+      {
+        "name": "Reed, Josh",
+        "grade": 10,
+        "weight": "120",
+        "record": "4th Sec II",
+        "legend": true
+      },
+      {
+        "name": "Derboghossian, Collin",
+        "grade": 10,
+        "weight": "182",
+        "record": "4th Sec II",
+        "legend": true
+      },
+      {
+        "name": "Zamora, Antonio",
+        "grade": 10,
+        "weight": "152",
+        "record": "2nd Rockwood",
+        "legend": true
+      }
+    ]
+  },
+  {
+    "season": "2012–13",
+    "dualRecord": "Sec II Archive",
+    "leagueRecord": "Suburban",
+    "rosterSize": "—",
+    "highlight": "Emanuel Zamora 3rd @ Sec 2 Div I (220 lbs) • David Wolanski 2nd @ NY Cadet Freestyle States",
+    "finishes": [
+      "Section 2 Div I Championships: Emanuel Zamora 3rd @ 220 lbs (dec. Matt Holton, 4-2)",
+      "NY-USAW Freestyle States: David Wolanski 2nd Place (Cadet FS)",
+      "Varsity Lineup Core: Emanuel Zamora (220), Jerrel White (165), Nick Wagenbaugh (157)"
+    ],
+    "leaders": [
+      {
+        "name": "Zamora, Emanuel",
+        "grade": 12,
+        "weight": "220",
+        "record": "3rd Sec II"
+      },
+      {
+        "name": "Wolanski, David",
+        "grade": 9,
+        "weight": "Cadet",
+        "record": "2nd NY FS"
+      },
+      {
+        "name": "White, Jerrel",
+        "grade": 12,
+        "weight": "165",
+        "record": "Varsity"
+      },
+      {
+        "name": "Wagenbaugh, Nick",
+        "grade": 12,
+        "weight": "157",
+        "record": "Varsity"
+      }
+    ]
+  },
+  {
+    "season": "2011–12",
+    "dualRecord": "Sec II Archive",
+    "leagueRecord": "Suburban",
+    "rosterSize": "—",
+    "highlight": "Gus Clark NYSPHSAA State Qualifier (138 lbs) • Suburban Council Varsity",
+    "finishes": [
+      "NYSPHSAA State Championships: Gus Clark (138 lbs) State Qualifier",
+      "Note: Full CNY Wrestling team dual logs begin in 2014–15; verified Section II & State honors shown"
+    ],
+    "leaders": [
+      {
+        "name": "Clark, Gus",
+        "grade": 12,
+        "weight": "138",
+        "record": "State Qual.",
+        "legend": true
+      }
+    ]
+  },
+  {
+    "season": "2006–11",
+    "dualRecord": "Heritage",
+    "leagueRecord": "5 Seasons",
+    "rosterSize": "—",
+    "highlight": "Joe Popolizio (170 W), Scott Harvey (168 W), Gustavo Clark (3rd Sec II 2011), Isaiah Earing, Kyle DiCaprio",
+    "finishes": [
+      "2010–11 Section II Div I: Gustavo Clark 3rd @ 135 lbs (pin 2:08)",
+      "2009–10 Section II Div I Finalist: Isaiah Earing (215 lbs)",
+      "2008–09 Mohonasen Invit. Champion: Kyle DiCaprio (119 lbs)",
+      "2006–07 Section II Div I Finalists: Joe Popolizio (152) & Scott Harvey (189) • Jahi Chandler (Class A Champ)"
+    ],
+    "leaders": [
+      {
+        "name": "Popolizio, Joe",
+        "grade": 12,
+        "weight": "152",
+        "record": "170 Career W",
+        "legend": true
+      },
+      {
+        "name": "Harvey, Scott",
+        "grade": 12,
+        "weight": "189",
+        "record": "168 Career W",
+        "legend": true
+      },
+      {
+        "name": "Clark, Gus",
+        "grade": 11,
+        "weight": "135",
+        "record": "3rd Sec II '11",
+        "legend": true
+      },
+      {
+        "name": "Chandler, Jahi",
+        "grade": 12,
+        "weight": "Varsity",
+        "record": "07 Class A",
+        "legend": true
+      }
+    ]
+  }
+];
 
     // Verified Prior-Season Career History for Active 2026-27 Girls Returners (CNY Wrestling #0931)
     const activeGirlsCareerHistory = {
@@ -1221,6 +2841,154 @@
       { eventId: "boys-saratoga-1210", division: "varsity", wrestler: "Jenkins, Sean", date: "12/10/26", weight: "285", result: "L", opponent: "Jonathan Brooks", school: "Saratoga Springs", method: "DEC", score: "3-2", event: "Dual Meet vs. Saratoga Springs (W 46-23)", boxScoreUrl: "https://www.cnywrestling.com/ii/results/dualmeet.php?sid=128&s=2026" },
 
 
+      {"eventId":"boys-wrangle-1212","division":"varsity","wrestler":"Eltayeb, Yazeed","date":"12/12/26","weight":"126","result":"W","opponent":"Mahpar Quazi","school":"Guilderland","method":"DEC","score":"10-4","event":"Wrangle on the Plains","boxScoreUrl":"https://www.cnywrestling.com/ii/results/team_results.php?sid=491&tid=0258&s=2026"},
+      {"eventId":"boys-wrangle-1212","division":"varsity","wrestler":"Eltayeb, Yazeed","date":"12/12/26","weight":"126","result":"W","opponent":"Ethan Trager","school":"Byram Hills","method":"PIN","score":"2:00","event":"Wrangle on the Plains","boxScoreUrl":"https://www.cnywrestling.com/ii/results/team_results.php?sid=491&tid=0258&s=2026"},
+      {"eventId":"boys-wrangle-1212","division":"varsity","wrestler":"Eltayeb, Yazeed","date":"12/12/26","weight":"126","result":"L","opponent":"Eli Lorang","school":"Wyoming Seminary","method":"TF","score":"17-1 (4:57)","event":"Wrangle on the Plains","boxScoreUrl":"https://www.cnywrestling.com/ii/results/team_results.php?sid=491&tid=0258&s=2026"},
+      {"eventId":"boys-wrangle-1212","division":"varsity","wrestler":"Eltayeb, Yazeed","date":"12/12/26","weight":"126","result":"W","opponent":"Abraham Lupo","school":"Syosset","method":"DEC","score":"4-1","event":"Wrangle on the Plains","boxScoreUrl":"https://www.cnywrestling.com/ii/results/team_results.php?sid=491&tid=0258&s=2026"},
+      {"eventId":"boys-wrangle-1212","division":"varsity","wrestler":"Letlough, Bladge","date":"12/12/26","weight":"144","result":"W","opponent":"Vince Palermiti","school":"Byram Hills","method":"PIN","score":"5:23","event":"Wrangle on the Plains","boxScoreUrl":"https://www.cnywrestling.com/ii/results/team_results.php?sid=491&tid=0258&s=2026"},
+      {"eventId":"boys-wrangle-1212","division":"varsity","wrestler":"Letlough, Bladge","date":"12/12/26","weight":"144","result":"L","opponent":"Louis Kennedy","school":"Syosset","method":"DEC","score":"10-5","event":"Wrangle on the Plains","boxScoreUrl":"https://www.cnywrestling.com/ii/results/team_results.php?sid=491&tid=0258&s=2026"},
+      {"eventId":"boys-wrangle-1212","division":"varsity","wrestler":"Letlough, Bladge","date":"12/12/26","weight":"144","result":"W","opponent":"Ryan Ivy","school":"Shenendehowa","method":"TF","score":"16-1 (5:23)","event":"Wrangle on the Plains","boxScoreUrl":"https://www.cnywrestling.com/ii/results/team_results.php?sid=491&tid=0258&s=2026"},
+      {"eventId":"boys-wrangle-1212","division":"varsity","wrestler":"Letlough, Bladge","date":"12/12/26","weight":"144","result":"W","opponent":"Caden Bradley","school":"Tioga","method":"DEC","score":"4-2","event":"Wrangle on the Plains","boxScoreUrl":"https://www.cnywrestling.com/ii/results/team_results.php?sid=491&tid=0258&s=2026"},
+      {"eventId":"boys-wrangle-1212","division":"varsity","wrestler":"Monassar, Abdullah","date":"12/12/26","weight":"144","result":"W","opponent":"Giani Santana","school":"Maple Hill","method":"PIN","score":"2:59","event":"Wrangle on the Plains","boxScoreUrl":"https://www.cnywrestling.com/ii/results/team_results.php?sid=491&tid=0258&s=2026"},
+      {"eventId":"boys-wrangle-1212","division":"varsity","wrestler":"Monassar, Abdullah","date":"12/12/26","weight":"144","result":"L","opponent":"Anthony Silipo","school":"Syosset","method":"DEC","score":"10-5","event":"Wrangle on the Plains","boxScoreUrl":"https://www.cnywrestling.com/ii/results/team_results.php?sid=491&tid=0258&s=2026"},
+      {"eventId":"boys-wrangle-1212","division":"varsity","wrestler":"Monassar, Abdullah","date":"12/12/26","weight":"144","result":"W","opponent":"Nick Carino","school":"Island Trees","method":"TF","score":"19-3 (5:14)","event":"Wrangle on the Plains","boxScoreUrl":"https://www.cnywrestling.com/ii/results/team_results.php?sid=491&tid=0258&s=2026"},
+      {"eventId":"boys-wrangle-1212","division":"varsity","wrestler":"Monassar, Abdullah","date":"12/12/26","weight":"144","result":"L","opponent":"Bradley Siew","school":"Syosset","method":"DEC","score":"17-14 SV","event":"Wrangle on the Plains","boxScoreUrl":"https://www.cnywrestling.com/ii/results/team_results.php?sid=491&tid=0258&s=2026"},
+      {"eventId":"boys-wrangle-1212","division":"varsity","wrestler":"Ventura, Eliezer","date":"12/12/26","weight":"215","result":"W","opponent":"Vincent Iammarino","school":"Syosset","method":"PIN","score":"0:57","event":"Wrangle on the Plains","boxScoreUrl":"https://www.cnywrestling.com/ii/results/team_results.php?sid=491&tid=0258&s=2026"},
+      {"eventId":"boys-wrangle-1212","division":"varsity","wrestler":"Ventura, Eliezer","date":"12/12/26","weight":"215","result":"W","opponent":"James Howey","school":"Tioga","method":"PIN","score":"3:56","event":"Wrangle on the Plains","boxScoreUrl":"https://www.cnywrestling.com/ii/results/team_results.php?sid=491&tid=0258&s=2026"},
+      {"eventId":"boys-wrangle-1212","division":"varsity","wrestler":"Ventura, Eliezer","date":"12/12/26","weight":"215","result":"W","opponent":"Max Laskowski","school":"Horace-Greeley","method":"DEC","score":"8-6","event":"Wrangle on the Plains","boxScoreUrl":"https://www.cnywrestling.com/ii/results/team_results.php?sid=491&tid=0258&s=2026"},
+      {"eventId":"boys-wrangle-1212","division":"varsity","wrestler":"Ventura, Eliezer","date":"12/12/26","weight":"215","result":"L","opponent":"Andrew Brauning","school":"Fox Lane","method":"DEC","score":"12-10","event":"Wrangle on the Plains","boxScoreUrl":"https://www.cnywrestling.com/ii/results/team_results.php?sid=491&tid=0258&s=2026"},
+      {"eventId": "jv-bhbl-1205", "division": "jv", "wrestler": "Davi, Mohammad", "date": "12/05/26", "weight": "103B", "result": "L", "opponent": "Mohammad Sabor Mustafa Zada", "school": "Colonie", "method": "PIN", "score": "0:33", "event": "2026 BH-BL JV Tournament", "boxScoreUrl": "https://www.flowrestling.org/events/16459005/results?tab=team&group=14DLLI3UZ84x1EqgiZ"},
+      {"eventId": "jv-bhbl-1205", "division": "jv", "wrestler": "Davi, Mohammad", "date": "12/05/26", "weight": "103B", "result": "W", "opponent": "Charles Buck", "school": "Salem-Cambridge", "method": "PIN", "score": "1:54", "event": "2026 BH-BL JV Tournament", "boxScoreUrl": "https://www.flowrestling.org/events/16459005/results?tab=team&group=14DLLI3UZ84x1EqgiZ"},
+      {"eventId": "jv-bhbl-1205", "division": "jv", "wrestler": "Davi, Mohammad", "date": "12/05/26", "weight": "103B", "result": "L", "opponent": "Glen Suprenant", "school": "Shenendehowa", "method": "PIN", "score": "0:28", "event": "2026 BH-BL JV Tournament", "boxScoreUrl": "https://www.flowrestling.org/events/16459005/results?tab=team&group=14DLLI3UZ84x1EqgiZ"},
+      {"eventId": "jv-bhbl-1205", "division": "jv", "wrestler": "Thompson, Aaron", "date": "12/05/26", "weight": "118A", "result": "L", "opponent": "Thomas Oswald", "school": "Salem-Cambridge", "method": "PIN", "score": "2:03", "event": "2026 BH-BL JV Tournament", "boxScoreUrl": "https://www.flowrestling.org/events/16459005/results?tab=team&group=14DLLI3UZ84x1EqgiZ"},
+      {"eventId": "jv-bhbl-1205", "division": "jv", "wrestler": "Thompson, Aaron", "date": "12/05/26", "weight": "118A", "result": "L", "opponent": "Gavin Koscielniak", "school": "Shenendehowa", "method": "PIN", "score": "2:29", "event": "2026 BH-BL JV Tournament", "boxScoreUrl": "https://www.flowrestling.org/events/16459005/results?tab=team&group=14DLLI3UZ84x1EqgiZ"},
+      {"eventId": "jv-bhbl-1205", "division": "jv", "wrestler": "Thompson, Aaron", "date": "12/05/26", "weight": "118A", "result": "W", "opponent": "Chris Marotta", "school": "Shenendehowa", "method": "FFT", "score": "Forfeit", "event": "2026 BH-BL JV Tournament", "boxScoreUrl": "https://www.flowrestling.org/events/16459005/results?tab=team&group=14DLLI3UZ84x1EqgiZ"},
+      {"eventId": "jv-bhbl-1205", "division": "jv", "wrestler": "Thompson, Aaron", "date": "12/05/26", "weight": "118A", "result": "W", "opponent": "Imran Hakime", "school": "Shenendehowa", "method": "DEC", "score": "13-10", "event": "2026 BH-BL JV Tournament", "boxScoreUrl": "https://www.flowrestling.org/events/16459005/results?tab=team&group=14DLLI3UZ84x1EqgiZ"},
+      {"eventId": "jv-bhbl-1205", "division": "jv", "wrestler": "Sharhan, Gamal", "date": "12/05/26", "weight": "118B", "result": "W", "opponent": "Willam Morrone", "school": "Shaker", "method": "PIN", "score": "1:00", "event": "2026 BH-BL JV Tournament", "boxScoreUrl": "https://www.flowrestling.org/events/16459005/results?tab=team&group=14DLLI3UZ84x1EqgiZ"},
+      {"eventId": "jv-bhbl-1205", "division": "jv", "wrestler": "Sharhan, Gamal", "date": "12/05/26", "weight": "118B", "result": "W", "opponent": "Finnigan Greene", "school": "Burnt Hills", "method": "PIN", "score": "0:37", "event": "2026 BH-BL JV Tournament", "boxScoreUrl": "https://www.flowrestling.org/events/16459005/results?tab=team&group=14DLLI3UZ84x1EqgiZ"},
+      {"eventId": "jv-bhbl-1205", "division": "jv", "wrestler": "Sharhan, Gamal", "date": "12/05/26", "weight": "118B", "result": "W", "opponent": "Vivek Ramkissoon", "school": "Schenectady", "method": "PIN", "score": "1:15", "event": "2026 BH-BL JV Tournament", "boxScoreUrl": "https://www.flowrestling.org/events/16459005/results?tab=team&group=14DLLI3UZ84x1EqgiZ"},
+      {"eventId": "jv-bhbl-1205", "division": "jv", "wrestler": "Sharhan, Gamal", "date": "12/05/26", "weight": "118B", "result": "L", "opponent": "Aaron DiMauro", "school": "Shenendehowa", "method": "PIN", "score": "1:36", "event": "2026 BH-BL JV Tournament", "boxScoreUrl": "https://www.flowrestling.org/events/16459005/results?tab=team&group=14DLLI3UZ84x1EqgiZ"},
+      {"eventId": "jv-bhbl-1205", "division": "jv", "wrestler": "Sharhan, Gamal", "date": "12/05/26", "weight": "118B", "result": "L", "opponent": "Wyatt Agresta", "school": "Amsterdam", "method": "PIN", "score": "4:42", "event": "2026 BH-BL JV Tournament", "boxScoreUrl": "https://www.flowrestling.org/events/16459005/results?tab=team&group=14DLLI3UZ84x1EqgiZ"},
+      {"eventId": "jv-bhbl-1205", "division": "jv", "wrestler": "Ramkissoon, Vivek", "date": "12/05/26", "weight": "118B", "result": "L", "opponent": "Finnigan Greene", "school": "Burnt Hills", "method": "PIN", "score": "3:29", "event": "2026 BH-BL JV Tournament", "boxScoreUrl": "https://www.flowrestling.org/events/16459005/results?tab=team&group=14DLLI3UZ84x1EqgiZ"},
+      {"eventId": "jv-bhbl-1205", "division": "jv", "wrestler": "Ramkissoon, Vivek", "date": "12/05/26", "weight": "118B", "result": "L", "opponent": "Aaron DiMauro", "school": "Shenendehowa", "method": "PIN", "score": "0:49", "event": "2026 BH-BL JV Tournament", "boxScoreUrl": "https://www.flowrestling.org/events/16459005/results?tab=team&group=14DLLI3UZ84x1EqgiZ"},
+      {"eventId": "jv-bhbl-1205", "division": "jv", "wrestler": "Ramkissoon, Vivek", "date": "12/05/26", "weight": "118B", "result": "L", "opponent": "Gamal Sharhan", "school": "Schenectady", "method": "PIN", "score": "1:15", "event": "2026 BH-BL JV Tournament", "boxScoreUrl": "https://www.flowrestling.org/events/16459005/results?tab=team&group=14DLLI3UZ84x1EqgiZ"},
+      {"eventId": "jv-bhbl-1205", "division": "jv", "wrestler": "Ramkissoon, Vivek", "date": "12/05/26", "weight": "118B", "result": "L", "opponent": "Wyatt Agresta", "school": "Amsterdam", "method": "PIN", "score": "0:45", "event": "2026 BH-BL JV Tournament", "boxScoreUrl": "https://www.flowrestling.org/events/16459005/results?tab=team&group=14DLLI3UZ84x1EqgiZ"},
+      {"eventId": "jv-bhbl-1205", "division": "jv", "wrestler": "Ramkissoon, Vivek", "date": "12/05/26", "weight": "118B", "result": "L", "opponent": "Willam Morrone", "school": "Shaker", "method": "PIN", "score": "1:41", "event": "2026 BH-BL JV Tournament", "boxScoreUrl": "https://www.flowrestling.org/events/16459005/results?tab=team&group=14DLLI3UZ84x1EqgiZ"},
+      {"eventId": "jv-bhbl-1205", "division": "jv", "wrestler": "Brown, Raheem", "date": "12/05/26", "weight": "138A", "result": "W", "opponent": "Isaac TeRiele", "school": "Saratoga Springs", "method": "MD", "score": "15-3", "event": "2026 BH-BL JV Tournament", "boxScoreUrl": "https://www.flowrestling.org/events/16459005/results?tab=team&group=14DLLI3UZ84x1EqgiZ"},
+      {"eventId": "jv-bhbl-1205", "division": "jv", "wrestler": "Brown, Raheem", "date": "12/05/26", "weight": "138A", "result": "W", "opponent": "Jayden Purdy", "school": "Saratoga Springs", "method": "DEC", "score": "9-3", "event": "2026 BH-BL JV Tournament", "boxScoreUrl": "https://www.flowrestling.org/events/16459005/results?tab=team&group=14DLLI3UZ84x1EqgiZ"},
+      {"eventId": "jv-bhbl-1205", "division": "jv", "wrestler": "Brown, Raheem", "date": "12/05/26", "weight": "138A", "result": "W", "opponent": "Brenden Pendergraft", "school": "Salem-Cambridge", "method": "PIN", "score": "2:35", "event": "2026 BH-BL JV Tournament", "boxScoreUrl": "https://www.flowrestling.org/events/16459005/results?tab=team&group=14DLLI3UZ84x1EqgiZ"},
+      {"eventId": "jv-bhbl-1205", "division": "jv", "wrestler": "Brown, Raheem", "date": "12/05/26", "weight": "138A", "result": "W", "opponent": "Logan Burt", "school": "Hudson Falls", "method": "PIN", "score": "1:30", "event": "2026 BH-BL JV Tournament", "boxScoreUrl": "https://www.flowrestling.org/events/16459005/results?tab=team&group=14DLLI3UZ84x1EqgiZ"},
+      {"eventId": "jv-bhbl-1205", "division": "jv", "wrestler": "Brown, Raheem", "date": "12/05/26", "weight": "138A", "result": "L", "opponent": "Logan Torino", "school": "Shenendehowa", "method": "DEC", "score": "6-4", "event": "2026 BH-BL JV Tournament", "boxScoreUrl": "https://www.flowrestling.org/events/16459005/results?tab=team&group=14DLLI3UZ84x1EqgiZ"},
+      {"eventId": "jv-bhbl-1205", "division": "jv", "wrestler": "Drepaul, Javier", "date": "12/05/26", "weight": "138B", "result": "L", "opponent": "Gabriel Jordan", "school": "Colonie", "method": "PIN", "score": "2:32", "event": "2026 BH-BL JV Tournament", "boxScoreUrl": "https://www.flowrestling.org/events/16459005/results?tab=team&group=14DLLI3UZ84x1EqgiZ"},
+      {"eventId": "jv-bhbl-1205", "division": "jv", "wrestler": "Drepaul, Javier", "date": "12/05/26", "weight": "138B", "result": "W", "opponent": "Jermain Estremera-Quinones", "school": "Amsterdam", "method": "PIN", "score": "2:19", "event": "2026 BH-BL JV Tournament", "boxScoreUrl": "https://www.flowrestling.org/events/16459005/results?tab=team&group=14DLLI3UZ84x1EqgiZ"},
+      {"eventId": "jv-bhbl-1205", "division": "jv", "wrestler": "Drepaul, Javier", "date": "12/05/26", "weight": "138B", "result": "W", "opponent": "Colin Stone", "school": "Shenendehowa", "method": "MD", "score": "12-3", "event": "2026 BH-BL JV Tournament", "boxScoreUrl": "https://www.flowrestling.org/events/16459005/results?tab=team&group=14DLLI3UZ84x1EqgiZ"},
+      {"eventId": "jv-bhbl-1205", "division": "jv", "wrestler": "Drepaul, Javier", "date": "12/05/26", "weight": "138B", "result": "L", "opponent": "Mikah Gronski", "school": "Shaker", "method": "PIN", "score": "0:29", "event": "2026 BH-BL JV Tournament", "boxScoreUrl": "https://www.flowrestling.org/events/16459005/results?tab=team&group=14DLLI3UZ84x1EqgiZ"},
+      {"eventId": "jv-bhbl-1205", "division": "jv", "wrestler": "Horn, Jonathan", "date": "12/05/26", "weight": "138C", "result": "W", "opponent": "Isaiah Montijo", "school": "Colonie", "method": "PIN", "score": "0:37", "event": "2026 BH-BL JV Tournament", "boxScoreUrl": "https://www.flowrestling.org/events/16459005/results?tab=team&group=14DLLI3UZ84x1EqgiZ"},
+      {"eventId": "jv-bhbl-1205", "division": "jv", "wrestler": "Horn, Jonathan", "date": "12/05/26", "weight": "138C", "result": "W", "opponent": "Jacob Rivera", "school": "Duanesburg-Schoharie", "method": "TF", "score": "19-2 (2:23)", "event": "2026 BH-BL JV Tournament", "boxScoreUrl": "https://www.flowrestling.org/events/16459005/results?tab=team&group=14DLLI3UZ84x1EqgiZ"},
+      {"eventId": "jv-bhbl-1205", "division": "jv", "wrestler": "Horn, Jonathan", "date": "12/05/26", "weight": "138C", "result": "W", "opponent": "Vreej Patel", "school": "Colonie", "method": "PIN", "score": "0:20", "event": "2026 BH-BL JV Tournament", "boxScoreUrl": "https://www.flowrestling.org/events/16459005/results?tab=team&group=14DLLI3UZ84x1EqgiZ"},
+      {"eventId": "jv-bhbl-1205", "division": "jv", "wrestler": "Horn, Jonathan", "date": "12/05/26", "weight": "138C", "result": "W", "opponent": "Gabe Durfey", "school": "Saratoga Springs", "method": "PIN", "score": "0:42", "event": "2026 BH-BL JV Tournament", "boxScoreUrl": "https://www.flowrestling.org/events/16459005/results?tab=team&group=14DLLI3UZ84x1EqgiZ"},
+      {"eventId": "jv-bhbl-1205", "division": "jv", "wrestler": "Gonzalez, Randy", "date": "12/05/26", "weight": "144A", "result": "L", "opponent": "Gregory Barrows", "school": "Colonie", "method": "PIN", "score": "2:49", "event": "2026 BH-BL JV Tournament", "boxScoreUrl": "https://www.flowrestling.org/events/16459005/results?tab=team&group=14DLLI3UZ84x1EqgiZ"},
+      {"eventId": "jv-bhbl-1205", "division": "jv", "wrestler": "Gonzalez, Randy", "date": "12/05/26", "weight": "144A", "result": "L", "opponent": "Vadim Bondari", "school": "Shenendehowa", "method": "PIN", "score": "0:41", "event": "2026 BH-BL JV Tournament", "boxScoreUrl": "https://www.flowrestling.org/events/16459005/results?tab=team&group=14DLLI3UZ84x1EqgiZ"},
+      {"eventId": "jv-bhbl-1205", "division": "jv", "wrestler": "Gonzalez, Randy", "date": "12/05/26", "weight": "144A", "result": "W", "opponent": "Dylan Rivera", "school": "Amsterdam", "method": "TF", "score": "20-5 (3:00)", "event": "2026 BH-BL JV Tournament", "boxScoreUrl": "https://www.flowrestling.org/events/16459005/results?tab=team&group=14DLLI3UZ84x1EqgiZ"},
+      {"eventId": "jv-bhbl-1205", "division": "jv", "wrestler": "Mills, Davi", "date": "12/05/26", "weight": "144B", "result": "W", "opponent": "Illia Porokhnkia", "school": "Shenendehowa", "method": "MD", "score": "9-0", "event": "2026 BH-BL JV Tournament", "boxScoreUrl": "https://www.flowrestling.org/events/16459005/results?tab=team&group=14DLLI3UZ84x1EqgiZ"},
+      {"eventId": "jv-bhbl-1205", "division": "jv", "wrestler": "Mills, Davi", "date": "12/05/26", "weight": "144B", "result": "L", "opponent": "Liam Powers", "school": "Shaker", "method": "DEC", "score": "3-0", "event": "2026 BH-BL JV Tournament", "boxScoreUrl": "https://www.flowrestling.org/events/16459005/results?tab=team&group=14DLLI3UZ84x1EqgiZ"},
+      {"eventId": "jv-bhbl-1205", "division": "jv", "wrestler": "Mills, Davi", "date": "12/05/26", "weight": "144B", "result": "W", "opponent": "Benjamin Curl", "school": "Hudson Falls", "method": "PIN", "score": "2:13", "event": "2026 BH-BL JV Tournament", "boxScoreUrl": "https://www.flowrestling.org/events/16459005/results?tab=team&group=14DLLI3UZ84x1EqgiZ"},
+      {"eventId": "jv-bhbl-1205", "division": "jv", "wrestler": "Clay, Cassius", "date": "12/05/26", "weight": "150A", "result": "W", "opponent": "Alex Johnson", "school": "Saratoga Springs", "method": "PIN", "score": "4:20", "event": "2026 BH-BL JV Tournament", "boxScoreUrl": "https://www.flowrestling.org/events/16459005/results?tab=team&group=14DLLI3UZ84x1EqgiZ"},
+      {"eventId": "jv-bhbl-1205", "division": "jv", "wrestler": "Clay, Cassius", "date": "12/05/26", "weight": "150A", "result": "W", "opponent": "Sid Wood", "school": "Salem-Cambridge", "method": "PIN", "score": "0:51", "event": "2026 BH-BL JV Tournament", "boxScoreUrl": "https://www.flowrestling.org/events/16459005/results?tab=team&group=14DLLI3UZ84x1EqgiZ"},
+      {"eventId": "jv-bhbl-1205", "division": "jv", "wrestler": "Clay, Cassius", "date": "12/05/26", "weight": "150A", "result": "L", "opponent": "Dominic Scialdone", "school": "Colonie", "method": "PIN", "score": "2:12", "event": "2026 BH-BL JV Tournament", "boxScoreUrl": "https://www.flowrestling.org/events/16459005/results?tab=team&group=14DLLI3UZ84x1EqgiZ"},
+      {"eventId": "jv-bhbl-1205", "division": "jv", "wrestler": "Ward, Jamelle", "date": "12/05/26", "weight": "150B", "result": "W", "opponent": "Derrick Green", "school": "Hudson Falls", "method": "PIN", "score": "2:31", "event": "2026 BH-BL JV Tournament", "boxScoreUrl": "https://www.flowrestling.org/events/16459005/results?tab=team&group=14DLLI3UZ84x1EqgiZ"},
+      {"eventId": "jv-bhbl-1205", "division": "jv", "wrestler": "Ward, Jamelle", "date": "12/05/26", "weight": "150B", "result": "W", "opponent": "Connor Viddivo", "school": "Burnt Hills", "method": "MD", "score": "10-0", "event": "2026 BH-BL JV Tournament", "boxScoreUrl": "https://www.flowrestling.org/events/16459005/results?tab=team&group=14DLLI3UZ84x1EqgiZ"},
+      {"eventId": "jv-bhbl-1205", "division": "jv", "wrestler": "Ward, Jamelle", "date": "12/05/26", "weight": "150B", "result": "W", "opponent": "Owen Hinkley", "school": "Colonie", "method": "PIN", "score": "0:54", "event": "2026 BH-BL JV Tournament", "boxScoreUrl": "https://www.flowrestling.org/events/16459005/results?tab=team&group=14DLLI3UZ84x1EqgiZ"},
+      {"eventId": "jv-bhbl-1205", "division": "jv", "wrestler": "White, Darious", "date": "12/05/26", "weight": "157B", "result": "L", "opponent": "Elijah Montijo", "school": "Colonie", "method": "PIN", "score": "4:54", "event": "2026 BH-BL JV Tournament", "boxScoreUrl": "https://www.flowrestling.org/events/16459005/results?tab=team&group=14DLLI3UZ84x1EqgiZ"},
+      {"eventId": "jv-bhbl-1205", "division": "jv", "wrestler": "White, Darious", "date": "12/05/26", "weight": "157B", "result": "W", "opponent": "Dalton Fitzgerald", "school": "Hadley Luzerne", "method": "PIN", "score": "2:01", "event": "2026 BH-BL JV Tournament", "boxScoreUrl": "https://www.flowrestling.org/events/16459005/results?tab=team&group=14DLLI3UZ84x1EqgiZ"},
+      {"eventId": "jv-bhbl-1205", "division": "jv", "wrestler": "White, Darious", "date": "12/05/26", "weight": "157B", "result": "L", "opponent": "Lekash Persaud", "school": "Colonie", "method": "PIN", "score": "1:48", "event": "2026 BH-BL JV Tournament", "boxScoreUrl": "https://www.flowrestling.org/events/16459005/results?tab=team&group=14DLLI3UZ84x1EqgiZ"},
+      {"eventId": "jv-bhbl-1205", "division": "jv", "wrestler": "White, Darious", "date": "12/05/26", "weight": "157B", "result": "L", "opponent": "Kenny Lau", "school": "Colonie", "method": "DEC", "score": "8-2", "event": "2026 BH-BL JV Tournament", "boxScoreUrl": "https://www.flowrestling.org/events/16459005/results?tab=team&group=14DLLI3UZ84x1EqgiZ"},
+      {"eventId": "jv-bhbl-1205", "division": "jv", "wrestler": "White, Darious", "date": "12/05/26", "weight": "157B", "result": "L", "opponent": "Ben Frazier", "school": "Burnt Hills", "method": "MD", "score": "14-0", "event": "2026 BH-BL JV Tournament", "boxScoreUrl": "https://www.flowrestling.org/events/16459005/results?tab=team&group=14DLLI3UZ84x1EqgiZ"},
+      {"eventId": "jv-bhbl-1205", "division": "jv", "wrestler": "Gonzalez, Daniel", "date": "12/05/26", "weight": "175B", "result": "W", "opponent": "Zachary Arkazana", "school": "Hadley Luzerne", "method": "PIN", "score": "0:41", "event": "2026 BH-BL JV Tournament", "boxScoreUrl": "https://www.flowrestling.org/events/16459005/results?tab=team&group=14DLLI3UZ84x1EqgiZ"},
+      {"eventId": "jv-bhbl-1205", "division": "jv", "wrestler": "Gonzalez, Daniel", "date": "12/05/26", "weight": "175B", "result": "W", "opponent": "Zachariah Mehanny", "school": "Shenendehowa", "method": "PIN", "score": "1:45", "event": "2026 BH-BL JV Tournament", "boxScoreUrl": "https://www.flowrestling.org/events/16459005/results?tab=team&group=14DLLI3UZ84x1EqgiZ"},
+      {"eventId": "jv-bhbl-1205", "division": "jv", "wrestler": "Gonzalez, Daniel", "date": "12/05/26", "weight": "175B", "result": "L", "opponent": "Jon David Devaux", "school": "Hudson Falls", "method": "PIN", "score": "4:27", "event": "2026 BH-BL JV Tournament", "boxScoreUrl": "https://www.flowrestling.org/events/16459005/results?tab=team&group=14DLLI3UZ84x1EqgiZ"},
+      {"eventId": "jv-bhbl-1205", "division": "jv", "wrestler": "Gonzalez, Daniel", "date": "12/05/26", "weight": "175B", "result": "W", "opponent": "Mason Moslander", "school": "Colonie", "method": "PIN", "score": "0:53", "event": "2026 BH-BL JV Tournament", "boxScoreUrl": "https://www.flowrestling.org/events/16459005/results?tab=team&group=14DLLI3UZ84x1EqgiZ"},
+      {"eventId": "jv-bhbl-1205", "division": "jv", "wrestler": "Gonzalez, Daniel", "date": "12/05/26", "weight": "175B", "result": "W", "opponent": "Jeulian Yacobucci", "school": "Amsterdam", "method": "PIN", "score": "0:25", "event": "2026 BH-BL JV Tournament", "boxScoreUrl": "https://www.flowrestling.org/events/16459005/results?tab=team&group=14DLLI3UZ84x1EqgiZ"},
+      {"eventId": "jv-bhbl-1205", "division": "jv", "wrestler": "Folds, Jahnai", "date": "12/05/26", "weight": "215A", "result": "W", "opponent": "William Arthur", "school": "Saratoga Springs", "method": "DEC", "score": "1-0", "event": "2026 BH-BL JV Tournament", "boxScoreUrl": "https://www.flowrestling.org/events/16459005/results?tab=team&group=14DLLI3UZ84x1EqgiZ"},
+      {"eventId": "jv-bhbl-1205", "division": "jv", "wrestler": "Folds, Jahnai", "date": "12/05/26", "weight": "215A", "result": "W", "opponent": "Ahzamel Ruise", "school": "Schenectady", "method": "DEC", "score": "3-0", "event": "2026 BH-BL JV Tournament", "boxScoreUrl": "https://www.flowrestling.org/events/16459005/results?tab=team&group=14DLLI3UZ84x1EqgiZ"},
+      {"eventId": "jv-bhbl-1205", "division": "jv", "wrestler": "Folds, Jahnai", "date": "12/05/26", "weight": "215A", "result": "W", "opponent": "Christian Cook", "school": "Hudson Falls", "method": "PIN", "score": "1:37", "event": "2026 BH-BL JV Tournament", "boxScoreUrl": "https://www.flowrestling.org/events/16459005/results?tab=team&group=14DLLI3UZ84x1EqgiZ"},
+      {"eventId": "jv-bhbl-1205", "division": "jv", "wrestler": "Ruise, Ahzamel", "date": "12/05/26", "weight": "215A", "result": "W", "opponent": "Christian Cook", "school": "Hudson Falls", "method": "PIN", "score": "1:16", "event": "2026 BH-BL JV Tournament", "boxScoreUrl": "https://www.flowrestling.org/events/16459005/results?tab=team&group=14DLLI3UZ84x1EqgiZ"},
+      {"eventId": "jv-bhbl-1205", "division": "jv", "wrestler": "Ruise, Ahzamel", "date": "12/05/26", "weight": "215A", "result": "L", "opponent": "Jahnai Folds", "school": "Schenectady", "method": "DEC", "score": "3-0", "event": "2026 BH-BL JV Tournament", "boxScoreUrl": "https://www.flowrestling.org/events/16459005/results?tab=team&group=14DLLI3UZ84x1EqgiZ"},
+      {"eventId": "jv-bhbl-1205", "division": "jv", "wrestler": "Ruise, Ahzamel", "date": "12/05/26", "weight": "215A", "result": "L", "opponent": "William Arthur", "school": "Saratoga Springs", "method": "PIN", "score": "2:48", "event": "2026 BH-BL JV Tournament", "boxScoreUrl": "https://www.flowrestling.org/events/16459005/results?tab=team&group=14DLLI3UZ84x1EqgiZ"},
+      {"eventId": "jv-bhbl-1205", "division": "jv", "wrestler": "Sutherland, Navier", "date": "12/05/26", "weight": "285A", "result": "W", "opponent": "James Allen", "school": "Saratoga Springs", "method": "TF", "score": "15-0 (1:42)", "event": "2026 BH-BL JV Tournament", "boxScoreUrl": "https://www.flowrestling.org/events/16459005/results?tab=team&group=14DLLI3UZ84x1EqgiZ"},
+      {"eventId": "jv-bhbl-1205", "division": "jv", "wrestler": "Sutherland, Navier", "date": "12/05/26", "weight": "285A", "result": "W", "opponent": "Abdullah Khalil", "school": "Shaker", "method": "PIN", "score": "1:49", "event": "2026 BH-BL JV Tournament", "boxScoreUrl": "https://www.flowrestling.org/events/16459005/results?tab=team&group=14DLLI3UZ84x1EqgiZ"},
+      {"eventId": "jv-bhbl-1205", "division": "jv", "wrestler": "Sutherland, Navier", "date": "12/05/26", "weight": "285A", "result": "W", "opponent": "Michael Roth", "school": "Burnt Hills", "method": "PIN", "score": "0:39", "event": "2026 BH-BL JV Tournament", "boxScoreUrl": "https://www.flowrestling.org/events/16459005/results?tab=team&group=14DLLI3UZ84x1EqgiZ"},
+      {"eventId": "jv-bhbl-1205", "division": "jv", "wrestler": "Tanner, Ahmari", "date": "12/05/26", "weight": "285B", "result": "L", "opponent": "Radu Moldovan", "school": "Shaker", "method": "PIN", "score": "3:31", "event": "2026 BH-BL JV Tournament", "boxScoreUrl": "https://www.flowrestling.org/events/16459005/results?tab=team&group=14DLLI3UZ84x1EqgiZ"},
+      {"eventId": "jv-bhbl-1205", "division": "jv", "wrestler": "Tanner, Ahmari", "date": "12/05/26", "weight": "285B", "result": "W", "opponent": "Trevor Kern-Mochon", "school": "Shaker", "method": "PIN", "score": "1:30", "event": "2026 BH-BL JV Tournament", "boxScoreUrl": "https://www.flowrestling.org/events/16459005/results?tab=team&group=14DLLI3UZ84x1EqgiZ"},
+      {"eventId":"jv-bspa-rr-1212","division":"jv","wrestler":"Thompson, Aaron","date":"12/12/26","weight":"110B","result":"W","opponent":"William Sheeler","school":"Shaker","method":"DEC","score":"8-2","event":"Ballston Spa JV Round Robin '26","boxScoreUrl":"https://www.flowrestling.org/events/16346957-ballston-spa-jv-round-robin-26/results?tab=team&group=14Dd3ykOLdBhy6dpur"},
+      {"eventId":"jv-bspa-rr-1212","division":"jv","wrestler":"Thompson, Aaron","date":"12/12/26","weight":"110B","result":"W","opponent":"Steven Alberts","school":"Bethlehem","method":"TF","score":"19-3 (3:46)","event":"Ballston Spa JV Round Robin '26","boxScoreUrl":"https://www.flowrestling.org/events/16346957-ballston-spa-jv-round-robin-26/results?tab=team&group=14Dd3ykOLdBhy6dpur"},
+      {"eventId":"jv-bspa-rr-1212","division":"jv","wrestler":"Thompson, Aaron","date":"12/12/26","weight":"110B","result":"W","opponent":"Vinnie Karl","school":"Shaker","method":"MD","score":"16-7","event":"Ballston Spa JV Round Robin '26","boxScoreUrl":"https://www.flowrestling.org/events/16346957-ballston-spa-jv-round-robin-26/results?tab=team&group=14Dd3ykOLdBhy6dpur"},
+      {"eventId":"jv-bspa-rr-1212","division":"jv","wrestler":"Thompson, Aaron","date":"12/12/26","weight":"110B","result":"W","opponent":"Liam McDonald","school":"Mohonasen","method":"TF","score":"17-2 (3:53)","event":"Ballston Spa JV Round Robin '26","boxScoreUrl":"https://www.flowrestling.org/events/16346957-ballston-spa-jv-round-robin-26/results?tab=team&group=14Dd3ykOLdBhy6dpur"},
+      {"eventId":"jv-bspa-rr-1212","division":"jv","wrestler":"Persaud, Steven","date":"12/12/26","weight":"118A","result":"W","opponent":"Tyquan Faulkner","school":"Albany","method":"PIN","score":"1:48","event":"Ballston Spa JV Round Robin '26","boxScoreUrl":"https://www.flowrestling.org/events/16346957-ballston-spa-jv-round-robin-26/results?tab=team&group=14Dd3ykOLdBhy6dpur"},
+      {"eventId":"jv-bspa-rr-1212","division":"jv","wrestler":"Persaud, Steven","date":"12/12/26","weight":"118A","result":"W","opponent":"Carson Gregoire","school":"Niskayuna","method":"PIN","score":"2:18","event":"Ballston Spa JV Round Robin '26","boxScoreUrl":"https://www.flowrestling.org/events/16346957-ballston-spa-jv-round-robin-26/results?tab=team&group=14Dd3ykOLdBhy6dpur"},
+      {"eventId":"jv-bspa-rr-1212","division":"jv","wrestler":"Persaud, Steven","date":"12/12/26","weight":"118A","result":"L","opponent":"Cody Ogilvie","school":"Amsterdam","method":"PIN","score":"1:35","event":"Ballston Spa JV Round Robin '26","boxScoreUrl":"https://www.flowrestling.org/events/16346957-ballston-spa-jv-round-robin-26/results?tab=team&group=14Dd3ykOLdBhy6dpur"},
+      {"eventId":"jv-bspa-rr-1212","division":"jv","wrestler":"Persaud, Steven","date":"12/12/26","weight":"118A","result":"L","opponent":"Julyan Colloton","school":"Guilderland","method":"PIN","score":"0:48","event":"Ballston Spa JV Round Robin '26","boxScoreUrl":"https://www.flowrestling.org/events/16346957-ballston-spa-jv-round-robin-26/results?tab=team&group=14Dd3ykOLdBhy6dpur"},
+      {"eventId":"jv-bspa-rr-1212","division":"jv","wrestler":"Persaud, Steven","date":"12/12/26","weight":"118A","result":"L","opponent":"Cannon Waddell","school":"Ballston Spa","method":"PIN","score":"0:48","event":"Ballston Spa JV Round Robin '26","boxScoreUrl":"https://www.flowrestling.org/events/16346957-ballston-spa-jv-round-robin-26/results?tab=team&group=14Dd3ykOLdBhy6dpur"},
+      {"eventId":"jv-bspa-rr-1212","division":"jv","wrestler":"Sookraj, Ethan","date":"12/12/26","weight":"118C","result":"L","opponent":"Rayan Jammula","school":"Guilderland","method":"PIN","score":"1:14","event":"Ballston Spa JV Round Robin '26","boxScoreUrl":"https://www.flowrestling.org/events/16346957-ballston-spa-jv-round-robin-26/results?tab=team&group=14Dd3ykOLdBhy6dpur"},
+      {"eventId":"jv-bspa-rr-1212","division":"jv","wrestler":"Sookraj, Ethan","date":"12/12/26","weight":"118C","result":"L","opponent":"Finnigan Greene","school":"Burnt Hills","method":"PIN","score":"0:54","event":"Ballston Spa JV Round Robin '26","boxScoreUrl":"https://www.flowrestling.org/events/16346957-ballston-spa-jv-round-robin-26/results?tab=team&group=14Dd3ykOLdBhy6dpur"},
+      {"eventId":"jv-bspa-rr-1212","division":"jv","wrestler":"Sookraj, Ethan","date":"12/12/26","weight":"118C","result":"L","opponent":"Martin Sicley","school":"Mechanicville","method":"PIN","score":"0:55","event":"Ballston Spa JV Round Robin '26","boxScoreUrl":"https://www.flowrestling.org/events/16346957-ballston-spa-jv-round-robin-26/results?tab=team&group=14Dd3ykOLdBhy6dpur"},
+      {"eventId":"jv-bspa-rr-1212","division":"jv","wrestler":"Sookraj, Ethan","date":"12/12/26","weight":"118C","result":"L","opponent":"Nick Parker","school":"Guilderland","method":"PIN","score":"1:54","event":"Ballston Spa JV Round Robin '26","boxScoreUrl":"https://www.flowrestling.org/events/16346957-ballston-spa-jv-round-robin-26/results?tab=team&group=14Dd3ykOLdBhy6dpur"},
+      {"eventId":"jv-bspa-rr-1212","division":"jv","wrestler":"Sookraj, Ethan","date":"12/12/26","weight":"118C","result":"L","opponent":"Maximus Sowalsky","school":"Averill Park","method":"PIN","score":"3:29","event":"Ballston Spa JV Round Robin '26","boxScoreUrl":"https://www.flowrestling.org/events/16346957-ballston-spa-jv-round-robin-26/results?tab=team&group=14Dd3ykOLdBhy6dpur"},
+      {"eventId":"jv-bspa-rr-1212","division":"jv","wrestler":"Rahman, Modasir","date":"12/12/26","weight":"132E","result":"L","opponent":"Collin Moran","school":"Averill Park","method":"PIN","score":"0:55","event":"Ballston Spa JV Round Robin '26","boxScoreUrl":"https://www.flowrestling.org/events/16346957-ballston-spa-jv-round-robin-26/results?tab=team&group=14Dd3ykOLdBhy6dpur"},
+      {"eventId":"jv-bspa-rr-1212","division":"jv","wrestler":"Rahman, Modasir","date":"12/12/26","weight":"132E","result":"W","opponent":"Xavier Hladik","school":"Niskayuna","method":"PIN","score":"2:08","event":"Ballston Spa JV Round Robin '26","boxScoreUrl":"https://www.flowrestling.org/events/16346957-ballston-spa-jv-round-robin-26/results?tab=team&group=14Dd3ykOLdBhy6dpur"},
+      {"eventId":"jv-bspa-rr-1212","division":"jv","wrestler":"Rahman, Modasir","date":"12/12/26","weight":"132E","result":"L","opponent":"Jesse Munger","school":"Hudson Falls","method":"PIN","score":"0:38","event":"Ballston Spa JV Round Robin '26","boxScoreUrl":"https://www.flowrestling.org/events/16346957-ballston-spa-jv-round-robin-26/results?tab=team&group=14Dd3ykOLdBhy6dpur"},
+      {"eventId":"jv-bspa-rr-1212","division":"jv","wrestler":"Rahman, Modasir","date":"12/12/26","weight":"132E","result":"L","opponent":"Colton Holcomb","school":"Saratoga Springs","method":"PIN","score":"1:44","event":"Ballston Spa JV Round Robin '26","boxScoreUrl":"https://www.flowrestling.org/events/16346957-ballston-spa-jv-round-robin-26/results?tab=team&group=14Dd3ykOLdBhy6dpur"},
+      {"eventId":"jv-bspa-rr-1212","division":"jv","wrestler":"Brown, Raheem","date":"12/12/26","weight":"138A","result":"L","opponent":"Logan Stocklas","school":"Averill Park","method":"TF","score":"21-5 (3:34)","event":"Ballston Spa JV Round Robin '26","boxScoreUrl":"https://www.flowrestling.org/events/16346957-ballston-spa-jv-round-robin-26/results?tab=team&group=14Dd3ykOLdBhy6dpur"},
+      {"eventId":"jv-bspa-rr-1212","division":"jv","wrestler":"Brown, Raheem","date":"12/12/26","weight":"138A","result":"L","opponent":"Aiden Montes","school":"Ballston Spa","method":"DEC","score":"7-5","event":"Ballston Spa JV Round Robin '26","boxScoreUrl":"https://www.flowrestling.org/events/16346957-ballston-spa-jv-round-robin-26/results?tab=team&group=14Dd3ykOLdBhy6dpur"},
+      {"eventId":"jv-bspa-rr-1212","division":"jv","wrestler":"Brown, Raheem","date":"12/12/26","weight":"138A","result":"L","opponent":"Yohan Reboh","school":"Guilderland","method":"DEC","score":"7-5","event":"Ballston Spa JV Round Robin '26","boxScoreUrl":"https://www.flowrestling.org/events/16346957-ballston-spa-jv-round-robin-26/results?tab=team&group=14Dd3ykOLdBhy6dpur"},
+      {"eventId":"jv-bspa-rr-1212","division":"jv","wrestler":"Brown, Raheem","date":"12/12/26","weight":"138A","result":"W","opponent":"Maxx Piraino","school":"Ballston Spa","method":"DEC","score":"10-4","event":"Ballston Spa JV Round Robin '26","boxScoreUrl":"https://www.flowrestling.org/events/16346957-ballston-spa-jv-round-robin-26/results?tab=team&group=14Dd3ykOLdBhy6dpur"},
+      {"eventId":"jv-bspa-rr-1212","division":"jv","wrestler":"Brown, Raheem","date":"12/12/26","weight":"138A","result":"L","opponent":"Eric Schnee","school":"Shaker","method":"MD","score":"12-2","event":"Ballston Spa JV Round Robin '26","boxScoreUrl":"https://www.flowrestling.org/events/16346957-ballston-spa-jv-round-robin-26/results?tab=team&group=14Dd3ykOLdBhy6dpur"},
+      {"eventId":"jv-bspa-rr-1212","division":"jv","wrestler":"Horn, Jonathan","date":"12/12/26","weight":"138B","result":"L","opponent":"Isaiah Ellis","school":"Guilderland","method":"PIN","score":"2:28","event":"Ballston Spa JV Round Robin '26","boxScoreUrl":"https://www.flowrestling.org/events/16346957-ballston-spa-jv-round-robin-26/results?tab=team&group=14Dd3ykOLdBhy6dpur"},
+      {"eventId":"jv-bspa-rr-1212","division":"jv","wrestler":"Horn, Jonathan","date":"12/12/26","weight":"138B","result":"W","opponent":"Logan Burt","school":"Hudson Falls","method":"PIN","score":"1:37","event":"Ballston Spa JV Round Robin '26","boxScoreUrl":"https://www.flowrestling.org/events/16346957-ballston-spa-jv-round-robin-26/results?tab=team&group=14Dd3ykOLdBhy6dpur"},
+      {"eventId":"jv-bspa-rr-1212","division":"jv","wrestler":"Horn, Jonathan","date":"12/12/26","weight":"138B","result":"W","opponent":"Nathan Salisbury","school":"Ballston Spa","method":"PIN","score":"0:43","event":"Ballston Spa JV Round Robin '26","boxScoreUrl":"https://www.flowrestling.org/events/16346957-ballston-spa-jv-round-robin-26/results?tab=team&group=14Dd3ykOLdBhy6dpur"},
+      {"eventId":"jv-bspa-rr-1212","division":"jv","wrestler":"Horn, Jonathan","date":"12/12/26","weight":"138B","result":"L","opponent":"David Lin","school":"Colonie","method":"PIN","score":"4:41","event":"Ballston Spa JV Round Robin '26","boxScoreUrl":"https://www.flowrestling.org/events/16346957-ballston-spa-jv-round-robin-26/results?tab=team&group=14Dd3ykOLdBhy6dpur"},
+      {"eventId":"jv-bspa-rr-1212","division":"jv","wrestler":"Horn, Jonathan","date":"12/12/26","weight":"138B","result":"W","opponent":"Mohommad Najafi","school":"Albany","method":"PIN","score":"0:26","event":"Ballston Spa JV Round Robin '26","boxScoreUrl":"https://www.flowrestling.org/events/16346957-ballston-spa-jv-round-robin-26/results?tab=team&group=14Dd3ykOLdBhy6dpur"},
+      {"eventId":"jv-bspa-rr-1212","division":"jv","wrestler":"Drepaul, Javier","date":"12/12/26","weight":"138D","result":"W","opponent":"Lucien Ratti","school":"Saratoga Springs","method":"PIN","score":"4:16","event":"Ballston Spa JV Round Robin '26","boxScoreUrl":"https://www.flowrestling.org/events/16346957-ballston-spa-jv-round-robin-26/results?tab=team&group=14Dd3ykOLdBhy6dpur"},
+      {"eventId":"jv-bspa-rr-1212","division":"jv","wrestler":"Drepaul, Javier","date":"12/12/26","weight":"138D","result":"L","opponent":"Will Gibson","school":"Niskayuna","method":"PIN","score":"2:55","event":"Ballston Spa JV Round Robin '26","boxScoreUrl":"https://www.flowrestling.org/events/16346957-ballston-spa-jv-round-robin-26/results?tab=team&group=14Dd3ykOLdBhy6dpur"},
+      {"eventId":"jv-bspa-rr-1212","division":"jv","wrestler":"Drepaul, Javier","date":"12/12/26","weight":"138D","result":"W","opponent":"Ashley Belfort","school":"Albany","method":"PIN","score":"2:44","event":"Ballston Spa JV Round Robin '26","boxScoreUrl":"https://www.flowrestling.org/events/16346957-ballston-spa-jv-round-robin-26/results?tab=team&group=14Dd3ykOLdBhy6dpur"},
+      {"eventId":"jv-bspa-rr-1212","division":"jv","wrestler":"Drepaul, Javier","date":"12/12/26","weight":"138D","result":"W","opponent":"Marques MacPhereson","school":"Hadley-Luzerne","method":"PIN","score":"0:32","event":"Ballston Spa JV Round Robin '26","boxScoreUrl":"https://www.flowrestling.org/events/16346957-ballston-spa-jv-round-robin-26/results?tab=team&group=14Dd3ykOLdBhy6dpur"},
+      {"eventId":"jv-bspa-rr-1212","division":"jv","wrestler":"Gonzalez, Randy","date":"12/12/26","weight":"144A","result":"L","opponent":"Liam Powers","school":"Shaker","method":"PIN","score":"2:04","event":"Ballston Spa JV Round Robin '26","boxScoreUrl":"https://www.flowrestling.org/events/16346957-ballston-spa-jv-round-robin-26/results?tab=team&group=14Dd3ykOLdBhy6dpur"},
+      {"eventId":"jv-bspa-rr-1212","division":"jv","wrestler":"Gonzalez, Randy","date":"12/12/26","weight":"144A","result":"L","opponent":"Calvin Heath","school":"Ballston Spa","method":"PIN","score":"3:52","event":"Ballston Spa JV Round Robin '26","boxScoreUrl":"https://www.flowrestling.org/events/16346957-ballston-spa-jv-round-robin-26/results?tab=team&group=14Dd3ykOLdBhy6dpur"},
+      {"eventId":"jv-bspa-rr-1212","division":"jv","wrestler":"Gonzalez, Randy","date":"12/12/26","weight":"144A","result":"W","opponent":"Max Petropol","school":"Averill Park","method":"PIN","score":"1:19","event":"Ballston Spa JV Round Robin '26","boxScoreUrl":"https://www.flowrestling.org/events/16346957-ballston-spa-jv-round-robin-26/results?tab=team&group=14Dd3ykOLdBhy6dpur"},
+      {"eventId":"jv-bspa-rr-1212","division":"jv","wrestler":"Mills, Davi","date":"12/12/26","weight":"144B","result":"W","opponent":"Mortaza Mohibby","school":"Albany","method":"PIN","score":"2:21","event":"Ballston Spa JV Round Robin '26","boxScoreUrl":"https://www.flowrestling.org/events/16346957-ballston-spa-jv-round-robin-26/results?tab=team&group=14Dd3ykOLdBhy6dpur"},
+      {"eventId":"jv-bspa-rr-1212","division":"jv","wrestler":"Mills, Davi","date":"12/12/26","weight":"144B","result":"W","opponent":"Degen Rabe","school":"La Salle","method":"PIN","score":"0:58","event":"Ballston Spa JV Round Robin '26","boxScoreUrl":"https://www.flowrestling.org/events/16346957-ballston-spa-jv-round-robin-26/results?tab=team&group=14Dd3ykOLdBhy6dpur"},
+      {"eventId":"jv-bspa-rr-1212","division":"jv","wrestler":"Mills, Davi","date":"12/12/26","weight":"144B","result":"W","opponent":"Jayden Sumner-Hooks","school":"RCS","method":"DEC","score":"10-5","event":"Ballston Spa JV Round Robin '26","boxScoreUrl":"https://www.flowrestling.org/events/16346957-ballston-spa-jv-round-robin-26/results?tab=team&group=14Dd3ykOLdBhy6dpur"},
+      {"eventId":"jv-bspa-rr-1212","division":"jv","wrestler":"Mills, Davi","date":"12/12/26","weight":"144B","result":"L","opponent":"Mike St. John","school":"Shaker","method":"PIN","score":"2:21","event":"Ballston Spa JV Round Robin '26","boxScoreUrl":"https://www.flowrestling.org/events/16346957-ballston-spa-jv-round-robin-26/results?tab=team&group=14Dd3ykOLdBhy6dpur"},
+      {"eventId":"jv-bspa-rr-1212","division":"jv","wrestler":"Clay, Cassius","date":"12/12/26","weight":"150A","result":"W","opponent":"Mahib Salahuddin","school":"Guilderland","method":"PIN","score":"2:45","event":"Ballston Spa JV Round Robin '26","boxScoreUrl":"https://www.flowrestling.org/events/16346957-ballston-spa-jv-round-robin-26/results?tab=team&group=14Dd3ykOLdBhy6dpur"},
+      {"eventId":"jv-bspa-rr-1212","division":"jv","wrestler":"Clay, Cassius","date":"12/12/26","weight":"150A","result":"W","opponent":"Noah Barber","school":"Ballston Spa","method":"FFT","score":"Forfeit","event":"Ballston Spa JV Round Robin '26","boxScoreUrl":"https://www.flowrestling.org/events/16346957-ballston-spa-jv-round-robin-26/results?tab=team&group=14Dd3ykOLdBhy6dpur"},
+      {"eventId":"jv-bspa-rr-1212","division":"jv","wrestler":"Clay, Cassius","date":"12/12/26","weight":"150A","result":"L","opponent":"Theodore Bruno","school":"Ballston Spa","method":"DEC","score":"20-13","event":"Ballston Spa JV Round Robin '26","boxScoreUrl":"https://www.flowrestling.org/events/16346957-ballston-spa-jv-round-robin-26/results?tab=team&group=14Dd3ykOLdBhy6dpur"},
+      {"eventId":"jv-bspa-rr-1212","division":"jv","wrestler":"Clay, Cassius","date":"12/12/26","weight":"150A","result":"W","opponent":"Ryan Galvin","school":"Ballston Spa","method":"DEC","score":"5-4","event":"Ballston Spa JV Round Robin '26","boxScoreUrl":"https://www.flowrestling.org/events/16346957-ballston-spa-jv-round-robin-26/results?tab=team&group=14Dd3ykOLdBhy6dpur"},
+      {"eventId":"jv-bspa-rr-1212","division":"jv","wrestler":"Clay, Cassius","date":"12/12/26","weight":"150A","result":"W","opponent":"Eric Ka","school":"Albany","method":"PIN","score":"0:51","event":"Ballston Spa JV Round Robin '26","boxScoreUrl":"https://www.flowrestling.org/events/16346957-ballston-spa-jv-round-robin-26/results?tab=team&group=14Dd3ykOLdBhy6dpur"},
+      {"eventId":"jv-bspa-rr-1212","division":"jv","wrestler":"Ward, Jamelle","date":"12/12/26","weight":"157B","result":"W","opponent":"Mahdi Sherzai","school":"Mohonasen","method":"PIN","score":"1:54","event":"Ballston Spa JV Round Robin '26","boxScoreUrl":"https://www.flowrestling.org/events/16346957-ballston-spa-jv-round-robin-26/results?tab=team&group=14Dd3ykOLdBhy6dpur"},
+      {"eventId":"jv-bspa-rr-1212","division":"jv","wrestler":"Ward, Jamelle","date":"12/12/26","weight":"157B","result":"W","opponent":"Cohen Sweeney","school":"Mechanicville","method":"PIN","score":"4:02","event":"Ballston Spa JV Round Robin '26","boxScoreUrl":"https://www.flowrestling.org/events/16346957-ballston-spa-jv-round-robin-26/results?tab=team&group=14Dd3ykOLdBhy6dpur"},
+      {"eventId":"jv-bspa-rr-1212","division":"jv","wrestler":"Ward, Jamelle","date":"12/12/26","weight":"157B","result":"W","opponent":"Dalton Fitzgerald","school":"Hadley-Luzerne","method":"PIN","score":"1:28","event":"Ballston Spa JV Round Robin '26","boxScoreUrl":"https://www.flowrestling.org/events/16346957-ballston-spa-jv-round-robin-26/results?tab=team&group=14Dd3ykOLdBhy6dpur"},
+      {"eventId":"jv-bspa-rr-1212","division":"jv","wrestler":"Ward, Jamelle","date":"12/12/26","weight":"157B","result":"W","opponent":"Ben Frazier","school":"Burnt Hills","method":"PIN","score":"2:39","event":"Ballston Spa JV Round Robin '26","boxScoreUrl":"https://www.flowrestling.org/events/16346957-ballston-spa-jv-round-robin-26/results?tab=team&group=14Dd3ykOLdBhy6dpur"},
+      {"eventId":"jv-bspa-rr-1212","division":"jv","wrestler":"Ward, Jamelle","date":"12/12/26","weight":"157B","result":"W","opponent":"Jacob Decker","school":"Saratoga Springs","method":"PIN","score":"1:41","event":"Ballston Spa JV Round Robin '26","boxScoreUrl":"https://www.flowrestling.org/events/16346957-ballston-spa-jv-round-robin-26/results?tab=team&group=14Dd3ykOLdBhy6dpur"},
+      {"eventId":"jv-bspa-rr-1212","division":"jv","wrestler":"Folds, Jahnai","date":"12/12/26","weight":"215A","result":"L","opponent":"Patrick McMahon","school":"Guilderland","method":"DEC","score":"4-2","event":"Ballston Spa JV Round Robin '26","boxScoreUrl":"https://www.flowrestling.org/events/16346957-ballston-spa-jv-round-robin-26/results?tab=team&group=14Dd3ykOLdBhy6dpur"},
+      {"eventId":"jv-bspa-rr-1212","division":"jv","wrestler":"Folds, Jahnai","date":"12/12/26","weight":"215A","result":"W","opponent":"Hla Win","school":"Albany","method":"PIN","score":"2:24","event":"Ballston Spa JV Round Robin '26","boxScoreUrl":"https://www.flowrestling.org/events/16346957-ballston-spa-jv-round-robin-26/results?tab=team&group=14Dd3ykOLdBhy6dpur"},
+      {"eventId":"jv-bspa-rr-1212","division":"jv","wrestler":"Folds, Jahnai","date":"12/12/26","weight":"215A","result":"W","opponent":"Luke Gordon","school":"Hudson Falls","method":"TF","score":"17-2 (2:30)","event":"Ballston Spa JV Round Robin '26","boxScoreUrl":"https://www.flowrestling.org/events/16346957-ballston-spa-jv-round-robin-26/results?tab=team&group=14Dd3ykOLdBhy6dpur"},
+      {"eventId":"jv-bspa-rr-1212","division":"jv","wrestler":"Folds, Jahnai","date":"12/12/26","weight":"215A","result":"W","opponent":"Alijah Coleman","school":"Albany","method":"TF","score":"16-0 (1:41)","event":"Ballston Spa JV Round Robin '26","boxScoreUrl":"https://www.flowrestling.org/events/16346957-ballston-spa-jv-round-robin-26/results?tab=team&group=14Dd3ykOLdBhy6dpur"},
+      {"eventId":"jv-bspa-rr-1212","division":"jv","wrestler":"Folds, Jahnai","date":"12/12/26","weight":"215A","result":"W","opponent":"Joani Dinkel","school":"Burnt Hills","method":"PIN","score":"3:44","event":"Ballston Spa JV Round Robin '26","boxScoreUrl":"https://www.flowrestling.org/events/16346957-ballston-spa-jv-round-robin-26/results?tab=team&group=14Dd3ykOLdBhy6dpur"},
+      {"eventId":"jv-bspa-rr-1212","division":"jv","wrestler":"Ruise, Ahzamel","date":"12/12/26","weight":"215B","result":"W","opponent":"Christian Cook","school":"Hudson Falls","method":"PIN","score":"3:34","event":"Ballston Spa JV Round Robin '26","boxScoreUrl":"https://www.flowrestling.org/events/16346957-ballston-spa-jv-round-robin-26/results?tab=team&group=14Dd3ykOLdBhy6dpur"},
+      {"eventId":"jv-bspa-rr-1212","division":"jv","wrestler":"Ruise, Ahzamel","date":"12/12/26","weight":"215B","result":"W","opponent":"Jayden Cook","school":"Hadley-Luzerne","method":"PIN","score":"0:18","event":"Ballston Spa JV Round Robin '26","boxScoreUrl":"https://www.flowrestling.org/events/16346957-ballston-spa-jv-round-robin-26/results?tab=team&group=14Dd3ykOLdBhy6dpur"},
+      {"eventId":"jv-bspa-rr-1212","division":"jv","wrestler":"Ruise, Ahzamel","date":"12/12/26","weight":"215B","result":"L","opponent":"Landon Mackes","school":"Burnt Hills","method":"PIN","score":"0:57","event":"Ballston Spa JV Round Robin '26","boxScoreUrl":"https://www.flowrestling.org/events/16346957-ballston-spa-jv-round-robin-26/results?tab=team&group=14Dd3ykOLdBhy6dpur"},
+      {"eventId":"jv-bspa-rr-1212","division":"jv","wrestler":"Briscoe, Javion","date":"12/12/26","weight":"285A","result":"W","opponent":"Navier Sutherland","school":"Schenectady","method":"PIN","score":"1:37","event":"Ballston Spa JV Round Robin '26","boxScoreUrl":"https://www.flowrestling.org/events/16346957-ballston-spa-jv-round-robin-26/results?tab=team&group=14Dd3ykOLdBhy6dpur"},
+      {"eventId":"jv-bspa-rr-1212","division":"jv","wrestler":"Briscoe, Javion","date":"12/12/26","weight":"285A","result":"W","opponent":"Victor Serverino","school":"Albany","method":"PIN","score":"0:59","event":"Ballston Spa JV Round Robin '26","boxScoreUrl":"https://www.flowrestling.org/events/16346957-ballston-spa-jv-round-robin-26/results?tab=team&group=14Dd3ykOLdBhy6dpur"},
+      {"eventId":"jv-bspa-rr-1212","division":"jv","wrestler":"Briscoe, Javion","date":"12/12/26","weight":"285A","result":"W","opponent":"James Allen, Jr.","school":"Saratoga Springs","method":"PIN","score":"2:31","event":"Ballston Spa JV Round Robin '26","boxScoreUrl":"https://www.flowrestling.org/events/16346957-ballston-spa-jv-round-robin-26/results?tab=team&group=14Dd3ykOLdBhy6dpur"},
+      {"eventId":"jv-bspa-rr-1212","division":"jv","wrestler":"Sutherland, Navier","date":"12/12/26","weight":"285A","result":"L","opponent":"Javion Briscoe","school":"Schenectady","method":"PIN","score":"1:37","event":"Ballston Spa JV Round Robin '26","boxScoreUrl":"https://www.flowrestling.org/events/16346957-ballston-spa-jv-round-robin-26/results?tab=team&group=14Dd3ykOLdBhy6dpur"},
+      {"eventId":"jv-bspa-rr-1212","division":"jv","wrestler":"Sutherland, Navier","date":"12/12/26","weight":"285A","result":"W","opponent":"James Allen, Jr.","school":"Saratoga Springs","method":"PIN","score":"0:34","event":"Ballston Spa JV Round Robin '26","boxScoreUrl":"https://www.flowrestling.org/events/16346957-ballston-spa-jv-round-robin-26/results?tab=team&group=14Dd3ykOLdBhy6dpur"},
+      {"eventId":"jv-bspa-rr-1212","division":"jv","wrestler":"Sutherland, Navier","date":"12/12/26","weight":"285A","result":"W","opponent":"Victor Serverino","school":"Albany","method":"DEC","score":"6-5","event":"Ballston Spa JV Round Robin '26","boxScoreUrl":"https://www.flowrestling.org/events/16346957-ballston-spa-jv-round-robin-26/results?tab=team&group=14Dd3ykOLdBhy6dpur"},
+      {"eventId":"jv-bspa-rr-1212","division":"jv","wrestler":"Tanner, Ahmari","date":"12/12/26","weight":"285C","result":"W","opponent":"Nikita Storchevoy","school":"Bethlehem","method":"PIN","score":"0:56","event":"Ballston Spa JV Round Robin '26","boxScoreUrl":"https://www.flowrestling.org/events/16346957-ballston-spa-jv-round-robin-26/results?tab=team&group=14Dd3ykOLdBhy6dpur"},
+      {"eventId":"jv-bspa-rr-1212","division":"jv","wrestler":"Tanner, Ahmari","date":"12/12/26","weight":"285C","result":"W","opponent":"Hudson Gonzalez","school":"Catskill","method":"PIN","score":"4:55","event":"Ballston Spa JV Round Robin '26","boxScoreUrl":"https://www.flowrestling.org/events/16346957-ballston-spa-jv-round-robin-26/results?tab=team&group=14Dd3ykOLdBhy6dpur"},
+      {"eventId":"jv-bspa-rr-1212","division":"jv","wrestler":"Tanner, Ahmari","date":"12/12/26","weight":"285C","result":"W","opponent":"Radu Moldovan","school":"Shaker","method":"PIN","score":"0:19","event":"Ballston Spa JV Round Robin '26","boxScoreUrl":"https://www.flowrestling.org/events/16346957-ballston-spa-jv-round-robin-26/results?tab=team&group=14Dd3ykOLdBhy6dpur"},
+      {"eventId":"jv-bspa-rr-1212","division":"jv","wrestler":"Tanner, Ahmari","date":"12/12/26","weight":"285C","result":"W","opponent":"Musa Mahmood","school":"Niskayuna","method":"PIN","score":"0:35","event":"Ballston Spa JV Round Robin '26","boxScoreUrl":"https://www.flowrestling.org/events/16346957-ballston-spa-jv-round-robin-26/results?tab=team&group=14Dd3ykOLdBhy6dpur"},
+      {"eventId":"jv-bspa-rr-1212","division":"jv","wrestler":"Tanner, Ahmari","date":"12/12/26","weight":"285C","result":"W","opponent":"Luke Minehan","school":"Ballston Spa","method":"FFT","score":"Forfeit","event":"Ballston Spa JV Round Robin '26","boxScoreUrl":"https://www.flowrestling.org/events/16346957-ballston-spa-jv-round-robin-26/results?tab=team&group=14Dd3ykOLdBhy6dpur"},
+
       // === GIRLS: 12/02/26 @ Bethlehem (W 44-15) — ALL 12 BOUTS (sid=237) ===
       { eventId: "girls-bethlehem-1202", division: "girls", wrestler: "Eggert, Hannah", date: "12/02/26", weight: "105", result: "L", opponent: "Alessia Lilly", school: "Bethlehem", method: "PIN", score: "Fall", event: "Dual Meet @ Bethlehem (W 44-15)", boxScoreUrl: "https://www.cnywrestling.com/ii/results/dualmeet.php?sid=237&s=2026" },
       { eventId: "girls-bethlehem-1202", division: "girls", wrestler: "Blair, Charlotte", date: "12/02/26", weight: "110", result: "W", opponent: "Forfeit", school: "Bethlehem", method: "FFT", score: "Forfeit", event: "Dual Meet @ Bethlehem (W 44-15)", boxScoreUrl: "https://www.cnywrestling.com/ii/results/dualmeet.php?sid=237&s=2026" },
@@ -1246,6 +3014,7 @@
       { eventId: "boys-bspa-r5", date: "Sat, Dec 5", time: "3:00 PM", opponent: "Fonda-Johnstown (Ballston Spa Duals Rd 5)", venue: "Ballston Spa HS • 5th Place (3–2)", type: "tournament", tag: "Ballston Spa Duals", status: "completed", result: "W 43–29", teamScore: "43", oppScore: "29", boxScoreUrl: "https://www.cnywrestling.com/ii/results/dualmeet.php?sid=1120&s=2026" },
       { eventId: "boys-cba-1208", date: "Tue, Dec 8", time: "6:00 PM", opponent: "@ Christian Brothers Academy", venue: "Ned McGraw Gym (CBA)", type: "away", tag: "League Dual", status: "completed", result: "W 46–36", teamScore: "46", oppScore: "36", matchKey: "12/08/26", boxScoreUrl: "https://www.cnywrestling.com/ii/results/dualmeet.php?sid=84&s=2026" },
       { eventId: "boys-saratoga-1210", date: "Thu, Dec 10", time: "6:00 PM", opponent: "Saratoga Springs High School", venue: "Pat Riley Sports Center — Home", type: "home", tag: "Home League Dual", status: "completed", result: "W 46–23", teamScore: "46", oppScore: "23", matchKey: "12/10/26", boxScoreUrl: "https://www.cnywrestling.com/ii/results/dualmeet.php?sid=128&s=2026" },
+      { eventId: "boys-wrangle-1212", date: "Sat, Dec 12", time: "9:00 AM", opponent: "Wrangle on the Plains", venue: "Impact Athletic Center", type: "tournament", tag: "Tournament", status: "completed", result: "11–5 (4 Wrestlers)", summaryNotes: ["Bladge Letlough (144): 3–1 (now 10–2 overall)", "Yazeed Eltayeb (126): 3–1 (now 9–3 overall)", "Eliezer Ventura (215): 3–1 (now 9–3 overall)", "Abdullah Monassar (144): 2–2 (now 9–2 overall)"], boxScoreUrl: "https://www.cnywrestling.com/ii/results/team_results.php?sid=491&tid=0258&s=2026" },
       { date: "Sat, Dec 19", time: "10:00 AM", opponent: "Thomas Chickanis Memorial", venue: "Hudson Falls HS", type: "tournament", tag: "Tournament" },
       { date: "Tue, Dec 29", time: "9:00 AM", opponent: "Joe Bena Schenectady County Duals", venue: "Schenectady HS — Home", type: "home", tag: "Home County Duals" },
       { date: "Tue, Dec 29", time: "10:00 AM", opponent: "Queensbury Holiday Tournament", venue: "Queensbury HS", type: "tournament", tag: "Tournament" },
@@ -1260,7 +3029,18 @@
     ];
 
     // 2026-27 JV Boys Schedule (Suburban Council JV Duals + Section II CNY Wrestling JV Tournament Circuit)
-    let jvSchedule = [];
+    let jvSchedule = [
+      {"eventId":"jv-albany-1202","date":"Wed, Dec 2","time":"6:00 PM","opponent":"@ Albany High School","venue":"Albany High School","type":"away","tag":"JV League Dual","status":"completed","result":"Completed","boxScoreUrl":"https://www.schedulegalaxy.com/schools/440/teams/164919"},
+      {"eventId": "jv-bhbl-1205", "date": "Sat, Dec 5", "time": "9:00 AM", "opponent": "2026 BH-BL JV Tournament", "venue": "Burnt Hills-Ballston Lake High School", "type": "tournament", "tag": "JV Tournament", "status": "completed", "result": "37–26 • 4 Bracket Champs", "summaryNotes": ["17 Patriots competed across 63 recorded bouts (37 wins, 26 losses, 25 pins)", "1st Place Champions: Jonathan Horn (138C, 4–0, 3 pins + TF), Jamelle Ward (150B, 3–0), Jahnai Folds (215A, 3–0), Navier Sutherland (285A, 3–0)", "2nd Place Finishers: Raheem Brown (138A, 4–1), Daniel Gonzalez (175B, 4–1, 4 pins), Davi Mills (144B, 2–1), Cassius Clay (150A, 2–1), Ahzamel Ruise (215A, 1–2), Ahmari Tanner (285B, 1–1)", "3rd Place Finishers: Gamal Sharhan (118B, 3–2, 3 pins), Aaron Thompson (118A, 2–2), Mohammad Davi (103B, 1–2), Randy Gonzalez (144A, 1–2)"], "boxScoreUrl": "https://www.flowrestling.org/events/16459005/results?tab=team&group=14DLLI3UZ84x1EqgiZ"},
+      {"eventId":"jv-cba-1208","date":"Tue, Dec 8","time":"6:00 PM","opponent":"@ Christian Brothers Academy","venue":"Ned McGraw Gymnasium (CBA)","type":"away","tag":"JV League Dual","status":"completed","result":"Completed","boxScoreUrl":"https://www.schedulegalaxy.com/schools/440/teams/164919"},
+      {"eventId":"jv-saratoga-1210","date":"Thu, Dec 10","time":"6:00 PM","opponent":"Saratoga Springs High School","venue":"Pat Riley Sports Center — Main Gym","type":"home","tag":"JV Home Dual","status":"completed","result":"Completed","boxScoreUrl":"https://www.schedulegalaxy.com/schools/440/teams/164919"},
+      {"eventId":"jv-bspa-rr-1212","date":"Sat, Dec 12","time":"9:00 AM","opponent":"Ballston Spa JV Round Robin '26","venue":"Ballston Spa High School Gym","type":"tournament","tag":"JV Tournament","status":"completed","result":"39–23 • 4 Unbeaten","summaryNotes":["16 Patriots competed across 62 recorded bouts (39 wins, 23 losses)","Undefeated: Jamelle Ward (157B, 5–0, 5 pins), Ahmari Tanner (285C, 5–0, 4 pins), Aaron Thompson (110B, 4–0), Javion Briscoe (285A, 3–0, 3 pins)","4–1 Finishes: Cassius Clay (150A), Jahnai Folds (215A)","3–1 Finishes: Javier Drepaul (138D, 3 pins), Adavius Mills (144B)"],"boxScoreUrl":"https://www.flowrestling.org/events/16346957-ballston-spa-jv-round-robin-26/results?tab=team&group=14Dd3ykOLdBhy6dpur"},
+      {"eventId":"jv-nisky-1219","date":"Sat, Dec 19","time":"9:30 AM","opponent":"Niskayuna JV Tournament","venue":"Niskayuna HS — New Gym (vs. B-Spa, Shaker, Albany, Saratoga, Hoosick Falls, Shen)","type":"tournament","tag":"JV Tournament","boxScoreUrl":"https://www.schedulegalaxy.com/schools/440/teams/164919"},
+      {"eventId":"jv-shaker-0106","date":"Wed, Jan 6","time":"6:00 PM","opponent":"@ Shaker High School","venue":"Shaker HS — H Gym","type":"away","tag":"JV League Dual","boxScoreUrl":"https://www.schedulegalaxy.com/schools/440/teams/164919"},
+      {"eventId":"jv-colonie-0113","date":"Wed, Jan 13","time":"6:00 PM","opponent":"Colonie High School","venue":"Pat Riley Sports Center — Main Gym","type":"home","tag":"JV Home Dual","boxScoreUrl":"https://www.schedulegalaxy.com/schools/440/teams/164919"},
+      {"eventId":"jv-shen-0121","date":"Thu, Jan 21","time":"6:00 PM","opponent":"Shenendehowa High School","venue":"Pat Riley Sports Center — Main Gym","type":"home","tag":"JV Home Dual","boxScoreUrl":"https://www.schedulegalaxy.com/schools/440/teams/164919"},
+      {"eventId":"jv-bethlehem-0130","date":"Sat, Jan 30","time":"9:00 AM","opponent":"Bethlehem JV Duals","venue":"Bethlehem HS — Gym B (vs. Niskayuna, Averill Park, Guilderland, RCS, Saratoga, Wallkill)","type":"tournament","tag":"JV Dual Meet","boxScoreUrl":"https://www.schedulegalaxy.com/schools/440/teams/164919"}
+    ];
 
     // 33 Real 2026-27 Girls Wrestling Co-Op Athletes (CNY Wrestling #0931)
     let girlsRoster = [
@@ -1406,12 +3186,13 @@
       if (!skipHashUpdate && tabId !== 'wrestler' && tabId !== 'school') {
         try { window.history.replaceState(null, '', '#' + tabId); } catch (e) {}
       }
+      if (tabId === 'offseason' && typeof window.loadOffseasonDashboard === 'function') window.loadOffseasonDashboard(false);
       window.scrollTo({ top: 0, behavior: 'smooth' });
 
       // Announce tab change for screen readers
       var live = document.getElementById('a11y-live-region');
       if (live) {
-        var labels = { home: 'Home', scoreboard: 'Scoreboard', varsity: 'Varsity and JV', youth: 'Youth Grades 1 to 6', girls: 'Girls Co-Op', nutrition: 'Fuel and Nutrition', strength: 'Strength and Conditioning', history: 'Hall of Champions', supporters: 'Supporters Wall', donate: 'Support the Program', coaches: 'Coaches and Staff', wrestler: 'Wrestler Profile', school: 'School Heritage' };
+        var labels = { home: 'Home', scoreboard: 'Scoreboard', offseason: 'Year-Round Performance', varsity: 'Varsity and JV', youth: 'Youth Grades 1 to 6', girls: 'Girls Co-Op', nutrition: 'Fuel and Nutrition', strength: 'Strength and Conditioning', history: 'Hall of Champions', supporters: 'Supporters Wall', donate: 'Support the Program', coaches: 'Coaches and Staff', wrestler: 'Wrestler Profile', school: 'School Heritage' };
         live.textContent = 'Viewing ' + (labels[tabId] || tabId);
       }
     }
@@ -1446,6 +3227,18 @@
       renderDonationProgressAndWall(null);
       switchTab('supporters');
       hydrateFromCloudVault();
+    }
+
+    function openWrestlerDirectory() {
+      switchTab('home');
+      toggleMobileMenu(false);
+      window.setTimeout(function () {
+        const search = document.getElementById('global-profile-search');
+        if (search) {
+          search.focus({ preventScroll: true });
+          search.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }, 100);
     }
 
     function applyBrandingAndSettings() {
@@ -1551,7 +3344,10 @@
     function computeWrestlerStats(division, w) {
       const slug = getWrestlerSlug(w.name);
       const bouts = matchLogs.filter(function (b) {
-        return b.division === division && getWrestlerSlug(b.wrestler) === slug;
+        const divMatch = division === 'varsity'
+          ? (b.division === 'varsity' || b.division === 'jv')
+          : b.division === division;
+        return divMatch && getWrestlerSlug(b.wrestler) === slug;
       });
 
       let wins = 0;
@@ -1594,17 +3390,24 @@
         }
       });
 
-      if (!bouts.length) {
+      const hasVarsityLogs = bouts.some(function (b) { return b.division === division; });
+      if (!hasVarsityLogs) {
         const recMatch = String(w.record || '0-0').match(/(\d+)\s*-\s*(\d+)/);
         if (recMatch) {
-          wins = parseInt(recMatch[1], 10) || 0;
-          losses = parseInt(recMatch[2], 10) || 0;
+          const rW = parseInt(recMatch[1], 10) || 0;
+          const rL = parseInt(recMatch[2], 10) || 0;
+          wins += rW;
+          losses += rL;
+          const rPins = parseInt(w.pins, 10) || 0;
+          const rTf = parseInt(w.techFalls, 10) || 0;
+          const rMd = parseInt(w.majors, 10) || 0;
+          const rDec = Math.max(0, rW - rPins - rTf - rMd);
+          pins += rPins;
+          techFalls += rTf;
+          majors += rMd;
+          decisions += rDec;
+          teamPts += rPins * 6 + rTf * 5 + rMd * 4 + rDec * 3;
         }
-        pins = parseInt(w.pins, 10) || 0;
-        techFalls = parseInt(w.techFalls, 10) || 0;
-        majors = parseInt(w.majors, 10) || 0;
-        decisions = Math.max(0, wins - pins - techFalls - majors);
-        teamPts = pins * 6 + techFalls * 5 + majors * 4 + decisions * 3;
       }
 
       const total = wins + losses;
@@ -1926,6 +3729,45 @@
         const activeBtnHtml = legend.activeDivision
           ? '<button type="button" onclick="openWrestlerProfile(\'' + legend.activeDivision + '\', \'' + legend.slug + '\')" class="rounded-xl bg-sky-600 px-4 py-2 text-xs font-extrabold uppercase text-white hover:bg-sky-500 transition">View Active 2026–27 Season Stats &rarr;</button>'
           : '';
+        const psMatches = Array.isArray(legend.postseasonMatches) ? legend.postseasonMatches : [];
+        const psSectionHtml = psMatches.length
+          ? '<div class="rounded-2xl border border-slate-800 bg-slate-900/70 overflow-hidden">' +
+              '<div class="px-4 py-3 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">' +
+                '<div>' +
+                  '<div class="text-[10px] font-extrabold uppercase tracking-widest text-amber-400">End-of-Season &amp; Championship Brackets</div>' +
+                  '<h4 class="font-display text-lg font-bold uppercase text-white">Verified Postseason Match Results (' + psMatches.length + ')</h4>' +
+                '</div>' +
+                (legend.postseasonSourceUrl ? '<a href="' + escapeHtml(legend.postseasonSourceUrl) + '" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-blue-500/40 bg-blue-600/20 px-2.5 py-1 text-[11px] font-bold text-blue-200 hover:text-white">CNY Wrestling Archive &nearr;</a>' : '') +
+              '</div>' +
+              '<div class="overflow-x-auto">' +
+                '<table class="w-full text-left text-xs">' +
+                  '<thead class="bg-slate-950/80 text-[10px] uppercase tracking-wider text-slate-400">' +
+                    '<tr>' +
+                      '<th class="px-3.5 py-2.5">Event / Round</th>' +
+                      '<th class="px-3 py-2.5">Wgt</th>' +
+                      '<th class="px-3 py-2.5">Result</th>' +
+                      '<th class="px-3.5 py-2.5">Opponent (School)</th>' +
+                      '<th class="px-3.5 py-2.5">Method / Score</th>' +
+                    '</tr>' +
+                  '</thead>' +
+                  '<tbody class="divide-y divide-slate-800/80">' +
+                    psMatches.map(function (m) {
+                      const isW = m.result === 'W';
+                      return (
+                        '<tr class="hover:bg-slate-800/40">' +
+                          '<td class="px-3.5 py-2.5 font-semibold text-white">' + escapeHtml(m.event) + '<span class="block text-[10px] text-slate-400 font-normal">' + escapeHtml(m.date) + (m.place ? ' • ' + escapeHtml(m.place) : '') + '</span></td>' +
+                          '<td class="px-3 py-2.5 text-slate-300 font-bold">' + escapeHtml(m.weight) + '</td>' +
+                          '<td class="px-3 py-2.5"><span class="rounded-md px-2 py-0.5 text-[10px] font-extrabold ' + (isW ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'bg-amber-500/20 text-amber-300 border border-amber-500/40') + '">' + (isW ? 'WIN' : 'LOSS') + '</span></td>' +
+                          '<td class="px-3.5 py-2.5 text-slate-200">' + escapeHtml(m.opponent) + ' <span class="text-slate-400">(' + escapeHtml(m.school) + ')</span></td>' +
+                          '<td class="px-3.5 py-2.5 font-bold text-slate-200">' + escapeHtml(m.method) + ' ' + escapeHtml(m.score) + '</td>' +
+                        '</tr>'
+                      );
+                    }).join('') +
+                  '</tbody>' +
+                '</table>' +
+              '</div>' +
+            '</div>'
+          : '';
         logWrap.innerHTML =
           '<div class="p-5 sm:p-6 bg-slate-950/70 space-y-5">' +
             '<p class="text-sm text-slate-200 leading-relaxed">' + escapeHtml(legend.bio) + '</p>' +
@@ -1940,6 +3782,7 @@
                 );
               }).join('') +
             '</div>' +
+            psSectionHtml +
             '<div class="flex flex-wrap gap-2.5 pt-1">' +
               '<button type="button" onclick="openSchoolProfile(\'' + school.slug + '\')" class="rounded-xl border border-amber-400/50 bg-amber-500/15 px-4 py-2 text-xs font-extrabold uppercase text-amber-200 hover:bg-amber-500/25 transition">Explore All ' + escapeHtml(school.shortName) + ' Legends &rarr;</button>' +
               activeBtnHtml +
@@ -1976,97 +3819,430 @@
 
     let careerProfileLoadToken = 0;
 
-    function renderPublicCareerArchive(box, payload, wrestlerName, cnyUrl) {
-      if (!box) return;
-      const allSeasons = Array.isArray(payload && payload.seasons) ? payload.seasons : [];
-      const currentSeason = String((window.SITE_CONFIG && window.SITE_CONFIG.seasonLabel) || '2026–27').replace(/[^0-9]/g, '');
-      const priorSeasons = allSeasons.filter(function (season) {
-        const label = String(season.seasonLabel || season.season || '').replace(/[^0-9]/g, '');
-        return !label || !currentSeason || label.slice(0, 4) !== currentSeason.slice(0, 4);
-      });
-      if (!priorSeasons.length) {
-        box.innerHTML = cnyUrl
-          ? '<div class="rounded-xl border border-slate-800 bg-slate-950/75 p-4 text-xs text-slate-300">No previous-season bout rows were found in the public archive for <strong class="text-white">' + escapeHtml(wrestlerName) + '</strong>. Current-season results remain in the match log above. <a class="ml-1 text-blue-300 underline" href="' + escapeHtml(cnyUrl) + '" target="_blank" rel="noopener noreferrer">Open CNY profile</a>.</div>'
-          : '<div class="rounded-xl border border-slate-800 bg-slate-950/75 p-4 text-xs text-slate-400">A verified public athlete-history link has not been published for this wrestler yet. The next roster sync can add it automatically.</div>';
-        return;
-      }
-      const totalWins = priorSeasons.reduce(function (sum, season) {
-        return sum + (Number.isFinite(Number(season.wins)) ? Number(season.wins) : (season.bouts || []).filter(function (b) { return b.result === 'W'; }).length);
-      }, 0);
-      const totalLosses = priorSeasons.reduce(function (sum, season) {
-        return sum + (Number.isFinite(Number(season.losses)) ? Number(season.losses) : (season.bouts || []).filter(function (b) { return b.result === 'L'; }).length);
-      }, 0);
-      const seasonHtml = priorSeasons.map(function (season) {
-        const bouts = Array.isArray(season.bouts) ? season.bouts : [];
-        const wins = Number.isFinite(Number(season.wins)) ? Number(season.wins) : bouts.filter(function (b) { return b.result === 'W'; }).length;
-        const losses = Number.isFinite(Number(season.losses)) ? Number(season.losses) : bouts.filter(function (b) { return b.result === 'L'; }).length;
-        const label = season.seasonLabel || season.season || 'Previous season';
-        const rows = bouts.slice().reverse().map(function (bout) {
-          const result = String(bout.result || '').toUpperCase();
-          const resultClass = result === 'W' ? 'text-emerald-300' : (result === 'L' ? 'text-rose-300' : 'text-slate-200');
-          return '<tr class="border-t border-slate-800/80">' +
-            '<td class="px-3 py-2 whitespace-nowrap text-slate-300">' + escapeHtml(bout.date || '—') + '</td>' +
-            '<td class="px-3 py-2 whitespace-nowrap font-bold ' + resultClass + '">' + escapeHtml(result || '—') + '</td>' +
-            '<td class="px-3 py-2">' + escapeHtml(bout.opponent || 'Opponent not listed') + '</td>' +
-            '<td class="px-3 py-2 whitespace-nowrap text-slate-400">' + escapeHtml(bout.weight || '—') + '</td>' +
-            '<td class="px-3 py-2 whitespace-nowrap text-slate-400">' + escapeHtml(bout.method || '—') + '</td>' +
-            '<td class="px-3 py-2 whitespace-nowrap text-slate-400">' + escapeHtml(bout.score || '—') + '</td>' +
-            '</tr>';
-        }).join('');
-        return '<details class="rounded-xl border border-slate-800 bg-slate-950/70" ' + (priorSeasons.length <= 2 ? 'open' : '') + '>' +
-          '<summary class="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3">' +
-            '<span class="font-bold text-white">' + escapeHtml(label) + '</span>' +
-            '<span class="rounded-lg bg-slate-800 px-2.5 py-1 text-[11px] font-extrabold text-emerald-200">' + wins + '–' + losses + ' • ' + bouts.length + ' bouts</span>' +
-          '</summary>' +
-          (rows ? '<div class="overflow-x-auto"><table class="w-full text-left text-xs"><thead class="bg-slate-900/90 text-[10px] uppercase tracking-wider text-slate-400"><tr><th class="px-3 py-2">Date</th><th class="px-3 py-2">Result</th><th class="px-3 py-2">Opponent</th><th class="px-3 py-2">Weight</th><th class="px-3 py-2">Method</th><th class="px-3 py-2">Score</th></tr></thead><tbody>' + rows + '</tbody></table></div>' : '<div class="px-4 pb-3 text-xs text-slate-400">Season totals are available; individual bout rows were not included by the source.</div>') +
-          '</details>';
-      }).join('');
-      const syncedAt = payload.syncedAt || payload.lastCheckedAt || '';
-      box.innerHTML = '<section class="rounded-2xl border border-slate-700 bg-slate-950/80 p-4 sm:p-5 space-y-3">' +
-        '<div class="flex flex-wrap items-center justify-between gap-3">' +
-          '<div><div class="text-[10px] font-extrabold uppercase tracking-widest text-amber-300">Verified prior-season match archive</div>' +
-          '<div class="mt-1 text-sm text-slate-200">' + escapeHtml(wrestlerName) + ' • <strong class="text-emerald-300">' + totalWins + '–' + totalLosses + '</strong> across ' + priorSeasons.length + ' previous seasons</div></div>' +
-          (cnyUrl ? '<a class="rounded-lg border border-blue-500/40 bg-blue-600/15 px-3 py-2 text-[10px] font-extrabold uppercase text-blue-200" href="' + escapeHtml(cnyUrl) + '" target="_blank" rel="noopener noreferrer">CNY source ↗</a>' : '') +
-        '</div>' + seasonHtml +
-        '<div class="text-[10px] text-slate-500">Source: CNY Wrestling public athlete results' + (syncedAt ? ' • checked ' + escapeHtml(new Date(syncedAt).toLocaleDateString()) : '') + '. Current-season match log is shown separately above.</div>' +
-      '</section>';
+    let activeWrestlerSeasonState = null;
+
+    function normalizeSeasonKey(label) {
+      const s = String(label || '').replace(/\s+Season$/i, '').trim();
+      const m = s.match(/(20\d\d)\D+(\d\d)/);
+      if (m) return m[1] + '-' + m[2];
+      return s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'prior';
     }
 
-    function updateCareerSummaryFromArchive(archive, wrestlerName, division) {
-      const wrapper = document.getElementById('wp-career-wrap');
-      if (!wrapper || !archive || !Array.isArray(archive.seasons)) return;
-      const currentSeason = String((window.SITE_CONFIG && window.SITE_CONFIG.seasonLabel) || '2026–27').replace(/[^0-9]/g, '');
-      const prior = archive.seasons.filter(function (season) {
-        const label = String(season.seasonLabel || season.season || '').replace(/[^0-9]/g, '');
-        return !label || !currentSeason || label.slice(0, 4) !== currentSeason.slice(0, 4);
-      }).map(function (season) {
-        const bouts = Array.isArray(season.bouts) ? season.bouts : [];
-        return {
-          season: String(season.seasonLabel || season.season || 'Previous season').replace(/\s+Season/i, ''),
-          wins: Number.isFinite(Number(season.wins)) ? Number(season.wins) : bouts.filter(function (b) { return b.result === 'W'; }).length,
-          losses: Number.isFinite(Number(season.losses)) ? Number(season.losses) : bouts.filter(function (b) { return b.result === 'L'; }).length
+    function computeArchiveSeasonStats(seasonObj) {
+      const bouts = Array.isArray(seasonObj && seasonObj.bouts) ? seasonObj.bouts : [];
+      let wins = 0;
+      let losses = 0;
+      let pins = 0;
+      let techFalls = 0;
+      let majors = 0;
+      let decisions = 0;
+      let forfeits = 0;
+      let teamPts = 0;
+      let fastestPinSec = null;
+
+      bouts.forEach(function (b) {
+        const isWin = String(b.result || '').toUpperCase().indexOf('W') === 0;
+        const method = String(b.method || '').toUpperCase();
+        if (isWin) {
+          wins++;
+          if (method.indexOf('PIN') !== -1 || method.indexOf('FALL') !== -1) {
+            pins++;
+            teamPts += 6;
+            const sec = parsePinTimeSeconds(b.score);
+            if (sec !== null && (fastestPinSec === null || sec < fastestPinSec)) {
+              fastestPinSec = sec;
+            }
+          } else if (method === 'TF' || method.indexOf('TECH') !== -1) {
+            techFalls++;
+            teamPts += 5;
+          } else if (method === 'MD' || method.indexOf('MAJ') !== -1) {
+            majors++;
+            teamPts += 4;
+          } else if (method.indexOf('FFT') !== -1 || method.indexOf('FORF') !== -1 || method.indexOf('INJ') !== -1 || method === 'DEF' || method === 'DQ') {
+            forfeits++;
+            teamPts += 6;
+          } else {
+            decisions++;
+            teamPts += 3;
+          }
+        } else {
+          losses++;
+        }
+      });
+
+      if (!bouts.length) {
+        wins = Number(seasonObj && seasonObj.wins) || 0;
+        losses = Number(seasonObj && seasonObj.losses) || 0;
+      }
+
+      const total = wins + losses;
+      const winPct = total > 0 ? Math.round((wins / total) * 100) + '%' : '—';
+      const bonusWins = pins + techFalls + majors;
+      const bonusRate = bouts.length && wins > 0 ? Math.round((bonusWins / wins) * 100) + '%' : '—';
+      let fastestPinLabel = '—';
+      if (fastestPinSec !== null) {
+        const mm = Math.floor(fastestPinSec / 60);
+        const ss = fastestPinSec % 60;
+        fastestPinLabel = mm + ':' + (ss < 10 ? '0' : '') + ss;
+      }
+
+      return {
+        wins: wins,
+        losses: losses,
+        record: wins + '-' + losses,
+        winPct: winPct,
+        pins: bouts.length ? pins : '—',
+        techFalls: bouts.length ? techFalls : '—',
+        majors: bouts.length ? majors : '—',
+        decisions: bouts.length ? decisions : '—',
+        forfeits: bouts.length ? forfeits : '—',
+        teamPts: bouts.length ? teamPts : '—',
+        bonusRate: bonusRate,
+        fastestPinLabel: fastestPinLabel,
+        hasBouts: bouts.length > 0
+      };
+    }
+
+    function buildWrestlerSeasonsList(division, w, currentStats, archive, cnyProfileUrl) {
+      const isGirls = division === 'girls';
+      const wSlug = getWrestlerSlug(w.name);
+      const currentLabel = (window.SITE_CONFIG && window.SITE_CONFIG.seasonLabel) || '2026–27';
+      const currentKey = normalizeSeasonKey(currentLabel);
+      const seasons = [{
+        key: currentKey,
+        season: currentLabel,
+        isCurrent: true,
+        grade: w.grade || '',
+        weight: w.weight || '—',
+        wins: currentStats.wins,
+        losses: currentStats.losses,
+        bouts: Array.isArray(currentStats.bouts) ? currentStats.bouts : [],
+        stats: currentStats,
+        sourceUrl: cnyProfileUrl || '',
+        syncedAt: ''
+      }];
+
+      const priorMap = {};
+      const staticPrior = getPriorSeasons(isGirls ? 'girls' : 'varsity', wSlug);
+      staticPrior.forEach(function (s) {
+        const k = normalizeSeasonKey(s.season);
+        if (!k || k === currentKey) return;
+        priorMap[k] = {
+          key: k,
+          season: String(s.season || '').replace(/\s+Season$/i, ''),
+          isCurrent: false,
+          grade: s.grade || '',
+          weight: s.weight || '—',
+          wins: Number(s.wins) || 0,
+          losses: Number(s.losses) || 0,
+          bouts: [],
+          sourceUrl: cnyProfileUrl || '',
+          syncedAt: ''
         };
-      }).filter(function (season) { return season.wins + season.losses > 0; });
-      if (!prior.length) return;
-      const currentMatch = String((document.getElementById('wp-stat-record') || {}).textContent || '').match(/(\d+)\s*[-–]\s*(\d+)/);
-      const currentWins = currentMatch ? Number(currentMatch[1]) : 0;
-      const currentLosses = currentMatch ? Number(currentMatch[2]) : 0;
-      const priorWins = prior.reduce(function (sum, season) { return sum + season.wins; }, 0);
-      const priorLosses = prior.reduce(function (sum, season) { return sum + season.losses; }, 0);
-      const careerWins = currentWins + priorWins;
-      const careerLosses = currentLosses + priorLosses;
-      const total = careerWins + careerLosses;
-      const pct = total ? Math.round((careerWins / total) * 100) + '%' : '—';
-      const honorList = wrestlerHonors[getWrestlerSlug(wrestlerName)] || [];
-      const honorHtml = honorList.length
-        ? '<div class="border-t border-slate-800 pt-3"><div class="mb-2 text-[10px] font-extrabold uppercase tracking-widest text-amber-300">Verified achievements</div><div class="flex flex-wrap gap-2">' + honorList.map(function (honor) {
-            return '<span class="rounded-full border border-amber-400/40 bg-amber-500/10 px-2.5 py-1 text-[10px] font-bold text-amber-200">' + escapeHtml(honor.label) + '</span>';
-          }).join('') + '</div></div>' : '';
-      wrapper.classList.remove('hidden');
-      wrapper.innerHTML = '<div class="flex flex-wrap items-end justify-between gap-2"><div><div class="text-[10px] font-extrabold uppercase tracking-widest text-amber-300">CNY-verified multi-season career totals</div><div class="mt-1 font-display text-2xl font-bold text-white">' + careerWins + 'W – ' + careerLosses + 'L <span class="font-sans text-xs text-slate-400">(' + total + ' bouts • ' + pct + ' win rate)</span></div></div><div class="text-[10px] text-slate-500">Current season + ' + prior.length + ' prior seasons</div></div><div class="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">' +
-        '<div class="rounded-xl border border-red-500/30 bg-red-600/10 p-3"><div class="text-[10px] font-bold uppercase tracking-wider text-red-200">Current season</div><div class="mt-1 text-xl font-extrabold text-white">' + currentWins + '–' + currentLosses + '</div></div>' +
-        prior.map(function (season) { return '<div class="rounded-xl border border-slate-800 bg-slate-950/70 p-3"><div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">' + escapeHtml(season.season) + '</div><div class="mt-1 text-xl font-extrabold text-white">' + season.wins + '–' + season.losses + '</div></div>'; }).join('') +
-        '</div>' + honorHtml + '<div class="text-[10px] text-slate-500">Historical totals are recalculated from published match rows, not manually estimated.</div>';
+      });
+
+      if (archive && Array.isArray(archive.seasons)) {
+        const syncedAt = archive.syncedAt || archive.lastCheckedAt || '';
+        const archiveUrl = archive.sourceUrl || cnyProfileUrl || '';
+        archive.seasons.forEach(function (s) {
+          const rawLabel = String(s.seasonLabel || s.season || '').replace(/\s+Season$/i, '');
+          const k = normalizeSeasonKey(rawLabel);
+          if (!k || k === currentKey) return;
+          const bouts = Array.isArray(s.bouts) ? s.bouts : [];
+          const wCount = Number.isFinite(Number(s.wins)) ? Number(s.wins) : bouts.filter(function (b) { return String(b.result || '').toUpperCase().indexOf('W') === 0; }).length;
+          const lCount = Number.isFinite(Number(s.losses)) ? Number(s.losses) : bouts.filter(function (b) { return String(b.result || '').toUpperCase().indexOf('L') === 0; }).length;
+          if (!priorMap[k]) {
+            const wt = bouts.length && bouts[bouts.length - 1].weight ? String(bouts[bouts.length - 1].weight).replace(/^0+(?=\d)/, '') : '—';
+            priorMap[k] = {
+              key: k,
+              season: rawLabel || k,
+              isCurrent: false,
+              grade: '',
+              weight: wt,
+              wins: wCount,
+              losses: lCount,
+              bouts: bouts,
+              sourceUrl: archiveUrl,
+              syncedAt: syncedAt
+            };
+          } else {
+            priorMap[k].bouts = bouts;
+            if (bouts.length) {
+              priorMap[k].wins = wCount;
+              priorMap[k].losses = lCount;
+              if ((!priorMap[k].weight || priorMap[k].weight === '—') && bouts[bouts.length - 1].weight) {
+                priorMap[k].weight = String(bouts[bouts.length - 1].weight).replace(/^0+(?=\d)/, '');
+              }
+            }
+            if (archiveUrl) priorMap[k].sourceUrl = archiveUrl;
+            if (syncedAt) priorMap[k].syncedAt = syncedAt;
+          }
+        });
+      }
+
+      const priorList = Object.keys(priorMap).map(function (k) { return priorMap[k]; }).sort(function (a, b) {
+        return b.key.localeCompare(a.key);
+      });
+
+      return seasons.concat(priorList);
+    }
+
+    function renderWrestlerSeasonSelector() {
+      const state = activeWrestlerSeasonState;
+      const careerWrap = document.getElementById('wp-career-wrap');
+      if (!careerWrap || !state) return;
+
+      const seasons = state.seasons || [];
+      const isGirls = state.isGirls;
+      const honors = (typeof wrestlerHonors !== 'undefined' && wrestlerHonors[state.slug]) ? wrestlerHonors[state.slug] : [];
+      const honorsHtml = honors.length
+        ? '<div class="rounded-xl border border-amber-500/35 bg-amber-500/10 p-3.5 space-y-2">' +
+            '<div class="text-[10px] font-extrabold uppercase tracking-widest text-amber-300">State, Regional, National &amp; Sectional Achievements</div>' +
+            '<div class="flex flex-wrap gap-2">' +
+              honors.map(function (h) {
+                const isNat = h.category === 'National Title' || h.category === 'National Place';
+                const isReg = h.category === 'Regional Title';
+                const pillCls = isNat
+                  ? 'border-purple-400/60 bg-purple-500/20 text-purple-200'
+                  : (isReg ? 'border-sky-400/50 bg-sky-500/20 text-sky-200' : 'border-amber-400/50 bg-amber-500/20 text-amber-200');
+                return '<span class="inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-extrabold ' + pillCls + '">&#9733; ' + escapeHtml(h.label) + ' <span class="opacity-75 uppercase text-[9px]">(' + escapeHtml(h.category) + ')</span></span>';
+              }).join('') +
+            '</div>' +
+          '</div>'
+        : '';
+
+      const careerWins = seasons.reduce(function (a, season) { return a + (Number(season.wins) || 0); }, 0);
+      const careerLosses = seasons.reduce(function (a, season) { return a + (Number(season.losses) || 0); }, 0);
+      const careerTotal = careerWins + careerLosses;
+      const careerPctValue = careerTotal > 0 ? Math.round((careerWins / careerTotal) * 100) : 0;
+      const careerPct = careerTotal > 0 ? careerPctValue + '%' : '—';
+      const recordedBouts = seasons.reduce(function (sum, season) { return sum + (Array.isArray(season.bouts) ? season.bouts.length : 0); }, 0);
+      const seasonCount = seasons.length;
+      const hasMultiple = seasonCount > 1;
+      const newestSync = seasons.map(function (season) { return season.syncedAt || ''; }).filter(Boolean).sort().reverse()[0] || '';
+      const syncLabel = newestSync && !Number.isNaN(Date.parse(newestSync))
+        ? 'Archive checked ' + new Date(newestSync).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+        : 'Source history available';
+
+      const activeCardCls = isGirls
+        ? 'border-sky-400/60 bg-sky-500/15 shadow-lg'
+        : 'border-red-500/60 bg-red-600/15 shadow-lg';
+      const inactiveCardCls = 'border-slate-800 bg-slate-950/70 hover:border-slate-500 hover:bg-slate-800/60';
+
+      const cardsHtml = seasons.map(function (season) {
+        const isSelected = season.key === state.selectedKey;
+        const metaParts = [];
+        if (season.grade) metaParts.push(season.grade + 'th grade');
+        if (season.weight && season.weight !== '—') metaParts.push(season.weight + ' lbs');
+        if (season.bouts && season.bouts.length) metaParts.push(season.bouts.length + ' bout rows');
+        const metaLine = metaParts.length ? metaParts.join(' • ') : (season.isCurrent ? 'Current season' : 'Season totals published');
+        const total = (Number(season.wins) || 0) + (Number(season.losses) || 0);
+        const pct = total ? Math.round((Number(season.wins) || 0) / total * 100) : 0;
+        const badgeHtml = isSelected
+          ? '<span class="ml-1 text-[10px] font-extrabold uppercase ' + (isGirls ? 'text-sky-300' : 'text-red-300') + '">' + (season.isCurrent ? 'Active' : 'Viewing') + '</span>'
+          : (season.isCurrent ? '<span class="ml-1 text-[10px] font-bold uppercase text-slate-400">Current</span>' : '');
+        return (
+          '<button type="button" onclick="selectWrestlerSeason(\'' + escapeHtml(season.key) + '\')" aria-pressed="' + (isSelected ? 'true' : 'false') + '" class="wp-season-card w-full text-left cursor-pointer rounded-xl border p-3 transition ' + (isSelected ? activeCardCls : inactiveCardCls) + '">' +
+            '<div class="flex items-start justify-between gap-3">' +
+              '<div class="min-w-0"><div class="font-bold text-white">' + escapeHtml(season.season) + badgeHtml + '</div>' +
+              '<div class="text-[11px] text-slate-400">' + escapeHtml(metaLine) + '</div></div>' +
+              '<span class="shrink-0 font-display text-xl font-bold ' + (season.wins > season.losses ? 'text-emerald-400' : (season.losses > season.wins ? 'text-red-300' : 'text-slate-200')) + '">' + (Number(season.wins) || 0) + 'W–' + (Number(season.losses) || 0) + 'L</span>' +
+            '</div>' +
+            '<div class="mt-2 h-1.5 overflow-hidden rounded-full bg-slate-800" role="img" aria-label="' + pct + ' percent win rate"><div class="h-full rounded-full ' + (isGirls ? 'bg-sky-400' : 'bg-red-400') + '" style="width:' + pct + '%"></div></div>' +
+          '</button>'
+        );
+      }).join('');
+
+      careerWrap.classList.remove('hidden');
+      careerWrap.innerHTML =
+        '<div class="flex flex-wrap items-end justify-between gap-3">' +
+          '<div><span class="text-[10px] font-extrabold uppercase tracking-widest text-amber-400">Available multi-season history • CNY Wrestling</span>' +
+          '<h3 class="font-display text-2xl font-bold uppercase text-white leading-none mt-1">Career snapshot</h3>' +
+          '<p class="mt-1 text-[11px] text-slate-400">' + escapeHtml(syncLabel) + ' • ' + (isGirls ? 'Girls Co-Op' : 'Boys Varsity') + '</p></div>' +
+          (hasMultiple ? '<span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Select a season to view its match log</span>' : '') +
+        '</div>' +
+        '<div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5">' +
+          '<div class="rounded-xl border border-slate-800 bg-slate-950/75 p-3"><div class="text-[9px] font-extrabold uppercase tracking-wider text-slate-400">Recorded W–L</div><div class="mt-1 font-display text-2xl font-bold text-white">' + careerWins + '–' + careerLosses + '</div></div>' +
+          '<div class="rounded-xl border border-slate-800 bg-slate-950/75 p-3"><div class="text-[9px] font-extrabold uppercase tracking-wider text-slate-400">Win rate</div><div class="mt-1 font-display text-2xl font-bold text-emerald-300">' + careerPct + '</div><div class="mt-1 h-1.5 overflow-hidden rounded-full bg-slate-800"><div class="h-full rounded-full bg-emerald-400" style="width:' + careerPctValue + '%"></div></div></div>' +
+          '<div class="rounded-xl border border-slate-800 bg-slate-950/75 p-3"><div class="text-[9px] font-extrabold uppercase tracking-wider text-slate-400">Seasons listed</div><div class="mt-1 font-display text-2xl font-bold text-white">' + seasonCount + '</div></div>' +
+          '<div class="rounded-xl border border-slate-800 bg-slate-950/75 p-3"><div class="text-[9px] font-extrabold uppercase tracking-wider text-slate-400">Bout rows cached</div><div class="mt-1 font-display text-2xl font-bold text-white">' + recordedBouts.toLocaleString() + '</div></div>' +
+        '</div>' +
+        '<div class="pt-1"><div class="mb-2 text-[10px] font-extrabold uppercase tracking-widest text-slate-400">Records by season</div><div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">' + cardsHtml + '</div></div>' +
+        '<p class="rounded-lg border border-slate-800 bg-slate-900/60 px-3 py-2 text-[10px] leading-relaxed text-slate-400">Coverage note: this snapshot reflects the public seasons and bout rows currently available in the source archive. It is not a claim that every season or every career match has been captured. Use the linked CNY profile for the source record.</p>' +
+        honorsHtml;
+    }
+
+    function renderSelectedWrestlerSeasonView() {
+      const state = activeWrestlerSeasonState;
+      if (!state) return;
+      const seasons = state.seasons || [];
+      const selected = seasons.find(function (s) { return s.key === state.selectedKey; }) || seasons[0];
+      if (!selected) return;
+
+      const isCurrent = Boolean(selected.isCurrent);
+      const isGirls = state.isGirls;
+      const displayName = state.displayName;
+      const cnyProfileUrl = selected.sourceUrl || state.cnyUrl || '';
+
+      // 1. Update top 4 KPI stat cards for the selected season
+      const sStats = isCurrent ? selected.stats : computeArchiveSeasonStats(selected);
+      const seasonMatches = (Number(sStats.wins) || 0) + (Number(sStats.losses) || 0);
+      document.getElementById('wp-stat1-label').textContent = selected.season + ' Record';
+      document.getElementById('wp-stat2-label').textContent = 'Pins (Falls)';
+      document.getElementById('wp-stat3-label').textContent = 'Tech Falls / Majors';
+      document.getElementById('wp-stat4-label').textContent = isCurrent ? 'Dual Team Points' : 'Est. Dual Points';
+
+      document.getElementById('wp-stat-record').textContent = sStats.record;
+      document.getElementById('wp-stat-winpct').textContent = seasonMatches + ' Match' + (seasonMatches === 1 ? '' : 'es') + ' • Win %: ' + sStats.winPct;
+      document.getElementById('wp-stat-pins').textContent = sStats.pins;
+      document.getElementById('wp-stat-fastpin').textContent = 'Fastest Pin: ' + sStats.fastestPinLabel;
+      document.getElementById('wp-stat-bonus').textContent = (sStats.techFalls === '—' && sStats.majors === '—') ? '—' : (sStats.techFalls + ' TF / ' + sStats.majors + ' MD');
+      document.getElementById('wp-stat-bonusrate').textContent = 'Bonus-Point Rate: ' + sStats.bonusRate;
+      document.getElementById('wp-stat-teampts').textContent = sStats.teamPts;
+      document.getElementById('wp-stat-dec').textContent = (sStats.decisions === '—' && sStats.forfeits === '—')
+        ? 'Season Totals Logged'
+        : ('Decisions / Forfeits: ' + ((Number(sStats.decisions) || 0) + (Number(sStats.forfeits) || 0)));
+
+      // 2. Update Match-by-Match Results heading & count badge
+      const headingEl = document.getElementById('wp-log-heading');
+      if (headingEl) headingEl.textContent = selected.season + ' Match-by-Match Results';
+
+      const subEl = document.getElementById('wp-log-sub');
+      if (subEl) {
+        if (isCurrent) {
+          subEl.textContent = '';
+        } else {
+          const syncedText = selected.syncedAt ? ' • Verified ' + new Date(selected.syncedAt).toLocaleDateString() : '';
+          subEl.textContent = displayName + ' • Verified CNY Wrestling Archive' + syncedText;
+        }
+      }
+
+      const displayBouts = Array.isArray(selected.bouts) ? selected.bouts : [];
+      const countBadge = document.getElementById('wp-match-count');
+      if (countBadge) {
+        let label = displayBouts.length + ' Bout' + (displayBouts.length === 1 ? '' : 's') + ' Logged';
+        if (isCurrent) {
+          const vCount = displayBouts.filter(function (b) { return b.division === 'varsity'; }).length;
+          const jCount = displayBouts.filter(function (b) { return b.division === 'jv'; }).length;
+          if (!isGirls && vCount && jCount) {
+            label += ' (' + vCount + ' Varsity • ' + jCount + ' JV)';
+          } else if (!isGirls && jCount) {
+            label += ' (JV)';
+          }
+        } else {
+          label = selected.wins + 'W–' + selected.losses + 'L • ' + label;
+        }
+        countBadge.textContent = label;
+      }
+
+      // 3. Render unified match-by-match table
+      const logWrap = document.getElementById('wp-match-log-wrap');
+      if (!logWrap) return;
+
+      if (!displayBouts.length) {
+        logWrap.innerHTML =
+          '<div class="p-6 text-center space-y-3 bg-slate-950/60">' +
+            '<div class="font-display text-lg font-bold uppercase text-white">' + escapeHtml(selected.season) + (isCurrent ? ' Season Ready' : ' Verified Season Record: ' + selected.wins + 'W–' + selected.losses + 'L') + '</div>' +
+            '<p class="text-xs text-slate-400 max-w-md mx-auto">' +
+              (isCurrent
+                ? 'No individual bouts are logged in the snapshot yet for ' + escapeHtml(displayName) + '. Check live results on CNY Wrestling or have Coach sync Match_Log.csv in Google Sheets.'
+                : 'Season totals (' + selected.wins + 'W–' + selected.losses + 'L) are recorded for ' + escapeHtml(displayName) + ' in ' + escapeHtml(selected.season) + '. Individual bout rows for this season are not cached yet.') +
+            '</p>' +
+            (cnyProfileUrl
+              ? '<div class="flex flex-wrap justify-center gap-2 pt-1"><a href="' + escapeHtml(cnyProfileUrl) + '" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-red-600/25 border border-red-500/40 px-3.5 py-2 text-xs font-bold uppercase text-red-200 hover:bg-red-600/40 transition">View CNY Wrestling Profile &nearr;</a></div>'
+              : '') +
+          '</div>';
+        return;
+      }
+
+      const orderedBouts = isCurrent ? displayBouts : displayBouts.slice().reverse();
+      const rowsHtml = orderedBouts.map(function (b) {
+        const resRaw = String(b.result || '').toUpperCase();
+        const isWin = resRaw.indexOf('W') === 0;
+        const isLoss = resRaw.indexOf('L') === 0;
+        const resCls = isWin
+          ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
+          : (isLoss
+            ? 'bg-red-500/20 text-red-300 border border-red-500/40'
+            : 'bg-slate-800 text-slate-300 border border-slate-700');
+        const resLabel = isWin ? 'WIN' : (isLoss ? 'LOSS' : (resRaw || '—'));
+
+        const wtClean = String(b.weight || '').replace(/\s*lbs$/i, '').replace(/^0+(?=\d)/, '').trim();
+        const wtHtml = wtClean
+          ? '<span class="rounded bg-slate-800 px-2 py-0.5 text-xs font-bold text-slate-200">' + escapeHtml(wtClean) + ' lbs</span>'
+          : '<span class="text-slate-500">—</span>';
+
+        let oppHtml;
+        if (b.school) {
+          oppHtml = escapeHtml(b.opponent) + ' <span class="text-xs font-normal text-slate-400">(' + escapeHtml(b.school) + ')</span>';
+        } else {
+          const oppRaw = String(b.opponent || 'Opponent not listed').trim();
+          const oppMatch = oppRaw.match(/^(.*?)\s*\(([^()]+)\)\s*$/);
+          oppHtml = oppMatch
+            ? escapeHtml(oppMatch[1].trim()) + ' <span class="text-xs font-normal text-slate-400">(' + escapeHtml(oppMatch[2].trim()) + ')</span>'
+            : escapeHtml(oppRaw);
+        }
+
+        const methodClean = String(b.method || '').trim();
+        const scoreClean = String(b.score || '').trim();
+        const hasScore = scoreClean && scoreClean !== '—' && scoreClean !== '-';
+        const methodScore = methodClean
+          ? (hasScore ? methodClean + ' • ' + scoreClean : methodClean)
+          : (hasScore ? scoreClean : '—');
+
+        const isJvBout = b.division === 'jv';
+        const jvTag = isJvBout
+          ? ' <span class="ml-1 inline-block rounded bg-blue-600/20 border border-blue-500/40 px-1.5 py-0.5 text-[10px] font-bold uppercase text-blue-300">JV</span>'
+          : '';
+        const eventLabel = b.event || (selected.season + ' Season');
+        const eventUrl = b.boxScoreUrl || (!isCurrent ? cnyProfileUrl : '') || '';
+        const eventCell = (eventUrl
+          ? '<a href="' + escapeHtml(eventUrl) + '" target="_blank" rel="noopener noreferrer" class="text-blue-400 hover:underline font-semibold">' + escapeHtml(eventLabel) + ' &nearr;</a>'
+          : '<span class="text-slate-300">' + escapeHtml(eventLabel) + '</span>') + jvTag;
+
+        return (
+          '<tr class="hover:bg-slate-800/40 transition">' +
+            '<td class="px-4 py-3 font-semibold text-slate-300 whitespace-nowrap">' + escapeHtml(b.date || '—') + '</td>' +
+            '<td class="px-4 py-3">' + wtHtml + '</td>' +
+            '<td class="px-4 py-3"><span class="inline-block rounded-md px-2 py-0.5 text-xs font-extrabold uppercase ' + resCls + '">' + escapeHtml(resLabel) + '</span></td>' +
+            '<td class="px-4 py-3 text-white font-semibold">' + oppHtml + '</td>' +
+            '<td class="px-4 py-3 font-bold text-amber-300 whitespace-nowrap">' + escapeHtml(methodScore) + '</td>' +
+            '<td class="px-4 py-3 text-right text-xs">' + eventCell + '</td>' +
+          '</tr>'
+        );
+      }).join('');
+
+      logWrap.innerHTML =
+        '<table class="w-full text-left text-xs sm:text-sm">' +
+          '<thead class="bg-slate-900/90 text-[11px] uppercase tracking-wider text-slate-400">' +
+            '<tr>' +
+              '<th class="px-4 py-3">Date</th>' +
+              '<th class="px-4 py-3">Weight</th>' +
+              '<th class="px-4 py-3">Result</th>' +
+              '<th class="px-4 py-3">Opponent</th>' +
+              '<th class="px-4 py-3">Method / Score</th>' +
+              '<th class="px-4 py-3 text-right">Event</th>' +
+            '</tr>' +
+          '</thead>' +
+          '<tbody class="divide-y divide-slate-800/80">' + rowsHtml + '</tbody>' +
+        '</table>';
+    }
+
+    function selectWrestlerSeason(seasonKey) {
+      if (!activeWrestlerSeasonState) return;
+      activeWrestlerSeasonState.selectedKey = seasonKey;
+      renderWrestlerSeasonSelector();
+      renderSelectedWrestlerSeasonView();
+    }
+    window.selectWrestlerSeason = selectWrestlerSeason;
+
+    function mergeArchiveIntoSeasonState(archive, wrestlerName, cnyUrl) {
+      if (!activeWrestlerSeasonState || !archive) return;
+      if (getWrestlerSlug(wrestlerName || '') !== activeWrestlerSeasonState.slug) return;
+      const st = activeWrestlerSeasonState;
+      st.seasons = buildWrestlerSeasonsList(st.division, st.wrestler, st.currentStats, archive, cnyUrl || st.cnyUrl);
+      renderWrestlerSeasonSelector();
+      renderSelectedWrestlerSeasonView();
     }
 
     function renderOffseasonCompetition(box, slug, items) {
@@ -2088,28 +4264,45 @@
       box.appendChild(wrapper);
     }
 
+    // The multi-season archive lives in JSON and is fetched once, on demand,
+    // rather than duplicating hundreds of kilobytes inside the main application bundle.
+    let careerHistorySnapshotPromise = null;
+    let careerHistoryProfiles = {};
+    async function loadCareerHistorySnapshot() {
+      if (!careerHistorySnapshotPromise) {
+        careerHistorySnapshotPromise = fetch('/data/wrestler-career-history.json', { cache: 'no-cache' })
+          .then(function (response) {
+            if (!response.ok) throw new Error('Career-history archive unavailable.');
+            return response.json();
+          })
+          .then(function (data) {
+            careerHistoryProfiles = data && data.profiles && typeof data.profiles === 'object' ? data.profiles : {};
+            return careerHistoryProfiles;
+          })
+          .catch(function (error) {
+            careerHistorySnapshotPromise = null;
+            throw error;
+          });
+      }
+      return careerHistorySnapshotPromise;
+    }
+
     async function loadFullCareerMatches(cnyUrl, wrestlerName, division) {
       const box = document.getElementById('wrestler-live-career-bouts');
-      if (!box) return;
+      if (box) box.innerHTML = '';
       const token = ++careerProfileLoadToken;
       const slug = getWrestlerSlug(wrestlerName || '');
-      box.innerHTML = '<div class="rounded-xl border border-slate-800 bg-slate-950/75 p-4 text-xs text-slate-400">Loading verified multi-season history…</div>';
-
       let archive = null;
       try {
-        const staticResponse = await fetch('/data/wrestler-career-history.json', { cache: 'no-cache' });
-        if (staticResponse.ok) {
-          const staticData = await staticResponse.json();
-          archive = staticData && staticData.profiles ? staticData.profiles[slug] : null;
-        }
-      } catch (e) {}
-      if (token !== careerProfileLoadToken) return;
-      if (archive) {
-        renderPublicCareerArchive(box, archive, wrestlerName, cnyUrl || archive.sourceUrl || '');
-        updateCareerSummaryFromArchive(archive, wrestlerName, division);
+        const profiles = await loadCareerHistorySnapshot();
+        if (token !== careerProfileLoadToken) return;
+        const fetched = profiles[slug];
+        if (fetched && Array.isArray(fetched.seasons) && fetched.seasons.length) archive = fetched;
+      } catch (e) {
+        // Keep roster-sourced season totals visible when the archive is offline.
       }
-      else if (!cnyUrl) renderPublicCareerArchive(box, { seasons: [] }, wrestlerName, '');
-      else box.innerHTML = '<div class="rounded-xl border border-slate-800 bg-slate-950/75 p-4 text-xs text-slate-400">No cached career archive yet. Checking the public source…</div>';
+      if (token !== careerProfileLoadToken) return;
+      if (archive) mergeArchiveIntoSeasonState(archive, wrestlerName, cnyUrl || archive.sourceUrl || '');
 
       const archiveTime = archive && archive.syncedAt ? Date.parse(archive.syncedAt) : 0;
       const shouldRefresh = Boolean(cnyUrl) && (!archiveTime || (Date.now() - archiveTime) > 7 * 24 * 60 * 60 * 1000);
@@ -2120,15 +4313,9 @@
           const live = response.ok ? await response.json() : null;
           if (token !== careerProfileLoadToken) return;
           if (live && live.ok && Array.isArray(live.seasons) && live.seasons.length) {
-            renderPublicCareerArchive(box, live, wrestlerName, cnyUrl);
-            updateCareerSummaryFromArchive(live, wrestlerName, division);
-          } else if (!archive) {
-            renderPublicCareerArchive(box, { seasons: [] }, wrestlerName, cnyUrl);
+            mergeArchiveIntoSeasonState(live, wrestlerName, cnyUrl);
           }
-        } catch (e) {
-          if (token !== careerProfileLoadToken) return;
-          if (!archive) renderPublicCareerArchive(box, { seasons: [] }, wrestlerName, cnyUrl);
-        }
+        } catch (e) {}
       }
 
       try {
@@ -2136,12 +4323,11 @@
         if (!newsResponse.ok) return;
         const newsData = await newsResponse.json();
         const offseason = newsData && newsData.offseasonByWrestler && newsData.offseasonByWrestler[slug];
-        if (token === careerProfileLoadToken && Array.isArray(offseason)) renderOffseasonCompetition(box, slug, offseason);
+        if (token === careerProfileLoadToken && box && Array.isArray(offseason)) renderOffseasonCompetition(box, slug, offseason);
       } catch (e) {}
     }
 
     function renderWrestlerProfile(division, w) {
-      loadFullCareerMatches((w && w.cnyUrl) || (verifiedProfileLinks[getWrestlerSlug(w ? w.name : '')] && verifiedProfileLinks[getWrestlerSlug(w ? w.name : '')].cny) || '', w ? formatDisplayName(w.name) : '', division);
       const isGirls = division === 'girls';
       const schoolSlug = isGirls ? 'girls-coop' : 'schenectady-hs';
       const school = getSchoolProfileBySlug(schoolSlug);
@@ -2214,134 +4400,23 @@
         }
       }
 
-      document.getElementById('wp-stat1-label').textContent = '2026–27 Record';
-      document.getElementById('wp-stat2-label').textContent = 'Pins (Falls)';
-      document.getElementById('wp-stat3-label').textContent = 'Tech Falls / Majors';
-      document.getElementById('wp-stat4-label').textContent = 'Dual Team Points';
-      document.getElementById('wp-log-heading').textContent = '2026–27 Match-by-Match Results';
-      document.getElementById('wp-log-sub').textContent = '';
+      const initialSeasons = buildWrestlerSeasonsList(division, w, stats, null, cnyProfileUrl);
+      activeWrestlerSeasonState = {
+        division: division,
+        isGirls: isGirls,
+        wrestler: w,
+        displayName: displayName,
+        slug: slug,
+        cnyUrl: cnyProfileUrl,
+        currentStats: stats,
+        seasons: initialSeasons,
+        selectedKey: initialSeasons[0].key
+      };
 
-      const seasonMatches = stats.wins + stats.losses;
-      document.getElementById('wp-stat-record').textContent = stats.record;
-      document.getElementById('wp-stat-winpct').textContent = seasonMatches + ' Match' + (seasonMatches === 1 ? '' : 'es') + ' • Win %: ' + stats.winPct;
-      document.getElementById('wp-stat-pins').textContent = stats.pins;
-      document.getElementById('wp-stat-fastpin').textContent = 'Fastest Pin: ' + stats.fastestPinLabel;
-      document.getElementById('wp-stat-bonus').textContent = stats.techFalls + ' TF / ' + stats.majors + ' MD';
-      document.getElementById('wp-stat-bonusrate').textContent = 'Bonus-Point Rate: ' + stats.bonusRate;
-      document.getElementById('wp-stat-teampts').textContent = stats.teamPts;
-      document.getElementById('wp-stat-dec').textContent = 'Decisions / Forfeits: ' + (stats.decisions + stats.forfeits);
-
-      const careerWrap = document.getElementById('wp-career-wrap');
-      if (careerWrap) {
-        const wSlug = getWrestlerSlug(w.name);
-        const priorSeasons = isGirls ? (activeGirlsCareerHistory[wSlug] || []) : (activeCareerHistory[wSlug] || []);
-        const honors = (typeof wrestlerHonors !== 'undefined' && wrestlerHonors[wSlug]) ? wrestlerHonors[wSlug] : [];
-        const honorsHtml = honors.length
-          ? '<div class="rounded-xl border border-amber-500/35 bg-amber-500/10 p-3.5 space-y-2">' +
-              '<div class="text-[10px] font-extrabold uppercase tracking-widest text-amber-300">State, Regional, National &amp; Sectional Achievements</div>' +
-              '<div class="flex flex-wrap gap-2">' +
-                honors.map(function (h) {
-                  const isNat = h.category === 'National Title' || h.category === 'National Place';
-                  const isReg = h.category === 'Regional Title';
-                  const pillCls = isNat
-                    ? 'border-purple-400/60 bg-purple-500/20 text-purple-200'
-                    : (isReg ? 'border-sky-400/50 bg-sky-500/20 text-sky-200' : 'border-amber-400/50 bg-amber-500/20 text-amber-200');
-                  return '<span class="inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-extrabold ' + pillCls + '">&#9733; ' + escapeHtml(h.label) + ' <span class="opacity-75 uppercase text-[9px]">(' + escapeHtml(h.category) + ')</span></span>';
-                }).join('') +
-              '</div>' +
-            '</div>'
-          : '';
-        if (priorSeasons.length) {
-          const priorWins = priorSeasons.reduce(function (a, s) { return a + s.wins; }, 0);
-          const priorLosses = priorSeasons.reduce(function (a, s) { return a + s.losses; }, 0);
-          const careerWins = stats.wins + priorWins;
-          const careerLosses = stats.losses + priorLosses;
-          const careerTotal = careerWins + careerLosses;
-          const careerPct = careerTotal > 0 ? Math.round((careerWins / careerTotal) * 100) + '%' : '—';
-          const allSeasons = [{ season: window.SITE_CONFIG.seasonLabel || '2026–27', grade: w.grade, weight: w.weight, wins: stats.wins, losses: stats.losses, current: true }].concat(priorSeasons);
-          careerWrap.classList.remove('hidden');
-          careerWrap.innerHTML =
-            '<div class="flex flex-wrap items-center justify-between gap-2">' +
-              '<div>' +
-                '<span class="text-[10px] font-extrabold uppercase tracking-widest text-amber-400">Multi-Season Varsity Totals (CNY Wrestling)</span>' +
-                '<h3 class="font-display text-2xl font-bold uppercase text-white leading-none mt-0.5">Career Varsity: <span class="text-emerald-400">' + careerWins + 'W – ' + careerLosses + 'L</span> <span class="text-sm font-sans text-slate-300 font-semibold">(' + careerTotal + ' Total Matches • ' + careerPct + ' Win Rate)</span>' + (careerWins >= 100 ? ' <span class="ml-1 inline-block rounded-full bg-amber-500/25 border border-amber-400/60 px-2.5 py-0.5 text-[11px] font-sans font-extrabold uppercase text-amber-200 align-middle">&#9733; 100-Win Club</span>' : '') + '</h3>' +
-              '</div>' +
-            '</div>' +
-            '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">' +
-              allSeasons.map(function (s) {
-                return (
-                  '<div class="rounded-xl border ' + (s.current ? 'border-red-500/40 bg-red-600/10' : 'border-slate-800 bg-slate-950/70') + ' p-3 flex items-center justify-between">' +
-                    '<div>' +
-                      '<div class="font-bold text-white">' + escapeHtml(s.season) + (s.current ? ' <span class="text-[10px] text-red-300 uppercase">Active</span>' : '') + '</div>' +
-                      '<div class="text-[11px] text-slate-400">' + escapeHtml(s.grade) + 'th • ' + (s.weight && s.weight !== '—' ? escapeHtml(s.weight) + ' lbs' : 'TBD') + '</div>' +
-                    '</div>' +
-                    '<span class="font-display text-xl font-bold ' + (s.wins > s.losses ? 'text-emerald-400' : 'text-slate-200') + '">' + s.wins + '-' + s.losses + '</span>' +
-                  '</div>'
-                );
-              }).join('') +
-            '</div>' + honorsHtml;
-        } else if (honorsHtml) {
-          careerWrap.classList.remove('hidden');
-          careerWrap.innerHTML = honorsHtml;
-        } else {
-          careerWrap.classList.add('hidden');
-        }
-      }
-
-      const countBadge = document.getElementById('wp-match-count');
-      if (countBadge) countBadge.textContent = stats.bouts.length + ' Bout' + (stats.bouts.length === 1 ? '' : 's') + ' Logged';
-
-      const logWrap = document.getElementById('wp-match-log-wrap');
-      if (!logWrap) return;
-
-      if (!stats.bouts.length) {
-        logWrap.innerHTML =
-          '<div class="p-6 text-center space-y-3 bg-slate-950/60">' +
-            '<div class="font-display text-lg font-bold uppercase text-white">2026–27 Season Ready</div>' +
-            '<p class="text-xs text-slate-400 max-w-md mx-auto">No individual varsity bouts are logged in the snapshot yet for ' + escapeHtml(displayName) + '. Check live results on CNY Wrestling or have Coach sync Match_Log.csv in Google Sheets.</p>' +
-            (cnyProfileUrl
-              ? '<div class="flex flex-wrap justify-center gap-2 pt-1"><a href="' + escapeHtml(cnyProfileUrl) + '" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-red-600/25 border border-red-500/40 px-3.5 py-2 text-xs font-bold uppercase text-red-200 hover:bg-red-600/40 transition">View CNY Wrestling Profile &nearr;</a></div>'
-              : '') +
-          '</div>';
-        return;
-      }
-
-      const rowsHtml = stats.bouts.map(function (b) {
-        const isWin = String(b.result || '').toUpperCase().indexOf('W') === 0;
-        const resCls = isWin
-          ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
-          : 'bg-red-500/20 text-red-300 border border-red-500/40';
-        const eventCell = b.boxScoreUrl
-          ? '<a href="' + escapeHtml(b.boxScoreUrl) + '" target="_blank" rel="noopener noreferrer" class="text-blue-400 hover:underline font-semibold">' + escapeHtml(b.event) + ' &nearr;</a>'
-          : '<span class="text-slate-300">' + escapeHtml(b.event) + '</span>';
-        return (
-          '<tr class="hover:bg-slate-800/40 transition">' +
-            '<td class="px-4 py-3 font-semibold text-slate-300 whitespace-nowrap">' + escapeHtml(b.date) + '</td>' +
-            '<td class="px-4 py-3"><span class="rounded bg-slate-800 px-2 py-0.5 text-xs font-bold text-slate-200">' + escapeHtml(b.weight) + ' lbs</span></td>' +
-            '<td class="px-4 py-3"><span class="inline-block rounded-md px-2 py-0.5 text-xs font-extrabold uppercase ' + resCls + '">' + (isWin ? 'WIN' : 'LOSS') + '</span></td>' +
-            '<td class="px-4 py-3 text-white font-semibold">' + escapeHtml(b.opponent) + ' <span class="text-xs font-normal text-slate-400">(' + escapeHtml(b.school) + ')</span></td>' +
-            '<td class="px-4 py-3 font-bold text-amber-300 whitespace-nowrap">' + escapeHtml(b.method) + (b.score ? ' • ' + escapeHtml(b.score) : '') + '</td>' +
-            '<td class="px-4 py-3 text-right text-xs">' + eventCell + '</td>' +
-          '</tr>'
-        );
-      }).join('');
-
-      logWrap.innerHTML =
-        '<table class="w-full text-left text-xs sm:text-sm">' +
-          '<thead class="bg-slate-900/90 text-[11px] uppercase tracking-wider text-slate-400">' +
-            '<tr>' +
-              '<th class="px-4 py-3">Date</th>' +
-              '<th class="px-4 py-3">Weight</th>' +
-              '<th class="px-4 py-3">Result</th>' +
-              '<th class="px-4 py-3">Opponent</th>' +
-              '<th class="px-4 py-3">Method / Score</th>' +
-              '<th class="px-4 py-3 text-right">Event</th>' +
-            '</tr>' +
-          '</thead>' +
-          '<tbody class="divide-y divide-slate-800/80">' + rowsHtml + '</tbody>' +
-        '</table>';
+      renderWrestlerSeasonSelector();
+      renderSelectedWrestlerSeasonView();
+      loadFullCareerMatches(cnyProfileUrl, displayName, division);
     }
-
     // =========================================================
     // 5. RENDERERS FOR ALL PROGRAM EXTENSIONS
     // =========================================================
@@ -2361,11 +4436,12 @@
           }).length;
         };
         const topBoys = varsityRoster.slice().map(function (w) {
-          const r = parseRec(w.record);
-          const pins = countPins('varsity', w.name);
-          const badge = r.w + '-' + r.l + (r.l === 0 && r.w > 0 ? ' • UNDEFEATED' : (pins > 0 ? (' • ' + pins + ' PIN' + (pins > 1 ? 'S' : '')) : ' • VARSITY'));
+          const st = computeWrestlerStats('varsity', w);
+          const r = { w: st.wins, l: st.losses, pct: (st.wins + st.losses) ? (st.wins / (st.wins + st.losses)) : 0 };
+          const pins = st.pins;
+          const badge = r.w + '-' + r.l + (r.l === 0 && r.w > 0 ? ' • UNDEFEATED' : (pins > 0 ? (' • ' + pins + ' PIN' + (pins > 1 ? 'S' : '')) : ' • BOYS'));
           const cls = (r.l === 0 && r.w > 0) ? 'bg-emerald-600 text-white border border-emerald-400/70 shadow-sm' : 'bg-red-600 text-white border border-red-400/70 shadow-sm';
-          return { division: 'varsity', name: w.name, weight: (w.weight && w.weight !== '—') ? (w.weight + ' lbs') : 'Varsity', badge: badge, cls: cls, r: r, pins: pins };
+          return { division: 'varsity', name: w.name, weight: (w.weight && w.weight !== '—') ? (w.weight + ' lbs') : 'Boys', badge: badge, cls: cls, r: r, pins: pins };
         }).filter(function (x) { return x.r.w > 0; }).sort(function (a, b) {
           return (b.r.w - a.r.w) || (a.r.l - b.r.l) || (b.pins - a.pins);
         }).slice(0, 4);
@@ -2860,6 +4936,7 @@
       const list = currentVarsityFilter === 'all'
         ? varsitySchedule
         : varsitySchedule.filter(function (e) { return e.type === currentVarsityFilter; });
+      renderJvSchedule();
       grid.innerHTML = list.map(function (e) {
         const isHome = e.type === 'home';
         const isTourn = e.type === 'tournament';
@@ -2881,6 +4958,54 @@
             '<div class="font-display text-xl font-bold uppercase text-white">' + escapeHtml(e.opponent) + '</div>' +
             '<div class="text-xs text-slate-400">' + escapeHtml(e.venue) + venueDirectionsHtml(e) + '</div>' +
             resultHtml +
+          '</div>'
+        );
+      }).join('');
+    }
+
+    let currentJvFilter = 'all';
+    function filterJvSchedule(typeFilter) {
+      currentJvFilter = typeFilter;
+      document.querySelectorAll('.jvsf-btn').forEach(function (b) {
+        b.className = b.dataset.jvsf === typeFilter
+          ? 'jvsf-btn rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-bold uppercase text-white'
+          : 'jvsf-btn rounded-lg bg-slate-800 px-3 py-1.5 text-xs font-bold uppercase text-slate-300 hover:text-white';
+      });
+      renderJvSchedule();
+    }
+
+    function renderJvSchedule() {
+      const grid = document.getElementById('jv-schedule-grid');
+      if (!grid) return;
+      const list = currentJvFilter === 'all'
+        ? jvSchedule
+        : jvSchedule.filter(function (e) { return e.type === currentJvFilter; });
+      grid.innerHTML = list.map(function (e) {
+        const isHome = e.type === 'home';
+        const isTourn = e.type === 'tournament';
+        const borderCls = e.result ? 'border-l-emerald-400' : isHome ? 'border-l-red-500' : isTourn ? 'border-l-amber-400' : 'border-l-blue-500';
+        const badgeCls = isHome ? 'bg-red-600/20 text-red-300' : isTourn ? 'bg-amber-500/20 text-amber-300' : 'bg-blue-600/20 text-blue-300';
+        const calBtn = '<button type="button" onclick="downloadMatchIcs(' + JSON.stringify('Schenectady JV Wrestling: ' + e.opponent).replace(/"/g, '&quot;') + ', ' + JSON.stringify(e.date).replace(/"/g, '&quot;') + ', ' + JSON.stringify(e.time || '').replace(/"/g, '&quot;') + ', ' + JSON.stringify(e.venue || 'Schenectady High School').replace(/"/g, '&quot;') + ')" class="rounded-lg border border-slate-700 bg-slate-900/90 px-2.5 py-1 text-[10px] font-extrabold uppercase text-slate-200 hover:border-amber-400 hover:text-amber-300 transition">+ Add to Calendar</button>';
+        const notesHtml = Array.isArray(e.summaryNotes) && e.summaryNotes.length
+          ? '<ul class="pt-1.5 space-y-1 text-[11px] text-slate-300 border-t border-slate-800/80">' + e.summaryNotes.map(function (n) { return '<li>&bull; ' + escapeHtml(n) + '</li>'; }).join('') + '</ul>'
+          : '';
+        const linkLabel = e.boxScoreUrl && e.boxScoreUrl.indexOf('flowrestling.org') !== -1 ? 'FloWrestling Results &nearr;' : 'ScheduleGalaxy &nearr;';
+        const resultHtml = e.result
+          ? '<div class="pt-1.5 flex items-center justify-between gap-2">' +
+              '<span class="rounded-md bg-emerald-500/20 border border-emerald-500/40 px-2.5 py-0.5 text-xs font-extrabold text-emerald-300">' + escapeHtml(e.result) + '</span>' +
+              (e.boxScoreUrl ? '<a href="' + escapeHtml(e.boxScoreUrl) + '" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-blue-400 hover:underline">' + linkLabel + '</a>' : '') +
+            '</div>'
+          : '<div class="pt-2 flex items-center justify-end">' + calBtn + '</div>';
+        return (
+          '<div class="glass-card rounded-2xl p-5 border-l-4 ' + borderCls + ' space-y-1.5">' +
+            '<div class="flex items-center justify-between gap-2 text-xs">' +
+              '<span class="font-bold text-slate-300">' + escapeHtml(e.date) + ' • ' + escapeHtml(e.time) + '</span>' +
+              '<span class="rounded-md px-2 py-0.5 text-[10px] font-bold uppercase ' + badgeCls + '">' + escapeHtml(e.tag) + '</span>' +
+            '</div>' +
+            '<div class="font-display text-xl font-bold uppercase text-white">' + escapeHtml(e.opponent) + '</div>' +
+            '<div class="text-xs text-slate-400">' + escapeHtml(e.venue) + venueDirectionsHtml(e) + '</div>' +
+            resultHtml +
+            notesHtml +
           '</div>'
         );
       }).join('');
@@ -3054,7 +5179,15 @@
                   '<div class="text-xs font-bold text-white truncate"><span class="text-amber-400 mr-1">#' + (idx + 1) + '</span>' + escapeHtml(formatDisplayName(l.name)) + '</div>' +
                   '<div class="text-[11px] text-slate-400">' + escapeHtml(l.grade) + 'th • ' + escapeHtml(l.weight) + ' lbs</div>' +
                 '</div>' +
-                '<span class="shrink-0 rounded-md bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.5 text-xs font-extrabold text-emerald-300">' + escapeHtml(l.record) + '</span>';
+                (function () {
+                  const rm = String(l.record || '0-0').match(/(\d+)\s*[-–]\s*(\d+)/);
+                  const rw = rm ? parseInt(rm[1], 10) : 0;
+                  const rl = rm ? parseInt(rm[2], 10) : 0;
+                  const bCls = rw > rl
+                    ? 'bg-emerald-500/15 border-emerald-500/30 text-emerald-300'
+                    : (rl > rw ? 'bg-red-500/15 border-red-500/30 text-red-300' : 'bg-slate-800/80 border-slate-700 text-slate-300');
+                  return '<span class="shrink-0 rounded-md border px-2 py-0.5 text-xs font-extrabold ' + bCls + '">' + rw + 'W–' + rl + 'L</span>';
+                })()
               return clickable
                 ? '<button type="button" onclick="' + action + '" class="rounded-xl border border-slate-800 bg-slate-950/80 p-3 text-left flex items-center justify-between gap-2 hover:border-amber-400/70 hover:bg-slate-900 transition">' + inner + '</button>'
                 : '<div class="rounded-xl border border-slate-800 bg-slate-950/60 p-3 flex items-center justify-between gap-2">' + inner + '</div>';
@@ -3078,7 +5211,7 @@
           '</div>' +
         '</div>' +
         '<div class="space-y-2">' +
-          '<div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Top Season Win Leaders</div>' +
+          '<div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">' + (cur.leaders.length > 10 ? ('Full Season Roster &amp; Records (' + cur.leaders.length + ' Athletes)') : 'Top Season Win Leaders') + '</div>' +
           leadersHtml +
         '</div>' +
         '<div class="space-y-2">' +
@@ -3544,6 +5677,31 @@
       });
 
 
+      jvSchedule.forEach(function (e, idx) {
+        const isCompleted = e.status === 'completed' || Boolean(e.result);
+        const bouts = e.eventId
+          ? matchLogs.filter(function (m) { return m.division === 'jv' && m.eventId === e.eventId; })
+          : [];
+        items.push({
+          id: 'sb-jv-' + idx,
+          division: 'jv',
+          divLabel: 'Boys JV',
+          teamName: 'Schenectady JV Patriots',
+          opponent: e.opponent,
+          date: e.date,
+          time: e.time,
+          venue: e.venue,
+          tag: e.tag || 'JV Event',
+          status: isCompleted ? 'completed' : 'upcoming',
+          result: e.result || '',
+          teamScore: e.teamScore || '',
+          oppScore: e.oppScore || '',
+          summaryNotes: e.summaryNotes || [],
+          boxScoreUrl: e.boxScoreUrl || 'https://www.schedulegalaxy.com/schools/440/teams/164919',
+          bouts: bouts
+        });
+      });
+
       girlsSchedule.forEach(function (e, idx) {
         const isCompleted = e.status === 'completed' || Boolean(e.result);
         const bouts = e.eventId
@@ -3720,6 +5878,9 @@
         { label: '2026 Section II Division I Class 1 Placewinner', category: 'Sectional Place' }
       ],
       'amy-erikson': [
+        { label: '2026–27 NYS #3 Ranked at 135 lbs (Grappler Gold, Dec. 11, 2026)', category: 'State Place' },
+        { label: '2026–27 Sports Illustrated Girls HS National Rankings (Dec. 3, 2026)', category: 'National Place' },
+        { label: 'NY Girls Class of 2027 Big Board — #16 Overall (Nov. 2026)', category: 'State Place' },
         { label: '2026 NYSPHSAA State Medalist — 4th Place (126 lbs)', category: 'State Place' },
         { label: '2026 NY-USAW Freestyle State — 3rd Place (Junior 130 lbs)', category: 'State Place' },
         { label: '2026 & 2024 Team New York — USMC Fargo Nationals Roster', category: 'National Place' },
@@ -3744,6 +5905,7 @@
         { label: '2026 NY-USAW Freestyle State — 4th Place (14U 110 lbs)', category: 'State Place' }
       ],
       'jade-hanton': [
+        { label: 'NY Girls Class of 2027 Big Board — Honorable Mention (Nov. 2026)', category: 'State Place' },
         { label: '2026 NYSPHSAA Girls State Qualifier (235 lbs)', category: 'State Place' },
         { label: '2026 Section II Girls Championship Placewinner (235 lbs)', category: 'Sectional Place' }
       ],
@@ -3773,56 +5935,134 @@
     }
     let newsArticles = [
       {
-        team: 'boys',
-        matchedWrestler: 'Abdullah Monassar',
-        title: 'Schenectady Patriots Place 5th (3–2) at Ballston Spa Duals; Abdullah Monassar Opens 5–0',
-        source: 'CNY Wrestling #0258',
-        date: 'Dec 5, 2026',
-        url: 'https://www.cnywrestling.com/ii/results/tournament.php?sid=500&s=2026'
+            "team": "boys",
+            "matchedWrestler": "Bladge Letlough",
+            "title": "Patriots Go 11–5 at 2026–27 Wrangle on the Plains; Bladge Letlough Improves to 10–2",
+            "source": "CNY Wrestling Tournament Results",
+            "date": "Dec 12, 2026",
+            "url": "https://www.cnywrestling.com/iii/results/tournament.php?sid=491"
       },
       {
-        team: 'boys',
-        matchedWrestler: 'Malek Fittahey',
-        title: 'Patriots Open Suburban Council 1–0 with 51–19 Win at Albany (Malek Fittahey 0:22 Pin)',
-        source: 'CNY Wrestling #0258',
-        date: 'Dec 2, 2026',
-        url: 'https://www.cnywrestling.com/ii/results/dualmeet.php?sid=59'
+            "team": "girls",
+            "matchedWrestler": "Amy Erikson",
+            "achievement": {
+                  "label": "NYS #3 Ranked (135 lbs)",
+                  "category": "State Place"
+            },
+            "title": "Amy Erikson Ranked #3 in New York State at 135 lbs in Dec. 11 Girls Individual Rankings",
+            "source": "Grappler Gold (NY Wrestling News)",
+            "date": "Dec 11, 2026",
+            "url": "https://grapplergold.com/new-york-wrestling-news/girls-individual-rankings-12-11/"
       },
       {
-        team: 'girls',
-        matchedWrestler: 'Davia Brown',
-        title: 'Davia Brown Pin Highlights Niskayuna–Schenectady Girls 44–15 Dual Victory at Bethlehem',
-        source: 'CNY Wrestling #0931',
-        date: 'Dec 2, 2026',
-        url: 'https://www.cnywrestling.com/ii/results/dualmeet.php?sid=237&s=2026'
+            "team": "boys",
+            "matchedWrestler": "Bladge Letlough",
+            "title": "Schenectady Rolls Past Saratoga Springs 46–23 at Home to Move to 6–2 (3–0 Suburban Council)",
+            "source": "CNY Wrestling #0258",
+            "date": "Dec 10, 2026",
+            "url": "https://www.cnywrestling.com/ii/results/dualmeet.php?sid=128"
       },
       {
-        team: 'girls',
-        matchedWrestler: 'Aaliyah Pigeon',
-        achievement: { label: 'USA Wrestling Northeast Regional Champion', category: 'Off-Season' },
-        title: 'Aaliyah Pigeon Captures 125-lb Freestyle Crown at 2026 USA Wrestling Phil Portuese Northeast Regional',
-        source: 'USA Wrestling (TheMat.com)',
-        date: 'May 10, 2026',
-        url: 'https://www.themat.com/news/2026/may/10/age-group-world-medalists-coles-bouzakis-fernandez-headline-double-champions-at-usa-wrestling-phil-portuese-northeast-regional-championships'
+            "team": "boys",
+            "matchedWrestler": "Abdullah Monassar",
+            "title": "Patriots Top Christian Brothers Academy 46–36 on the Road with Six Pins & Major Decision",
+            "source": "CNY Wrestling #0258",
+            "date": "Dec 8, 2026",
+            "url": "https://www.cnywrestling.com/ii/results/dualmeet.php?sid=84"
       },
       {
-        team: 'girls',
-        matchedWrestler: 'Amy Erikson',
-        achievement: { label: 'NY Wrestling News Girls Dream Team', category: 'End-Season' },
-        title: 'Amy Erikson Named to 2026 New York Wrestling News Girls Dream Team Following State 4th-Place Finish',
-        source: 'Grappler Gold',
-        date: 'Apr 9, 2026',
-        url: 'https://grapplergold.com/featured/2026-new-york-wrestling-news-girls-dream-team/'
+            "team": "boys",
+            "matchedWrestler": "Abdullah Monassar",
+            "title": "Schenectady Patriots Place 5th (3–2) at Ballston Spa Duals; Abdullah Monassar Opens 5–0",
+            "source": "CNY Wrestling #0258",
+            "date": "Dec 5, 2026",
+            "url": "https://www.cnywrestling.com/ii/results/tournament.php?sid=500&s=2026"
       },
       {
-        team: 'boys',
-        matchedWrestler: 'Bladge Letlough',
-        title: 'Bladge Letlough (126) & Eliezer Ventura (215) Capture 2026 Schenectady Invitational Titles',
-        source: 'CNY Wrestling Tournament Results',
-        date: 'Jan 17, 2026',
-        url: 'https://www.cnywrestling.com/vii/results/tournament.php?sid=316&s=2025'
+            "team": "girls",
+            "matchedWrestler": "Amy Erikson",
+            "achievement": {
+                  "label": "SI National Rankings",
+                  "category": "National Place"
+            },
+            "title": "Amy Erikson Featured in Sports Illustrated 2026–27 Girls High School Wrestling National Rankings",
+            "source": "Sports Illustrated (High School On SI)",
+            "date": "Dec 3, 2026",
+            "url": "https://www.si.com/high-school/wrestling/2026-27-girls-high-school-wrestling-national-rankings-dec-3-2026-01m8y8pddbm7"
+      },
+      {
+            "team": "boys",
+            "matchedWrestler": "Malek Fittahey",
+            "title": "Patriots Open Suburban Council 1–0 with 51–19 Win at Albany (Malek Fittahey 0:22 Pin)",
+            "source": "CNY Wrestling #0258",
+            "date": "Dec 2, 2026",
+            "url": "https://www.cnywrestling.com/ii/results/dualmeet.php?sid=59"
+      },
+      {
+            "team": "girls",
+            "matchedWrestler": "Davia Brown",
+            "title": "Davia Brown Pin Highlights Niskayuna–Schenectady Girls 44–15 Dual Victory at Bethlehem",
+            "source": "CNY Wrestling #0931",
+            "date": "Dec 2, 2026",
+            "url": "https://www.cnywrestling.com/ii/results/dualmeet.php?sid=237&s=2026"
+      },
+      {
+            "team": "girls",
+            "matchedWrestler": "Jade Hanton",
+            "achievement": {
+                  "label": "NY Class of 2027 Big Board",
+                  "category": "State Place"
+            },
+            "title": "Amy Erikson (#16) & Jade Hanton (HM) Named to New York Girls Class of 2027 Big Board",
+            "source": "Grappler Gold (NY Wrestling News)",
+            "date": "Nov 17, 2026",
+            "url": "https://grapplergold.com/featured/girls-class-of-2027-big-board-2/"
+      },
+      {
+            "team": "girls",
+            "matchedWrestler": "Amy Erikson",
+            "achievement": {
+                  "label": "Preseason NYS #2 (132 lbs)",
+                  "category": "State Place"
+            },
+            "title": "Amy Erikson Ranked #2 in NYS at 132 lbs in 2026–27 Way Too Early Girls Rankings",
+            "source": "Grappler Gold (NY Wrestling News)",
+            "date": "Aug 20, 2026",
+            "url": "https://grapplergold.com/featured/2026-27-way-too-early-girls-rankings/"
+      },
+      {
+            "team": "girls",
+            "matchedWrestler": "Aaliyah Pigeon",
+            "achievement": {
+                  "label": "USA Wrestling Northeast Regional Champion",
+                  "category": "Regional Title"
+            },
+            "title": "Aaliyah Pigeon Captures 125-lb Freestyle Crown at 2026 USA Wrestling Phil Portuese Northeast Regional",
+            "source": "USA Wrestling (TheMat.com)",
+            "date": "May 10, 2026",
+            "url": "https://www.themat.com/news/2026/may/10/age-group-world-medalists-coles-bouzakis-fernandez-headline-double-champions-at-usa-wrestling-phil-portuese-northeast-regional-championships"
+      },
+      {
+            "team": "girls",
+            "matchedWrestler": "Amy Erikson",
+            "achievement": {
+                  "label": "NY Wrestling News Girls Dream Team",
+                  "category": "State Place"
+            },
+            "title": "Amy Erikson Named to 2026 New York Wrestling News Girls Dream Team Following State 4th-Place Finish",
+            "source": "Grappler Gold",
+            "date": "Apr 9, 2026",
+            "url": "https://grapplergold.com/featured/2026-new-york-wrestling-news-girls-dream-team/"
+      },
+      {
+            "team": "boys",
+            "matchedWrestler": "Bladge Letlough",
+            "title": "Bladge Letlough (126) & Eliezer Ventura (215) Capture 2026 Schenectady Invitational Titles",
+            "source": "CNY Wrestling Tournament Results",
+            "date": "Jan 17, 2026",
+            "url": "https://www.cnywrestling.com/vii/results/tournament.php?sid=316&s=2025"
       }
-    ];
+];
 
     function setNewsFilter(team) {
       newsFilter = team;
@@ -4622,9 +6862,7 @@
 
     function getCareerTotalsForItem(item) {
       const slug = getWrestlerSlug(item.raw.name);
-      const prior = item.division === 'girls'
-        ? (activeGirlsCareerHistory[slug] || [])
-        : (activeCareerHistory[slug] || []);
+      const prior = getPriorSeasons(item.division === 'girls' ? 'girls' : 'varsity', slug);
       let priorW = 0, priorL = 0;
       prior.forEach(function (s) { priorW += (s.wins || 0); priorL += (s.losses || 0); });
       return {
@@ -5318,7 +7556,7 @@
       }
     }
 
-    function submitVolunteerSignup() {
+    async function submitVolunteerSignup() {
       const nameEl = document.getElementById('vol-name');
       const contactEl = document.getElementById('vol-contact');
       const notesEl = document.getElementById('vol-notes');
@@ -5331,20 +7569,15 @@
       }
       const roles = selectedVolunteerRoles.length ? selectedVolunteerRoles.slice() : ['General Volunteer Support'];
       const entry = { id: 'vol-' + Date.now(), name: name, contact: contact, roles: roles, notes: notes, createdAt: new Date().toISOString() };
+      const saved = await postVaultAction('add_volunteer', { volunteer: entry });
+      if (!saved || !saved.ok) {
+        if (typeof showToast === 'function') showToast((saved && saved.error) || 'Your volunteer note was not saved. Please retry.');
+        return;
+      }
       try {
         const list = safeGet('scsd_volunteers_v1', []);
         list.unshift(entry);
         safeSet('scsd_volunteers_v1', list.slice(0, 100));
-      } catch (_) {}
-      // Also notify cloud vault if hosted
-      try {
-        if (window.location && window.location.protocol === 'https:') {
-          fetch(window.location.origin + '/api/vault', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ action: 'add_volunteer', volunteer: entry })
-          }).catch(function () {});
-        }
       } catch (_) {}
       const box = document.getElementById('vol-confirm-box');
       const txt = document.getElementById('vol-confirm-text');
@@ -5354,15 +7587,13 @@
       if (contactEl) contactEl.value = '';
       if (notesEl) notesEl.value = '';
       selectedVolunteerRoles = [];
-      toggleVolunteerRole('__reset__');
-      selectedVolunteerRoles = [];
       document.querySelectorAll('.vrole-card').forEach(function (c) {
         c.classList.remove('border-sky-400', 'bg-sky-500/15');
         c.classList.add('border-slate-800', 'bg-slate-950/75');
       });
       const chips = document.getElementById('vol-selected-chips');
       if (chips) chips.innerHTML = '<span class="text-[11px] text-slate-500 italic">Tap one or more volunteer roles on the left to select...</span>';
-      if (typeof showToast === 'function') showToast('Thank you for stepping up for Schenectady Wrestling!');
+      if (typeof showToast === 'function') showToast('Thank you for stepping up for Schenectady Wrestling! Your note was saved.');
     }
 
     function setDonorType(type) {
@@ -5758,7 +7989,7 @@
       }
     }
 
-    function submitPinAThonPledge(e) {
+    async function submitPinAThonPledge(e) {
       e.preventDefault();
       const perPin = Math.max(0.5, parseFloat(getElVal('pat-custom-amt', '2')) || 2);
       const cap = parseFloat(getElVal('pat-cap-input', '')) || 0;
@@ -5768,7 +7999,6 @@
       const note = getElVal('pat-donor-note', '').trim();
       const estAmt = Math.max(1, Math.round(cap > 0 ? Math.min(cap, target.pins * perPin) : (target.pins * perPin || perPin * 5)));
 
-      const pending = safeGet('scsd_pending_pledges_v1', []);
       const newPatPledge = {
         id: 'pat_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
         name: name,
@@ -5781,16 +8011,21 @@
         freq: 'Pin-a-Thon',
         submittedAt: new Date().toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })
       };
+      const saved = await postVaultAction('add_pledge', { pledge: newPatPledge });
+      if (!saved || !saved.ok) {
+        showToast((saved && saved.error) || 'Your pledge was not saved. Please retry.');
+        return;
+      }
+      const pending = safeGet('scsd_pending_pledges_v1', []);
       pending.push(newPatPledge);
       safeSet('scsd_pending_pledges_v1', pending);
-      postVaultAction('add_pledge', { pledge: newPatPledge });
       renderCoachDonationQueue();
       e.target.reset();
       setPinAThonAmt(2);
-      showToast('Thank you! Your $' + perPin + '/pin pledge for ' + target.label + ' is pending Coach approval.');
+      showToast('Thank you! Your $' + perPin + '/pin pledge for ' + target.label + ' was saved and is pending Coach approval.');
     }
 
-    function recordLocalPledge() {
+    async function recordLocalPledge() {
       const amt = Math.max(1, parseInt(getElVal('donate-custom', '50'), 10) || 50);
       const name = getElVal('donor-name', '').trim() || 'Schenectady Wrestling Supporter';
       const note = getElVal('donor-note', '').trim();
@@ -5800,8 +8035,6 @@
       const showContactPublic = donorType === 'business' && Boolean(optChk && optChk.checked && contact);
       const fundSel = document.getElementById('donate-fund');
       const fundLabel = fundSel ? fundSel.options[fundSel.selectedIndex].text : 'Boys Varsity';
-
-      const pending = safeGet('scsd_pending_pledges_v1', []);
       const newLocalPledge = {
         id: 'p_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
         name: name,
@@ -5814,14 +8047,19 @@
         freq: donateFreq === 'monthly' ? 'Monthly' : 'One-Time',
         submittedAt: new Date().toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })
       };
+      const saved = await postVaultAction('add_pledge', { pledge: newLocalPledge });
+      if (!saved || !saved.ok) {
+        showToast((saved && saved.error) || 'Your pledge was not saved. Please retry.');
+        return;
+      }
+      const pending = safeGet('scsd_pending_pledges_v1', []);
       pending.push(newLocalPledge);
       safeSet('scsd_pending_pledges_v1', pending);
-      postVaultAction('add_pledge', { pledge: newLocalPledge });
       renderCoachDonationQueue();
       const contactEl = document.getElementById('donor-contact');
       if (contactEl) contactEl.value = '';
       if (optChk) optChk.checked = false;
-      showToast('Thank you! Your $' + amt + ' pledge is pending Coach approval before appearing on the Supporter Wall.');
+      showToast('Thank you! Your $' + amt + ' pledge was saved and is pending Coach approval before appearing on the Supporter Wall.');
     }
 
     function renderCoachDonationQueue() {
@@ -6675,6 +8913,14 @@
       renderLaunchChecklist();
       modal.classList.remove('hidden');
       modal.classList.add('flex');
+      try {
+        if (sessionStorage.getItem('scsd_coach_after_unlock_tab') === '2') {
+          switchCoachTab(2);
+          sessionStorage.removeItem('scsd_coach_after_unlock_tab');
+        }
+      } catch (_) {}
+      if (typeof window.loadOffseasonDashboard === 'function') window.loadOffseasonDashboard(false);
+      if (typeof window.renderOffseasonCoachEntries === 'function') window.renderOffseasonCoachEntries();
     }
 
     function closeCoachSetup() {
@@ -7166,22 +9412,31 @@
 
     /* ===== PERSISTENT CLOUD VAULT & BACKUP CLIENT ===== */
     async function postVaultAction(action, extra) {
-      if (window.location.protocol === 'file:') return null;
+      if (window.location.protocol === 'file:') {
+        return { ok: false, error: 'This submission requires the secure hosted site. Please open the deployed Schenectady Wrestling website and retry.' };
+      }
       try {
         const hdrs = { 'Content-Type': 'application/json' };
         try {
           const pin = sessionStorage.getItem('scsd_coach_pin_v1') || '';
           if (pin) hdrs['X-Coach-Pin'] = pin;
         } catch (e) {}
+        const payload = Object.assign({ action: action }, extra || {});
+        const honeypotFilled = Array.from(document.querySelectorAll('.pw-honeypot input[name="website"]'))
+          .some(function (field) { return String(field.value || '').trim().length > 0; });
+        if (honeypotFilled) payload._hp = 'filled';
         const res = await fetch('/api/vault', {
           method: 'POST',
           headers: hdrs,
-          body: JSON.stringify(Object.assign({ action: action }, extra || {}))
+          body: JSON.stringify(payload)
         });
-        if (!res.ok) return null;
-        return await res.json();
+        const data = await res.json().catch(function () { return {}; });
+        if (!res.ok || !data || data.ok !== true) {
+          return { ok: false, status: res.status, error: (data && data.error) || 'The server did not confirm that this submission was saved.' };
+        }
+        return data;
       } catch (e) {
-        return null;
+        return { ok: false, error: 'The server could not be reached. Your submission was not confirmed; please retry.' };
       }
     }
 
@@ -7191,17 +9446,18 @@
       if (!forceFresh && __lastVaultHydrateTs && (Date.now() - __lastVaultHydrateTs) < 30 * 60 * 1000) return;
       try {
         const res = await fetch(forceFresh ? '/api/vault?fresh=1' : '/api/vault', forceFresh ? { cache: 'no-store' } : {});
-        if (res.ok) { __lastVaultHydrateTs = Date.now(); safeSet('scsd_vault_synced_ts_v1', __lastVaultHydrateTs); }
         if (!res.ok) return;
         const data = await res.json();
         const pill = document.getElementById('vault-status-pill');
-        if (!data || !data.ok) {
+        if (!data || data.ok !== true) {
           if (pill) {
             pill.textContent = 'Local Mode (Deploy via GitHub for Cloud Vault)';
             pill.className = 'rounded-full bg-amber-500/20 px-2 py-0.5 text-[10px] font-bold text-amber-200';
           }
           return;
         }
+        __lastVaultHydrateTs = Date.now();
+        safeSet('scsd_vault_synced_ts_v1', __lastVaultHydrateTs);
         if (pill) {
           pill.textContent = 'Cloud Vault connected • ' + (data.backups ? data.backups.length : 0) + ' snapshots';
           pill.className = 'rounded-full bg-emerald-500/20 px-2 py-0.5 text-[10px] font-bold text-emerald-300';
@@ -7454,6 +9710,11 @@
         note: getElVal('al-note', '').trim(),
         createdAt: new Date().toISOString()
       };
+      const saved = await postVaultAction('add_alumni', { alumni: entry });
+      if (!saved || !saved.ok) {
+        showToast((saved && saved.error) || 'Your alumni check-in was not saved. Please retry.');
+        return;
+      }
       const publicCopy = Object.assign({}, entry);
       delete publicCopy.contact;
       const cur = safeGet('scsd_alumni_v1', []);
@@ -7461,8 +9722,7 @@
       safeSet('scsd_alumni_v1', cur);
       renderAlumniDirectory();
       e.target.reset();
-      showToast('Welcome to the Electric City Mat Club, ' + name + '!');
-      await postVaultAction('add_alumni', { alumni: entry });
+      showToast('Welcome to the Electric City Mat Club, ' + name + '! Your check-in was saved.');
     }
 
     /* ===== OFF-SEASON 100-MAT-HOURS CLUB LEADERBOARD ===== */
@@ -7519,13 +9779,17 @@
         date: new Date().toISOString().slice(0, 10),
         createdAt: new Date().toISOString()
       };
+      const saved = await postVaultAction('log_mat_hours', { entry: entry });
+      if (!saved || !saved.ok) {
+        showToast((saved && saved.error) || 'Mat hours were not saved. Please retry.');
+        return;
+      }
       const cur = safeGet('scsd_mat_hours_v1', []);
       cur.unshift(entry);
       safeSet('scsd_mat_hours_v1', cur);
       renderMatHoursLeaderboard();
       e.target.reset();
       showToast('Logged ' + hours + ' mat hours for ' + wrestler + '!');
-      await postVaultAction('log_mat_hours', { entry: entry });
     }
 
     // =========================================================================
@@ -7706,6 +9970,12 @@
         createdAt: newItem.createdAt
       };
 
+      // Save the private contact record first; only mirror public fields after the server confirms.
+      const saved = await postVaultAction('add_gear_item', { item: newItem });
+      if (!saved || !saved.ok) {
+        showToast((saved && saved.error) || 'Your gear donation note was not saved. Please retry.');
+        return;
+      }
       const existing = getGearExchangeItems();
       safeSet('scsd_gear_exchange_v1', [publicItem].concat(existing));
       activeGearFilter = 'All';
@@ -7718,19 +9988,20 @@
       const confirmTxt = document.getElementById('gear-donate-confirm-text');
       if (confirmTxt) confirmTxt.textContent = 'Thank you, ' + donorName + '! Coach Chad has your private note for ' + category + ' (Size ' + size + ') via ' + handoff + '. Nothing is posted publicly.';
       if (confirmBox) confirmBox.classList.remove('hidden');
-      showToast('Thank you! Your private gear donation note was sent to Coach Chad.');
-
-      // Sync full item (with private donor contact for Coach Chad's CSV) to Cloud Vault
-      postVaultAction('add_gear_item', { item: newItem });
+      showToast('Thank you! Your private gear donation note was saved for Coach Chad.');
     }
 
     async function removeGearItem(id) {
       if (!id) return;
+      const saved = await postVaultAction('remove_gear_item', { id: id });
+      if (!saved || !saved.ok) {
+        showToast((saved && saved.error) || 'The item was not removed. Coach access may be required.');
+        return;
+      }
       const next = getGearExchangeItems().filter(function (g) { return g && g.id !== id; });
       safeSet('scsd_gear_exchange_v1', next);
       renderGearExchange();
       showToast('Marked gear item as claimed and removed from public board.');
-      await postVaultAction('remove_gear_item', { id: id });
     }
 
     /* ===== 1-TAP PHONE CALENDAR EXPORT (.ICS — APPLE / GOOGLE / OUTLOOK) ===== */
@@ -8751,7 +11022,7 @@
         try { injectDynamicSportsEventSchema(); } catch (_) {}
         syncAllLiveData(true);
 
-        const validTabs = ['home', 'scoreboard', 'varsity', 'youth', 'girls', 'nutrition', 'strength', 'coaches', 'history', 'supporters', 'donate'];
+        const validTabs = ['home', 'scoreboard', 'offseason', 'varsity', 'youth', 'girls', 'nutrition', 'strength', 'coaches', 'history', 'supporters', 'donate'];
         function routeFromHash() {
           const hash = (window.location.hash || '').replace('#', '');
           if (hash === 'coach') {

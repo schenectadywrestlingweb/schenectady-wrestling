@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 330" role="img" aria-labelledby="title desc">
+<title id="title">Patriots wrestling community illustration</title>
+<desc id="desc">Two stylized wrestling silhouettes in a neutral tie-up stance over concentric wrestling mat circles, representing the Schenectady program from youth to varsity.</desc>
+<defs>
+  <linearGradient id="mat" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#172c4d"/><stop offset="1" stop-color="#091321"/></linearGradient>
+  <linearGradient id="red" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff6b72"/><stop offset="1" stop-color="#b9192b"/></linearGradient>
+  <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8fc4ff"/><stop offset="1" stop-color="#1d5cb0"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="8"/></filter>
+</defs>
+<ellipse cx="340" cy="280" rx="250" ry="23" fill="#000" opacity=".38" filter="url(#shadow)"/>
+<ellipse cx="340" cy="177" rx="290" ry="137" fill="url(#mat)" stroke="#d8a548" stroke-opacity=".7" stroke-width="2"/>
+<ellipse cx="340" cy="177" rx="238" ry="111" fill="none" stroke="#f1f5f9" stroke-opacity=".16" stroke-width="2"/>
+<ellipse cx="340" cy="177" rx="164" ry="75" fill="none" stroke="#e33b49" stroke-opacity=".5" stroke-width="3"/>
+<path d="M340 105v144" stroke="#fff" stroke-opacity=".16" stroke-width="2" stroke-dasharray="6 8"/>
+<!-- Red wrestler -->
+<g stroke="#07101d" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+  <circle cx="208" cy="88" r="34" fill="url(#red)"/>
+  <path d="M184 124c-22 17-30 39-27 64l13 49 43 8 27-57 31-14 48 13 25-15-14-27-58 1-28-20z" fill="url(#red)"/>
+  <path d="M180 142l-54 30-36 43 17 22 52-34 40-29" fill="url(#red)"/>
+  <path d="M273 147l51-19 37 14 42 35-14 23-51-22-33 11" fill="url(#red)"/>
+  <path d="M177 235l-6 47 24 20 29-12 17-66" fill="url(#red)"/>
+  <path d="M235 232l21 45 43 11 13-20-39-35-7-55" fill="url(#red)"/>
+  <path d="M177 74q29-38 62 2" fill="none" stroke="#ffd1d2" stroke-opacity=".65" stroke-width="5"/>
+</g>
+<!-- Blue wrestler -->
+<g stroke="#07101d" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+  <circle cx="470" cy="91" r="34" fill="url(#blue)"/>
+  <path d="M443 126c-14 18-23 39-18 62l21 45 45 2 17-53 37-18 36 26 30-10-7-29-52-16-31-20z" fill="url(#blue)"/>
+  <path d="M443 145l-40-4-45 23-39 28 12 24 60-22 40-3" fill="url(#blue)"/>
+  <path d="M541 149l43-27 48 8 15 24-54 9-22 22" fill="url(#blue)"/>
+  <path d="M451 224l-17 47 25 22 33-11 8-45" fill="url(#blue)"/>
+  <path d="M500 219l18 48 46 19 17-17-39-39-4-47" fill="url(#blue)"/>
+  <path d="M444 78q28-37 60 4" fill="none" stroke="#e4f2ff" stroke-opacity=".7" stroke-width="5"/>
+</g>
+<path d="M315 130l27-13 28 14-12 19-27-2z" fill="#e8b85a" stroke="#08111e" stroke-width="4"/>
+<circle cx="340" cy="177" r="8" fill="#e8b85a" opacity=".9"/>
+<text x="340" y="318" text-anchor="middle" fill="#f8fafc" fill-opacity=".78" font-family="Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="5">ELECTRIC CITY • PATRIOT WRESTLING</text>
+</svg>

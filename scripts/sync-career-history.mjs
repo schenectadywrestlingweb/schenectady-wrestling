@@ -197,6 +197,7 @@ async function main() {
 
   const now = new Date().toISOString();
   const profileCount = Object.keys(profiles).length;
+  const totalBouts = Object.values(profiles).reduce((sum, profile) => sum + (Array.isArray(profile?.seasons) ? profile.seasons.reduce((seasonSum, season) => seasonSum + (Array.isArray(season.bouts) ? season.bouts.length : 0), 0) : 0), 0);
   await writeJson(OUT_FILE, {
     ok: true,
     source: 'CNY Wrestling public athlete career pages',
@@ -204,13 +205,15 @@ async function main() {
     rosterCount: wrestlers.length,
     linkedProfileCount: candidates.length,
     cachedProfileCount: profileCount,
-    coverageNote: 'CNY high-school match history only. Off-season results are sourced separately from public event and news pages; missing records are not inferred.',
+    profileCount,
+    boutCount: totalBouts,
+    coverageNote: `${profileCount} verified public athlete profiles currently cached with ${totalBouts.toLocaleString('en-US')} bout rows. CNY high-school match history only; off-season results are sourced separately from public event and news pages, and missing records are not inferred.`,
     profiles
   });
 
   const nextIndex = (cursor + batch.length) % candidates.length;
   const message = successful
-    ? `Checked ${successful} of ${batch.length} profiles this run; ${profileCount} total athlete histories cached.`
+    ? `Checked ${successful} of ${batch.length} profiles this run; ${profileCount} verified athlete histories and ${totalBouts.toLocaleString('en-US')} bout rows are retained in the archive.`
     : (errors[0] || 'No profiles could be checked.');
   await writeJson(STATUS_FILE, {
     ok: successful > 0 || profileCount > 0,
@@ -219,6 +222,8 @@ async function main() {
     rosterCount: wrestlers.length,
     linkedProfileCount: candidates.length,
     cachedProfileCount: profileCount,
+    profileCount,
+    totalBouts,
     processedThisRun: successful,
     failedThisRun: batch.length - successful,
     nextIndex,

@@ -705,40 +705,47 @@
         <button type="button" data-tab="home" onclick="switchTab('home')" class="nav-btn" aria-current="page">Home</button>
         <button type="button" data-tab="scoreboard" onclick="switchTab('scoreboard')" class="nav-btn">Scores &amp; Schedule</button>
         <button type="button" data-tab="varsity" onclick="switchTab('varsity')" class="nav-btn">Boys Varsity &amp; JV</button>
-        <button type="button" data-tab="youth" onclick="switchTab('youth')" class="nav-btn">Free Youth 1–6</button>
         <button type="button" data-tab="girls" onclick="switchTab('girls')" class="nav-btn">Girls Co-Op</button>
-        <button type="button" data-tab="history" onclick="switchTab('history')" class="nav-btn">Champions</button>
+        <button type="button" data-tab="youth" onclick="switchTab('youth')" class="nav-btn">Youth 1–6</button>
+        <button type="button" data-tab="offseason" onclick="switchTab('offseason')" class="nav-btn">Performance</button>
         <button type="button" data-tab="nutrition" onclick="switchTab('nutrition')" class="nav-btn">Fuel</button>
         <button type="button" data-tab="strength" onclick="switchTab('strength')" class="nav-btn">Strength</button>
-        <button type="button" data-tab="coaches" onclick="switchTab('coaches')" class="nav-btn">Coaches</button>
+        <button type="button" data-tab="history" onclick="switchTab('history')" class="nav-btn">Champions</button>
+        <button type="button" onclick="openWrestlerDirectory()" class="nav-btn">Profiles</button>
         <button type="button" data-tab="supporters" onclick="openSupportersPage()" class="nav-btn">Supporters</button>
+        <button type="button" data-tab="coaches" onclick="switchTab('coaches')" class="nav-btn">Coaches</button>
       </nav>
       <div id="mobile-quick-tabs" class="pw-mobile-quick" aria-label="Quick navigation">
         <button type="button" data-qtab="home" onclick="switchTab('home')" class="mqtab-btn">Home</button>
         <button type="button" data-qtab="scoreboard" onclick="switchTab('scoreboard')" class="mqtab-btn">Scores</button>
-        <button type="button" data-qtab="varsity" onclick="switchTab('varsity')" class="mqtab-btn">Boys</button>
+        <button type="button" data-qtab="offseason" onclick="switchTab('offseason')" class="mqtab-btn">Performance</button>
+        <button type="button" data-qtab="varsity" onclick="switchTab('varsity')" class="mqtab-btn">Teams</button>
+        <button type="button" onclick="openWrestlerDirectory()" class="mqtab-btn">Profiles</button>
         <button type="button" data-qtab="youth" onclick="switchTab('youth')" class="mqtab-btn">Youth</button>
-        <button type="button" data-qtab="girls" onclick="switchTab('girls')" class="mqtab-btn">Girls</button>
-        <button type="button" data-qtab="history" onclick="switchTab('history')" class="mqtab-btn">History</button>
-        <button type="button" data-qtab="supporters" onclick="openSupportersPage()" class="mqtab-btn">Supporters</button>
         <button type="button" data-qtab="donate" onclick="openDonate('boys')" class="mqtab-btn">Give</button>
       </div>
       <div id="mobile-menu" class="mobile-drawer" aria-label="All site sections">
         <div class="mobile-drawer-inner">
           <div class="pw-mobile-drawer-content">
             <div class="pw-mobile-drawer-heading">Explore Schenectady Wrestling</div>
+            <div class="pw-mobile-drawer-group-label">Teams &amp; competition</div>
             <div class="pw-mobile-menu-grid">
               <button type="button" onclick="switchTab('home')">Home Hub <span>↗</span></button>
-              <button type="button" onclick="switchTab('scoreboard')">Live Scoreboard <span>↗</span></button>
+              <button type="button" onclick="switchTab('scoreboard')">Schedule &amp; Results <span>↗</span></button>
               <button type="button" onclick="switchTab('varsity')">Boys Varsity &amp; JV <span>↗</span></button>
-              <button type="button" onclick="switchTab('youth')">Free Youth (1–6) <span>↗</span></button>
               <button type="button" onclick="switchTab('girls')">Girls Co-Op <span>↗</span></button>
-              <button type="button" onclick="switchTab('history')">Hall of Champions <span>↗</span></button>
+              <button type="button" onclick="openWrestlerDirectory()">Wrestler Profiles <span>↗</span></button>
+              <button type="button" onclick="switchTab('offseason')">Year-Round Performance <span>↗</span></button>
+              <button type="button" onclick="switchTab('youth')">Youth Program (Free) <span>↗</span></button>
+            </div>
+            <div class="pw-mobile-drawer-group-label">Training &amp; program</div>
+            <div class="pw-mobile-menu-grid">
               <button type="button" onclick="switchTab('nutrition')">Fuel &amp; Hydration <span>↗</span></button>
               <button type="button" onclick="switchTab('strength')">Strength &amp; Conditioning <span>↗</span></button>
-              <button type="button" onclick="switchTab('coaches')">Coaches &amp; Staff <span>↗</span></button>
+              <button type="button" onclick="switchTab('history')">Hall of Champions <span>↗</span></button>
               <button type="button" onclick="openSupportersPage()">Supporters Wall <span>↗</span></button>
-              <button type="button" onclick="openDonate('boys')">Donations &amp; Fundraising <span>↗</span></button>
+              <button type="button" onclick="switchTab('coaches')">Coaches &amp; Staff <span>↗</span></button>
+              <button type="button" onclick="openDonate('boys')">Support the Program <span>↗</span></button>
             </div>
             <div class="pw-mobile-menu-footer"><button type="button" onclick="promptInstallApp(); toggleMobileMenu(false)">Install the Patriots App</button><span>Electric City Grit. Patriot Legacy.</span></div>
           </div>
@@ -1239,6 +1246,7 @@
           <div class="flex flex-wrap gap-1.5">
             <button type="button" data-sbdiv="all" onclick="setScoreboardFilter('div', 'all')" class="sbdiv-btn rounded-lg bg-red-600 px-3.5 py-2 text-xs font-extrabold uppercase text-white">All Teams</button>
             <button type="button" data-sbdiv="varsity" onclick="setScoreboardFilter('div', 'varsity')" class="sbdiv-btn rounded-lg bg-slate-800 px-3.5 py-2 text-xs font-bold uppercase text-slate-300 hover:text-white">Boys Varsity &amp; JV</button>
+            <button type="button" data-sbdiv="jv" onclick="setScoreboardFilter('div', 'jv')" class="sbdiv-btn rounded-lg bg-slate-800 px-3.5 py-2 text-xs font-bold uppercase text-slate-300 hover:text-white">Boys JV Only</button>
             <button type="button" data-sbdiv="girls" onclick="setScoreboardFilter('div', 'girls')" class="sbdiv-btn rounded-lg bg-slate-800 px-3.5 py-2 text-xs font-bold uppercase text-slate-300 hover:text-white">Girls Co-Op</button>
           </div>
           <div class="flex flex-wrap gap-1.5">
@@ -1284,6 +1292,116 @@
           </div>
         </div>
 
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- OFF-SEASON PERFORMANCE CENTER                             -->
+    <!-- ========================================================= -->
+    <section id="tab-offseason" class="tab-pane hidden" aria-hidden="true">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-slate-800 pb-6">
+          <div class="space-y-2">
+            <span class="inline-flex items-center gap-2 rounded-full border border-sky-400/40 bg-sky-500/10 px-3 py-1 text-[10px] font-extrabold uppercase tracking-widest text-sky-200">Freestyle • Greco-Roman • Folkstyle • Club Events</span>
+            <h1 class="font-display text-4xl sm:text-5xl font-bold uppercase text-white">Year-Round Performance Center</h1>
+            <p class="max-w-3xl text-sm text-slate-300">A year-round ledger for offseason events plus a dedicated Girls In-Season Freestyle category. Girls in-season freestyle and girls offseason freestyle are stored and reported separately. Girls school-season folkstyle and boys school-season results remain in their official season records.</p><span id="os-active-category-header" class="inline-flex self-start rounded-full border border-slate-700 bg-slate-900 px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-200">Off-Season Results</span>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="loadOffseasonDashboard(true)" class="rounded-xl border border-slate-700 bg-slate-900 px-4 py-2.5 text-xs font-bold uppercase text-slate-200 hover:border-sky-400">Refresh results</button>
+            <button type="button" onclick="openOffseasonCoachLog()" class="rounded-xl bg-gradient-to-r from-red-600 to-amber-500 px-4 py-2.5 text-xs font-extrabold uppercase text-white">Coach: Log Results &rarr;</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-3" aria-live="polite">
+          <div class="glass-card rounded-2xl p-4 border-t-2 border-t-sky-400"><div class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Logged Matches</div><div id="os-stat-matches" class="mt-1 text-3xl font-black tabular-nums text-white">—</div><div class="text-[10px] text-slate-500">Coach event ledger</div></div>
+          <div class="glass-card rounded-2xl p-4 border-t-2 border-t-emerald-400"><div class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Overall Record</div><div id="os-stat-record" class="mt-1 text-3xl font-black tabular-nums text-white">—</div><div class="text-[10px] text-slate-500">Wins–losses entered</div></div>
+          <div class="glass-card rounded-2xl p-4 border-t-2 border-t-amber-400"><div class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Win Rate</div><div id="os-stat-winrate" class="mt-1 text-3xl font-black tabular-nums text-white">—</div><div class="text-[10px] text-slate-500">From logged matches</div></div>
+          <div class="glass-card rounded-2xl p-4 border-t-2 border-t-purple-400"><div class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Placements / Honors</div><div id="os-stat-podiums" class="mt-1 text-3xl font-black tabular-nums text-white">—</div><div class="text-[10px] text-slate-500">Entries with an achievement</div></div>
+          <div class="glass-card rounded-2xl p-4 border-t-2 border-t-yellow-400"><div class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Championships</div><div id="os-stat-champions" class="mt-1 text-3xl font-black tabular-nums text-white">—</div><div class="text-[10px] text-slate-500">1st-place / champion entries</div></div>
+          <div class="glass-card rounded-2xl p-4 border-t-2 border-t-amber-500"><div class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Top 3 Finishes</div><div id="os-stat-top3" class="mt-1 text-3xl font-black tabular-nums text-white">—</div><div class="text-[10px] text-slate-500">1st, 2nd, or 3rd-place entries</div></div>
+          <div class="glass-card rounded-2xl p-4 border-t-2 border-t-red-400"><div class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Athletes</div><div id="os-stat-athletes" class="mt-1 text-3xl font-black tabular-nums text-white">—</div><div class="text-[10px] text-slate-500">With logged results</div></div>
+          <div class="glass-card rounded-2xl p-4 border-t-2 border-t-indigo-400"><div class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Events</div><div id="os-stat-events" class="mt-1 text-3xl font-black tabular-nums text-white">—</div><div class="text-[10px] text-slate-500">Unique athlete event entries</div></div>
+          <div class="glass-card rounded-2xl p-4 border-t-2 border-t-rose-400"><div class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Pins</div><div id="os-stat-pins" class="mt-1 text-3xl font-black tabular-nums text-white">—</div><div class="text-[10px] text-slate-500">Pin victories entered</div></div>
+          <div class="glass-card rounded-2xl p-4 border-t-2 border-t-rose-500"><div class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Pin Rate</div><div id="os-stat-pinrate" class="mt-1 text-3xl font-black tabular-nums text-white">—</div><div class="text-[10px] text-slate-500">Pins as a share of wins</div></div>
+          <div class="glass-card rounded-2xl p-4 border-t-2 border-t-cyan-400"><div class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Tech Falls</div><div id="os-stat-tf" class="mt-1 text-3xl font-black tabular-nums text-white">—</div><div class="text-[10px] text-slate-500">Technical-fall wins entered</div></div>
+          <div class="glass-card rounded-2xl p-4 border-t-2 border-t-purple-400"><div class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Major Decisions</div><div id="os-stat-md" class="mt-1 text-3xl font-black tabular-nums text-white">—</div><div class="text-[10px] text-slate-500">Major-decision wins entered</div></div>
+        </div>
+
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-4" aria-label="Girls freestyle records kept separate">
+          <article class="glass-card rounded-2xl border border-sky-500/30 p-4 sm:p-5 space-y-2">
+            <div class="text-[10px] font-extrabold uppercase tracking-widest text-sky-300">Girls Co-Op • In-Season</div>
+            <h2 class="font-display text-xl sm:text-2xl font-bold uppercase text-white">Girls In-Season Freestyle</h2>
+            <div id="os-girls-inseason-fs-record" class="font-display text-3xl font-black tabular-nums text-white">0–0</div>
+            <p id="os-girls-inseason-fs-detail" class="text-[11px] text-slate-400">0 matches • — win rate • 0 events • 0 placements • 0 athletes</p>
+            <button type="button" onclick="document.getElementById('os-filter-period').value='in-season'; document.getElementById('os-filter-team').value='Girls Co-Op'; document.getElementById('os-filter-style').value='Freestyle'; renderOffseasonDashboard();" class="inline-flex rounded-lg border border-sky-500/40 bg-sky-500/10 px-3 py-2 text-[10px] font-bold uppercase text-sky-200 hover:bg-sky-500/20">View in-season freestyle</button>
+          </article>
+          <article class="glass-card rounded-2xl border border-amber-500/30 p-4 sm:p-5 space-y-2">
+            <div class="text-[10px] font-extrabold uppercase tracking-widest text-amber-300">Girls Co-Op • Off-Season</div>
+            <h2 class="font-display text-xl sm:text-2xl font-bold uppercase text-white">Girls Off-Season Freestyle</h2>
+            <div id="os-girls-offseason-fs-record" class="font-display text-3xl font-black tabular-nums text-white">0–0</div>
+            <p id="os-girls-offseason-fs-detail" class="text-[11px] text-slate-400">0 matches • — win rate • 0 events • 0 placements • 0 athletes</p>
+            <button type="button" onclick="document.getElementById('os-filter-period').value='off-season'; document.getElementById('os-filter-team').value='Girls Co-Op'; document.getElementById('os-filter-style').value='Freestyle'; renderOffseasonDashboard();" class="inline-flex rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-[10px] font-bold uppercase text-amber-200 hover:bg-amber-500/20">View offseason freestyle</button>
+          </article>
+        </section>
+
+        <section id="os-public-stats" class="glass-card rounded-2xl border border-sky-500/25 p-4 sm:p-5 space-y-3" aria-live="polite">
+          <div class="flex flex-wrap items-end justify-between gap-2">
+            <div><div class="text-[10px] font-extrabold uppercase tracking-widest text-sky-300">Public source snapshot · not coach ledger totals</div><h2 class="font-display text-xl sm:text-2xl font-bold uppercase text-white">Verified Off-Season Results</h2><p class="text-[11px] text-slate-400">Publicly visible results linked to original event sources. These are partial documented outcomes, not a complete season record.</p></div>
+            <span id="os-public-snapshot-label" class="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-[10px] font-bold uppercase text-slate-300">Source snapshot</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-3"><div class="text-[9px] font-bold uppercase tracking-wider text-slate-400">Documented wins</div><div id="os-public-stat-wins" class="mt-1 text-2xl font-black tabular-nums text-white">—</div></div>
+            <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-3"><div class="text-[9px] font-bold uppercase tracking-wider text-slate-400">Falls</div><div id="os-public-stat-falls" class="mt-1 text-2xl font-black tabular-nums text-white">—</div></div>
+            <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-3"><div class="text-[9px] font-bold uppercase tracking-wider text-slate-400">Technical falls</div><div id="os-public-stat-tf" class="mt-1 text-2xl font-black tabular-nums text-white">—</div></div>
+            <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-3"><div class="text-[9px] font-bold uppercase tracking-wider text-slate-400">Events represented</div><div id="os-public-stat-events" class="mt-1 text-2xl font-black tabular-nums text-white">—</div></div>
+          </div>
+          <p id="os-public-stat-note" class="text-[10px] leading-relaxed text-slate-500">Public event results are loaded separately from the coach-entered W–L ledger.</p>
+        </section>
+
+        <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2"><div><h2 class="font-display text-2xl font-bold uppercase text-white">Performance filters</h2><p class="text-[11px] text-slate-400">The selected category is shown on its own. Girls in-season freestyle is never added to the girls offseason freestyle totals.</p></div><span id="os-active-category-label" class="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-[10px] font-bold uppercase text-slate-200">Off-Season Results</span><span id="os-data-status" class="text-[10px] font-bold uppercase text-slate-400">Loading data…</span></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <label class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Competition category<div class="mt-1"><select id="os-filter-period" onchange="renderOffseasonDashboard()" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-xs text-white"><option value="off-season">Off-Season</option><option value="in-season">Girls In-Season Freestyle</option></select></div></label>
+            <label class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Program<div class="mt-1"><select id="os-filter-team" onchange="renderOffseasonDashboard()" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-xs text-white"><option value="all">All programs</option><option value="Boys Varsity/JV">Boys Varsity / JV</option><option value="Girls Co-Op">Girls Co-Op</option><option value="Youth / Club">Youth / Club</option><option value="Alumni / Open">Alumni / Open</option></select></div></label>
+            <label class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Style<div class="mt-1"><select id="os-filter-style" onchange="renderOffseasonDashboard()" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-xs text-white"><option value="all">All styles</option><option>Freestyle</option><option>Greco-Roman</option><option>Folkstyle</option><option>All Styles</option></select></div></label>
+            <label class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Competition year<div class="mt-1"><select id="os-filter-year" onchange="renderOffseasonDashboard()" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-xs text-white"><option value="all">All years</option></select></div></label>
+            <label class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Find athlete / event<div class="mt-1"><input id="os-filter-search" type="search" oninput="renderOffseasonDashboard()" placeholder="Search a name or event…" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-xs text-white placeholder-slate-500" /></div></label>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 xl:grid-cols-5 gap-5">
+          <div class="xl:col-span-3 glass-card rounded-2xl p-4 sm:p-5 space-y-3">
+            <div class="flex flex-wrap items-end justify-between gap-2"><div><div class="text-[10px] font-extrabold uppercase tracking-widest text-emerald-300">Coach-entered event ledger</div><h2 id="os-leaderboard-title" class="font-display text-2xl font-bold uppercase text-white">Off-Season Leaderboard</h2></div><button id="os-recap-button" type="button" onclick="generateOffseasonRecap()" class="rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-3 py-2 text-[10px] font-extrabold uppercase text-emerald-200 hover:bg-emerald-500/20">Copy off-season recap</button></div>
+            <div class="overflow-x-auto rounded-xl border border-slate-800"><table class="min-w-full text-left text-xs"><thead class="bg-slate-900 text-[10px] uppercase tracking-wider text-slate-400"><tr><th class="px-3 py-3">Athlete</th><th class="px-3 py-3">Style</th><th class="px-3 py-3 text-right">Record</th><th class="px-3 py-3 text-right">Win %</th><th class="px-3 py-3 text-right">Events</th><th class="px-3 py-3">Highlights</th></tr></thead><tbody id="os-leaderboard-body" class="divide-y divide-slate-800/80"><tr><td colspan="6" class="px-3 py-8 text-center text-slate-400">Loading off-season records…</td></tr></tbody></table></div>
+            <p class="text-[10px] text-slate-500">Overall W–L totals are calculated from coach-entered event rows only. A repeated entry for the same athlete, year, style, age group, and event updates the existing row instead of double-counting it.</p>
+          </div>
+          <div class="xl:col-span-2 glass-card rounded-2xl p-4 sm:p-5 space-y-3">
+            <div class="text-[10px] font-extrabold uppercase tracking-widest text-amber-300">Event podiums &amp; honors</div><h2 class="font-display text-2xl font-bold uppercase text-white">Achievement Board</h2>
+            <div id="os-achievement-list" class="space-y-2"><div class="empty-state">Achievement entries will appear here when a placement or honor is logged.</div></div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-3"><div><div class="text-[10px] font-extrabold uppercase tracking-widest text-sky-300">Style comparison</div><h2 class="font-display text-2xl font-bold uppercase text-white">Freestyle / Greco / Folkstyle</h2><p class="text-[11px] text-slate-400">Separate W–L totals based on coach-entered event rows.</p></div><div id="os-style-breakdown" class="space-y-2"><div class="text-xs text-slate-500">Style totals will appear when results are logged.</div></div></div>
+          <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-3"><div><div class="text-[10px] font-extrabold uppercase tracking-widest text-amber-300">Age-group comparison</div><h2 class="font-display text-2xl font-bold uppercase text-white">Age-Group Records</h2><p class="text-[11px] text-slate-400">Keeps youth, high-school, and open divisions identifiable.</p></div><div id="os-age-breakdown" class="space-y-1"><div class="text-xs text-slate-500">Age-group totals will appear when results are logged.</div></div></div>
+          <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-3"><div><div class="text-[10px] font-extrabold uppercase tracking-widest text-emerald-300">Season trend</div><h2 class="font-display text-2xl font-bold uppercase text-white">Year-by-Year Records</h2><p class="text-[11px] text-slate-400">Compare annual results without merging school seasons.</p></div><div id="os-year-breakdown" class="space-y-1"><div class="text-xs text-slate-500">Year totals will appear when results are logged.</div></div></div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-end justify-between gap-2"><div><div class="text-[10px] font-extrabold uppercase tracking-widest text-emerald-300">Event-by-event ledger</div><h2 id="os-event-results-title" class="font-display text-2xl font-bold uppercase text-white">Recent Off-Season Competition Results</h2><p class="text-[11px] text-slate-400">Each card is a single coach-entered athlete/event result, not a duplicate school-season bout.</p></div><span class="text-[10px] text-slate-500">Filtered with the controls above</span></div>
+          <div id="os-event-results" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3"><div class="col-span-full text-xs text-slate-500">Tournament results will appear when event entries are added.</div></div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-end justify-between gap-2"><div><div class="text-[10px] font-extrabold uppercase tracking-widest text-sky-300">Publicly indexed coverage</div><h2 class="font-display text-2xl font-bold uppercase text-white">Verified Off-Season Results &amp; Reports</h2><p class="text-[11px] text-slate-400">Source-linked individual results, tournament statistics, articles, and event recaps. Public snippets remain separate from coach-entered W–L totals.</p></div><span id="os-public-count" class="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-[10px] font-bold uppercase text-slate-300">0 source records</span></div>
+          <div id="os-public-results" class="grid grid-cols-1 md:grid-cols-2 gap-3"><div class="empty-state col-span-full"><strong>Loading source-backed results…</strong>Public results load independently of the coach ledger.</div></div>
+        </div>
+
+        <div class="rounded-2xl border border-sky-500/25 bg-sky-950/20 p-4 sm:p-5 space-y-2">
+          <div class="font-extrabold uppercase text-sky-200 text-xs">Data rules &amp; source coverage</div>
+          <p class="text-xs text-slate-300 leading-relaxed">Freestyle, Greco-Roman, and off-season folkstyle are kept separate from school-season records. The automated feed uses publicly indexed reporting from FloWrestling, Trackwrestling, USA Bracketing, NY-USA Wrestling, USA Wrestling / TheMat, CNY Wrestling, Grappler Gold, New York Wrestling News, and regional publishers. Subscriber-only results and private brackets are not scraped. A published W–L line is shown as a source-reported record; only event records explicitly logged in the coach ledger are combined into the aggregate.</p>
+          <div class="flex flex-wrap gap-2 text-[10px] font-bold"><a class="text-sky-300 underline" href="https://www.flowrestling.org/" target="_blank" rel="noopener noreferrer">FloWrestling</a><a class="text-sky-300 underline" href="https://www.trackwrestling.com/" target="_blank" rel="noopener noreferrer">Trackwrestling</a><a class="text-sky-300 underline" href="https://www.usabracketing.com/" target="_blank" rel="noopener noreferrer">USA Bracketing</a><a class="text-sky-300 underline" href="https://www.usawrestling.org/" target="_blank" rel="noopener noreferrer">USA Wrestling</a><a class="text-sky-300 underline" href="https://www.cnywrestling.com/" target="_blank" rel="noopener noreferrer">CNY Wrestling</a></div>
+        </div>
       </div>
     </section>
 
@@ -1398,6 +1516,26 @@
           </div>
           <div class="flex justify-end mb-2"><button type="button" onclick="printTeamSchedule('varsity')" class="rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2 text-xs font-bold uppercase text-slate-200 hover:border-red-400 hover:text-white transition">&#128424; Print Fridge Schedule</button><button type="button" onclick="downloadScheduleIcs('boys')" class="rounded-xl border border-amber-400/60 bg-amber-500/15 px-3.5 py-2 text-xs font-extrabold uppercase text-amber-200 hover:bg-amber-500/30 hover:text-white transition">&#128197; Add to Phone Calendar (.ics)</button></div>
           <div id="varsity-schedule-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </div>
+
+        <!-- Boys JV Schedule & Results Card -->
+        <div class="space-y-4 pt-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="text-xs font-bold uppercase tracking-[0.2em] text-blue-400">ScheduleGalaxy &amp; FloWrestling Results</div>
+              <h2 class="font-display text-3xl font-bold uppercase text-white"><span class="season-label">2026–27</span> Boys JV Schedule &amp; Results</h2>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" data-jvsf="all" onclick="filterJvSchedule('all')" class="jvsf-btn rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-bold uppercase text-white">All</button>
+              <button type="button" data-jvsf="home" onclick="filterJvSchedule('home')" class="jvsf-btn rounded-lg bg-slate-800 px-3 py-1.5 text-xs font-bold uppercase text-slate-300 hover:text-white">Home</button>
+              <button type="button" data-jvsf="away" onclick="filterJvSchedule('away')" class="jvsf-btn rounded-lg bg-slate-800 px-3 py-1.5 text-xs font-bold uppercase text-slate-300 hover:text-white">Away</button>
+              <button type="button" data-jvsf="tournament" onclick="filterJvSchedule('tournament')" class="jvsf-btn rounded-lg bg-slate-800 px-3 py-1.5 text-xs font-bold uppercase text-slate-300 hover:text-white">Tournaments</button>
+              <a href="https://www.schedulegalaxy.com/schools/440/teams/164919" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-blue-500/40 bg-blue-600/20 px-3 py-1.5 text-xs font-bold uppercase text-blue-200 hover:text-white">ScheduleGalaxy &nearr;</a>
+            </div>
+          </div>
+          <div id="jv-schedule-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </div>
+        <div>
         </div>
 
         <!-- Season-by-Season Boys Stats Archive (2014–15 to 2026–27) -->
@@ -1829,6 +1967,7 @@
             </div>
 
             <form id="gear-exchange-form" onsubmit="submitGearExchangeItem(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+              <div class="pw-honeypot" aria-hidden="true"><label for="gear-website-trap">Leave this field empty</label><input id="gear-website-trap" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
               <div class="space-y-1">
                 <label for="gear-category" class="block text-[11px] font-bold uppercase tracking-wider text-slate-300">Item Type *</label>
                 <select id="gear-category" required class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-xs font-semibold text-white focus:border-emerald-400 focus:outline-none">
@@ -2094,6 +2233,7 @@
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
             <!-- Lightweight Alumni Check-In Form -->
             <form id="alumni-checkin-form" onsubmit="submitAlumniCheckin(event)" class="lg:col-span-5 rounded-xl border border-slate-800 bg-slate-950/80 p-4 space-y-3 text-xs">
+              <div class="pw-honeypot" aria-hidden="true"><label for="alumni-website-trap">Leave this field empty</label><input id="alumni-website-trap" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
               <div class="font-extrabold uppercase text-amber-300">Alumni Check-In (30 Seconds)</div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <div>
@@ -2212,6 +2352,10 @@
             <button type="button" onclick="switchTab('scoreboard')" class="rounded-xl border border-slate-700 bg-slate-900 px-4 py-2 text-xs font-bold uppercase text-slate-200 hover:border-red-500 transition">Scoreboard &rarr;</button>
           </div>
         </div>
+        <aside class="rounded-2xl border border-amber-400/45 bg-amber-500/10 px-4 py-3.5 text-xs leading-relaxed text-amber-100" aria-label="Sports nutrition safety notice">
+          <strong class="block mb-1 text-[11px] uppercase tracking-wider text-amber-200">Important athlete-safety notice</strong>
+          This hub is educational, and its examples or calculator estimates are not individualized medical or sports-nutrition prescriptions. Children and teens should not use calorie, hydration, or weight targets without a parent or guardian and a qualified pediatric sports dietitian or licensed clinician. Never dehydrate, restrict food, use saunas or sweat suits, or rapidly cut weight to make a wrestling class. Stop activity and seek medical help for signs of heat illness or severe dehydration.
+        </aside>
 
         <!-- 1. Post-Weigh-In Rehydration Timeline -->
         <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-5 border-t-4 border-t-sky-400">
@@ -3146,6 +3290,7 @@
             <div id="quickpay-buttons" class="flex flex-wrap gap-2"></div>
 
             <div class="flex flex-col sm:flex-row items-center gap-3 pt-1">
+              <div class="pw-honeypot" aria-hidden="true"><label for="donate-website-trap">Leave this field empty</label><input id="donate-website-trap" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
               <button type="button" onclick="recordLocalPledge()" class="flex-1 rounded-xl bg-gradient-to-r from-red-600 to-amber-500 px-6 py-3.5 text-xs font-extrabold uppercase tracking-wider text-white shadow-lg hover:from-red-500 hover:to-amber-400 transition">
                 Complete Pledge &amp; Join Supporter Wall
               </button>
@@ -3236,6 +3381,7 @@
                 <input id="vol-notes" type="text" placeholder="e.g., Free for home duals / Have 2 pairs of youth size 5 shoes" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2.5 text-sm text-white placeholder-slate-400 focus:border-sky-400 focus:outline-none" />
               </div>
 
+              <div class="pw-honeypot" aria-hidden="true"><label for="volunteer-website-trap">Leave this field empty</label><input id="volunteer-website-trap" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
               <button type="button" onclick="submitVolunteerSignup()" class="w-full rounded-xl bg-sky-500 px-5 py-3 text-xs font-extrabold uppercase tracking-wider text-slate-950 shadow-lg hover:bg-sky-400 transition">
                 I'm In — Send Volunteer Note to Coach
               </button>
@@ -3311,6 +3457,7 @@
 
           <!-- Separate Pin-a-Thon Pledge Form -->
           <form onsubmit="submitPinAThonPledge(event)" class="rounded-xl border border-slate-800 bg-slate-950/75 p-5 space-y-4 text-xs">
+            <div class="pw-honeypot" aria-hidden="true"><label for="pinathon-website-trap">Leave this field empty</label><input id="pinathon-website-trap" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
               <div>
                 <label class="block font-bold uppercase text-slate-300 mb-1.5">Pledge Per Pin *</label>
@@ -3738,7 +3885,7 @@
       <form onsubmit="verifyCoachPin(event)" class="space-y-3 text-xs">
         <div>
           <label for="coach-pin-input" class="block font-bold uppercase text-slate-300 mb-1">Enter Coach PIN</label>
-          <input id="coach-pin-input" type="password" inputmode="numeric" autocomplete="off" required placeholder="Enter PIN..." class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2.5 text-white focus:border-amber-400 focus:outline-none" />
+          <input id="coach-pin-input" type="password" autocomplete="off" required placeholder="Enter PIN..." class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2.5 text-white focus:border-amber-400 focus:outline-none" />
         </div>
         <div id="coach-pin-error" class="hidden text-xs font-bold text-red-400">Incorrect Coach PIN. Please try again.</div>
         <button type="submit" class="w-full rounded-xl bg-amber-500 py-2.5 text-xs font-extrabold uppercase text-slate-950 hover:bg-amber-400 transition">Unlock Coach Setup</button>
@@ -3881,6 +4028,32 @@
             </div>
           </div>
         </div>
+        <div class="rounded-2xl border border-sky-500/30 bg-slate-950/85 p-4 sm:p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2"><div><div class="text-[10px] font-extrabold uppercase tracking-widest text-sky-300">Coach-only result entry</div><h3 class="font-display text-2xl font-bold uppercase text-white">Log Girls Freestyle &amp; Off-Season Results</h3><p class="text-[11px] text-slate-400">Girls Co-Op Freestyle can be assigned to either in-season or offseason. Those two records remain separate; other event-ledger entries remain offseason.</p></div><button type="button" onclick="downloadVaultExport('offseason_csv', 'schenectady-year-round-results.csv')" class="rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-3 py-2 text-[10px] font-extrabold uppercase text-emerald-200">Export Results CSV</button></div>
+          <form id="offseason-coach-form" onsubmit="submitOffseasonResult(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <label class="sm:col-span-2 text-[10px] font-bold uppercase text-slate-400">Wrestler name *<input id="os-entry-wrestler" list="os-roster-options" required maxlength="90" onchange="autoSetOffseasonDivision()" placeholder="Choose or type athlete name" class="mt-1 w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-xs text-white" /><datalist id="os-roster-options"></datalist></label>
+            <label class="text-[10px] font-bold uppercase text-slate-400">Program *<select id="os-entry-division" required onchange="updateOffseasonCompetitionPeriod()" class="mt-1 w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-xs text-white"><option>Boys Varsity/JV</option><option>Girls Co-Op</option><option>Youth / Club</option><option>Alumni / Open</option></select></label>
+            <label class="text-[10px] font-bold uppercase text-slate-400">Competition category *<select id="os-entry-period" required onchange="updateOffseasonCompetitionPeriod()" class="mt-1 w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-xs text-white"><option value="off-season" selected>Off-Season</option><option value="in-season" disabled>Girls In-Season Freestyle</option></select></label>
+            <label class="text-[10px] font-bold uppercase text-slate-400">Competition year *<input id="os-entry-year" type="number" min="1990" max="2027" value="2027" required class="mt-1 w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-xs text-white" /></label>
+            <label class="text-[10px] font-bold uppercase text-slate-400">Wrestling style *<select id="os-entry-style" required onchange="updateOffseasonCompetitionPeriod()" class="mt-1 w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-xs text-white"><option>Freestyle</option><option>Greco-Roman</option><option>Folkstyle</option><option>All Styles</option></select></label>
+            <label class="text-[10px] font-bold uppercase text-slate-400">Age group *<select id="os-entry-age" required class="mt-1 w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-xs text-white"><option>High School</option><option>16U</option><option>Junior</option><option>15U</option><option>14U</option><option>12U</option><option>Youth</option><option>Senior / Open</option></select></label>
+            <label class="sm:col-span-2 text-[10px] font-bold uppercase text-slate-400">Event name *<input id="os-entry-event" required maxlength="120" placeholder="e.g., NY-USAW Freestyle State Championships" class="mt-1 w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-xs text-white" /></label>
+            <label class="text-[10px] font-bold uppercase text-slate-400">Weight class<input id="os-entry-weight" maxlength="24" placeholder="e.g., 132 lbs" class="mt-1 w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-xs text-white" /></label>
+            <label class="text-[10px] font-bold uppercase text-slate-400">Result source *<select id="os-entry-provider" required class="mt-1 w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-xs text-white"><option>FloWrestling</option><option>TrackWrestling</option><option>USA Bracketing</option><option>NY-USAW</option><option>Journeymen / Other</option></select></label>
+            <label class="text-[10px] font-bold uppercase text-slate-400">Matches *<input id="os-entry-matches" type="number" min="1" max="100" step="1" required placeholder="5" class="mt-1 w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-xs text-white" /></label>
+            <label class="text-[10px] font-bold uppercase text-slate-400">Wins *<input id="os-entry-wins" type="number" min="0" max="100" step="1" required placeholder="4" class="mt-1 w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-xs text-white" /></label>
+            <label class="text-[10px] font-bold uppercase text-slate-400">Event date<input id="os-entry-date" type="date" class="mt-1 w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-xs text-white" /></label>
+            <label class="text-[10px] font-bold uppercase text-slate-400">Pin wins<input id="os-entry-pins" type="number" min="0" max="100" step="1" value="0" class="mt-1 w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-xs text-white" /></label>
+            <label class="text-[10px] font-bold uppercase text-slate-400">Tech-fall wins<input id="os-entry-tf" type="number" min="0" max="100" step="1" value="0" class="mt-1 w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-xs text-white" /></label>
+            <label class="text-[10px] font-bold uppercase text-slate-400">Major-decision wins<input id="os-entry-md" type="number" min="0" max="100" step="1" value="0" class="mt-1 w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-xs text-white" /></label>
+            <label class="text-[10px] font-bold uppercase text-slate-400">Placement / honor<input id="os-entry-placement" maxlength="60" placeholder="Champion, 3rd place, All-American…" class="mt-1 w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-xs text-white" /></label>
+            <label class="sm:col-span-2 lg:col-span-3 text-[10px] font-bold uppercase text-slate-400">Public event link (recommended)<input id="os-entry-url" type="url" maxlength="260" placeholder="https://... official bracket or results page" class="mt-1 w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-xs text-white" /></label>
+            <p id="os-entry-period-note" class="sm:col-span-2 lg:col-span-4 rounded-lg border border-slate-700 bg-slate-900/60 px-3 py-2 text-[10px] leading-relaxed text-slate-400">In-season is available only for Girls Co-Op Freestyle. Other event-ledger entries remain in the off-season category; school-season folkstyle stays in the official season profiles.</p>
+            <div class="sm:col-span-2 lg:col-span-4 flex flex-wrap items-center gap-2"><button id="os-entry-submit" type="submit" class="rounded-xl bg-sky-600 px-5 py-2.5 text-[11px] font-extrabold uppercase text-white hover:bg-sky-500">Save Wrestling Result</button><span id="os-entry-status" role="status" class="text-[11px] text-slate-400">Saved results appear in the matching season category after confirmation.</span></div>
+          </form>
+          <div class="border-t border-slate-800 pt-3 space-y-2"><div class="flex flex-wrap justify-between gap-2"><div class="text-[10px] font-extrabold uppercase text-slate-300">Existing event entries</div><span class="text-[10px] text-slate-500">Use Remove to correct a record, then add it again.</span></div><div id="os-coach-entry-list" class="space-y-2"><div class="text-[11px] text-slate-500">Loading current entries…</div></div></div>
+        </div>
+
         <div class="flex flex-wrap items-center gap-2.5">
           <button type="button" onclick="saveCoachConfig()" class="rounded-xl bg-emerald-600 px-5 py-2.5 font-extrabold uppercase text-white hover:bg-emerald-500">Save Settings &amp; Sync Now</button>
           <button type="button" onclick="testLiveFeeds()" class="rounded-xl border border-blue-500/40 bg-blue-600/20 px-4 py-2.5 font-bold uppercase text-blue-200 hover:bg-blue-600/30">Test Live Connections</button>
@@ -4178,6 +4351,7 @@
   <!-- ========================================================= -->
   <!-- APPLICATION LOGIC & AUTO-UPDATE ENGINE                    -->
   <!-- ========================================================= -->
+  <script src="/assets/js/offseason-dashboard.js"></script>
   <script src="/assets/js/site-app.js"></script>
   <button id="back-to-top-btn" type="button" aria-label="Back to top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" class="fixed bottom-20 lg:bottom-6 right-4 z-30 hidden items-center justify-center h-11 w-11 rounded-full border border-slate-700 bg-slate-900/95 text-white shadow-xl backdrop-blur-md hover:border-red-500 hover:bg-red-600 transition">&uarr;</button>
   <!-- PWA Install App Helper Modal (iPhone & Android) -->

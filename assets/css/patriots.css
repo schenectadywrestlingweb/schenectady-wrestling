@@ -267,3 +267,13 @@ footer a, footer button { transition: color .18s ease; }
   body.arena-bg { color: #111 !important; background: #fff !important; }
   .glass-card { box-shadow: none !important; background: #fff !important; border: 1px solid #bbb !important; }
 }
+
+.hover\:bg-amber-500\/20:hover { background-color: rgb(245 158 11 / 0.2); }
+
+/* v4.3.1: retain the original flat Patriots navigation; keep form traps and drawer labels. */
+.pw-mobile-drawer-group-label { margin: 17px 0 8px; color: #e0b95d; font-size: 9px; font-weight: 900; letter-spacing: .15em; text-transform: uppercase; }
+.pw-honeypot { position: absolute !important; left: -10000px !important; top: auto !important; width: 1px !important; height: 1px !important; overflow: hidden !important; }
+@media (max-width: 1050px) {
+  .pw-primary-nav { gap: 2px; }
+  .pw-primary-nav .nav-btn { padding-inline: 9px !important; font-size: 9px !important; }
+}
