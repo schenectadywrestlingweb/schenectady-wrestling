@@ -1,17 +1,6 @@
 (function () {
-    // 1) Hide the quick-tab strip when scrolling down, show on scroll up (phones only)
-    var lastY = window.scrollY, ticking = false;
-    window.addEventListener('scroll', function () {
-      if (ticking) return; ticking = true;
-      requestAnimationFrame(function () {
-        var y = window.scrollY, d = y - lastY;
-        if (window.innerWidth < 1024) {
-          if (y > 160 && d > 6) document.body.classList.add('qt-hidden');
-          else if (d < -6 || y < 80) document.body.classList.remove('qt-hidden');
-        }
-        lastY = y; ticking = false;
-      });
-    }, { passive: true });
+    // 1) Keep mobile quick-tab strip stable (no erratic scroll-hiding)
+    document.body.classList.remove('qt-hidden');
 
     // 2) Goal bar at $0 reads as a launch, not a failure
     function kickoff() {
@@ -34,5 +23,3 @@
     if (goalCard && window.MutationObserver) new MutationObserver(kickoff).observe(goalCard, { childList: true, characterData: true, subtree: true });
     kickoff();
   })();
-/* pw-desktop-drawer-sync */
-window.addEventListener('resize', function () { if (window.innerWidth >= 768 && typeof window.toggleMobileMenu === 'function') window.toggleMobileMenu(false); });

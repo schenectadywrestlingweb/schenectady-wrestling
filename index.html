@@ -4370,9 +4370,8 @@
       header button.group > div.leading-tight > div:first-child { white-space: normal; }
     }
     @media (max-width: 400px) { header .font-display.text-xl { font-size: 1rem; } }
-    /* Quick-tab strip tucks away while reading, returns on scroll up */
-    #mobile-quick-tabs { transition: max-height .25s ease, opacity .2s ease, padding .25s ease; max-height: 64px; overflow: hidden; }
-    body.qt-hidden #mobile-quick-tabs { max-height: 0; opacity: 0; padding-top: 0; padding-bottom: 0; border-top-width: 0; pointer-events: none; }
+    /* Mobile quick-tab strip stays cleanly scrollable without jumping on scroll */
+    #mobile-quick-tabs { overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; }
     /* Touch devices: comfortable tap targets for small chips & inline links */
     @media (pointer: coarse) {
       .tab-pane button[class*="py-1"], .tab-pane button[class*="py-0.5"] { min-height: 40px; }
