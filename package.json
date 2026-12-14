@@ -1,6 +1,6 @@
 {
   "name": "schenectady-patriots-wrestling-hub",
-  "version": "4.3.1",
+  "version": "4.3.0",
   "private": true,
   "description": "Schenectady Patriots Wrestling hub with complete responsive rebuild, public multi-season athlete history imports, year-round competition-period ledger with separate girls in-season/off-season freestyle analytics, public results feed and performance analytics, protected Netlify coach tools, PWA, and accessibility improvements.",
   "dependencies": {
@@ -16,8 +16,7 @@
     "test:offseason": "node scripts/test-offseason-parser.mjs",
     "test:security": "node scripts/test-security.mjs",
     "test:classification": "node scripts/test-season-classification.mjs",
-    "test:public-results": "node scripts/test-public-results.mjs",
-    "test:all": "npm run test:career && npm run test:offseason && npm run test:classification && npm run test:public-results && npm run test:security"
+    "test:all": "npm run test:career && npm run test:offseason && npm run test:classification && npm run test:security"
   },
   "devDependencies": {
     "tailwindcss": "3.4.17"

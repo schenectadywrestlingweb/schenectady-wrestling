@@ -707,51 +707,47 @@
         <button type="button" data-tab="varsity" onclick="switchTab('varsity')" class="nav-btn">Boys Varsity &amp; JV</button>
         <button type="button" data-tab="girls" onclick="switchTab('girls')" class="nav-btn">Girls Co-Op</button>
         <button type="button" data-tab="youth" onclick="switchTab('youth')" class="nav-btn">Youth 1–6</button>
-        <button type="button" data-tab="offseason" onclick="switchTab('offseason')" class="nav-btn">Performance</button>
         <button type="button" data-tab="nutrition" onclick="switchTab('nutrition')" class="nav-btn">Fuel</button>
         <button type="button" data-tab="strength" onclick="switchTab('strength')" class="nav-btn">Strength</button>
         <button type="button" data-tab="history" onclick="switchTab('history')" class="nav-btn">Champions</button>
-        <button type="button" onclick="openWrestlerDirectory()" class="nav-btn">Profiles</button>
         <button type="button" data-tab="supporters" onclick="openSupportersPage()" class="nav-btn">Supporters</button>
         <button type="button" data-tab="coaches" onclick="switchTab('coaches')" class="nav-btn">Coaches</button>
       </nav>
       <div id="mobile-quick-tabs" class="pw-mobile-quick" aria-label="Quick navigation">
         <button type="button" data-qtab="home" onclick="switchTab('home')" class="mqtab-btn">Home</button>
         <button type="button" data-qtab="scoreboard" onclick="switchTab('scoreboard')" class="mqtab-btn">Scores</button>
-        <button type="button" data-qtab="offseason" onclick="switchTab('offseason')" class="mqtab-btn">Performance</button>
-        <button type="button" data-qtab="varsity" onclick="switchTab('varsity')" class="mqtab-btn">Teams</button>
-        <button type="button" onclick="openWrestlerDirectory()" class="mqtab-btn">Profiles</button>
+        <button type="button" data-qtab="varsity" onclick="switchTab('varsity')" class="mqtab-btn">Boys</button>
+        <button type="button" data-qtab="girls" onclick="switchTab('girls')" class="mqtab-btn">Girls</button>
         <button type="button" data-qtab="youth" onclick="switchTab('youth')" class="mqtab-btn">Youth</button>
+        <button type="button" data-qtab="nutrition" onclick="switchTab('nutrition')" class="mqtab-btn">Fuel</button>
+        <button type="button" data-qtab="strength" onclick="switchTab('strength')" class="mqtab-btn">Strength</button>
+        <button type="button" data-qtab="history" onclick="switchTab('history')" class="mqtab-btn">Champions</button>
+        <button type="button" data-qtab="supporters" onclick="openSupportersPage()" class="mqtab-btn">Supporters</button>
+        <button type="button" data-qtab="coaches" onclick="switchTab('coaches')" class="mqtab-btn">Coaches</button>
         <button type="button" data-qtab="donate" onclick="openDonate('boys')" class="mqtab-btn">Give</button>
       </div>
       <div id="mobile-menu" class="mobile-drawer" aria-label="All site sections">
         <div class="mobile-drawer-inner">
           <div class="pw-mobile-drawer-content">
             <div class="pw-mobile-drawer-heading">Explore Schenectady Wrestling</div>
-            <div class="pw-mobile-drawer-group-label">Teams &amp; competition</div>
             <div class="pw-mobile-menu-grid">
               <button type="button" onclick="switchTab('home')">Home Hub <span>↗</span></button>
-              <button type="button" onclick="switchTab('scoreboard')">Schedule &amp; Results <span>↗</span></button>
+              <button type="button" onclick="switchTab('scoreboard')">Scores &amp; Schedule <span>↗</span></button>
               <button type="button" onclick="switchTab('varsity')">Boys Varsity &amp; JV <span>↗</span></button>
               <button type="button" onclick="switchTab('girls')">Girls Co-Op <span>↗</span></button>
-              <button type="button" onclick="openWrestlerDirectory()">Wrestler Profiles <span>↗</span></button>
-              <button type="button" onclick="switchTab('offseason')">Year-Round Performance <span>↗</span></button>
-              <button type="button" onclick="switchTab('youth')">Youth Program (Free) <span>↗</span></button>
-            </div>
-            <div class="pw-mobile-drawer-group-label">Training &amp; program</div>
-            <div class="pw-mobile-menu-grid">
+              <button type="button" onclick="switchTab('youth')">Youth 1–6 (Free) <span>↗</span></button>
               <button type="button" onclick="switchTab('nutrition')">Fuel &amp; Hydration <span>↗</span></button>
               <button type="button" onclick="switchTab('strength')">Strength &amp; Conditioning <span>↗</span></button>
-              <button type="button" onclick="switchTab('history')">Hall of Champions <span>↗</span></button>
+              <button type="button" onclick="switchTab('history')">Champions <span>↗</span></button>
               <button type="button" onclick="openSupportersPage()">Supporters Wall <span>↗</span></button>
               <button type="button" onclick="switchTab('coaches')">Coaches &amp; Staff <span>↗</span></button>
-              <button type="button" onclick="openDonate('boys')">Support the Program <span>↗</span></button>
+              <button type="button" onclick="openDonate('boys')">Donations &amp; Fundraising <span>↗</span></button>
             </div>
             <div class="pw-mobile-menu-footer"><button type="button" onclick="promptInstallApp(); toggleMobileMenu(false)">Install the Patriots App</button><span>Electric City Grit. Patriot Legacy.</span></div>
           </div>
         </div>
       </div>
-    </div>
+</div>
   </header>
 
   <!-- ========================================================= -->
@@ -1344,20 +1340,6 @@
           </article>
         </section>
 
-        <section id="os-public-stats" class="glass-card rounded-2xl border border-sky-500/25 p-4 sm:p-5 space-y-3" aria-live="polite">
-          <div class="flex flex-wrap items-end justify-between gap-2">
-            <div><div class="text-[10px] font-extrabold uppercase tracking-widest text-sky-300">Public source snapshot · not coach ledger totals</div><h2 class="font-display text-xl sm:text-2xl font-bold uppercase text-white">Verified Off-Season Results</h2><p class="text-[11px] text-slate-400">Publicly visible results linked to original event sources. These are partial documented outcomes, not a complete season record.</p></div>
-            <span id="os-public-snapshot-label" class="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-[10px] font-bold uppercase text-slate-300">Source snapshot</span>
-          </div>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-3"><div class="text-[9px] font-bold uppercase tracking-wider text-slate-400">Documented wins</div><div id="os-public-stat-wins" class="mt-1 text-2xl font-black tabular-nums text-white">—</div></div>
-            <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-3"><div class="text-[9px] font-bold uppercase tracking-wider text-slate-400">Falls</div><div id="os-public-stat-falls" class="mt-1 text-2xl font-black tabular-nums text-white">—</div></div>
-            <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-3"><div class="text-[9px] font-bold uppercase tracking-wider text-slate-400">Technical falls</div><div id="os-public-stat-tf" class="mt-1 text-2xl font-black tabular-nums text-white">—</div></div>
-            <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-3"><div class="text-[9px] font-bold uppercase tracking-wider text-slate-400">Events represented</div><div id="os-public-stat-events" class="mt-1 text-2xl font-black tabular-nums text-white">—</div></div>
-          </div>
-          <p id="os-public-stat-note" class="text-[10px] leading-relaxed text-slate-500">Public event results are loaded separately from the coach-entered W–L ledger.</p>
-        </section>
-
         <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2"><div><h2 class="font-display text-2xl font-bold uppercase text-white">Performance filters</h2><p class="text-[11px] text-slate-400">The selected category is shown on its own. Girls in-season freestyle is never added to the girls offseason freestyle totals.</p></div><span id="os-active-category-label" class="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-[10px] font-bold uppercase text-slate-200">Off-Season Results</span><span id="os-data-status" class="text-[10px] font-bold uppercase text-slate-400">Loading data…</span></div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -1393,8 +1375,8 @@
         </div>
 
         <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-3">
-          <div class="flex flex-wrap items-end justify-between gap-2"><div><div class="text-[10px] font-extrabold uppercase tracking-widest text-sky-300">Publicly indexed coverage</div><h2 class="font-display text-2xl font-bold uppercase text-white">Verified Off-Season Results &amp; Reports</h2><p class="text-[11px] text-slate-400">Source-linked individual results, tournament statistics, articles, and event recaps. Public snippets remain separate from coach-entered W–L totals.</p></div><span id="os-public-count" class="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-[10px] font-bold uppercase text-slate-300">0 source records</span></div>
-          <div id="os-public-results" class="grid grid-cols-1 md:grid-cols-2 gap-3"><div class="empty-state col-span-full"><strong>Loading source-backed results…</strong>Public results load independently of the coach ledger.</div></div>
+          <div class="flex flex-wrap items-end justify-between gap-2"><div><div class="text-[10px] font-extrabold uppercase tracking-widest text-sky-300">Publicly indexed coverage</div><h2 class="font-display text-2xl font-bold uppercase text-white">Published Off-Season Reports</h2><p class="text-[11px] text-slate-400">Source-linked articles, rankings, and event recaps. Published record lines are shown as reported and are not added to the coach-entered team totals.</p></div><span id="os-public-count" class="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-[10px] font-bold uppercase text-slate-300">0 reports</span></div>
+          <div id="os-public-results" class="grid grid-cols-1 md:grid-cols-2 gap-3"><div class="empty-state col-span-full"><strong>No published off-season results in this snapshot yet.</strong>The scheduled source search will add entries when a public publisher indexes a rostered athlete’s off-season result. Coaches can enter official event totals above through Coach Setup.</div></div>
         </div>
 
         <div class="rounded-2xl border border-sky-500/25 bg-sky-950/20 p-4 sm:p-5 space-y-2">

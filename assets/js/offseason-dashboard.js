@@ -8,11 +8,8 @@
   const CACHE_KEY = 'scsd_offseason_public_v1';
   const VAULT_URL = '/api/vault?fresh=1';
   const NEWS_URL = '/data/news-latest.json';
-  const VERIFIED_RESULTS_URL = '/data/offseason-verified-results.json';
   let entries = [];
   let reports = [];
-  let verifiedResults = [];
-  let verifiedSnapshot = null;
   let roster = [];
   let lastLoadAt = 0;
   let loading = false;
@@ -73,22 +70,6 @@
       return true;
     });
   };
-
-  function filteredVerifiedResults() {
-    const f = getSelectedFilters();
-    if (f.period !== 'off-season') return [];
-    return verifiedResults.filter((item) => {
-      if (item.competitionPeriod !== 'off-season') return false;
-      if (f.division !== 'all' && item.division !== f.division) return false;
-      if (f.style !== 'all' && item.style !== f.style) return false;
-      if (f.year !== 'all' && String(item.year) !== f.year) return false;
-      if (f.search) {
-        const text = normalizeKey([item.wrestler, item.eventName, item.ageGroup, item.weightClass, item.resultSummary].join(' '));
-        if (!text.includes(f.search)) return false;
-      }
-      return true;
-    });
-  }
 
   function cacheEntries(list) {
     try { localStorage.setItem(CACHE_KEY, JSON.stringify({ savedAt: Date.now(), entries: list })); } catch (_) {}
@@ -206,7 +187,7 @@
     });
     const rows = Array.from(groups.values()).sort((a, b) => b.wins - a.wins || (b.wins + b.losses) - (a.wins + a.losses) || a.wrestler.localeCompare(b.wrestler));
     if (!rows.length) {
-      body.innerHTML = '<tr><td colspan="6" class="px-3 py-9 text-center text-slate-400">No coach-entered W–L rows match these filters yet. Publicly verified event results are listed separately below and are not treated as a complete record.</td></tr>';
+      body.innerHTML = '<tr><td colspan="6" class="px-3 py-9 text-center text-slate-400">No coach-entered results match these filters yet. Coaches can add event results through Coach Setup.</td></tr>';
       return;
     }
     body.innerHTML = rows.map((row) => {
@@ -248,7 +229,7 @@
     if (!box) return;
     const sorted = list.slice().sort((a, b) => String(b.eventDate || b.year || '').localeCompare(String(a.eventDate || a.year || '')) || String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
     if (!sorted.length) {
-      box.innerHTML = '<div class="col-span-full rounded-xl border border-slate-800 bg-slate-950/60 p-4 text-xs text-slate-400">No coach-entered tournament ledger rows match these filters. Check the Verified Off-Season Results section for public event-source entries.</div>';
+      box.innerHTML = '<div class="col-span-full rounded-xl border border-slate-800 bg-slate-950/60 p-4 text-xs text-slate-400">No tournament event entries match the selected filters.</div>';
       return;
     }
     box.innerHTML = sorted.slice(0, 60).map((item) => {
@@ -260,85 +241,24 @@
     }).join('');
   }
 
-  function renderVerifiedPublicStats() {
-    const panel = byId('os-public-stats');
-    const f = getSelectedFilters();
-    const compatible = f.period === 'off-season' &&
-      (f.division === 'all' || f.division === 'Girls Co-Op') &&
-      (f.style === 'all' || f.style === 'Freestyle') &&
-      (f.year === 'all' || f.year === '2026');
-    if (panel) panel.hidden = !compatible;
-    const rows = filteredVerifiedResults();
-    const totals = rows.reduce((acc, item) => {
-      acc.wins += Number(item.documentedWins) || 0;
-      acc.falls += Number(item.falls) || 0;
-      acc.techFalls += Number(item.techFalls) || 0;
-      acc.events.add(normalizeKey(item.eventName));
-      acc.athletes.add(normalizeKey(item.wrestler));
-      return acc;
-    }, { wins: 0, falls: 0, techFalls: 0, events: new Set(), athletes: new Set() });
-    const values = {
-      'os-public-stat-wins': totals.wins.toLocaleString(),
-      'os-public-stat-falls': totals.falls.toLocaleString(),
-      'os-public-stat-tf': totals.techFalls.toLocaleString(),
-      'os-public-stat-events': totals.events.size.toLocaleString()
-    };
-    Object.keys(values).forEach((id) => { const el = byId(id); if (el) el.textContent = values[id]; });
-    const snapshotLabel = byId('os-public-snapshot-label');
-    if (snapshotLabel) {
-      const refreshed = verifiedSnapshot && verifiedSnapshot.retrievedAt ? new Date(verifiedSnapshot.retrievedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '';
-      snapshotLabel.textContent = rows.length + ' verified event entries' + (refreshed ? ' • checked ' + refreshed : '');
-    }
-    const note = byId('os-public-stat-note');
-    if (note) {
-      if (rows.length) {
-        note.textContent = totals.athletes.size + ' rostered athlete' + (totals.athletes.size === 1 ? '' : 's') + ' represented. These are publicly documented wins across ' + totals.events.size + ' events; they do not establish a complete season W–L record and are not mixed into coach-entered totals or girls’ in-season freestyle.';
-      } else {
-        note.textContent = 'No public source results match the current filters. These source records are kept separate from the coach-entered ledger and from girls’ in-season freestyle.';
-      }
-    }
-  }
-
-  function renderVerifiedResultCard(item) {
-    const sourceUrl = validHttpUrl(item.sourceUrl);
-    const secondaryUrl = validHttpUrl(item.secondarySourceUrl || item.eventInfoUrl);
-    const methodBits = [];
-    if (Number(item.falls)) methodBits.push(Number(item.falls) + ' falls');
-    if (Number(item.techFalls)) methodBits.push(Number(item.techFalls) + ' technical fall' + (Number(item.techFalls) === 1 ? '' : 's'));
-    const methods = methodBits.length ? '<div class="mt-2 text-[10px] font-bold text-emerald-200">Documented win methods: ' + methodBits.map(escapeHtml).join(' • ') + '</div>' : '';
-    const links = (sourceUrl ? '<a href="' + escapeHtml(sourceUrl) + '" target="_blank" rel="noopener noreferrer" class="inline-block text-[10px] font-bold text-sky-300 hover:underline">Open source result ↗</a>' : '') +
-      (secondaryUrl ? '<a href="' + escapeHtml(secondaryUrl) + '" target="_blank" rel="noopener noreferrer" class="ml-3 inline-block text-[10px] font-bold text-slate-300 hover:underline">' + (item.secondarySource ? escapeHtml(item.secondarySource) : 'Event details') + ' ↗</a>' : '');
-    return '<article class="rounded-xl border border-sky-500/25 bg-slate-950/75 p-4 space-y-2">' +
-      '<div class="flex flex-wrap items-center justify-between gap-2"><span class="text-[10px] font-bold uppercase tracking-wider text-sky-300">' + escapeHtml(item.source || 'Verified public source') + ' • ' + escapeHtml(item.dateLabel || item.date || item.year) + '</span><span class="rounded-md border border-amber-500/30 bg-amber-500/10 px-2 py-1 text-[9px] font-bold uppercase text-amber-200">Off-Season Freestyle</span></div>' +
-      '<h3 class="font-bold text-white">' + escapeHtml(item.eventName) + '</h3>' +
-      '<div class="text-[10px] text-slate-400">' + escapeHtml(item.wrestler) + ' • ' + escapeHtml(item.division) + ' • ' + escapeHtml(item.ageGroup || 'Age group n/a') + ' • ' + escapeHtml(item.weightClass || 'Weight n/a') + '</div>' +
-      '<p class="text-xs leading-relaxed text-slate-200">' + escapeHtml(item.resultSummary) + '</p>' + methods +
-      '<p class="text-[10px] leading-relaxed text-slate-500">' + escapeHtml(item.recordCaveat || 'Partial public result; not a complete event W–L record.') + '</p>' +
-      '<div class="pt-1">' + links + '</div></article>';
-  }
-
   function renderPublicReports() {
     const box = byId('os-public-results');
     const count = byId('os-public-count');
+    if (count) count.textContent = reports.length + (reports.length === 1 ? ' report' : ' reports');
     if (!box) return;
     if (getSelectedFilters().period === 'in-season') {
-      if (count) count.textContent = 'Off-season hidden';
-      box.innerHTML = '<div class="empty-state col-span-full"><strong>Off-season source results are kept in their own category.</strong>These public freestyle results are not shown in the Girls In-Season Freestyle view and are never included in its record totals. Switch the competition category to Off-Season to review them.</div>';
+      box.innerHTML = '<div class="empty-state col-span-full"><strong>Off-season source reports are kept in their own category.</strong>These published reports are not shown in the Girls In-Season Freestyle view and are never included in its record totals. Switch the competition category to Off-Season to review them.</div>';
       return;
     }
-    const verified = filteredVerifiedResults().slice().sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
-    const reportHtml = reports.slice(0, 20).map((item) => {
+    if (!reports.length) {
+      box.innerHTML = '<div class="empty-state col-span-full"><strong>No published off-season results in this snapshot yet.</strong>The scheduled public-source search adds entries only when a public publisher indexes a rostered athlete’s off-season result. These reports are separate from the coach-entered event totals.</div>';
+      return;
+    }
+    box.innerHTML = reports.slice(0, 30).map((item) => {
       const recordLabel = item.record ? '<div class="mt-2 text-sm font-bold text-white">Reported record: ' + escapeHtml(item.record) + (item.recordScope === 'event' ? ' <span class="text-[10px] font-normal text-emerald-300">(event-specific)</span>' : ' <span class="text-[10px] font-normal text-amber-300">(reported, not added to totals)</span>') + '</div>' : '';
       const honorLabel = item.placement ? '<div class="mt-2 rounded-lg bg-amber-500/10 px-3 py-2 text-[11px] font-bold text-amber-200">' + escapeHtml(item.placement) + '</div>' : '';
       return '<article class="rounded-xl border border-slate-800 bg-slate-950/70 p-4"><div class="text-[10px] font-bold uppercase tracking-wider text-sky-300">' + escapeHtml(item.source || 'Public wrestling source') + ' • ' + escapeHtml(item.date || item.year || '') + '</div><h3 class="mt-1 font-bold text-white">' + escapeHtml(item.title || item.event || 'Off-season result report') + '</h3><div class="mt-1 text-[10px] text-slate-400">' + escapeHtml(item.wrestler) + (item.style ? ' • ' + escapeHtml(item.style) : '') + (item.ageGroup ? ' • ' + escapeHtml(item.ageGroup) : '') + '</div>' + recordLabel + honorLabel + '<a href="' + escapeHtml(item.url) + '" target="_blank" rel="noopener noreferrer" class="mt-3 inline-block text-[10px] font-bold text-sky-300 hover:underline">Open publisher report ↗</a></article>';
-    });
-    const cards = verified.map(renderVerifiedResultCard).concat(reportHtml);
-    if (count) count.textContent = verified.length + ' verified events • ' + reports.length + ' reports';
-    if (!cards.length) {
-      box.innerHTML = '<div class="empty-state col-span-full"><strong>No public source results match these filters.</strong>The public snapshot contains only source-linked results that could be verified. Coaches can add complete event W–L records through Coach Setup.</div>';
-      return;
-    }
-    box.innerHTML = cards.join('');
+    }).join('');
   }
 
   function renderCoachEntryList() {
@@ -371,27 +291,14 @@
     const girlsFs = entries.filter(isGirlsFreestyle);
     const inSeason = summarizeRecordRows(girlsFs.filter((item) => getCompetitionPeriod(item) === 'in-season'));
     const offSeason = summarizeRecordRows(girlsFs.filter((item) => getCompetitionPeriod(item) === 'off-season'));
-    const publicOffSeason = verifiedResults.filter((item) => item.division === 'Girls Co-Op' && item.style === 'Freestyle' && item.competitionPeriod === 'off-season');
-    const publicSummary = publicOffSeason.reduce((acc, item) => {
-      acc.wins += Number(item.documentedWins) || 0;
-      acc.events.add(normalizeKey(item.eventName));
-      acc.athletes.add(normalizeKey(item.wrestler));
-      return acc;
-    }, { wins: 0, events: new Set(), athletes: new Set() });
-    const paint = (prefix, stat, isOffSeason) => {
+    const paint = (prefix, stat) => {
       const record = byId(prefix + '-record');
       const detail = byId(prefix + '-detail');
       if (record) record.textContent = stat.wins + '–' + stat.losses;
-      if (detail) {
-        let label = 'Coach ledger: ' + stat.matches + ' matches • ' + percent(stat.wins, stat.losses) + ' win rate • ' + stat.events.size + ' events • ' + stat.placements + ' placements • ' + stat.athletes.size + ' athletes';
-        if (isOffSeason && publicSummary.wins) {
-          label += ' • Public sources: ' + publicSummary.wins + ' documented wins across ' + publicSummary.events.size + ' events (' + publicSummary.athletes.size + ' athletes; not added to W–L)';
-        }
-        detail.textContent = label;
-      }
+      if (detail) detail.textContent = stat.matches + ' matches • ' + percent(stat.wins, stat.losses) + ' win rate • ' + stat.events.size + ' events • ' + stat.placements + ' placements • ' + stat.athletes.size + ' athletes';
     };
-    paint('os-girls-inseason-fs', inSeason, false);
-    paint('os-girls-offseason-fs', offSeason, true);
+    paint('os-girls-inseason-fs', inSeason);
+    paint('os-girls-offseason-fs', offSeason);
   }
 
   function renderDashboard() {
@@ -441,7 +348,6 @@
     renderAgeBreakdown(list);
     renderYearBreakdown(list);
     renderEventResults(list);
-    renderVerifiedPublicStats();
     renderPublicReports();
   }
 
@@ -586,10 +492,9 @@
     const status = byId('os-data-status');
     if (status) status.textContent = 'Refreshing records…';
     try {
-      const [vaultResult, newsResult, verifiedResult] = await Promise.allSettled([
+      const [vaultResult, newsResult] = await Promise.allSettled([
         fetch(VAULT_URL, { cache: 'no-store' }).then((res) => res.json().then((json) => ({ ok: res.ok && json.ok === true, json, status: res.status }))),
-        fetch(NEWS_URL, { cache: 'no-cache' }).then((res) => { if (!res.ok) throw new Error('News feed unavailable'); return res.json(); }),
-        fetch(VERIFIED_RESULTS_URL, { cache: 'no-cache' }).then((res) => { if (!res.ok) throw new Error('Verified off-season results snapshot unavailable'); return res.json(); })
+        fetch(NEWS_URL, { cache: 'no-cache' }).then((res) => { if (!res.ok) throw new Error('News feed unavailable'); return res.json(); })
       ]);
       if (vaultResult.status === 'fulfilled' && vaultResult.value.ok && Array.isArray(vaultResult.value.json.offSeasonMatches)) {
         entries = vaultResult.value.json.offSeasonMatches.map((item) => ({ ...item, competitionPeriod: getCompetitionPeriod(item) }));
@@ -603,15 +508,6 @@
         if (status) status.textContent = (cached.length ? 'Offline copy • ' + cached.length + ' entries' : 'Cloud ledger unavailable • Coach entries appear after Netlify Blobs is enabled');
       }
       if (newsResult.status === 'fulfilled') reports = flattenPublicReports(newsResult.value);
-      if (verifiedResult.status === 'fulfilled' && verifiedResult.value && verifiedResult.value.ok === true && Array.isArray(verifiedResult.value.events)) {
-        verifiedSnapshot = verifiedResult.value;
-        verifiedResults = verifiedResult.value.events.filter((item) => item &&
-          item.competitionPeriod === 'off-season' && item.style === 'Freestyle' && item.division === 'Girls Co-Op' &&
-          Number.isInteger(Number(item.documentedWins)) && validHttpUrl(item.sourceUrl));
-      } else {
-        verifiedSnapshot = null;
-        verifiedResults = [];
-      }
       renderYearOptions();
       lastLoadAt = Date.now();
       renderDashboard();

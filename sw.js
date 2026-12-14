@@ -19,7 +19,6 @@ const CORE_ASSETS = [
   '/data/wrestler-career-history-status.json',
   '/data/wrestling-source-policy.json',
   '/data/news-latest.json',
-  '/data/offseason-verified-results.json',
   '/manifest.json',
   '/icon-192.png',
   '/icon-512.png',

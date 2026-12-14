@@ -3158,6 +3158,12 @@
         }
       });
 
+      document.querySelectorAll('.pw-nav-menu').forEach(function (menu) {
+        const containsCurrent = Boolean(menu.querySelector('.nav-btn[aria-current="page"]'));
+        menu.classList.toggle('is-active', containsCurrent);
+        menu.open = false;
+      });
+
       document.querySelectorAll('.mnav-btn').forEach(function (mb) {
         const active = mb.dataset.mtab === navHighlight;
         mb.setAttribute('aria-current', active ? 'page' : 'false');
