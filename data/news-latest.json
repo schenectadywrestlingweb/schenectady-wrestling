@@ -1,8 +1,11 @@
 {
   "ok": true,
-  "source": "verified-news-sync-2026-12-13",
+  "source": "github-actions-10h-news",
   "wrestlingOnly": true,
-  "syncedAt": "2026-12-13T22:20:00-05:00",
+  "rosterOnly": true,
+  "postGradWindowMonths": 12,
+  "eligibleWrestlerCount": 85,
+  "syncedAt": "2026-12-15T01:01:22.925Z",
   "ttlSeconds": 36000,
   "achievementsByWrestler": {
     "amy-erikson": [
@@ -26,7 +29,51 @@
       }
     ]
   },
+  "offseasonByWrestler": {},
+  "sourcesMonitored": [
+    "CNY Wrestling public athlete history",
+    "FloWrestling public articles and public event pages",
+    "Trackwrestling public viewer reports / FloWrestling event hubs",
+    "USA Bracketing public event pages when indexed",
+    "New York USA Wrestling",
+    "USA Wrestling / TheMat",
+    "Grappler Gold",
+    "New York Wrestling News",
+    "The Daily Gazette",
+    "Times Union",
+    "NHSCA, Fargo, Super 32, Journeymen, USA Wrestling Nationals and regional event coverage when publicly indexed"
+  ],
   "articles": [
+    {
+      "team": "girls",
+      "matchedWrestler": "Annabella Pigeon",
+      "achievement": null,
+      "title": "120-125 lbs Champ. Round 3 - Annabella Pigeon, Hammer Wrestling Club vs Grayson Richburg, Outsiders Wrestling Club",
+      "source": "FloWrestling",
+      "date": "May 8, 2026",
+      "timestamp": 1778223600000,
+      "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxPWnlWQWo3V004VkR1akRPQ2h5c0pCSlRnS2pRbnhuclhtN0dGZkRLZzY5bm9EWVctUk5wZ1JjT2tycHlwOXhtakd2cktUeGtQTDdtYzR5V1Zqc21TaUhoY3pMMi00RUxGMUNiamFHZV9fMUFwMEU2SHp4WlVhZFZLRmJjcVh0Y0tsWWxnRjVwUnc4clk2V1A0UGZVbG4zS1VrN1lTRDJ3RXJ2Z29XbFdtVkdIdjd3VUUzUWxUT3BfdmN5V1dBRy1RZnIwR2tqcElTcGNVZlNzUFdVcVFfZU5vZGF0ZWdHZHNj?oc=5"
+    },
+    {
+      "team": "girls",
+      "matchedWrestler": "Annabella Pigeon",
+      "achievement": null,
+      "title": "116 lbs 1st Place Match - Ashlyn Rich, Mohawk Valley WC vs Annabella Pigeon, Shaker Youth Wrestling",
+      "source": "FloWrestling",
+      "date": "Mar 15, 2026",
+      "timestamp": 1773558000000,
+      "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNczhGTW85NVpiRWc3V1JpYndtRTJMMkJqTUVJWXliTjZDUDFRemJYc2M0NC1GT2c2X2lwOHBGbENDYU43VV9aSHNFOUVBR3FpNjhkVk9yd19kWHVJUVE2dk5nU3pnSlFENURQUzJBc3NQSVExSjlWcENJZmxEckFBekZPRjZkN2o0eXJLTlJTdmpjQ3ZTRGhtN2Z4N1c2QU5GazNib2NjVHM3X21FM0E1MXlsaVNsNG9oVU03ai1Tc1NfT2ZNRC1wbEkxQlFMMUNuMnV5cG1R?oc=5"
+    },
+    {
+      "team": "girls",
+      "matchedWrestler": "Annabella Pigeon",
+      "achievement": null,
+      "title": "106 lbs Champ. Round 2 - Kimber Swanson, Club Not Listed vs Annabella Pigeon, Niskayuna Youth Wrestling",
+      "source": "FloWrestling",
+      "date": "Mar 9, 2025",
+      "timestamp": 1741507200000,
+      "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPcHpkYmhsZ255eWhIV2dmQTA3SDYxUzhRa1BIQl93ZmgyTDkzVF9tNFBWeHFOX1BKdnE1MzBnazd5Z3FYYVcyY25Tc1ZfOHZLUzhQZkRMWTk3OFFFTE5mSTdmV1ZNSXBpWWhQUVpFblplX255bzRrbDlBQ2VUamhFLVotQmt0UVZGVVhYT2VkY0JTVlhRUEw1WjZ4MGxoOEhjUlpGX2FPVmRiS3Z1RVpjbU8wei0yTVlCWElqdk1fUDF1Zzl4cnBMWnJpTnhfRy1PV1dycHFuRC02Zw?oc=5"
+    },
     {
       "team": "boys",
       "matchedWrestler": "Bladge Letlough",
@@ -122,63 +169,6 @@
       "source": "Grappler Gold (NY Wrestling News)",
       "date": "Nov 17, 2026",
       "url": "https://grapplergold.com/featured/girls-class-of-2027-big-board-2/"
-    },
-    {
-      "team": "girls",
-      "matchedWrestler": "Amy Erikson",
-      "achievement": {
-        "label": "Preseason NYS #2 (132 lbs)",
-        "category": "State Place"
-      },
-      "title": "Amy Erikson Ranked #2 in NYS at 132 lbs in 2026–27 Way Too Early Girls Rankings",
-      "source": "Grappler Gold (NY Wrestling News)",
-      "date": "Aug 20, 2026",
-      "url": "https://grapplergold.com/featured/2026-27-way-too-early-girls-rankings/"
-    },
-    {
-      "team": "girls",
-      "matchedWrestler": "Aaliyah Pigeon",
-      "achievement": {
-        "label": "USA Wrestling Northeast Regional Champion",
-        "category": "Regional Title"
-      },
-      "title": "Aaliyah Pigeon Captures 125-lb Freestyle Crown at 2026 USA Wrestling Phil Portuese Northeast Regional",
-      "source": "USA Wrestling (TheMat.com)",
-      "date": "May 10, 2026",
-      "url": "https://www.themat.com/news/2026/may/10/age-group-world-medalists-coles-bouzakis-fernandez-headline-double-champions-at-usa-wrestling-phil-portuese-northeast-regional-championships"
-    },
-    {
-      "team": "girls",
-      "matchedWrestler": "Amy Erikson",
-      "achievement": {
-        "label": "NY Wrestling News Girls Dream Team",
-        "category": "State Place"
-      },
-      "title": "Amy Erikson Named to 2026 New York Wrestling News Girls Dream Team Following State 4th-Place Finish",
-      "source": "Grappler Gold",
-      "date": "Apr 9, 2026",
-      "url": "https://grapplergold.com/featured/2026-new-york-wrestling-news-girls-dream-team/"
-    },
-    {
-      "team": "boys",
-      "matchedWrestler": "Bladge Letlough",
-      "title": "Bladge Letlough (126) & Eliezer Ventura (215) Capture 2026 Schenectady Invitational Titles",
-      "source": "CNY Wrestling Tournament Results",
-      "date": "Jan 17, 2026",
-      "url": "https://www.cnywrestling.com/vii/results/tournament.php?sid=316&s=2025"
     }
-  ],
-  "offseasonByWrestler": {},
-  "sourcesMonitored": [
-    "CNY Wrestling public athlete career pages",
-    "FloWrestling public news / event pages",
-    "Trackwrestling public viewer reports and FloWrestling event hubs",
-    "USA Bracketing public indexed event pages",
-    "New York USA Wrestling",
-    "USA Wrestling / TheMat",
-    "Grappler Gold",
-    "New York Wrestling News",
-    "The Daily Gazette",
-    "Times Union"
   ]
 }
