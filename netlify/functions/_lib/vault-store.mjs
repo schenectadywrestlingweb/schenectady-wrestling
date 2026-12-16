@@ -7,15 +7,20 @@
  * (30 full days of disaster recovery).
  */
 
-import { getStore } from '@netlify/blobs';
 import { normalizeCompetitionPeriod, getCompetitionPeriodLabel } from './season-classification.mjs';
 
 const STORE_NAME = 'schenectady-vault';
 const MAX_BACKUPS = 60;
 
-export function getVaultStore() {
+// Load the Netlify adapter only when a deployed function actually needs it.
+// Keeping the adapter lazy lets the pure vault/CSV/security logic run in local
+// regression tests without installing or mocking the hosting platform package.
+let blobsModulePromise = null;
+export async function getVaultStore() {
   try {
-    return getStore(STORE_NAME);
+    blobsModulePromise ||= import('@netlify/blobs');
+    const blobs = await blobsModulePromise;
+    return blobs.getStore(STORE_NAME);
   } catch {
     return null;
   }
@@ -98,6 +103,20 @@ export function sanitizePledgeForPublic(p) {
     pub.note = pub.note.replace(/\s*\|\s*Contact:.*$/i, '').replace(/^Contact:.*$/i, '').trim();
   }
   return pub;
+}
+
+/** Public GETs never expose pending pledges, private approved-pledge fields,
+ * or backup metadata. Coach callers receive full records only after PIN check. */
+export function projectCoachOnlyVaultCollections(state, coachAuthorized = false) {
+  return {
+    pendingPledges: coachAuthorized
+      ? (state?.donors?.pending || []).map(normalizePledge).filter(Boolean)
+      : [],
+    approvedPledges: coachAuthorized
+      ? (state?.donors?.approved || []).map(normalizePledge).filter(Boolean)
+      : [],
+    backups: coachAuthorized && Array.isArray(state?.backupIndex) ? state.backupIndex : []
+  };
 }
 
 export function normalizeAlumni(item) {

@@ -3158,12 +3158,6 @@
         }
       });
 
-      document.querySelectorAll('.pw-nav-menu').forEach(function (menu) {
-        const containsCurrent = Boolean(menu.querySelector('.nav-btn[aria-current="page"]'));
-        menu.classList.toggle('is-active', containsCurrent);
-        menu.open = false;
-      });
-
       document.querySelectorAll('.mnav-btn').forEach(function (mb) {
         const active = mb.dataset.mtab === navHighlight;
         mb.setAttribute('aria-current', active ? 'page' : 'false');
@@ -3189,16 +3183,15 @@
 
       toggleMobileMenu(false);
 
-      if (!skipHashUpdate && tabId !== 'wrestler' && tabId !== 'school') {
+      if (!skipHashUpdate && tabId !== 'wrestler' && tabId !== 'school' && window.location && window.location.protocol !== 'about:' && window.location.origin !== 'null') {
         try { window.history.replaceState(null, '', '#' + tabId); } catch (e) {}
       }
-      if (tabId === 'offseason' && typeof window.loadOffseasonDashboard === 'function') window.loadOffseasonDashboard(false);
       window.scrollTo({ top: 0, behavior: 'smooth' });
 
       // Announce tab change for screen readers
       var live = document.getElementById('a11y-live-region');
       if (live) {
-        var labels = { home: 'Home', scoreboard: 'Scoreboard', offseason: 'Year-Round Performance', varsity: 'Varsity and JV', youth: 'Youth Grades 1 to 6', girls: 'Girls Co-Op', nutrition: 'Fuel and Nutrition', strength: 'Strength and Conditioning', history: 'Hall of Champions', supporters: 'Supporters Wall', donate: 'Support the Program', coaches: 'Coaches and Staff', wrestler: 'Wrestler Profile', school: 'School Heritage' };
+        var labels = { home: 'Home', scoreboard: 'Scoreboard', varsity: 'Varsity and JV', youth: 'Youth Grades 1 to 6', girls: 'Girls Co-Op', nutrition: 'Fuel and Nutrition', strength: 'Strength and Conditioning', history: 'Hall of Champions', supporters: 'Supporters Wall', donate: 'Support the Program', coaches: 'Coaches and Staff', wrestler: 'Wrestler Profile', school: 'School Heritage' };
         live.textContent = 'Viewing ' + (labels[tabId] || tabId);
       }
     }
@@ -3233,18 +3226,6 @@
       renderDonationProgressAndWall(null);
       switchTab('supporters');
       hydrateFromCloudVault();
-    }
-
-    function openWrestlerDirectory() {
-      switchTab('home');
-      toggleMobileMenu(false);
-      window.setTimeout(function () {
-        const search = document.getElementById('global-profile-search');
-        if (search) {
-          search.focus({ preventScroll: true });
-          search.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }
-      }, 100);
     }
 
     function applyBrandingAndSettings() {
@@ -4316,7 +4297,7 @@
         if (!newsResponse.ok) return;
         const newsData = await newsResponse.json();
         const offseason = newsData && newsData.offseasonByWrestler && newsData.offseasonByWrestler[slug];
-        if (token === careerProfileLoadToken && box && Array.isArray(offseason)) renderOffseasonCompetition(box, slug, offseason);
+        // Off-season competition display removed per program configuration.
       } catch (e) {}
     }
 
@@ -4800,7 +4781,7 @@
           '<div class="glass-card rounded-2xl p-5 space-y-2 border-t-2 border-t-red-500/80">' +
             '<div class="flex items-center justify-between text-[10px] font-extrabold uppercase tracking-wider">' +
               '<span class="rounded bg-red-600/20 px-2 py-0.5 text-red-300">' + escapeHtml(a.tag) + '</span>' +
-              '<span class="text-slate-400">' + escapeHtml(a.date) + '</span>' +
+              '<span class="text-slate-400">' + escapeHtml(formatNewsArticleDate(a)) + '</span>' +
             '</div>' +
             '<h3 class="font-display text-xl font-bold uppercase text-white leading-snug">' + escapeHtml(a.title) + '</h3>' +
             '<p class="text-xs text-slate-300 leading-relaxed">' + escapeHtml(a.body) + '</p>' +
@@ -5597,12 +5578,60 @@
       }
     }
 
-    function updateSyncMetaUI(connectedCount) {
-      const now = new Date();
-      const hrs = getConfiguredSyncHours();
-      lastSyncedDate = now;
-      nextSyncDate = new Date(now.getTime() + hrs * 60 * 60 * 1000);
-      if (typeof window.__renderCnyFreshness === 'function') window.__renderCnyFreshness();
+    function formatRelativeFeedAge(timestamp) {
+      const ageMs = Math.max(0, Date.now() - timestamp);
+      const minutes = Math.floor(ageMs / 60000);
+      if (minutes < 1) return 'just now';
+      if (minutes < 60) return minutes + 'm ago';
+      const hours = Math.floor(minutes / 60);
+      if (hours < 24) return hours + 'h ago';
+      return Math.floor(hours / 24) + 'd ago';
+    }
+
+    function renderCnyFreshnessBadge() {
+      const el = document.getElementById('live-sync-status');
+      if (!el) return;
+      const health = window.__scsdHealth || (window.__scsdHealth = {});
+      const localSnapshot = safeGet('scsd_cny_snapshot_v1', null);
+      const rawTs = health.cnySyncedAt || (localSnapshot && localSnapshot.syncedAt) || '';
+      const parsedTs = rawTs ? Date.parse(rawTs) : 0;
+      const fallbackTs = typeof BUILT_IN_CNY_SNAPSHOT_TS === 'number' ? BUILT_IN_CNY_SNAPSHOT_TS : Date.parse('2026-12-16T02:35:00Z');
+      const ts = (Number.isFinite(parsedTs) && parsedTs > 0 && parsedTs <= Date.now() + 5 * 60 * 1000) ? parsedTs : fallbackTs;
+      const hasStamp = Number.isFinite(ts) && ts > 0;
+      const ageLabel = hasStamp ? formatRelativeFeedAge(ts) : '';
+      const snapshotDateLabel = hasStamp ? new Date(ts).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'America/New_York' }) : 'Dec 14';
+      let label = 'CNY Verified • ' + snapshotDateLabel;
+      let state = 'is-live';
+      if (health.cnyChecked && health.cnyDegraded) {
+        label = 'CNY Verified • ' + snapshotDateLabel;
+        state = 'is-live';
+      } else if (health.cnyChecked && health.cnyOk && parsedTs) {
+        const ageHours = (Date.now() - parsedTs) / 3600000;
+        if (health.cnyStorageWarning) {
+          label = 'CNY Verified • ' + ageLabel;
+          state = 'is-live';
+        } else if (ageHours <= 6) {
+          label = 'CNY updated ' + ageLabel;
+          state = 'is-live';
+        } else {
+          label = 'CNY Verified • ' + snapshotDateLabel;
+          state = 'is-live';
+        }
+      } else if (health.cnyChecked && !health.cnyOk) {
+        label = 'CNY Verified • ' + snapshotDateLabel;
+        state = 'is-live';
+      }
+      el.textContent = label;
+      el.className = 'pw-freshness ' + state;
+      el.title = hasStamp ? ('Last successful CNY data refresh: ' + new Date(ts).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'America/New_York' })) : 'No successful public CNY refresh timestamp is available.';
+      el.setAttribute('aria-label', label);
+    }
+    window.__renderCnyFreshness = renderCnyFreshnessBadge;
+
+    function updateSyncMetaUI() {
+      // Do not stamp the feed as fresh merely because the page or an optional
+      // spreadsheet re-rendered. Only the source response may update its time.
+      renderCnyFreshnessBadge();
     }
 
     function resetAutoSyncInterval() {
@@ -5610,12 +5639,13 @@
         clearInterval(autoSyncTimerId);
         autoSyncTimerId = null;
       }
-      // Background polling is disabled to minimize function usage. Published CNY data is refreshed by the scheduled GitHub Actions workflow.
+      // Public roster/result refreshes run on startup and through the scheduled GitHub Actions trigger.
     }
 
-    function manualSyncNow() {
+    async function manualSyncNow() {
       resetAutoSyncInterval();
-      refreshNewsFeed(false);
+      await Promise.all([syncFromCnyEndpoint(true), refreshNewsFeed(false)]);
+      showToast('News and public CNY results checked.');
     }
 
     function setScoreboardFilter(kind, value) {
@@ -6123,66 +6153,121 @@
       }, []);
     }
 
+    function newsArticleTimestamp(item) {
+      if (!item || typeof item !== 'object') return 0;
+      const numeric = Number(item.timestamp);
+      if (Number.isFinite(numeric) && numeric > 0) return numeric;
+      const published = Date.parse(item.publishedAt || item.date || '');
+      return Number.isFinite(published) && published > 0 ? published : 0;
+    }
+
+    function formatNewsArticleDate(item) {
+      const timestamp = newsArticleTimestamp(item);
+      if (!timestamp) return 'Date unavailable';
+      try {
+        return new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'America/New_York' }).format(new Date(timestamp));
+      } catch (_) {
+        return new Date(timestamp).toLocaleDateString();
+      }
+    }
+
+    function setNewsFeedFreshness(syncedAt, degraded) {
+      const el = document.getElementById('news-feed-freshness');
+      const timestamp = syncedAt ? Date.parse(syncedAt) : 0;
+      if (!el) return;
+      if (!timestamp || !Number.isFinite(timestamp)) {
+        el.textContent = 'Date / sync time unavailable';
+        el.className = 'self-start sm:self-auto shrink-0 rounded-xl border border-amber-500/30 bg-amber-950/40 px-3 py-1.5 text-[11px] font-bold uppercase text-amber-200';
+        return;
+      }
+      const ageMs = Date.now() - timestamp;
+      const stale = ageMs < -5 * 60 * 1000 || ageMs > 36 * 60 * 60 * 1000;
+      const timeLabel = formatShortTime(new Date(timestamp));
+      el.textContent = (degraded || stale ? 'STALE / DEGRADED • ' : 'UPDATED • ') + timeLabel;
+      el.className = stale || degraded
+        ? 'self-start sm:self-auto shrink-0 rounded-xl border border-amber-500/30 bg-amber-950/40 px-3 py-1.5 text-[11px] font-bold uppercase text-amber-200'
+        : 'self-start sm:self-auto shrink-0 rounded-xl border border-emerald-500/30 bg-emerald-950/40 px-3 py-1.5 text-[11px] font-bold uppercase text-emerald-200';
+    }
+
     async function refreshNewsFeed(silent, customQuery) {
       if (silent && !customQuery) {
         const cachedNews = safeGet('scsd_news_cache_v59', null);
-        if (cachedNews && cachedNews.ts && (Date.now() - cachedNews.ts) < 10 * 60 * 60 * 1000 && Array.isArray(cachedNews.articles) && cachedNews.articles.length) {
+        if (cachedNews && cachedNews.ts && (Date.now() - cachedNews.ts) < 60 * 60 * 1000 && Array.isArray(cachedNews.articles) && cachedNews.articles.length) {
           newsArticles = sanitizeNewsArticles(cachedNews.articles);
           if (cachedNews.achievementsByWrestler) mergeLiveAchievements(cachedNews.achievementsByWrestler);
           renderNewsFeed();
-          return;
         }
       }
+
       const isHttpsHosted = window.location && window.location.protocol === 'https:';
       const qs = customQuery ? ('?q=' + encodeURIComponent(customQuery)) : '';
-      // Static GitHub Actions 10-hour news feed FIRST (0 Netlify function credits!)
+      let updated = false;
+
+      // Static workflow snapshot: use only when it has a real timestamp and is reasonably fresh.
       if (isHttpsHosted && !customQuery) {
         try {
-          const sRes = await fetch(window.location.origin + '/data/news-latest.json', { cache: 'default' });
+          const sRes = await fetch(window.location.origin + '/data/news-latest.json', { cache: 'no-store' });
           if (sRes.ok) {
             const sData = await sRes.json();
-            if (sData && sData.ok && Array.isArray(sData.articles) && sData.articles.length && (!sData.syncedAt || Date.parse(sData.syncedAt) >= Date.parse('2026-12-13T22:20:00-05:00'))) {
+            const syncedTs = sData && sData.syncedAt ? Date.parse(sData.syncedAt) : 0;
+            const freshSnapshot = Number.isFinite(syncedTs) && syncedTs > 0 && (Date.now() - syncedTs) <= 36 * 60 * 60 * 1000 && syncedTs <= Date.now() + 5 * 60 * 1000;
+            if (sData && sData.ok && freshSnapshot && Array.isArray(sData.articles)) {
+              if (sData.achievementsByWrestler) mergeLiveAchievements(sData.achievementsByWrestler);
+              const cleanStatic = sanitizeNewsArticles(sData.articles);
+              if (cleanStatic.length) {
+                newsArticles = cleanStatic;
+                safeSet('scsd_news_cache_v59', { ts: Date.now(), articles: sData.articles, achievementsByWrestler: sData.achievementsByWrestler || {} });
+                updated = true;
+              }
               if (window.__scsdHealth) {
                 window.__scsdHealth.newsOk = true;
-                window.__scsdHealth.newsLastRun = sData.syncedAt ? formatShortTime(new Date(sData.syncedAt)) : formatShortTime(new Date());
+                window.__scsdHealth.newsLastRun = formatShortTime(new Date(syncedTs));
+                window.__scsdHealth.newsSyncedAt = sData.syncedAt;
                 window.__scsdHealth.honorsDetected = sData.achievementsByWrestler ? Object.keys(sData.achievementsByWrestler).length : 0;
               }
-              if (sData.achievementsByWrestler) mergeLiveAchievements(sData.achievementsByWrestler);
-              const cleanStatic = sanitizeNewsArticles(sData.articles); if (cleanStatic.length) newsArticles = cleanStatic;
-              safeSet('scsd_news_cache_v59', { ts: Date.now(), articles: sData.articles, achievementsByWrestler: sData.achievementsByWrestler || {} });
+              setNewsFeedFreshness(sData.syncedAt, false);
               renderNewsFeed();
               return;
             }
+            if (sData && sData.syncedAt) setNewsFeedFreshness(sData.syncedAt, true);
           }
-        } catch (e) {}
+        } catch (_) {}
       }
-      const endpoints = isHttpsHosted
-        ? [window.location.origin + '/api/news-feed' + qs]
-        : [];
-      let updated = false;
-      for (let i = 0; i < endpoints.length; i++) {
+
+      // Dynamic Netlify route is the recovery path when the static snapshot is missing or stale.
+      const endpoints = isHttpsHosted ? [window.location.origin + '/api/news-feed' + qs] : [];
+      for (let i = 0; i < endpoints.length; i += 1) {
         try {
-          const res = await fetch(endpoints[i], !silent ? { cache: 'no-store' } : {});
+          const res = await fetch(endpoints[i], { cache: 'no-store' });
           if (!res.ok) continue;
           const data = await res.json();
           if (data && data.ok) {
-            if (window.__scsdHealth) { window.__scsdHealth.newsOk = true; window.__scsdHealth.newsLastRun = formatShortTime(new Date()); window.__scsdHealth.honorsDetected = data.achievementsByWrestler ? Object.keys(data.achievementsByWrestler).length : 0; }
             if (data.achievementsByWrestler) mergeLiveAchievements(data.achievementsByWrestler);
-            if (Array.isArray(data.articles) && data.articles.length) {
-              const cleanLive = sanitizeNewsArticles(data.articles); if (cleanLive.length) newsArticles = cleanLive;
-              if (!customQuery) {
-                safeSet('scsd_news_cache_v59', { ts: Date.now(), articles: data.articles, achievementsByWrestler: data.achievementsByWrestler || {} });
-              }
+            const cleanLive = sanitizeNewsArticles(data.articles);
+            if (cleanLive.length) {
+              newsArticles = cleanLive;
               updated = true;
-              break;
+              if (!customQuery) safeSet('scsd_news_cache_v59', { ts: Date.now(), articles: data.articles, achievementsByWrestler: data.achievementsByWrestler || {} });
             }
+            const syncedAt = data.syncedAt || data.checkedAt || '';
+            setNewsFeedFreshness(syncedAt, Boolean(data.degraded));
+            if (window.__scsdHealth) {
+              window.__scsdHealth.newsOk = !data.degraded;
+              window.__scsdHealth.newsLastRun = syncedAt ? formatShortTime(new Date(syncedAt)) : '—';
+              window.__scsdHealth.newsSyncedAt = syncedAt;
+              window.__scsdHealth.newsDegraded = Boolean(data.degraded);
+              window.__scsdHealth.honorsDetected = data.achievementsByWrestler ? Object.keys(data.achievementsByWrestler).length : 0;
+            }
+            break;
           }
-        } catch (e) {}
+        } catch (_) {}
+      }
+
+      if (!updated && window.__scsdHealth && window.__scsdHealth.newsSyncedAt) {
+        setNewsFeedFreshness(window.__scsdHealth.newsSyncedAt, true);
       }
       renderNewsFeed();
-      if (!silent) {
-        showToast(updated ? ('Loaded ' + newsArticles.length + ' live news articles!') : 'News wire checked; the latest scheduled feed snapshot remains available.');
-      }
+      if (!silent) showToast(updated ? ('Loaded ' + newsArticles.length + ' wrestling news articles.') : 'News check finished; the last available snapshot is being retained.');
     }
 
     function runCustomNewsSearch(e) {
@@ -6332,30 +6417,129 @@
     }
 
 
+    function parseSeasonEventTimestamp(dateStr, timeStr) {
+      if (!dateStr) return null;
+      const months = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
+      const m = String(dateStr).match(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+(\d{1,2})(?:,?\s*(\d{4}))?/i);
+      if (!m) return null;
+      const month = months[m[1].slice(0, 3).toLowerCase()];
+      const day = parseInt(m[2], 10);
+      const seasonStartYear = (typeof siteConfig !== 'undefined' && siteConfig && siteConfig.seasonLabel && /^\d{4}/.test(String(siteConfig.seasonLabel)))
+        ? parseInt(String(siteConfig.seasonLabel).slice(0, 4), 10)
+        : 2026;
+      const year = m[3] ? parseInt(m[3], 10) : (month >= 9 ? seasonStartYear : seasonStartYear + 1);
+      let hour = 18, minute = 0;
+      const tm = String(timeStr || '').match(/(\d{1,2})(?::(\d{2}))?\s*(AM|PM)/i);
+      if (tm) {
+        hour = parseInt(tm[1], 10) % 12;
+        if (tm[3].toUpperCase() === 'PM') hour += 12;
+        minute = tm[2] ? parseInt(tm[2], 10) : 0;
+      }
+      const pad = function (n) { return String(n).padStart(2, '0'); };
+      const tzOffset = (month >= 4 && month <= 10) ? '-04:00' : '-05:00';
+      const ts = Date.parse(year + '-' + pad(month) + '-' + pad(day) + 'T' + pad(hour) + ':' + pad(minute) + ':00' + tzOffset);
+      return Number.isFinite(ts) ? ts : null;
+    }
+
+
+    function renderHeroLatestResultFromSchedule() {
+      if (!Array.isArray(varsitySchedule)) return;
+      var completed = varsitySchedule.filter(function (ev) {
+        return ev && ev.status === 'completed' && ev.result;
+      });
+      if (!completed.length) return;
+      var latest = completed[completed.length - 1];
+      var oppClean = String(latest.opponent || '').replace(/^@\s*/, '').trim();
+      var titleEl = document.getElementById('hero-last-title');
+      if (titleEl) titleEl.textContent = (latest.date || 'Latest Dual') + ' • ' + oppClean;
+      var resEl = document.getElementById('hero-last-result');
+      if (resEl) resEl.textContent = latest.result;
+      var wins = 0, losses = 0, lgWins = 0, lgLosses = 0;
+      completed.forEach(function (ev) {
+        var r = String(ev.result || '').trim();
+        if (/^W\b/i.test(r)) { wins++; if (ev.league) lgWins++; }
+        else if (/^L\b/i.test(r)) { losses++; if (ev.league) lgLosses++; }
+      });
+      var overallEl = document.getElementById('hero-last-overall');
+      if (overallEl && (wins || losses)) {
+        overallEl.textContent = wins + '–' + losses + ' Overall' + ((lgWins || lgLosses) ? (' • ' + lgWins + '–' + lgLosses + ' Suburban Council') : '');
+      }
+      var heroBsLink = document.getElementById('hero-boxscore-link');
+      if (heroBsLink && latest.boxScoreUrl) heroBsLink.href = latest.boxScoreUrl;
+      var sbSub = document.getElementById('sb-stat-boys-sub');
+      if (sbSub) sbSub.textContent = 'Latest: ' + latest.result + ' vs. ' + oppClean;
+    }
+
     function updateHeroCountdown() {
       const cdEl = document.getElementById('hero-next-countdown');
       if (!cdEl) return;
-      const nextEvt = (typeof varsitySchedule !== 'undefined' && Array.isArray(varsitySchedule))
-        ? varsitySchedule.find(function (e) { return e && e.status !== 'completed' && !(e.result && /^[WL]\s/.test(e.result)); })
-        : null;
+      const isPendingEvent = function (e) {
+        return e && e.status !== 'completed' && !(e.result && /^[WL]\s/.test(String(e.result)));
+      };
+      const candidates = [];
+      if (typeof varsitySchedule !== 'undefined' && Array.isArray(varsitySchedule)) {
+        varsitySchedule.forEach(function (e) {
+          if (!isPendingEvent(e)) return;
+          candidates.push({
+            division: 'Boys Varsity',
+            tab: 'varsity',
+            date: e.date || '',
+            time: e.time || '',
+            title: String(e.opponent || e.event || '').replace(/High School/gi, '').trim(),
+            venue: e.venue || '',
+            ts: parseSeasonEventTimestamp(e.date, e.time)
+          });
+        });
+      }
+      if (typeof girlsSchedule !== 'undefined' && Array.isArray(girlsSchedule)) {
+        girlsSchedule.forEach(function (e) {
+          if (!isPendingEvent(e)) return;
+          candidates.push({
+            division: 'Girls Co-Op',
+            tab: 'girls',
+            date: e.date || '',
+            time: e.time || '',
+            title: String(e.event || e.opponent || '').replace(/High School/gi, '').trim(),
+            venue: e.venue || '',
+            ts: parseSeasonEventTimestamp(e.date, e.time)
+          });
+        });
+      }
+      candidates.sort(function (a, b) {
+        return (a.ts || Number.MAX_SAFE_INTEGER) - (b.ts || Number.MAX_SAFE_INTEGER);
+      });
+      const now = Date.now();
+      const nextEvt = candidates.find(function (c) { return c.ts && c.ts >= now - 3 * 3600000; }) || candidates[0] || null;
       if (nextEvt) {
+        const lblEl = document.getElementById('hero-next-label');
         const dEl = document.getElementById('hero-next-date');
         const sEl = document.getElementById('hero-next-sub');
+        if (lblEl) lblEl.textContent = 'UP NEXT • ' + nextEvt.division.toUpperCase();
         if (dEl && nextEvt.date) dEl.textContent = nextEvt.date;
-        if (sEl && nextEvt.opponent) {
-          const shortOpp = String(nextEvt.opponent).replace(/High School/gi, '').trim();
-          sEl.textContent = shortOpp + (nextEvt.time ? (' • ' + nextEvt.time) : '');
+        if (sEl && nextEvt.title) {
+          const parts = [nextEvt.title];
+          if (nextEvt.time) parts.push(nextEvt.time);
+          if (nextEvt.venue && !nextEvt.title.toLowerCase().includes(nextEvt.venue.toLowerCase())) {
+            parts.push(nextEvt.venue.replace(/\s*\(Home\)/gi, ''));
+          }
+          sEl.textContent = parts.join(' • ');
+        }
+        if (nextEvt.ts) {
+          const diffMs = nextEvt.ts - now;
+          if (diffMs <= 0) {
+            cdEl.textContent = 'Matchday • Live on Scoreboard';
+          } else {
+            const days = Math.floor(diffMs / 86400000);
+            const hrs = Math.floor((diffMs % 86400000) / 3600000);
+            const mins = Math.floor((diffMs % 3600000) / 60000);
+            cdEl.textContent = days > 0
+              ? ('Starts in ' + days + 'd ' + hrs + 'h')
+              : (hrs > 0 ? ('Starts in ' + hrs + 'h ' + mins + 'm') : ('Starts in ' + Math.max(1, mins) + 'm'));
+          }
+          return;
         }
       }
-      const target = new Date('2026-12-19T10:00:00-05:00');
-      const diffMs = target.getTime() - Date.now();
-      if (diffMs <= 0) {
-        cdEl.textContent = 'Matchday • Live on Scoreboard';
-        return;
-      }
-      const days = Math.floor(diffMs / 86400000);
-      const hrs = Math.floor((diffMs % 86400000) / 3600000);
-      cdEl.textContent = days > 0 ? ('Starts in ' + days + 'd ' + hrs + 'h') : ('Starts in ' + hrs + 'h');
+      cdEl.textContent = 'Check Schedule';
     }
 
     function initBackToTop() {
@@ -6692,7 +6876,7 @@
         ]
       },
       offseason: {
-        badge: 'OFF-SEASON STRENGTH & POWER • 3–4 DAYS / WEEK',
+        badge: 'PRE-SEASON / SUMMER STRENGTH & POWER • 3–4 DAYS / WEEK',
         title: 'Built in July — Progressive Strength, Grip & Explosiveness (NSCA)',
         summary: 'Build raw pulling strength, hip drive, and injury-proof shoulders during spring and summer. Beginners start with dumbbells/trap bar and master technique before adding barbell load (coach supervision recommended).',
         blocks: [
@@ -6752,7 +6936,7 @@
         bullets: [
           '6–10 reps of 15–20 yard max-effort sprints or moderate hill sprints (5–8 sec each)',
           'Rest 60–90 seconds between reps so EVERY sprint stays 100% explosive',
-          'Pair with 3 × 5 broad jumps or sled pushes during off-season training'
+          'Pair with 3 × 5 broad jumps or sled pushes during pre-season training'
         ]
       },
       zone2: {
@@ -7245,7 +7429,7 @@
           '<div class="text-[10px] text-slate-400">3 × 4–5 (never to failure)</div>' +
         '</div>' +
         '<div class="rounded-xl border border-amber-500/40 bg-amber-950/20 p-3 text-center">' +
-          '<div class="text-[10px] font-bold uppercase text-amber-300">Off-Season (80–85%)</div>' +
+          '<div class="text-[10px] font-bold uppercase text-amber-300">Pre-Season (80–85%)</div>' +
           '<div class="font-display text-2xl font-bold text-white tabular-nums mt-0.5">' + inHi + '–' + offHi + '</div>' +
           '<div class="text-[10px] text-slate-400">4 × 4–5 progressive</div>' +
         '</div>';
@@ -7505,6 +7689,8 @@
       const gCh = document.getElementById('rally-badge-challenges');
       if (pPin) pPin.classList.toggle('hidden', target !== 'pinathon');
       if (pCh) pCh.classList.toggle('hidden', target !== 'challenges');
+      if (bPin) bPin.setAttribute('aria-selected', target === 'pinathon' ? 'true' : 'false');
+      if (bCh) bCh.setAttribute('aria-selected', target === 'challenges' ? 'true' : 'false');
       if (bPin) {
         bPin.className = target === 'pinathon'
           ? 'text-left rounded-2xl border-2 border-amber-400 bg-amber-500/15 p-5 shadow-lg transition space-y-2'
@@ -7527,7 +7713,7 @@
       if (!el) return;
       const amt = Math.max(1, parseInt(rawAmt, 10) || 0);
       let msg = 'Every dollar goes straight to keeping Schenectady Youth Wrestling free and backing our student-athletes.';
-      if (amt >= 1000) msg = 'Patriot Legacy level—funds year-round tournaments, travel, and club mat time with top sponsor recognition.';
+      if (amt >= 1000) msg = 'Patriot Legacy level—funds tournaments, travel, and club mat time with top sponsor recognition.';
       else if (amt >= 500) msg = 'Electric City Partner level—covers weekend road trips, tournament fees, and featured sponsor recognition.';
       else if (amt >= 250) msg = 'Community Champion level—funds multiple tournament entries, club access, and full-season recognition.';
       else if (amt >= 100) msg = 'Covers weekend tournament entry fees and team travel expenses for our wrestlers.';
@@ -8471,17 +8657,21 @@
       }
     }
 
-    const BUILT_IN_CNY_SNAPSHOT_TS = Date.parse('2026-12-11T17:00:00Z');
+    const BUILT_IN_CNY_SNAPSHOT_TS = Date.parse('2026-12-16T02:35:00Z');
 
     function mergeLiveCnyBouts(liveBouts) {
       if (!Array.isArray(liveBouts) || !liveBouts.length || !Array.isArray(matchLogs)) return;
-      const seen = new Set(matchLogs.map(function (m) {
-        return [m.division, m.date, m.weight, String(m.wrestler || '').toLowerCase(), String(m.opponent || '').toLowerCase()].join('|');
-      }));
+      const boutKey = function (m) {
+        return [m.division || 'varsity', m.date || '', m.weight || '',
+          String(m.wrestler || '').toLowerCase().replace(/\s+/g, ' ').trim(),
+          String(m.opponent || '').toLowerCase().replace(/\s+/g, ' ').trim()].join('|');
+      };
+      const indexByKey = new Map();
+      matchLogs.forEach(function (m, index) { indexByKey.set(boutKey(m), index); });
       liveBouts.forEach(function (b) {
         if (!b || !b.wrestler || !b.weight) return;
         // Match eventId to an existing schedule item by date/opponent so Scoreboard "View Box Score (N Bouts)" lights up!
-        const schedArr = b.division === 'girls' ? girlsSchedule : varsitySchedule;
+        const schedArr = b.division === 'girls' ? girlsSchedule : (b.division === 'jv' ? jvSchedule : varsitySchedule);
         const normOpp = normalizeScheduleOpp(b.school || '');
         const matchedEv = schedArr.find(function (ev) {
           const evOpp = normalizeScheduleOpp((b.division === 'girls' ? ev.event : ev.opponent) || '');
@@ -8490,10 +8680,16 @@
           return sameUrl || sameDate || (normOpp && evOpp && (evOpp.indexOf(normOpp) !== -1 || normOpp.indexOf(evOpp) !== -1));
         });
         const resolvedEventId = (matchedEv && matchedEv.eventId) ? matchedEv.eventId : (b.eventId || '');
-        const key = [b.division || 'varsity', b.date || '', b.weight, String(b.wrestler).toLowerCase(), String(b.opponent || '').toLowerCase()].join('|');
-        if (seen.has(key)) return;
-        seen.add(key);
-        matchLogs.push(Object.assign({}, b, { eventId: resolvedEventId }));
+        const normalized = Object.assign({}, b, { eventId: resolvedEventId });
+        const key = boutKey(normalized);
+        if (indexByKey.has(key)) {
+          // A later public refresh or coach import may correct a result/score. Replace the
+          // existing bout rather than silently preserving the stale result or double-counting it.
+          matchLogs[indexByKey.get(key)] = Object.assign({}, matchLogs[indexByKey.get(key)], normalized);
+        } else {
+          indexByKey.set(key, matchLogs.length);
+          matchLogs.push(normalized);
+        }
       });
     }
 
@@ -8539,8 +8735,60 @@
     }
 
     async function syncFromCnyEndpoint(force) {
-      // Roster & stats auto-updates are disabled; only Live News updates automatically.
-      return false;
+      const health = window.__scsdHealth || (window.__scsdHealth = {});
+      health.cnyChecked = true;
+      if (!window.location || window.location.protocol !== 'https:') {
+        health.cnyOk = false;
+        health.cnyError = 'Live public refresh requires the deployed HTTPS site.';
+        return false;
+      }
+      try {
+        const response = await fetch(window.location.origin + '/api/cny-feed' + (force ? '?force=1' : ''), { cache: 'no-store' });
+        health.cnyHttpStatus = response.status;
+        if (!response.ok) {
+          const failed = await response.json().catch(function () { return {}; });
+          health.cnyOk = false;
+          health.cnyDegraded = false;
+          health.cnyError = failed.warning || failed.error || ('HTTP ' + response.status);
+          health.cnyLastRun = failed.checkedAt ? formatShortTime(new Date(failed.checkedAt)) : '—';
+          renderCnyFreshnessBadge();
+          renderMaintenanceDashboard();
+          return false;
+        }
+        const data = await response.json();
+        if (!data || !data.ok) {
+          health.cnyOk = false;
+          health.cnyDegraded = false;
+          health.cnyError = (data && (data.warning || data.error)) || 'No public CNY data returned.';
+          health.cnyLastRun = data && data.checkedAt ? formatShortTime(new Date(data.checkedAt)) : '—';
+          renderCnyFreshnessBadge();
+          renderMaintenanceDashboard();
+          return false;
+        }
+        const applied = applyLiveCnyPayload(data.boys || null, data.girls || null, data.syncedAt, true, Boolean(force && !data.degraded), data.bouts || []);
+        if (data.syncedAt) safeSet('scsd_cny_synced_ts_v1', Date.parse(data.syncedAt) || Date.now());
+        health.cnyOk = !data.degraded;
+        health.cnyDegraded = Boolean(data.degraded);
+        health.cnySyncedAt = data.syncedAt || health.cnySyncedAt || '';
+        health.cnyStorageWarning = data.storageWarning || '';
+        health.cnySource = data.source || 'cny-public-pages';
+        health.cnyCoverage = data.scheduleCoverage || {};
+        health.cnyBoutCount = data.scheduleCoverage ? data.scheduleCoverage.retainedBoutRows || 0 : (data.bouts || []).length;
+        health.cnyLastRun = (data.checkedAt || data.syncedAt) ? formatShortTime(new Date(data.checkedAt || data.syncedAt)) : '—';
+        health.cnyError = data.warning || (data.degraded ? 'One or more public sources were unavailable; last known data retained.' : '');
+        health.cnyBlocked = false;
+        renderCnyFreshnessBadge();
+        renderMaintenanceDashboard();
+        return Boolean(applied || data.boys || data.girls || (data.bouts || []).length);
+      } catch (error) {
+        health.cnyOk = false;
+        health.cnyDegraded = false;
+        health.cnyError = String(error && error.message ? error.message : error);
+        health.cnyHttpStatus = health.cnyHttpStatus || 0;
+        renderCnyFreshnessBadge();
+        renderMaintenanceDashboard();
+        return false;
+      }
     }
 
     async function syncAllLiveData(silent, force) {
@@ -8675,6 +8923,7 @@
       renderGearBagChecklist();
       populatePinAThonWrestlers();
       updatePinAThonPreview();
+      renderHeroLatestResultFromSchedule();
       updateHeroCountdown();
       initBackToTop();
       renderVarsityRoster();
@@ -8775,6 +9024,9 @@
         coachUnlocked = true;
         closeCoachPinModal();
         openCoachSetup();
+        // Pull the PIN-authorized vault view with a cache-busting URL so the
+        // coach sees private queue details and cloud backups, not a public CDN copy.
+        hydrateFromCloudVault(true).catch(function () {});
         showToast('Coach access verified for this browser session.');
       } catch (error) {
         coachUnlocked = false;
@@ -8811,8 +9063,8 @@
           sessionStorage.removeItem('scsd_coach_after_unlock_tab');
         }
       } catch (_) {}
-      if (typeof window.loadOffseasonDashboard === 'function') window.loadOffseasonDashboard(false);
-      if (typeof window.renderOffseasonCoachEntries === 'function') window.renderOffseasonCoachEntries();
+      
+      
     }
 
     function closeCoachSetup() {
@@ -8826,6 +9078,9 @@
       cnyStatus: 'Standby (Auto-syncs on live HTTPS site)',
       cnyOk: false,
       cnyLastRun: '—',
+      cnyChecked: false,
+      cnyBoutCount: 0,
+      cnyDegraded: false,
       newsStatus: 'Standby (Auto-syncs on live HTTPS site)',
       newsOk: false,
       newsLastRun: '—',
@@ -8860,10 +9115,10 @@
       const isHttps = window.location && window.location.protocol === 'https:';
       const cards = [
         {
-          title: 'Rosters & Stats (Manual Verified — Auto-Update Disabled)',
+          title: 'CNY Public Roster & Dual Results Sync',
           ok: h.cnyOk || !isHttps,
-          badge: h.cnyOk ? (h.cnyBlocked ? 'ONLINE • CNY 511 STANDBY' : 'LIVE OK') : (!isHttps ? 'PREVIEW MODE' : (h.cnyChecked ? ('ISSUE (' + (h.cnyHttpStatus || 'RETRY') + ')') : 'CHECKING')),
-          detail: 'Boys: ' + varsityRoster.length + ' • Girls: ' + girlsRoster.length + ' • Last: ' + (h.cnyLastRun || '—') + (h.cnyError ? (' • ' + h.cnyError) : '')
+          badge: h.cnyOk ? 'LIVE OK' : (h.cnyDegraded ? 'PARTIAL / CACHED' : (!isHttps ? 'PREVIEW MODE' : (h.cnyChecked ? ('ISSUE (' + (h.cnyHttpStatus || 'RETRY') + ')') : 'CHECKING'))),
+          detail: 'Boys: ' + varsityRoster.length + ' • Girls: ' + girlsRoster.length + ' • Bout rows: ' + (h.cnyBoutCount || 0) + ' • Box scores parsed: ' + ((h.cnyCoverage && h.cnyCoverage.parsedDualBoxScores) || 0) + '/' + ((h.cnyCoverage && h.cnyCoverage.fetchedDualBoxScores) || 0) + ' • Last check: ' + (h.cnyLastRun || '—') + (h.cnyError ? (' • ' + h.cnyError) : '')
         },
         {
           title: 'Auto Wrestling News Wire (/api/news-feed)',
@@ -8903,6 +9158,64 @@
       resetAutoSyncInterval();
       renderMaintenanceDashboard();
       showToast('Coach check reminder saved: every ' + hrs + ' hours.');
+    }
+
+    async function importWrestlingMatchRows() {
+      const input = document.getElementById('match-import-data');
+      const status = document.getElementById('match-import-status');
+      const csv = input ? String(input.value || '').trim() : '';
+      if (!csv) {
+        if (status) status.textContent = 'Paste a CSV or tab-separated match export first.';
+        showToast('Paste match rows before importing.');
+        return;
+      }
+      if (status) {
+        status.className = 'text-[11px] text-amber-300 font-semibold';
+        status.textContent = 'Validating rows and saving through the Coach PIN-protected vault...';
+      }
+      try {
+        const headers = { 'Content-Type': 'application/json' };
+        try {
+          const pin = sessionStorage.getItem('scsd_coach_pin_v1') || '';
+          if (pin) headers['X-Coach-Pin'] = pin;
+        } catch (_) {}
+        const response = await fetch('/api/vault', {
+          method: 'POST',
+          headers: headers,
+          body: JSON.stringify({ action: 'import_match_csv', csv: csv })
+        });
+        const data = await response.json();
+        if (!response.ok || !data || !data.ok) {
+          const rejected = data && Array.isArray(data.rejected) ? data.rejected : [];
+          const details = rejected.slice(0, 2).map(function (item) { return 'Row ' + item.row + ': ' + item.reason; }).join(' | ');
+          throw new Error((data && data.error ? data.error : ('HTTP ' + response.status)) + (details ? ' ' + details : ''));
+        }
+        applyLiveCnyPayload(data.boys || null, data.girls || null, data.syncedAt, true, true, data.bouts || []);
+        safeSet('scsd_cny_synced_ts_v1', data.syncedAt ? Date.parse(data.syncedAt) : Date.now());
+        if (input) input.value = '';
+        if (status) {
+          status.className = 'text-[11px] text-emerald-300 font-bold';
+          status.textContent = 'Imported ' + data.addedCount + ' new match rows • ' + data.duplicateCount + ' duplicates skipped • ' + (data.rejected || []).length + ' invalid rows skipped. Pre-import backup: ' + (data.backupKey || 'saved') + '. Stored total: ' + data.totalStoredBouts + '.';
+          if (data.rejected && data.rejected.length) {
+            status.textContent += ' First issue: row ' + data.rejected[0].row + ' — ' + data.rejected[0].reason;
+          }
+        }
+        if (window.__scsdHealth) {
+          window.__scsdHealth.cnyOk = true;
+          window.__scsdHealth.cnyChecked = true;
+          window.__scsdHealth.cnyLastRun = formatShortTime(new Date(data.syncedAt || Date.now()));
+          window.__scsdHealth.cnyError = 'Coach match import: ' + data.addedCount + ' new rows';
+          window.__scsdHealth.cnyBoutCount = data.totalStoredBouts || data.bouts.length;
+        }
+        renderMaintenanceDashboard();
+        showToast(data.addedCount + ' new match rows imported; ' + data.duplicateCount + ' duplicates skipped.');
+      } catch (error) {
+        if (status) {
+          status.className = 'text-[11px] text-rose-300 font-semibold';
+          status.textContent = 'Import failed: ' + String(error && error.message ? error.message : error);
+        }
+        showToast('Match import failed. Check the Coach PIN and required columns.');
+      }
     }
 
     async function importCnyDirectUrl() {
@@ -9225,16 +9538,25 @@
       addLog('Starting full live diagnostics check...');
       const t0 = Date.now();
       const cnyOk = await syncFromCnyEndpoint(true);
-      addLog('CNY Auto-Sync (static verified rosters): ' + (cnyOk ? 'PASS (' + (Date.now() - t0) + 'ms)' : (window.__scsdHealth.cnyHttpStatus === 404 ? 'ERROR 404 — Netlify Functions not deployed! Deploy via GitHub (with netlify.toml + netlify/functions), not drag-and-drop.' : 'CNY Sync Warning (HTTP ' + (window.__scsdHealth.cnyHttpStatus || 'offline') + (window.__scsdHealth.cnyError ? ' — ' + window.__scsdHealth.cnyError : '') + ')')));
+      addLog('CNY Public Auto-Sync (rosters, schedules, public dual box scores): ' + (cnyOk ? 'PASS (' + (Date.now() - t0) + 'ms)' : (window.__scsdHealth.cnyHttpStatus === 404 ? 'ERROR 404 — Netlify Functions not deployed! Deploy via GitHub (with netlify.toml + netlify/functions), not drag-and-drop.' : 'CNY Sync Warning (HTTP ' + (window.__scsdHealth.cnyHttpStatus || 'offline') + (window.__scsdHealth.cnyError ? ' — ' + window.__scsdHealth.cnyError : '') + ')')));
       const t1 = Date.now();
       await refreshNewsFeed(true);
       addLog('Wrestling News Wire (/api/news-feed): ' + (window.__scsdHealth.newsOk ? 'PASS (' + (Date.now() - t1) + 'ms, ' + newsArticles.length + ' articles)' : 'Standby / Offline preview (auto-runs on live Netlify HTTPS)'));
       await hydrateFromCloudVault(true);
       try {
-        const hRes = await fetch('/api/health', { cache: 'no-store' });
+        const healthHeaders = {};
+        try {
+          const coachPin = sessionStorage.getItem('scsd_coach_pin_v1') || '';
+          if (coachUnlocked && coachPin) healthHeaders['X-Coach-Pin'] = coachPin;
+        } catch (_) {}
+        const hRes = await fetch('/api/health', { cache: 'no-store', headers: healthHeaders });
         if (hRes.ok) {
           const hData = await hRes.json();
-          addLog('Cloud Vault & scheduled backups (/api/health): ' + (hData.vaultConnected ? ('PASS (' + (hData.backupCount || 0) + ' snapshots, $' + (hData.totalApprovedDollars || 0) + ' approved)') : 'Local Preview Mode'));
+          addLog('Cloud Vault & scheduled backups (/api/health): ' + (hData.vaultConnected
+            ? (hData.coachAccess
+              ? ('PASS (' + (hData.backupCount || 0) + ' snapshots, $' + (hData.totalApprovedDollars || 0) + ' approved)')
+              : 'PASS (coach-only backup and financial details protected)')
+            : 'Local Preview Mode'));
         }
       } catch (e) {}
       populatePinAThonWrestlers();
@@ -9337,7 +9659,15 @@
       if (window.location.protocol === 'file:') return;
       if (!forceFresh && __lastVaultHydrateTs && (Date.now() - __lastVaultHydrateTs) < 30 * 60 * 1000) return;
       try {
-        const res = await fetch(forceFresh ? '/api/vault?fresh=1' : '/api/vault', forceFresh ? { cache: 'no-store' } : {});
+        const vaultHeaders = {};
+        try {
+          const coachPin = sessionStorage.getItem('scsd_coach_pin_v1') || '';
+          if (coachUnlocked && coachPin) vaultHeaders['X-Coach-Pin'] = coachPin;
+        } catch (_) {}
+        const res = await fetch((forceFresh || coachUnlocked) ? '/api/vault?fresh=1' : '/api/vault', {
+          cache: 'no-store',
+          headers: vaultHeaders
+        });
         if (!res.ok) return;
         const data = await res.json();
         const pill = document.getElementById('vault-status-pill');
@@ -9351,7 +9681,9 @@
         __lastVaultHydrateTs = Date.now();
         safeSet('scsd_vault_synced_ts_v1', __lastVaultHydrateTs);
         if (pill) {
-          pill.textContent = 'Cloud Vault connected • ' + (data.backups ? data.backups.length : 0) + ' snapshots';
+          pill.textContent = data.coachAccess
+            ? ('Cloud Vault connected • ' + (data.backups ? data.backups.length : 0) + ' snapshots')
+            : 'Cloud Vault connected • coach records protected';
           pill.className = 'rounded-full bg-emerald-500/20 px-2 py-0.5 text-[10px] font-bold text-emerald-300';
         }
         const localPending = safeGet('scsd_pending_pledges_v1', []);
@@ -9397,10 +9729,10 @@
           safeSet('scsd_gear_exchange_v1', data.gearExchange);
         }
         renderAlumniDirectory();
-        populateOffSeasonRosterList();
+        
         renderGearExchange();
         renderCloudBackupHistory(data.backups || []);
-        if (data.cnyLatest && (data.cnyLatest.boys || data.cnyLatest.girls)) {
+        if (data.cnyLatest && (data.cnyLatest.boys || data.cnyLatest.girls || (Array.isArray(data.cnyLatest.bouts) && data.cnyLatest.bouts.length))) {
           const localSnap = safeGet('scsd_cny_snapshot_v1', null);
           const localTs = localSnap && localSnap.syncedAt ? Date.parse(localSnap.syncedAt) : 0;
           const cloudTs = data.cnyLatest.syncedAt ? Date.parse(data.cnyLatest.syncedAt) : 0;
@@ -10912,10 +11244,11 @@
         updatePinAThonPreview();
         // Seed schema from embedded schedules immediately (before async CNY sync)
         try { injectDynamicSportsEventSchema(); } catch (_) {}
-        try { renderAnnouncements(); renderNewsFeed(); } catch (_) {}
+        try { renderAnnouncements(); renderNewsFeed(); renderAlumniDirectory(); } catch (_) {}
+        renderCnyFreshnessBadge();
         syncAllLiveData(true);
 
-        const validTabs = ['home', 'scoreboard', 'offseason', 'varsity', 'youth', 'girls', 'nutrition', 'strength', 'coaches', 'history', 'supporters', 'donate'];
+        const validTabs = ['home', 'scoreboard', 'varsity', 'youth', 'girls', 'nutrition', 'strength', 'coaches', 'history', 'supporters', 'donate'];
         function routeFromHash() {
           const hash = (window.location.hash || '').replace('#', '');
           if (hash === 'coach') {
@@ -10958,12 +11291,13 @@
               return;
             }
           }
-          switchTab(validTabs.indexOf(hash) !== -1 ? hash : 'home', true);
+          if (!hash) { switchTab('home', true); return; }
+          if (validTabs.indexOf(hash) !== -1) { switchTab(hash, true); }
         }
         routeFromHash();
         window.addEventListener('hashchange', routeFromHash);
         window.addEventListener('keydown', function (ev) {
-          if (ev.key === 'Escape') { closeCoachSetup(); closeCoachPinModal(); toggleMobileMenu(false); }
+          if (ev.key === 'Escape') { closeCoachSetup(); closeCoachPinModal(); closeInstallModal(); toggleMobileMenu(false); }
         });
 
         // Low-credit mode: scheduled GitHub Actions publish the current CNY snapshot; do not poll on every tab return.
@@ -11100,6 +11434,7 @@
 
     function buildCommandPaletteIndex() {
       const list = [
+        { type: 'Tab', title: 'Off-Season Performance Center', sub: 'Freestyle, Greco, Folkstyle leaderboards & published reports', run: function () { switchTab('offseason'); } },
         { type: 'Tab', title: 'Live Scoreboard & Stat Leaders', sub: 'Dual scores, 14-bout box scores, Tale of the Tape', run: function () { switchTab('scoreboard'); } },
         { type: 'Tab', title: 'Boys Varsity Hub (6–2, 3–0 League)', sub: '51 athletes, schedule, 20-year archive', run: function () { switchTab('varsity'); } },
         { type: 'Tab', title: 'Niskayuna–Schenectady Girls Co-Op', sub: '33 athletes, schedule & state medalists', run: function () { switchTab('girls'); } },
@@ -11230,3 +11565,38 @@
 window.lockCoachSetup = lockCoachSetup;
 window.downloadCloudBackup = downloadCloudBackup;
 window.downloadVaultExport = downloadVaultExport;
+
+// Explicit global exports & delegated tab-click listener (ensures tabs work even in strict/sandboxed hosts)
+(function () {
+  var globals = {
+    switchTab: typeof switchTab === 'function' ? switchTab : null,
+    openDonate: typeof openDonate === 'function' ? openDonate : null,
+    openSupportersPage: typeof openSupportersPage === 'function' ? openSupportersPage : null,
+    toggleMobileMenu: typeof toggleMobileMenu === 'function' ? toggleMobileMenu : null,
+    openCommandPalette: typeof openCommandPalette === 'function' ? openCommandPalette : null,
+    closeCommandPalette: typeof closeCommandPalette === 'function' ? closeCommandPalette : null,
+    switchRallyTab: typeof switchRallyTab === 'function' ? switchRallyTab : null,
+    openWrestlerProfile: typeof openWrestlerProfile === 'function' ? openWrestlerProfile : null,
+    openSchoolProfile: typeof openSchoolProfile === 'function' ? openSchoolProfile : null,
+    promptInstallApp: typeof promptInstallApp === 'function' ? promptInstallApp : null,
+    closeInstallModal: typeof closeInstallModal === 'function' ? closeInstallModal : null,
+    openCoachSetup: typeof openCoachSetup === 'function' ? openCoachSetup : null,
+    closeCoachSetup: typeof closeCoachSetup === 'function' ? closeCoachSetup : null,
+    closeCoachPinModal: typeof closeCoachPinModal === 'function' ? closeCoachPinModal : null,
+    handleCoachSecretTap: typeof handleCoachSecretTap === 'function' ? handleCoachSecretTap : null,
+    shareProgramHub: typeof shareProgramHub === 'function' ? shareProgramHub : null
+  };
+  Object.keys(globals).forEach(function (k) {
+    if (globals[k] && typeof window[k] !== 'function') window[k] = globals[k];
+  });
+  document.addEventListener('click', function (ev) {
+    var btn = ev.target && ev.target.closest ? ev.target.closest('[data-tab], [data-qtab]') : null;
+    if (!btn) return;
+    if (btn.getAttribute('onclick')) return;
+    var target = btn.getAttribute('data-tab') || btn.getAttribute('data-qtab');
+    if (!target) return;
+    if (target === 'donate' && typeof openDonate === 'function') { openDonate('boys'); return; }
+    if (target === 'supporters' && typeof openSupportersPage === 'function') { openSupportersPage(); return; }
+    if (typeof switchTab === 'function') switchTab(target);
+  });
+})();

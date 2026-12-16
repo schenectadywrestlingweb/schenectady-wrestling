@@ -8,6 +8,8 @@
 import { fetchBothCnyTeams, fetchWithRetry, parseTeamPage, parseDualMeetBoxScore } from './_lib/cny-parser.mjs';
 import { checkRateLimit } from './_lib/rate-limit.mjs';
 import { coachPinIsConfigured, isValidCoachPin } from './_lib/coach-auth.mjs';
+import { parseMatchCsv, mergeImportedMatches, matchRowKey } from './_lib/match-csv-import.mjs';
+import { parseOffseasonCsv, mergeOffseasonEntries } from './_lib/offseason-csv-import.mjs';
 import {
   getVaultStore,
   getVaultState,
@@ -15,6 +17,7 @@ import {
   writeJson,
   normalizePledge,
   sanitizePledgeForPublic,
+  projectCoachOnlyVaultCollections,
   normalizeAlumni,
   normalizeMatHour,
   normalizeGearItem,
@@ -51,7 +54,7 @@ async function handleVaultRequest(req) {
     return new Response('', { status: 204, headers: CORS_HEADERS });
   }
 
-  const store = getVaultStore();
+  const store = await getVaultStore();
   if (!store) {
     return jsonRes({
       ok: false,
@@ -153,12 +156,16 @@ async function handleVaultRequest(req) {
 
     const publicAlumni = state.alumni.map(({ contact, ...pub }) => pub);
     const publicApproved = state.donors.approved.map(sanitizePledgeForPublic).filter(Boolean);
-    const publicPending = state.donors.pending.map(sanitizePledgeForPublic).filter(Boolean);
     const publicGear = state.gearExchange.map(sanitizeGearForPublic).filter(Boolean);
+    const coachAuthorized = coachPinIsConfigured() && isValidCoachPin(req.headers.get('x-coach-pin'));
+    const coachOnly = projectCoachOnlyVaultCollections(state, coachAuthorized);
 
+    // A coach-authenticated response contains private pending pledge data and backup
+    // metadata, so it must never enter the shared CDN cache. Public visitors receive
+    // an empty pending queue and no backup index at all.
     const isFresh = url.searchParams.get('fresh') === '1';
-    const publicCache = isFresh
-      ? { 'Cache-Control': 'no-store' }
+    const publicCache = (isFresh || coachAuthorized)
+      ? { 'Cache-Control': 'no-store', 'Vary': 'X-Coach-Pin' }
       : {
           'Cache-Control': 'public, max-age=300, stale-while-revalidate=900',
           'Netlify-CDN-Cache-Control': 'public, durable, max-age=300, stale-while-revalidate=1800'
@@ -166,8 +173,9 @@ async function handleVaultRequest(req) {
     return jsonRes({
       ok: true,
       storageMode: 'netlify-blobs',
-      pendingPledges: publicPending,
-      approvedPledges: publicApproved,
+      coachAccess: coachAuthorized,
+      pendingPledges: coachOnly.pendingPledges,
+      approvedPledges: coachAuthorized ? coachOnly.approvedPledges : publicApproved,
       donorsUpdatedAt: state.donors.updatedAt,
       alumni: publicAlumni,
       matHours: state.matHours,
@@ -176,7 +184,7 @@ async function handleVaultRequest(req) {
       offSeasonMatches: state.offSeasonMatches,
       cnySyncedAt: state.cnyLatest ? state.cnyLatest.syncedAt : null,
       cnyLatest: state.cnyLatest || null,
-      backups: state.backupIndex,
+      backups: coachOnly.backups,
       lastBackupAt: state.backupIndex.length ? state.backupIndex[0].createdAt : null
     }, 200, publicCache);
   }
@@ -218,7 +226,7 @@ async function handleVaultRequest(req) {
 
     const COACH_ONLY_ACTIONS = new Set([
       'approve_pledge', 'decline_pledge', 'remove_approved', 'sync_donors',
-      'remove_gear_item', 'import_cny_snapshot', 'import_cny_url', 'save_matside_dual', 'backup_now', 'restore_backup',
+      'remove_gear_item', 'import_cny_snapshot', 'import_cny_url', 'import_match_csv', 'import_offseason_csv', 'save_matside_dual', 'backup_now', 'restore_backup',
       'log_offseason_matches', 'remove_offseason_match'
     ]);
     if (action === 'coach_auth') {
@@ -357,6 +365,124 @@ async function handleVaultRequest(req) {
       return jsonRes({ ok: true, action, totalGear: nextGear.length });
     }
 
+    if (action === 'import_match_csv') {
+      const rawCsv = String(body.csv || '');
+      if (!rawCsv.trim()) return jsonRes({ ok: false, error: 'Paste a CSV or tab-separated export first.' }, 400);
+      if (rawCsv.length > 500000) return jsonRes({ ok: false, error: 'Import is too large. Split it into batches of 500 KB or less.' }, 413);
+
+      const parsed = parseMatchCsv(rawCsv, { maxRows: 500 });
+      if (!parsed.matches.length) {
+        return jsonRes({ ok: false, error: parsed.rejected[0]?.reason || 'No valid match rows were found.', rejected: parsed.rejected.slice(0, 12) }, 400);
+      }
+
+      // Take a point-in-time backup before bulk mutation so a coach can roll back
+      // an incorrectly mapped tournament export from the existing backup tools.
+      const backup = await createFullBackupSnapshot(store, 'pre-match-csv-import', state.cnyLatest || null, {
+        source: 'coach-authorized-csv-import',
+        submittedRows: Math.max(0, rawCsv.split(/\r?\n/).length - 1)
+      });
+      if (!backup || !backup.ok) {
+        return jsonRes({ ok: false, error: 'Could not create the pre-import backup. No match rows were changed.' }, 503);
+      }
+
+      const previous = state.cnyLatest || {};
+      const existingBouts = Array.isArray(previous.bouts) ? previous.bouts : [];
+      const existingKeys = new Set(existingBouts.map(matchRowKey));
+      const incomingKeys = new Set();
+      let addedCount = 0;
+      for (const match of parsed.matches) {
+        const key = matchRowKey(match);
+        if (!existingKeys.has(key) && !incomingKeys.has(key)) addedCount += 1;
+        incomingKeys.add(key);
+      }
+      const merged = mergeImportedMatches(existingBouts, parsed.matches);
+      const nextCny = {
+        boys: previous.boys || null,
+        girls: previous.girls || null,
+        bouts: merged.matches,
+        syncedAt: nowIso,
+        source: 'coach-authorized-csv-import'
+      };
+      await writeJson(store, 'cny/latest', nextCny);
+      return jsonRes({
+        ok: true,
+        action,
+        addedCount,
+        duplicateCount: parsed.matches.length - addedCount,
+        rejected: parsed.rejected.slice(0, 20),
+        importedCount: parsed.matches.length,
+        totalStoredBouts: merged.matches.length,
+        backupKey: backup.backupKey,
+        syncedAt: nowIso,
+        boys: nextCny.boys,
+        girls: nextCny.girls,
+        bouts: nextCny.bouts
+      });
+    }
+
+    if (action === 'import_offseason_csv') {
+      const rawCsv = String(body.csv || '');
+      if (!rawCsv.trim()) return jsonRes({ ok: false, error: 'Paste an event-summary CSV or tab-separated export first.' }, 400);
+      if (rawCsv.length > 500000) return jsonRes({ ok: false, error: 'Import is too large. Split it into batches of 500 KB or less.' }, 413);
+
+      const parsed = parseOffseasonCsv(rawCsv, { maxRows: 500 });
+      if (!parsed.entries.length) {
+        return jsonRes({ ok: false, error: parsed.rejected[0]?.reason || 'No valid event-summary rows were found.', rejected: parsed.rejected.slice(0, 12) }, 400);
+      }
+
+      const existing = Array.isArray(state.offSeasonMatches) ? state.offSeasonMatches : [];
+      const existingById = new Map(existing.map((item) => [item.id, item]));
+      const seenIncoming = new Set();
+      const uniqueIncoming = [];
+      let addedCount = 0;
+      let updatedCount = 0;
+      let duplicateCount = 0;
+      const fields = ['wrestler', 'division', 'year', 'style', 'eventName', 'competitionPeriod', 'ageGroup', 'provider', 'matches', 'wins', 'losses', 'pinWins', 'techFallWins', 'majorDecisionWins', 'placement', 'weightClass', 'eventDate', 'eventUrl'];
+      const comparable = (item) => JSON.stringify(fields.map((field) => item && item[field] != null ? item[field] : ''));
+
+      for (const entry of parsed.entries) {
+        if (seenIncoming.has(entry.id)) {
+          duplicateCount += 1;
+          continue;
+        }
+        seenIncoming.add(entry.id);
+        uniqueIncoming.push(entry);
+        const prior = existingById.get(entry.id);
+        if (!prior) addedCount += 1;
+        else if (comparable(prior) !== comparable(entry)) updatedCount += 1;
+        else duplicateCount += 1;
+      }
+
+      let backupKey = '';
+      let nextEntries = existing;
+      if (addedCount || updatedCount) {
+        const backup = await createFullBackupSnapshot(store, 'pre-offseason-csv-import', state.cnyLatest || null, {
+          source: 'coach-authorized-year-round-csv-import',
+          submittedRows: Math.max(0, rawCsv.split(/\r?\n/).length - 1)
+        });
+        if (!backup || !backup.ok) {
+          return jsonRes({ ok: false, error: 'Could not create the pre-import backup. No event records were changed.' }, 503);
+        }
+        backupKey = backup.backupKey;
+        const merged = mergeOffseasonEntries(existing, uniqueIncoming);
+        nextEntries = dedupeById(merged.entries, normalizeOffSeasonMatch).slice(0, 2000);
+        await writeJson(store, 'offseason/matches', nextEntries);
+      }
+
+      return jsonRes({
+        ok: true,
+        action,
+        importedCount: uniqueIncoming.length,
+        addedCount,
+        updatedCount,
+        duplicateCount,
+        rejected: parsed.rejected.slice(0, 20),
+        totalEntries: nextEntries.length,
+        backupKey,
+        offSeasonMatches: nextEntries
+      });
+    }
+
     if (action === 'import_cny_url') {
       const division = body.division === 'girls' ? 'girls' : 'boys';
       const rawUrl = String(body.url || '').trim();
@@ -412,7 +538,7 @@ async function handleVaultRequest(req) {
         ? titleM[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 140)
         : 'CNY Wrestling Match / Tournament Results';
       const dateM = fetched.html.match(/\b(\d{1,2}\/\d{1,2}\/\d{2,4})\b/);
-      const eventDate = dateM ? dateM[1] : new Date().toLocaleDateString('en-US');
+      const eventDate = dateM ? dateM[1] : 'Date unavailable';
       const existingEvents = (await readJson(store, 'cny/custom-events', [])) || [];
       const newEvt = {
         id: 'cny_evt_' + Date.now(),

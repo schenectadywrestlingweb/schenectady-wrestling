@@ -1,6 +1,6 @@
-/** Rebuild with: npm install && npm run build:css  (run after editing classes in index.html) */
+/** Rebuild with: npm install && npm run build:css  (run after editing classes in index.html or assets/js) */
 module.exports = {
-  content: ['./index.html'],
+  content: ['./index.html', './assets/js/**/*.js'],
   theme: {
     extend: {
       fontFamily: {

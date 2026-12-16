@@ -1,4 +1,5 @@
 import { getStore } from '@netlify/blobs';
+import { extractDateText, parsePublishedTimestamp, formatPublishedDate } from './_lib/news-date.mjs';
 
 const CACHE_KEY = 'news-feed/latest';
 
@@ -37,7 +38,7 @@ async function writeNewsCache(payload) {
 
 const BOYS_URL = 'https://www.cnywrestling.com/ii/teams/?id=0258';
 const GIRLS_URL = 'https://www.cnywrestling.com/ii/teams/?id=0931';
-const CACHE_TTL_SECONDS = 604800; // 7 days (weekly) Netlify Durable Edge Cache (~4 runs/month)
+const CACHE_TTL_SECONDS = 900; // Keep the live fallback short-lived; the scheduled JSON snapshot is the primary feed.
 const CNY_TIMEOUT_MS = 3500;
 const RSS_TIMEOUT_MS = 4200;
 
@@ -263,17 +264,17 @@ function parseRssItems(xml, fallbackTeam, fallbackSource, allowTeamPress) {
     const titleM = block.match(/<title>([\s\S]*?)<\/title>/i);
     const descM = block.match(/<description>([\s\S]*?)<\/description>/i);
     const linkM = block.match(/<link>([\s\S]*?)<\/link>/i);
-    const pubM = block.match(/<pubDate>([\s\S]*?)<\/pubDate>/i);
+    const publishedText = extractDateText(block);
     const srcM = block.match(/<source[^>]*>([\s\S]*?)<\/source>/i);
     const rawTitle = decodeXml(titleM ? titleM[1] : '');
     const rawDesc = stripTags(descM ? descM[1] : '');
     const link = decodeXml(linkM ? linkM[1] : '');
     const source = decodeXml(srcM ? srcM[1] : (fallbackSource || 'Wrestling News'));
-    const pubDate = pubM ? decodeXml(pubM[1]) : '';
+
     const cleanTitle = rawTitle.replace(/\s+-\s+[^-]+$/, '').trim() || rawTitle;
     if (!cleanTitle || !link) continue;
-    const ts = pubDate ? Date.parse(pubDate) || 0 : 0;
-    const dateLabel = ts ? new Date(ts).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : 'Recent';
+    const ts = parsePublishedTimestamp(publishedText);
+    const dateLabel = formatPublishedDate(ts);
     items.push({
       team: fallbackTeam,
       title: cleanTitle,
@@ -282,6 +283,7 @@ function parseRssItems(xml, fallbackTeam, fallbackSource, allowTeamPress) {
       source: source,
       date: dateLabel,
       timestamp: ts,
+      publishedAt: ts ? new Date(ts).toISOString() : '',
       url: link
     });
   }
@@ -333,8 +335,8 @@ export default async (req) => {
     'Content-Type': 'application/json; charset=utf-8',
     'Access-Control-Allow-Origin': '*',
     'Access-Control-Allow-Methods': 'GET, OPTIONS',
-    'Cache-Control': force ? 'no-store' : 'public, max-age=86400, stale-while-revalidate=86400',
-    'Netlify-CDN-Cache-Control': force ? 'no-store' : ('public, durable, max-age=' + CACHE_TTL_SECONDS + ', stale-while-revalidate=86400')
+    'Cache-Control': force ? 'no-store' : 'public, max-age=300, stale-while-revalidate=600',
+    'Netlify-CDN-Cache-Control': force ? 'no-store' : ('public, durable, max-age=' + CACHE_TTL_SECONDS + ', stale-while-revalidate=1800')
   };
 
   if (req.method === 'OPTIONS') {

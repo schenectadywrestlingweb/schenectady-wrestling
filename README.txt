@@ -1,214 +1,220 @@
-SCHENECTADY PATRIOTS WRESTLING — COMPLETE WEBSITE BUNDLE (v4.3.0)
-====================================================================
+SCHENECTADY PATRIOTS WRESTLING — WEBSITE BUNDLE v4.4.2
+======================================================
 
-RELEASE NOTES (v4.3.0 — December 2026)
--------------------------------------
-• Includes the complete v3 responsive site rebuild and all existing program tools.
-• Adds a rotating, scheduled importer for public CNY Wrestling athlete career pages.
-  It builds season-by-season prior-year match history and serves it inside the
-  existing individual wrestler profile / career history panel.
-• Seeds a source index from the existing site roster: 84 listed boys/girls athlete
-  entries, with 38 exact CNY profile URLs already verified in the previous bundle.
-  Successful CNY team syncs can add more verified profile URLs automatically.
-• Expands the existing 10-hour News Wire searches to batch-search every listed
-  athlete name across wrestling sources and regional coverage.
-• Adds source-reported off-season performance records/placements to the same
-  individual wrestler history panel. The new public dashboard starts from actual stored results; it does not invent results when the bundled public RSS snapshot is empty. It does not create another News page, another
-  roster, or a second honors system.
-• Adds a source policy registry documenting data coverage and access limits.
-• Improves the source wording so public article/snippet evidence is not presented
-  as a complete official match ledger.
-• v4.1 secures coach-only operations, rate-limits public submissions and scraper refreshes, and prevents false-positive vault writes.
-• v4.1 adds a streamlined responsive navigation, a wrestling-community hero illustration, and a stronger multi-season athlete profile snapshot.
-• Career-history counts now derive from the same retained profile and bout data; bundle includes 35 cached profiles and 1,079 bout rows.
-• Public CSV exports neutralize spreadsheet formula cells; mobile/PWA assets and service-worker cache are versioned for v4.3.0.
-• Adds a coach-only off-season event ledger with per-event wins/losses, event date, age group, weight class, style, placement, public result link, and optional pin / technical-fall / major-decision win breakdowns.
-• Year-round performance dashboard includes filtered W–L totals, win percentage, championship finishes, top-three finishes, placements/honors, pin rate, pin / technical-fall / major-decision counts, unique event and athlete counts, style/age-group/year breakdowns, event cards, achievement board, and published source reports.
-• Keeps public article-reported records separate from coach-entered event totals to avoid double-counting season-to-date record lines.
-• Performance result changes and removals require the Netlify COACH_PIN; coach CSV export includes competition period, event dates and win-type breakdowns.
-• v4.3 adds an explicit competitionPeriod field to the existing event ledger. Legacy entries without the field remain Off-Season; In-Season is accepted only for Girls Co-Op Freestyle.
-• Adds always-visible, separate Girls In-Season Freestyle and Girls Off-Season Freestyle records, match counts, win percentages, event counts, placement counts, and athlete counts. Period filters prevent both buckets from appearing in the same leaderboard/stat total.
-• Coach entry form exposes the competition category and disables Girls In-Season Freestyle unless Girls Co-Op + Freestyle are selected. CSV exports include a readable Competition Period column.
-• In-Season girls freestyle is not merged into girls offseason freestyle, girls folkstyle season records, or boys school-season totals. Provider names and event URLs remain attached to coach-entered rows; the public-source article feed remains separate and is not treated as a complete automatic match importer.
-• PWA service-worker cache is versioned to v57.
+PACKAGING NOTES (v74 news-update bundle polish)
+-----------------------------------------------
+• Restored non-empty manifest.json (PWA install / icons).
+• Restored non-empty package.json with the documented npm scripts and
+  @netlify/blobs + Tailwind tooling dependencies.
+• Bumped service-worker cache name from v70 → v74 so clients receive this
+  release cleanly after deploy.
+• Added data/cny-latest.json placeholder (schema v1). Run the CNY GitHub
+  Action (or npm run sync:cny against a live deploy) to populate real
+  roster/schedule rows used by the news matcher.
+• Compressed pin-a-thon-flyer.jpg (~1.0 MB → ~0.7 MB).
+• Added Content-Security-Policy header (Netlify), sitemap.xml, and a clearer
+  robots.txt. Resource preloads for critical CSS/JS retained/added.
+• No application logic changes beyond the items above.
 
-DEPLOYMENT NOTES (v4.3.0)
--------------------------
-• Set a unique COACH_PIN secret in Netlify before using coach tools. It must be at least 12 characters.
-• The previous source-code fallback PIN has been removed; coach actions fail closed when COACH_PIN is not configured.
-• In Netlify, open Project configuration → Environment variables, add COACH_PIN with a fresh secret of at least 12 characters, save it, then trigger a new deploy. Do not commit the PIN to GitHub or place it in the browser code.
-• Year-round performance entries are added in Coach Setup → Live Feeds & Program Settings → Log Girls Freestyle & Off-Season Results. Girls Co-Op Freestyle entries can be marked In-Season or Off-Season; the server rejects In-Season unless the program is Girls Co-Op and the style is Freestyle. All v4.2 rows with no competitionPeriod are preserved as Off-Season. Girls in-season freestyle and girls offseason freestyle remain separate in filters, leaderboard views, event cards, CSV, and split summary cards. The ordinary girls school-season folkstyle record remains in the official Girls Co-Op season profile.
-• After deployment, rotate the coach PIN if the old value was ever shared or used. Do not put the PIN in this repository or the browser.
-• Public form and history-refresh throttles use Netlify Blobs best-effort rolling windows keyed by Netlify’s trusted connection-IP header. Blobs does not provide atomic increments; for high-volume production traffic, pair them with Netlify/WAF-level limits or a transactional rate-limit provider.
-• The homepage uses an original vector illustration, not a photograph of a real Schenectady team. Replace it with an approved team photo when a school-authorized image is available.
 
-WHAT IS INCLUDED
-----------------
-index.html                    Page shell and existing program/content sections.
-assets/css/patriots.css        Responsive visual system and championship styling.
-assets/js/site-app.js          Application logic and lazy-loaded profile history UI (large archives are not embedded in the app bundle).
-assets/js/offseason-dashboard.js  Year-round W–L analytics with separate girls in-season/off-season freestyle categories, coach result-entry UI, and linked public reports.
-assets/js/site-status.js       CNY result freshness badge.
-assets/js/site-shell.js        Mobile quick-tab behavior and site shell helpers.
-tailwind.css                   Prebuilt Tailwind styles.
-src/tailwind.css               Tailwind source stylesheet.
-data/cny-latest.json           Latest published CNY roster/schedule/result snapshot.
-data/cny-status.json           CNY sync health and freshness details.
-data/news-latest.json          Existing News Wire plus source-reported off-season entries.
-data/wrestler-index.json       Existing site roster names and known verified CNY profile URLs.
-data/wrestler-career-history.json  Multi-season public CNY athlete history cache.
-data/wrestler-career-history-status.json  History importer coverage and last-run status.
-data/wrestling-source-policy.json Source coverage, deduplication and access rules.
-netlify/functions/              Existing APIs plus shared career/off-season parsers and history endpoint.
-.github/workflows/              Scheduled CNY, career-history and news workflows.
-scripts/                        CNY, career-history, News Wire synchronization and parser tests.
-sw.js                            PWA/offline behavior and v57 cache version.
-netlify.toml                     Netlify redirects, headers, build and function settings.
+This release focuses on reliable dates, public-source results refresh, and a safe
+coach-assisted import route. It preserves the existing site layout and the separate
+girls freestyle competition-period categories.
 
-NO DUPLICATE FEATURES
----------------------
-This release extends features that already existed:
-• Prior-season match history is shown inside each existing wrestler profile history
-  panel. The current-season match log remains separate and is not repeated.
-• School folkstyle season records are kept separate from freestyle / Greco-Roman /
-  off-season achievements so the totals are not incorrectly combined.
-• Off-season entries extend the existing athlete history and now power a separate
-  season analytics view; the existing roster, News Wire, and honors sources are reused.
-• The existing News Wire remains the one team/news feed. Source searches are widened
-  rather than creating another news feed; the performance dashboard only presents its
-  off-season subset and keeps article-reported season records out of coach aggregates.
 
-ROSTER INDEX AND INITIAL COVERAGE
----------------------------------
-The initial index contains the 84 athlete entries already listed in the site bundle
-(51 boys and 33 girls). The 38 profile URLs in the initial file are exact CNY profile
-links already present and verified in the source site bundle. The index is not a claim
-that all 84 histories have already been downloaded.
-
-At bundle preparation, the career-history cache contains 35 verified public athlete
-profiles and 1,079 bout rows. This is a real retained snapshot, not complete coverage
-of the full 84-athlete roster. The status file and archive totals are reconciled from
-the same JSON data. The scheduled workflow processes up to 24 linked profiles per day,
-retains successful data when a source fails, and rotates through known links. A successful
-CNY boys/girls team sync can add exact CNY profile links for additional roster members.
-Coverage depends on which athletes have public CNY profile URLs and whether CNY permits
-the runner to fetch them. The scheduled import should continue after deployment.
-
-The public CNY page may have a limited number of historical seasons. The importer
-records the seasons and bout rows actually published by that athlete page; it does not
-invent missing seasons, bouts, records or opponent names.
-
-DATA SOURCES AND UPDATE BEHAVIOR
---------------------------------
-1. CNY Wrestling public athlete history
-   • Daily workflow: .github/workflows/career-history-sync.yml at 05:30 UTC.
-   • Up to 24 public athlete profile URLs are checked per run, with a short delay
-     between requests. The cursor rotates to revisit linked athletes regularly.
-   • data/wrestler-career-history.json stores per-season W-L totals and parsed bout
-     rows; data/wrestler-career-history-status.json reports coverage and failures.
-   • The profile page first uses this published snapshot. When a profile snapshot is
-     missing or older than seven days, it can also request /api/wrestler-history.
-
-2. FloWrestling / Trackwrestling
-   • The existing News Wire searches public articles, indexed event pages and public
-     event-result mentions for every site-listed athlete name.
-   • Trackwrestling's viewer pages expose season match/team reports only when the
-     team has made the reports public. Trackwrestling's fan-facing event tools are
-     moving into FloWrestling event hubs.
-   • FloWrestling's detailed athlete results, full match history and full rankings may
-     require a subscription. This bundle only uses public material and never attempts
-     to retrieve subscriber-only data.
-
-3. USA Bracketing
-   • The News Wire searches public/indexed references to USA Bracketing events.
-   • The main USA Bracketing site currently directs visitors to sign in or create an
-     account. The importer does not use personal accounts, authenticated exports,
-     undocumented APIs or private event data. If an event page is not public/indexed,
-     it cannot be automatically imported by this workflow.
-
-4. New York USA Wrestling / USA Wrestling / TheMat
-   • Public state and national wrestling stories, rankings, athlete-of-the-week items,
-     Fargo coverage and event recaps are included in the existing News Wire searches.
-
-5. Regional wrestling and local news
-   • Public articles from CNY Wrestling, Grappler Gold, New York Wrestling News,
-     MatScouts, InterMat, The Daily Gazette, Times Union and other configured local
-     publishers are searched where indexed.
-
-NEWS WIRE WORKFLOW
-  .github/workflows/news-sync.yml runs every 10 hours year-round. It searches both
-  team-level coverage and batches containing the names of all listed boys and girls
-  athletes. It only attaches an individual item when an exact rostered athlete name
-  is found in the title/snippet text. Public source-reported records and placements
-  are only extracted when the text explicitly states a W-L record or finish. Those
-  entries are not added to school-season W-L totals.
-
-  The existing News Wire data remains in data/news-latest.json. Article and off-season
-  entries are deduplicated using URL/title keys and wrestler slugs. General headlines
-  use a rolling 45-day window, while source-reported off-season records/placements are
-  retained as a per-wrestler ledger (up to 60 entries each) across scheduled runs. The
-  source policy is documented in data/wrestling-source-policy.json.
-
-  Important: Google News RSS provides indexed headlines and snippets, not guaranteed
-  full article text or a structured result API. An item can be missed when an event
-  page is not indexed, a snippet omits the athlete name/result, or the publisher
-  restricts its data. Public news discovery is not a replacement for official event
-  result ledgers. Every imported off-season item retains its source and link so a
-  family/coach can verify it at the publisher.
-
-DEPLOYMENT — IMPORTANT
+WHAT CHANGED IN v4.4.2
 ----------------------
-Deploy the COMPLETE repository from GitHub to Netlify. Do not deploy only index.html.
-The API functions, workflows, scripts, source data and service worker are part of the
-working site.
+• Fixed cloud-vault synchronization so the four-hour CNY feed writes both its public
+  feed cache and the canonical cny/latest snapshot used by health checks and backups.
+  A partial persistence failure is surfaced as a storage warning without falsely
+  reporting the upstream source as fresh or successful.
+• Changed weekly backups to snapshot the canonical CNY data without fetching or
+  overwriting it. This prevents a smaller roster-only backup run from replacing a
+  newer snapshot that contains parsed individual bout rows.
+• Protected pending pledge details, backup indexes and financial health totals behind
+  the server-validated Coach PIN. Public vault responses no longer expose pending
+  donor/contact details or backup metadata; authenticated coach responses are marked
+  no-store and vary by the Coach PIN header.
+• Reworked the visible CNY status chip to show checking, live, delayed, unavailable,
+  or unknown freshness. It now reflects the last successful source timestamp rather
+  than the time the current browser happened to load the page.
+• Hardened PWA cache installation: required app-shell files must cache successfully,
+  optional assets can fail independently, and activation only removes older caches
+  belonging to this wrestling site (not unrelated apps on the same origin).
+• Expanded public dual-meet date parsing to all twelve month names and validated
+  calendar dates before importing them.
+• Made the Netlify Blobs adapter lazy-loaded so pure parsing/security regression tests
+  can run locally without pretending cloud storage is connected. Deployed functions
+  still use the declared @netlify/blobs dependency.
+• Added regression coverage for private vault projections, backup/source ownership,
+  PWA cache isolation, and additional CNY date formats.
+• Connected the four-hour CNY refresh to the news builder: after both public team
+  pages are successfully fetched, GitHub Actions writes a compact data/cny-latest.json
+  roster/schedule snapshot and commits it. The next ten-hour news run now matches
+  athlete stories against current boys and girls rosters rather than relying only on
+  the older baked-in fallback list. Partial dual-box-score fetches do not block a
+  complete roster snapshot; failed/incomplete team-page pulls do not replace it.
+• Serialized the CNY and news GitHub workflows so their data commits cannot race or
+  overwrite one another. The CNY workflow now uses the repository's scoped contents
+  write permission to publish only the generated public roster/schedule JSON.
+• Added fixtures for snapshot freshness, source completeness, partial dual results,
+  and ensuring individual bouts are not duplicated into the news roster snapshot.
 
-Recommended steps:
-  1. Commit the full contents of this bundle to the GitHub repository connected to
-     Netlify. Ensure GitHub Actions is enabled for the repository.
-  2. Confirm Netlify is using the provided netlify.toml settings.
-  3. In Netlify Site configuration -> Environment variables, create:
-       COACH_PIN = a new unique private secret (minimum 12 characters)
-  4. Deploy/trigger a fresh Netlify deploy after saving the environment variable.
-  5. In GitHub Actions, manually run in this order if you want to start the imports
-     immediately: CNY Wrestling Auto-Sync, Wrestler Career History Auto-Sync, then
-     Wrestling News Wire Auto-Sync. Their regular schedules then maintain the data.
-  6. Inspect the Actions logs and data/wrestler-career-history-status.json for actual
-     profile coverage. A green workflow alone does not mean every athlete has a
-     public history page.
+WHAT CHANGED IN v4.4.1
+----------------------
+• News article dates now come only from a real RSS/Atom publication timestamp. A
+  missing or invalid date is shown as "Date unavailable" instead of being replaced
+  with the time the feed ran.
+• News cards now use a consistent America/New_York display date. The News Wire checks
+  the snapshot's actual syncedAt value, rejects stale/future snapshots, and falls
+  back to the dynamic Netlify feed when the static snapshot is too old.
+• The News Wire API cache was shortened to 15 minutes. The visible freshness indicator
+  distinguishes updated data from stale/degraded data.
+• Restored the public CNY refresh path that was explicitly disabled in the previous
+  front-end build. It checks public boys/girls team pages, updates rosters/schedules,
+  and parses a bounded number of directly linked, public dual-meet box scores.
+• Added a CNY refresh endpoint with a two-hour shared cache, best-effort rate limiting,
+  bounded box-score requests, source coverage reporting, and cached fallback when the
+  upstream site blocks or fails. A blocked request never gets stamped as a new success.
+• Added a GitHub Actions workflow to force a public CNY check every four hours.
+• Added coach-PIN-protected CSV/TSV import for school-season folkstyle match rows.
+  The importer validates dates, normalizes division/result/method values, skips
+  duplicates, and adds the matches to the existing match ledger used by wrestler
+  statistics, profile records, leaders, and the scoreboard.
+• Added a separate coach-PIN-protected year-round tournament/event-summary CSV/TSV
+  importer for authorized FloWrestling, Trackwrestling, USA Bracketing, NY-USAW and
+  other provider exports. It updates one athlete/event record with event W-L, style,
+  age group, weight, placement, source link and optional win-type subtotals without
+  mixing event aggregates into bout-by-bout school-season match logs.
+• The year-round event importer validates W-L totals and dates, merges repeat imports
+  into the same athlete/event record, and creates a full pre-import backup before any
+  changes. It is limited to 500 rows and 500 KB per upload. Girls Co-Op Freestyle rows
+  must explicitly specify period=in-season or period=off-season; the importer does not
+  infer that classification from style alone.
+• Freestyle / Greco rows are rejected by the school-season importer. They belong in
+  the existing competition-period event ledger, where Girls Co-Op Freestyle remains
+  separately categorized as Girls In-Season Freestyle or Girls Off-Season Freestyle.
+• Fixed Boys JV result matching so imported JV bouts are associated with the JV schedule
+  rather than the varsity schedule.
+• Removed stale npm commands that referenced missing importer scripts and added
+  repeatable regression tests for publication dates and the match importer.
+• Restored the off-season dashboard controller that was missing from the uploaded ZIP. The filters, leaderboard, style/age/year breakdowns, published report links, coach entry form, edits/removal, and recap copy now load from the cloud vault.
+• Girls In-Season Freestyle is enabled only for Girls Co-Op Freestyle; it remains separate from Girls Off-Season Freestyle.
+• Bumped the service-worker cache to v65 and added the restored controller to the core asset list.
+  v4.4.2 advances the cache to v66 with safer required-asset handling.
 
-COACH SECURITY
---------------
-A previous version exposed a setup PIN in public JavaScript. That old PIN must be
-considered compromised and must not be reused. Choose a new COACH_PIN, keep it only
-in Netlify environment variables, and never commit it to GitHub or browser code.
-Protected coach writes, forced live refreshes, backups and private CSV exports fail
-closed when the environment variable is missing or the supplied PIN is incorrect.
+AUTOMATIC DATA COVERAGE — IMPORTANT LIMITS
+------------------------------------------
+1. CNY public pages
+   The new /api/cny-feed route pulls the public Schenectady boys and Niskayuna–
+   Schenectady girls team pages. It refreshes roster and schedule fields and checks up
+   to three recent directly-linked completed dualmeet.php box scores per team per run.
+   Successfully parsed dual bouts are retained in the shared cache, with a maximum of
+   1,600 rows. GitHub Actions requests a forced refresh every four hours. Opening the
+   deployed website also uses the endpoint when its two-hour cache expires.
 
-DEVELOPMENT
------------
+   The source may block cloud-server requests. In that case the endpoint preserves the
+   last successful snapshot and marks it degraded/cached; it does not pretend the data
+   is freshly updated. The refresh is public-only and does not use account sessions,
+   proxy rotation, CAPTCHA workarounds, or private endpoints.
+
+2. FloWrestling, Trackwrestling and USA Bracketing
+   Public event pages and public viewer reports can be used when the provider/team has
+   made them available. Some event content, team reports, brackets or detailed results
+   may require a subscription, login, or event-specific public setting. This bundle
+   does not bypass those controls and does not claim to automatically parse every
+   tournament from those providers.
+
+   For an authorized CSV/TSV export, use Coach Setup → Live Feeds & Program Settings →
+   Bulk match import. Required headers:
+     date,division,wrestler,opponent,result,weight
+   Optional headers:
+     method,score,event,sourceUrl,opponentSchool,style
+   Accepted divisions include boys varsity, boys JV, and girls. Valid results are W/Win
+   or L/Loss. Dates must include the year. Imports are limited to 500 rows and 500 KB
+   per upload. The Coach PIN is required. Existing matches are deduplicated.
+
+   This bulk importer is for school-season folkstyle match rows. Freestyle or
+   Greco-Roman records must be entered through the existing year-round event ledger so
+   the site's Girls In-Season Freestyle and Girls Off-Season Freestyle totals do not
+   become mixed with one another or with school folkstyle records.
+   For tournament/event summaries, use Coach Setup → Live Feeds & Program Settings →
+   Bulk tournament / year-round event summary import. Required headers:
+     wrestler,division,year,style,event,matches,wins
+   Instead of matches and wins, a record column such as 4-1 may be used. A date may
+   be supplied as eventDate instead of year; when both are present, the supplied year
+   controls the event season. Optional headers:
+     losses,ageGroup,period,provider,eventDate,weightClass,pinWins,techFallWins,
+     majorDecisionWins,placement,eventUrl
+   Supported divisions are boys varsity/JV, girls, youth/club, and alumni/open.
+   Supported styles are Folkstyle, Freestyle, Greco-Roman, and All Styles. For Girls
+   Co-Op + Freestyle, period is mandatory and must be in-season or off-season. All
+   other event rows are classified as off-season. This importer records an event
+   summary—not individual match opponents or scores—so it should only be populated
+   from an authorized provider export or a coach-verified results sheet.
+
+3. News and headlines
+   The news workflow discovers indexed articles and snippets from local/regional
+   publishers and wrestling sources. A headline is not a structured match result.
+   Missing article publication dates remain unavailable; the workflow never substitutes
+   the sync date. RSS coverage still depends on what publishers expose and what search
+   indexes return.
+
+4. Historical athlete career pages
+   This uploaded v63 archive contains a retained career-history JSON snapshot (35
+   profiles and 1,079 bout rows), but it does not contain the career-history importer,
+   roster index/status files, or scheduled career-history workflow described in the
+   older README. Therefore this bundle does NOT claim to keep every prior-season
+   wrestler history automatically refreshed. That separate importer must be restored
+   and validated before that automation can be enabled again.
+
+DEPLOYMENT
+----------
+Deploy the complete repository to the Netlify site connected to GitHub. Do not deploy
+only index.html; Netlify Functions, the workflows, scripts and service worker are part
+of this release.
+
+1. Push the complete bundle to the GitHub repository connected to Netlify.
+2. Confirm Netlify uses the included netlify.toml and deploys the functions directory.
+3. In Netlify Site configuration → Environment variables, set COACH_PIN to a new,
+   unique secret of at least 12 characters. Never put this value in GitHub or browser
+   code. Trigger a fresh deploy after setting it.
+4. In GitHub repository Settings → Secrets and variables → Actions → Variables, set
+   SITE_URL to the production origin, for example https://schenectadywrestling.com.
+   If omitted, the CNY workflow uses that canonical domain as its default.
+5. Ensure GitHub Actions is enabled. Run "CNY Public Roster & Dual Results Refresh"
+   once manually after the Netlify deploy. Run "Wrestling News Wire Auto-Sync" to
+   refresh the static news JSON.
+6. Verify /api/cny-feed and /api/news-feed on the deployed site, then check Coach Setup
+   → Maintenance / Diagnostics for last-check time, source status, roster counts and
+   retained public dual bout rows.
+
+DEVELOPMENT AND TESTS
+---------------------
 • Node.js 20 is used by GitHub Actions.
-• npm install installs the Netlify Blobs package and Tailwind build dependency.
-• npm run build:css rebuilds tailwind.css from src/tailwind.css.
-• npm run sync:cny forces the static CNY sync script (requires network access).
-• npm run sync:career runs one rotating batch of public CNY athlete histories.
-• npm run sync:news updates the existing News Wire and off-season source snapshot.
-• npm run test:career, npm run test:offseason and npm run test:classification run parser and season-classification regression fixtures.
-• npm run sync:all runs CNY, career history and news syncs in sequence.
-• Bump CACHE_NAME in sw.js when changing files that should refresh in the PWA cache.
-• npm run test:security checks storage failure behavior, coach auth, request throttling,
-  CSV formula safety and that the main app does not embed a duplicate history archive.
-• npm run test:all runs career, off-season parser, competition-period classification and security regression suites.
+• npm install installs Netlify Blobs and the CSS build dependency.
+• npm run sync:cny triggers a forced public CNY refresh against SITE_URL and writes a
+  compact data/cny-latest.json roster/schedule snapshot when both public team pages pass.
+• npm run sync:news rebuilds data/news-latest.json from the configured public RSS feeds.
+• npm run sync:all runs both refreshes in sequence.
+• npm run test:news-date verifies date parsing and missing-date behavior.
+• npm run test:match-import verifies school-season CSV parsing, date validation,
+  deduplication and freestyle/Greco separation.
+• npm run test:year-round-import verifies event-summary parsing, W-L validation, stable
+  athlete/event updates, date validation and Girls Co-Op freestyle periods.
+• npm run test:offseason verifies the source-report parser.
+• npm run test:classification verifies girls' in-season/off-season freestyle rules.
+• npm run test:security checks coach authentication, rate limiting, vault privacy,
+  backup-source ownership, PWA cache isolation and CSV formula-injection handling.
+• npm run test:cny-parser checks public dual-meet bout parsing and valid calendar dates.
+• npm run test:cny-snapshot checks freshness/source validation for the roster snapshot
+  used by the scheduled news workflow.
+• npm run test:all runs the full available regression suite.
 
-SUPPORT / TROUBLESHOOTING
-------------------------
-• Career history not appearing: inspect the career-history status JSON and the GitHub
-  Actions log. Confirm the wrestler has an exact public CNY profile URL.
-• Source-reported off-season result missing: the source may not be indexed, the
-  athlete name/result may not appear in the RSS snippet, or the source may require
-  login/subscription. No unsupported identity match or result is fabricated.
-• Results badge stale/amber: inspect data/cny-status.json and the latest CNY workflow.
-• News wire not current: inspect the Wrestling News Wire Auto-Sync workflow.
-• Coach PIN rejected: confirm COACH_PIN is set in Netlify and redeploy after changes.
-• Cloud vault offline: confirm Netlify Functions and Netlify Blobs are available.
-• Cached page after deploy: refresh the browser; this bundle increments the service
-  worker cache to v57. Some installed PWAs may need one refresh to update.
+VISUAL / DATA DESIGN
+-------------------
+The existing dark Patriots visual style, current roster/history sections, scoreboard,
+news wire, coach tools and PWA structure are preserved. This release avoids adding
+parallel News or Roster pages. Imported school-season bouts flow into the existing
+matchLogs-based wrestler stat calculations, and the girls freestyle competition-period
+ledger remains a separate source of truth.

@@ -1,53 +1,67 @@
 /**
- * Schenectady Patriots Wrestling — Automatic 12-Hour Scheduled Backup (Netlify Scheduled Function)
- * Runs automatically every 12 hours (00:00 & 12:00 UTC / ~7 AM & 7 PM ET):
- * 1. Pulls fresh live Boys (#0258) & Girls (#0931) stats, rosters, and schedules from CNY Wrestling
- * 2. Refreshes the persistent cloud CNY cache ("cny/latest") so the site stays fast & resilient
- * 3. Saves an immutable timestamped backup of ALL stats + ALL donors/pledges into Netlify Blobs
- *    (maintains 60 rolling 12-hour restore points = 30 full days of disaster recovery).
+ * Schenectady Patriots Wrestling — Weekly Cloud Backup (Netlify Scheduled Function).
+ * CNY roster/schedule/dual-bout refresh is owned by /api/cny-feed and its
+ * four-hour GitHub Actions workflow. This job deliberately does not scrape or
+ * overwrite cny/latest, so it cannot replace a richer public snapshot with a
+ * roster-only payload that drops retained individual bouts.
  */
 
-import { fetchBothCnyTeams } from './_lib/cny-parser.mjs';
-import { getVaultStore, readJson, writeJson, createFullBackupSnapshot } from './_lib/vault-store.mjs';
+import { getVaultStore, readJson, createFullBackupSnapshot } from './_lib/vault-store.mjs';
 
 export const config = {
-  schedule: '0 */12 * * *'
+  schedule: '0 11 * * 1' // Mondays at 11:00 UTC (06:00 EST / 07:00 EDT)
 };
 
+function isVarsitySeason(date) {
+  const m = date.getUTCMonth() + 1;
+  const d = date.getUTCDate();
+  if (m === 11 && d >= 15) return true;
+  if (m === 12 || m === 1 || m === 2) return true;
+  return m === 3 && d <= 10;
+}
+
 export default async () => {
-  const store = getVaultStore();
-  if (!store) {
-    console.warn('[backup-cron] Netlify Blobs store unavailable; skipping scheduled backup.');
-    return new Response(JSON.stringify({ ok: false, reason: 'store-unavailable' }), { status: 200 });
-  }
-
-  const nowIso = new Date().toISOString();
-  const prevCny = await readJson(store, 'cny/latest', null);
-
-  let freshCny = prevCny;
   try {
-    const { boys, girls } = await fetchBothCnyTeams();
-    if (boys || girls) {
-      freshCny = {
-        boys: boys || (prevCny && prevCny.boys) || null,
-        girls: girls || (prevCny && prevCny.girls) || null,
-        syncedAt: nowIso,
-        source: 'scheduled-12h-cron'
-      };
-      await writeJson(store, 'cny/latest', freshCny);
+    const store = await getVaultStore();
+    if (!store) {
+      console.error('[backup-cron] Netlify Blobs store unavailable; scheduled backup was not completed.');
+      return new Response(JSON.stringify({ ok: false, reason: 'store-unavailable' }), {
+        status: 503,
+        headers: { 'Content-Type': 'application/json; charset=utf-8' }
+      });
     }
+
+    const now = new Date();
+    const inSeason = isVarsitySeason(now);
+    // Always snapshot the canonical latest CNY payload exactly as stored.
+    // Do not fetch a thinner roster-only response here and overwrite bout data.
+    const latestCny = await readJson(store, 'cny/latest', null);
+    const result = await createFullBackupSnapshot(
+      store,
+      inSeason ? 'weekly-varsity-backup' : 'weekly-offseason-backup',
+      latestCny,
+      {
+        cadence: 'weekly-monday-6am-et',
+        cron: '0 11 * * 1',
+        varsitySeasonActive: inSeason,
+        cnyRefreshOwnedBy: 'github-actions-every-4-hours'
+      }
+    );
+
+    if (!result || result.ok !== true) {
+      throw new Error('Scheduled backup did not confirm a completed snapshot.');
+    }
+
+    console.log('[backup-cron] Completed weekly cloud backup:', JSON.stringify(result));
+    return new Response(JSON.stringify({ ...result, cnyLastSyncedAt: latestCny?.syncedAt || null }), {
+      status: 200,
+      headers: { 'Content-Type': 'application/json; charset=utf-8' }
+    });
   } catch (err) {
-    console.warn('[backup-cron] CNY fetch warning (using last cached stats):', err);
+    console.error('[backup-cron] Scheduled backup failed:', err);
+    return new Response(JSON.stringify({ ok: false, reason: 'backup-failed' }), {
+      status: 503,
+      headers: { 'Content-Type': 'application/json; charset=utf-8' }
+    });
   }
-
-  const result = await createFullBackupSnapshot(store, 'scheduled-12h', freshCny, {
-    cadence: 'every-12-hours',
-    cron: '0 */12 * * *'
-  });
-
-  console.log('[backup-cron] Completed 12-hour backup:', JSON.stringify(result));
-  return new Response(JSON.stringify(result), {
-    status: 200,
-    headers: { 'Content-Type': 'application/json; charset=utf-8' }
-  });
 };

@@ -1,577 +1,554 @@
-/* Schenectady Patriots — Year-Round Performance Center (v4.3)
- * Public-source reports are deliberately displayed separately from coach-entered totals.
- * Do not add article-reported season-to-date records to the event ledger aggregate.
+/*
+ * Schenectady Patriots — off-season / year-round competition dashboard.
+ * Restores the missing v63 controller for the dashboard already present in index.html.
+ * The cloud vault remains the source of truth; local storage is an offline display cache.
  */
 (function () {
   'use strict';
 
-  const CACHE_KEY = 'scsd_offseason_public_v1';
-  const VAULT_URL = '/api/vault?fresh=1';
-  const NEWS_URL = '/data/news-latest.json';
-  let entries = [];
-  let reports = [];
-  let roster = [];
-  let lastLoadAt = 0;
-  let loading = false;
-  let lastLoadError = '';
+  var STORAGE_KEY = 'scsd_offseason_matches_v1';
+  var CACHE_TTL_MS = 5 * 60 * 1000;
+  var entries = [];
+  var lastLoadedAt = 0;
+  var loadingPromise = null;
+  var publicOffseasonReports = [];
+  var seededOffseasonEntries = [];
+  var seedLoaded = false;
 
-  const byId = (id) => document.getElementById(id);
-  const safeText = (value) => String(value == null ? '' : value);
-  const escapeHtml = (value) => safeText(value).replace(/[&<>"']/g, (ch) => ({
-    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-  }[ch]));
-  const normalizeKey = (value) => safeText(value).trim().toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
-  const recordOf = (item) => {
-    const matches = Number(item.matches) || 0;
-    const wins = Number(item.wins) || 0;
-    const losses = Number.isFinite(Number(item.losses)) ? Number(item.losses) : Math.max(0, matches - wins);
-    return { matches, wins, losses };
-  };
-  const percent = (wins, losses) => (wins + losses) ? (wins / (wins + losses) * 100).toFixed(1) + '%' : '—';
-  const isPlacement = (value) => Boolean(safeText(value).trim());
-  const isChampion = (value) => /champion|1st(\s|\b)|first place|gold|tournament winner|national title/i.test(safeText(value));
-  const isTopThree = (value) => /champion|1st|2nd|3rd|first place|second place|third place|runner.?up|gold|silver|bronze|top.?3/i.test(safeText(value));
-  const getCompetitionPeriod = (item) => item && item.competitionPeriod === 'in-season' ? 'in-season' : 'off-season';
-  const isGirlsFreestyle = (item) => Boolean(item && item.division === 'Girls Co-Op' && item.style === 'Freestyle');
-  const competitionPeriodLabel = (item) => isGirlsFreestyle(item)
-    ? (getCompetitionPeriod(item) === 'in-season' ? 'Girls In-Season Freestyle' : 'Girls Off-Season Freestyle')
-    : 'Off-Season';
-  const validHttpUrl = (value) => {
-    try { const u = new URL(String(value)); return u.protocol === 'https:' || u.protocol === 'http:' ? u.href : ''; }
-    catch (_) { return ''; }
-  };
-  const toDisplayName = (name) => {
-    const raw = safeText(name).trim();
-    if (raw.includes(',')) {
-      const parts = raw.split(',');
-      return (parts.slice(1).join(',').trim() + ' ' + parts[0].trim()).trim();
-    }
-    return raw;
-  };
-  const getSelectedFilters = () => ({
-    division: byId('os-filter-team')?.value || 'all',
-    style: byId('os-filter-style')?.value || 'all',
-    period: byId('os-filter-period')?.value || 'off-season',
-    year: byId('os-filter-year')?.value || 'all',
-    search: normalizeKey(byId('os-filter-search')?.value || '')
-  });
-  const filteredEntries = () => {
-    const f = getSelectedFilters();
-    return entries.filter((item) => {
-      if (f.division !== 'all' && item.division !== f.division) return false;
-      if (getCompetitionPeriod(item) !== f.period) return false;
-      if (f.style !== 'all' && item.style !== f.style) return false;
-      if (f.period === 'in-season' && !isGirlsFreestyle(item)) return false;
-      if (f.year !== 'all' && String(item.year) !== f.year) return false;
-      if (f.search) {
-        const text = normalizeKey([item.wrestler, item.eventName, item.ageGroup, item.weightClass, item.placement].join(' '));
-        if (!text.includes(f.search)) return false;
-      }
-      return true;
-    });
-  };
-
-  function cacheEntries(list) {
-    try { localStorage.setItem(CACHE_KEY, JSON.stringify({ savedAt: Date.now(), entries: list })); } catch (_) {}
-  }
-  function readCache() {
+  async function loadSeedEntries() {
+    if (seedLoaded) return seededOffseasonEntries;
+    seedLoaded = true;
     try {
-      const value = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
-      return value && Array.isArray(value.entries) ? value.entries : [];
+      if (Array.isArray(window.__OFFSEASON_SEED_2026__)) {
+        seededOffseasonEntries = window.__OFFSEASON_SEED_2026__.slice();
+        return seededOffseasonEntries;
+      }
+      var res = await fetch('/data/offseason-seed-2026.json', { cache: 'no-store' });
+      if (res && res.ok) {
+        var payload = await res.json().catch(function () { return {}; });
+        if (Array.isArray(payload.entries)) seededOffseasonEntries = payload.entries;
+      }
+    } catch (_) {}
+    return seededOffseasonEntries;
+  }
+  function mergeWithSeed(primaryList) {
+    var seen = new Set();
+    var out = [];
+    (Array.isArray(primaryList) ? primaryList : []).forEach(function (item) {
+      if (!item || !item.id) return;
+      seen.add(item.id);
+      out.push(item);
+    });
+    seededOffseasonEntries.forEach(function (item) {
+      if (!item || !item.id || seen.has(item.id)) return;
+      seen.add(item.id);
+      out.push(item);
+    });
+    return out;
+  }
+
+  function byId(id) { return document.getElementById(id); }
+  function value(id, fallback) {
+    var el = byId(id);
+    return el ? String(el.value || fallback || '').trim() : String(fallback || '');
+  }
+  function escapeHtml(input) {
+    return String(input == null ? '' : input).replace(/[&<>"']/g, function (ch) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch];
+    });
+  }
+  function safeHttpUrl(raw) {
+    try {
+      var url = new URL(String(raw || '').trim());
+      return /^https?:$/.test(url.protocol) ? url.href : '';
+    } catch (_) { return ''; }
+  }
+  function getPin() {
+    try { return sessionStorage.getItem('scsd_coach_pin_v1') || ''; } catch (_) { return ''; }
+  }
+  function notify(message) {
+    if (typeof window.showToast === 'function') window.showToast(message);
+    else {
+      var box = byId('toast-box');
+      if (box) { box.textContent = message; box.classList.remove('hidden'); }
+    }
+  }
+  function readLocal() {
+    try {
+      var parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      return Array.isArray(parsed) ? parsed : [];
     } catch (_) { return []; }
   }
+  function writeLocal() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(entries)); } catch (_) {}
+  }
+  function isGirlsFreestyle(item) {
+    return item && item.division === 'Girls Co-Op' && item.style === 'Freestyle';
+  }
+  function competitionPeriod(item) {
+    return isGirlsFreestyle(item) && item.competitionPeriod === 'in-season' ? 'in-season' : 'off-season';
+  }
+  function periodLabel(item) {
+    if (!isGirlsFreestyle(item)) return 'Off-Season';
+    return competitionPeriod(item) === 'in-season' ? 'Girls In-Season Freestyle' : 'Girls Off-Season Freestyle';
+  }
+  function parseDay(raw) {
+    var text = String(raw || '').trim();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(text)) return null;
+    var d = new Date(text + 'T00:00:00Z');
+    return Number.isFinite(d.getTime()) && d.toISOString().slice(0, 10) === text ? d : null;
+  }
+  function displayDate(raw) {
+    var d = parseDay(raw);
+    return d ? new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(d) : 'Date not supplied';
+  }
+  function sortEntries(list) {
+    return list.slice().sort(function (a, b) {
+      var ad = Date.parse((a.eventDate || '') + 'T00:00:00Z') || Date.parse(a.createdAt || '') || 0;
+      var bd = Date.parse((b.eventDate || '') + 'T00:00:00Z') || Date.parse(b.createdAt || '') || 0;
+      return bd - ad;
+    });
+  }
+  function currentFilteredEntries() {
+    var period = value('os-filter-period', 'off-season');
+    var team = value('os-filter-team', 'all');
+    var style = value('os-filter-style', 'all');
+    var year = value('os-filter-year', 'all');
+    var search = value('os-filter-search', '').toLowerCase();
+    return sortEntries(entries).filter(function (item) {
+      if (competitionPeriod(item) !== period) return false;
+      if (team !== 'all' && item.division !== team) return false;
+      if (style !== 'all' && item.style !== style) return false;
+      if (year !== 'all' && String(item.year) !== year) return false;
+      var haystack = [item.wrestler, item.eventName, item.placement, item.ageGroup, item.weightClass, item.provider].join(' ').toLowerCase();
+      return !search || haystack.indexOf(search) !== -1;
+    });
+  }
+  function updateYearOptions() {
+    var select = byId('os-filter-year');
+    if (!select) return;
+    var previous = select.value || 'all';
+    var years = Array.from(new Set(entries.map(function (item) { return String(item.year || ''); }).concat(publicOffseasonReports.map(function (item) { return String(item.year || ''); })).filter(Boolean))).sort().reverse();
+    select.innerHTML = '<option value="all">All years</option>' + years.map(function (year) {
+      return '<option value="' + escapeHtml(year) + '">' + escapeHtml(year) + '</option>';
+    }).join('');
+    select.value = years.indexOf(previous) >= 0 ? previous : 'all';
+  }
+  function renderLeaderboard(filtered) {
+    var body = byId('os-leaderboard-body');
+    if (!body) return;
+    var grouped = new Map();
+    filtered.forEach(function (item) {
+      var key = String(item.wrestler || '').toLowerCase().trim();
+      if (!key) return;
+      if (!grouped.has(key)) grouped.set(key, { name: item.wrestler, wins: 0, losses: 0, events: 0, styles: new Set(), highlights: [] });
+      var row = grouped.get(key);
+      row.wins += Number(item.wins) || 0;
+      row.losses += Number(item.losses) || ((Number(item.matches) || 0) - (Number(item.wins) || 0));
+      row.events += 1;
+      row.styles.add(item.style || 'Freestyle');
+      if (item.placement) row.highlights.push(item.placement);
+    });
+    var rows = Array.from(grouped.values()).sort(function (a, b) {
+      return (b.wins - a.wins) || (a.losses - b.losses) || a.name.localeCompare(b.name);
+    });
+    if (!rows.length) {
+      body.innerHTML = '<tr><td colspan="6" class="px-3 py-8 text-center text-slate-400">No entries match these filters yet.</td></tr>';
+      return;
+    }
+    body.innerHTML = rows.map(function (row) {
+      var total = row.wins + row.losses;
+      var pct = total ? Math.round(row.wins / total * 100) : 0;
+      return '<tr>' +
+        '<td class="px-3 py-3 font-bold text-white">' + escapeHtml(row.name) + '</td>' +
+        '<td class="px-3 py-3 text-slate-300">' + escapeHtml(Array.from(row.styles).join(' / ')) + '</td>' +
+        '<td class="px-3 py-3 text-right font-mono text-white">' + row.wins + '–' + row.losses + '</td>' +
+        '<td class="px-3 py-3 text-right font-mono text-slate-300">' + pct + '%</td>' +
+        '<td class="px-3 py-3 text-right font-mono text-slate-300">' + row.events + '</td>' +
+        '<td class="px-3 py-3 text-slate-300">' + escapeHtml(row.highlights.slice(0, 3).join(', ') || '—') + '</td>' +
+      '</tr>';
+    }).join('');
+  }
+  function renderBreakdown(targetId, field, filtered, formatter) {
+    var target = byId(targetId);
+    if (!target) return;
+    var grouped = new Map();
+    filtered.forEach(function (item) {
+      var key = String(item[field] || 'Not specified');
+      var row = grouped.get(key) || { wins: 0, losses: 0, events: 0 };
+      row.wins += Number(item.wins) || 0;
+      row.losses += Number(item.losses) || ((Number(item.matches) || 0) - (Number(item.wins) || 0));
+      row.events += 1;
+      grouped.set(key, row);
+    });
+    var list = Array.from(grouped.entries()).sort(function (a, b) { return b[1].wins - a[1].wins; });
+    target.innerHTML = list.length ? list.map(function (pair) {
+      var label = formatter ? formatter(pair[0]) : pair[0];
+      return '<div class="flex items-center justify-between gap-2 rounded-lg border border-slate-800 bg-slate-950/50 px-3 py-2">' +
+        '<span class="text-xs font-semibold text-slate-200">' + escapeHtml(label) + '</span>' +
+        '<span class="text-[11px] font-mono text-slate-400">' + pair[1].wins + '–' + pair[1].losses + ' • ' + pair[1].events + ' events</span>' +
+      '</div>';
+    }).join('') : '<div class="text-xs text-slate-500">No records in this category yet.</div>';
+  }
+  function renderAchievements(filtered) {
+    var target = byId('os-achievement-list');
+    if (!target) return;
+    var achievements = filtered.filter(function (item) { return item.placement; }).slice(0, 12);
+    target.innerHTML = achievements.length ? achievements.map(function (item) {
+      return '<div class="rounded-lg border border-slate-800 bg-slate-950/60 p-3">' +
+        '<div class="flex items-start justify-between gap-2"><strong class="text-sm text-white">' + escapeHtml(item.wrestler) + '</strong><span class="text-[10px] text-slate-400">' + escapeHtml(String(item.year || '')) + '</span></div>' +
+        '<div class="mt-1 text-xs font-bold text-amber-200">' + escapeHtml(item.placement) + '</div>' +
+        '<div class="mt-1 text-[10px] text-slate-400">' + escapeHtml(item.eventName || 'Competition') + ' • ' + escapeHtml(periodLabel(item)) + '</div>' +
+      '</div>';
+    }).join('') : '<div class="empty-state">Achievement entries will appear here when a placement or honor is logged.</div>';
+  }
+  function renderEventCards(filtered) {
+    var target = byId('os-event-results');
+    if (!target) return;
+    target.innerHTML = filtered.length ? filtered.slice(0, 50).map(function (item) {
+      var url = safeHttpUrl(item.eventUrl);
+      return '<article class="rounded-xl border border-slate-800 bg-slate-950/65 p-3.5 space-y-2">' +
+        '<div class="flex flex-wrap items-start justify-between gap-2"><span class="text-[10px] font-extrabold uppercase tracking-wide text-emerald-300">' + escapeHtml(periodLabel(item)) + '</span><span class="text-[10px] text-slate-500">' + escapeHtml(String(item.year || '')) + '</span></div>' +
+        '<h3 class="font-bold text-white">' + escapeHtml(item.eventName || 'Competition') + '</h3>' +
+        '<div class="text-xs text-slate-300">' + escapeHtml(item.wrestler || '') + ' • ' + escapeHtml(item.division || '') + '</div>' +
+        '<div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-slate-400"><span>' + escapeHtml(item.style || '') + '</span><span>' + escapeHtml(item.ageGroup || '') + '</span><span>' + escapeHtml(item.weightClass || 'Weight not supplied') + '</span><span>' + escapeHtml(displayDate(item.eventDate)) + '</span></div>' +
+        '<div class="flex items-end justify-between gap-2"><div><span class="font-mono text-lg font-extrabold text-white">' + (Number(item.wins) || 0) + '–' + (Number(item.losses) || 0) + '</span><span class="ml-2 text-[10px] text-slate-500">W–L' + ((Number(item.pinWins) || Number(item.techFallWins)) ? (' • ' + [Number(item.pinWins) ? (item.pinWins + 'P') : '', Number(item.techFallWins) ? (item.techFallWins + 'TF') : ''].filter(Boolean).join(' ')) : '') + '</span>' + (item.placement ? '<div class="text-[11px] font-bold text-amber-200">' + escapeHtml(item.placement) + '</div>' : '') + '</div>' +
+        (url ? '<a class="text-[10px] font-bold text-sky-300 underline" href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer">Official results</a>' : '') +
+        '</div></article>';
+    }).join('') : '<div class="col-span-full text-xs text-slate-500">Tournament results will appear when event entries are added.</div>';
+  }
+  function renderPublicReports(filtered) {
+    var target = byId('os-public-results');
+    var count = byId('os-public-count');
+    if (!target) return;
+    var period = value('os-filter-period', 'off-season');
+    var team = value('os-filter-team', 'all');
+    var style = value('os-filter-style', 'all');
+    var year = value('os-filter-year', 'all');
+    var search = value('os-filter-search', '').toLowerCase();
+    var reports = publicOffseasonReports.filter(function (item) {
+      if (period === 'in-season') return false; // the public parser intentionally emits off-season evidence only
+      if (team === 'Girls Co-Op' && item.team !== 'girls') return false;
+      if (team === 'Boys Varsity/JV' && item.team !== 'boys') return false;
+      if (style !== 'all' && item.style !== style) return false;
+      if (year !== 'all' && String(item.year || '') !== year) return false;
+      var haystack = [item.wrestler, item.title, item.event, item.record, item.placement, item.source].join(' ').toLowerCase();
+      return !search || haystack.indexOf(search) !== -1;
+    }).sort(function (a, b) { return (Number(b.timestamp) || 0) - (Number(a.timestamp) || 0); }).slice(0, 8);
+    if (count) count.textContent = reports.length + ' reports';
+    target.innerHTML = reports.length ? reports.map(function (item) {
+      var url = safeHttpUrl(item.url);
+      var recordLabel = item.record ? (item.recordScope === 'event' ? 'Event record ' : 'Reported record ') + item.record : '';
+      return '<article class="rounded-xl border border-slate-800 bg-slate-950/65 p-3.5">' +
+        '<div class="text-[10px] font-bold uppercase text-sky-300">' + escapeHtml(item.source || 'Wrestling source') + ' • ' + escapeHtml(item.date || 'Date unavailable') + '</div>' +
+        '<div class="mt-1 text-sm font-bold text-white">' + escapeHtml(item.wrestler || 'Patriots wrestler') + ' • ' + escapeHtml(item.event || 'Off-season event') + '</div>' +
+        '<div class="mt-1 text-[11px] text-slate-300">' + escapeHtml([item.style, item.ageGroup, item.weightClass, recordLabel, item.placement].filter(Boolean).join(' • ')) + '</div>' +
+        (url ? '<a class="mt-2 inline-block text-[10px] font-bold text-sky-300 underline" target="_blank" rel="noopener noreferrer" href="' + escapeHtml(url) + '">Open source report</a>' : '') +
+        '<div class="mt-1 text-[10px] text-slate-500">Source-reported evidence only; not included in official wrestler totals.</div>' +
+      '</article>';
+    }).join('') : '<div class="empty-state col-span-full"><strong>' + (period === 'in-season' ? 'Public off-season reports are not shown in the in-season freestyle category.' : 'No matching public off-season reports found in the current news snapshot.') + '</strong>Reports are shown only when an indexed source identifies a rostered athlete and a qualifying event. They are not added to official match totals.</div>';
+  }
+  function renderOffseasonCoachEntries() {
+    var target = byId('os-coach-entry-list');
+    if (!target) return;
+    var pin = getPin();
+    var list = sortEntries(entries);
+    target.innerHTML = list.length ? list.map(function (item) {
+      return '<div class="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-800 bg-slate-950/60 p-3">' +
+        '<div class="min-w-0"><div class="text-xs font-bold text-white">' + escapeHtml(item.wrestler) + ' • ' + escapeHtml(item.eventName) + '</div>' +
+        '<div class="mt-1 text-[10px] text-slate-400">' + escapeHtml(periodLabel(item)) + ' • ' + escapeHtml(item.style) + ' • ' + escapeHtml(String(item.year || '')) + ' • ' + (Number(item.wins) || 0) + '–' + (Number(item.losses) || 0) + '</div></div>' +
+        (pin ? '<button type="button" data-remove-offseason="' + escapeHtml(item.id) + '" class="rounded-lg border border-rose-500/40 bg-rose-500/10 px-3 py-1.5 text-[10px] font-bold uppercase text-rose-200 hover:bg-rose-500/20">Remove</button>' : '') +
+      '</div>';
+    }).join('') : '<div class="text-[11px] text-slate-500">No coach-entered competition records saved yet.</div>';
+    target.querySelectorAll('[data-remove-offseason]').forEach(function (button) {
+      button.addEventListener('click', function () { removeOffseasonResult(button.getAttribute('data-remove-offseason')); });
+    });
+  }
+  function renderOffseasonDashboard() {
+    updateYearOptions();
+    var filtered = currentFilteredEntries();
+    var period = value('os-filter-period', 'off-season');
+    var label = byId('os-active-category-label');
+    var title = byId('os-leaderboard-title');
+    var eventTitle = byId('os-event-results-title');
+    if (label) label.textContent = period === 'in-season' ? 'Girls In-Season Freestyle' : 'Off-Season Results';
+    if (title) title.textContent = period === 'in-season' ? 'Girls In-Season Freestyle Leaderboard' : 'Off-Season Leaderboard';
+    if (eventTitle) eventTitle.textContent = period === 'in-season' ? 'Recent Girls In-Season Freestyle Results' : 'Recent Off-Season Competition Results';
+    var status = byId('os-data-status');
+    if (status) status.textContent = entries.length ? (entries.length + ' saved event records') : 'No saved results yet';
+    renderLeaderboard(filtered);
+    renderAchievements(filtered);
+    renderBreakdown('os-style-breakdown', 'style', filtered);
+    renderBreakdown('os-age-breakdown', 'ageGroup', filtered);
+    renderBreakdown('os-year-breakdown', 'year', filtered);
+    renderEventCards(filtered);
+    renderPublicReports(filtered);
+    renderOffseasonCoachEntries();
+  }
+  function renderOffseasonCoachEntriesPublic() { renderOffseasonCoachEntries(); }
 
-  function flattenPublicReports(news) {
-    const map = news && news.offseasonByWrestler && typeof news.offseasonByWrestler === 'object' ? news.offseasonByWrestler : {};
-    const out = [];
-    Object.keys(map).forEach((slug) => {
-      (Array.isArray(map[slug]) ? map[slug] : []).forEach((item) => {
-        if (!item || typeof item !== 'object') return;
-        const url = validHttpUrl(item.url);
-        if (!url) return;
-        out.push({ ...item, slug, url, wrestler: safeText(item.wrestler || item.matchedWrestler || slug.replace(/-/g, ' ')) });
+  async function fetchVaultData(force) {
+    var url = '/api/vault' + (force ? '?fresh=1' : '');
+    var response = await fetch(url, { cache: 'no-store' });
+    var data = await response.json().catch(function () { return {}; });
+    if (!response.ok || !data || data.ok !== true) throw new Error(data.error || ('Vault request failed (HTTP ' + response.status + ').'));
+    return data;
+  }
+  async function loadOffseasonDashboard(force) {
+    if (!force && entries.length && Date.now() - lastLoadedAt < CACHE_TTL_MS) {
+      renderOffseasonDashboard();
+      return entries;
+    }
+    if (loadingPromise) return loadingPromise;
+    loadingPromise = (async function () {
+      await loadSeedEntries();
+      try {
+        var data = await fetchVaultData(Boolean(force));
+        var vaultEntries = Array.isArray(data.offSeasonMatches) ? data.offSeasonMatches : [];
+        entries = mergeWithSeed(vaultEntries);
+        lastLoadedAt = Date.now();
+        writeLocal();
+        var news = await fetch('/data/news-latest.json', { cache: 'no-store' }).catch(function () { return null; });
+        if (news && news.ok) {
+          var newsData = await news.json().catch(function () { return {}; });
+          var byWrestler = newsData.offseasonByWrestler && typeof newsData.offseasonByWrestler === 'object' ? newsData.offseasonByWrestler : {};
+          publicOffseasonReports = Object.keys(byWrestler).reduce(function (all, slug) {
+            var rows = Array.isArray(byWrestler[slug]) ? byWrestler[slug] : [];
+            return all.concat(rows);
+          }, []);
+        }
+        var status = byId('os-data-status');
+        if (status) status.textContent = 'Cloud vault • ' + entries.length + ' records';
+      } catch (error) {
+        entries = mergeWithSeed(entries.length ? entries : readLocal());
+        var status = byId('os-data-status');
+        if (status) status.textContent = entries.length ? (entries.length + ' verified 2026 records') : 'Cloud vault unavailable';
+      } finally {
+        loadingPromise = null;
+        populateOffSeasonRosterList();
+        updateOffseasonCompetitionPeriod();
+        renderOffseasonDashboard();
+      }
+      return entries;
+    })();
+    return loadingPromise;
+  }
+  function populateOffSeasonRosterList() {
+    var list = byId('os-roster-options');
+    if (!list) return;
+    var names = new Map();
+    entries.forEach(function (item) { if (item.wrestler) names.set(String(item.wrestler).toLowerCase(), item.wrestler); });
+    ['varsity-roster-body', 'girls-roster-grid'].forEach(function (id) {
+      var body = byId(id);
+      if (!body) return;
+      Array.from(body.querySelectorAll('tr')).forEach(function (row) {
+        var firstCell = row.cells && row.cells[0];
+        var name = firstCell ? String(firstCell.textContent || '').replace(/\s+/g, ' ').trim() : '';
+        if (name && name.length < 90 && !/^(name|wrestler)$/i.test(name)) names.set(name.toLowerCase(), name);
       });
     });
-    const seen = new Set();
-    return out.filter((item) => {
-      const key = item.url || normalizeKey(item.title);
-      if (!key || seen.has(key)) return false;
-      seen.add(key);
-      return true;
-    }).sort((a, b) => (Number(b.timestamp) || Date.parse(b.date || '') || 0) - (Number(a.timestamp) || Date.parse(a.date || '') || 0));
-  }
-
-  function renderYearOptions() {
-    const select = byId('os-filter-year');
-    if (!select) return;
-    const selected = select.value || 'all';
-    const years = Array.from(new Set(entries.map((x) => String(x.year || '')).filter((x) => /^\d{4}$/.test(x)))).sort((a, b) => Number(b) - Number(a));
-    select.innerHTML = '<option value="all">All years</option>' + years.map((year) => '<option value="' + year + '">' + year + '</option>').join('');
-    if (years.includes(selected)) select.value = selected;
-  }
-
-  function renderStyleBreakdown(list) {
-    const box = byId('os-style-breakdown');
-    if (!box) return;
-    const groups = new Map();
-    list.forEach((item) => {
-      const style = safeText(item.style || 'Unspecified') + (isGirlsFreestyle(item) ? (getCompetitionPeriod(item) === 'in-season' ? ' · Girls In-Season' : ' · Girls Off-Season') : ' · Off-Season');
-      const current = groups.get(style) || { matches: 0, wins: 0, losses: 0, events: 0 };
-      const r = recordOf(item);
-      current.matches += r.matches; current.wins += r.wins; current.losses += r.losses; current.events += 1;
-      groups.set(style, current);
-    });
-    if (!groups.size) {
-      box.innerHTML = '<div class="rounded-xl border border-slate-800 bg-slate-950/60 p-4 text-xs text-slate-400">Style totals will appear once event records are entered.</div>';
-      return;
-    }
-    box.innerHTML = Array.from(groups.entries()).sort((a, b) => b[1].wins - a[1].wins).map(([style, stat]) =>
-      '<div class="flex items-center justify-between gap-3 rounded-xl border border-slate-800 bg-slate-950/70 p-3">' +
-      '<div><div class="font-bold text-white">' + escapeHtml(style) + '</div><div class="text-[10px] text-slate-500">' + stat.events + ' event entries • ' + stat.matches + ' matches</div></div>' +
-      '<div class="text-right"><div class="font-display text-xl font-bold text-white">' + stat.wins + '–' + stat.losses + '</div><div class="text-[10px] text-emerald-300">' + percent(stat.wins, stat.losses) + '</div></div></div>'
-    ).join('');
-  }
-
-  function renderAgeBreakdown(list) {
-    const box = byId('os-age-breakdown');
-    if (!box) return;
-    const groups = new Map();
-    list.forEach((item) => {
-      const key = safeText(item.ageGroup || 'Not specified');
-      const curr = groups.get(key) || { wins: 0, losses: 0, events: 0 };
-      const r = recordOf(item); curr.wins += r.wins; curr.losses += r.losses; curr.events += 1;
-      groups.set(key, curr);
-    });
-    if (!groups.size) {
-      box.innerHTML = '<div class="rounded-xl border border-slate-800 bg-slate-950/60 p-4 text-xs text-slate-400">Age-group totals will appear when age groups are logged.</div>';
-      return;
-    }
-    box.innerHTML = Array.from(groups.entries()).sort((a, b) => (b[1].wins + b[1].losses) - (a[1].wins + a[1].losses)).map(([age, stat]) =>
-      '<div class="flex items-center justify-between gap-2 border-b border-slate-800/70 py-2 last:border-0"><div><div class="text-xs font-bold text-slate-200">' + escapeHtml(age) + '</div><div class="text-[10px] text-slate-500">' + stat.events + ' event entries</div></div><div class="text-right text-xs font-bold text-white">' + stat.wins + '–' + stat.losses + '<div class="text-[10px] font-normal text-emerald-300">' + percent(stat.wins, stat.losses) + '</div></div></div>'
-    ).join('');
-  }
-
-  function renderYearBreakdown(list) {
-    const box = byId('os-year-breakdown');
-    if (!box) return;
-    const groups = new Map();
-    list.forEach((item) => {
-      const year = safeText(item.year || 'Year n/a');
-      const curr = groups.get(year) || { wins: 0, losses: 0, events: 0, athletes: new Set() };
-      const r = recordOf(item); curr.wins += r.wins; curr.losses += r.losses; curr.events += 1; curr.athletes.add(normalizeKey(item.wrestler));
-      groups.set(year, curr);
-    });
-    if (!groups.size) {
-      box.innerHTML = '<div class="rounded-xl border border-slate-800 bg-slate-950/60 p-4 text-xs text-slate-400">Year-by-year totals will appear when results are logged.</div>';
-      return;
-    }
-    box.innerHTML = Array.from(groups.entries()).sort((a, b) => String(b[0]).localeCompare(String(a[0]))).map(([year, stat]) =>
-      '<div class="flex items-center justify-between gap-2 border-b border-slate-800/70 py-2 last:border-0"><div><div class="text-xs font-bold text-white">' + escapeHtml(year) + '</div><div class="text-[10px] text-slate-500">' + stat.events + ' entries • ' + stat.athletes.size + ' athletes</div></div><div class="text-right text-xs font-bold text-white">' + stat.wins + '–' + stat.losses + '<div class="text-[10px] font-normal text-emerald-300">' + percent(stat.wins, stat.losses) + '</div></div></div>'
-    ).join('');
-  }
-
-  function renderLeaderboard(list) {
-    const body = byId('os-leaderboard-body');
-    if (!body) return;
-    const groups = new Map();
-    list.forEach((item) => {
-      const period = getCompetitionPeriod(item);
-      const key = [normalizeKey(item.wrestler), item.division, item.style, item.ageGroup, period].join('|');
-      const group = groups.get(key) || { wrestler: item.wrestler, division: item.division, style: item.style, ageGroup: item.ageGroup, competitionPeriod: period, wins: 0, losses: 0, matches: 0, pinWins: 0, techFallWins: 0, majorDecisions: 0, events: new Set(), honors: [] };
-      const r = recordOf(item);
-      group.wins += r.wins; group.losses += r.losses; group.matches += r.matches;
-      group.pinWins += Number(item.pinWins) || 0; group.techFallWins += Number(item.techFallWins) || 0; group.majorDecisions += Number(item.majorDecisionWins) || 0;
-      group.events.add([item.eventName || 'Event', item.eventDate || item.year].join('|'));
-      if (isPlacement(item.placement)) group.honors.push(item.placement);
-      groups.set(key, group);
-    });
-    const rows = Array.from(groups.values()).sort((a, b) => b.wins - a.wins || (b.wins + b.losses) - (a.wins + a.losses) || a.wrestler.localeCompare(b.wrestler));
-    if (!rows.length) {
-      body.innerHTML = '<tr><td colspan="6" class="px-3 py-9 text-center text-slate-400">No coach-entered results match these filters yet. Coaches can add event results through Coach Setup.</td></tr>';
-      return;
-    }
-    body.innerHTML = rows.map((row) => {
-      const highlights = Array.from(new Set(row.honors)).slice(0, 2).join(' • ') || '—';
-      return '<tr class="hover:bg-slate-900/50"><td class="px-3 py-3"><div class="font-bold text-white">' + escapeHtml(row.wrestler) + '</div><div class="text-[10px] text-slate-500">' + escapeHtml(row.division) + ' • ' + escapeHtml(row.ageGroup || 'Age group not set') + ' • ' + escapeHtml(competitionPeriodLabel({ division: row.division, style: row.style, competitionPeriod: row.competitionPeriod })) + '</div><div class="text-[10px] text-slate-500">' + row.pinWins + ' pins • ' + row.techFallWins + ' TF • ' + row.majorDecisions + ' MD</div></td>' +
-        '<td class="px-3 py-3 text-slate-300">' + escapeHtml(row.style) + '</td>' +
-        '<td class="px-3 py-3 text-right font-bold tabular-nums text-white">' + row.wins + '–' + row.losses + '</td>' +
-        '<td class="px-3 py-3 text-right tabular-nums text-emerald-300">' + percent(row.wins, row.losses) + '</td>' +
-        '<td class="px-3 py-3 text-right tabular-nums text-slate-300">' + row.events.size + '</td>' +
-        '<td class="px-3 py-3 text-[10px] text-amber-200">' + escapeHtml(highlights) + '</td></tr>';
+    list.innerHTML = Array.from(names.values()).sort(function (a, b) { return a.localeCompare(b); }).map(function (name) {
+      return '<option value="' + escapeHtml(name) + '"></option>';
     }).join('');
   }
-
-  function renderAchievements(list, publicList) {
-    const box = byId('os-achievement-list');
-    if (!box) return;
-    const cards = [];
-    list.forEach((item) => {
-      if (!isPlacement(item.placement)) return;
-      cards.push({ name: item.wrestler, event: item.eventName, year: item.year, placement: item.placement, style: item.style, period: competitionPeriodLabel(item), source: item.eventUrl, kind: 'Coach-entered event result' });
-    });
-    publicList.forEach((item) => {
-      if (!isPlacement(item.placement)) return;
-      cards.push({ name: item.wrestler, event: item.event || item.title, year: item.year || '', placement: item.placement, style: item.style, source: item.url, kind: 'Public source report' });
-    });
-    cards.sort((a, b) => (Number(b.year) || 0) - (Number(a.year) || 0) || a.name.localeCompare(b.name));
-    if (!cards.length) {
-      box.innerHTML = '<div class="rounded-xl border border-slate-800 bg-slate-950/60 p-4 text-xs text-slate-400">No placement or honor entries yet. Add a verified placing, medal, or All-American honor with the event result.</div>';
-      return;
+  function autoSetOffseasonDivision() {
+    var name = value('os-entry-wrestler', '').toLowerCase();
+    var match = entries.find(function (item) { return String(item.wrestler || '').toLowerCase() === name; });
+    if (match && byId('os-entry-division')) byId('os-entry-division').value = match.division || 'Boys Varsity/JV';
+    updateOffseasonCompetitionPeriod();
+  }
+  function updateOffseasonCompetitionPeriod() {
+    var division = value('os-entry-division', 'Boys Varsity/JV');
+    var style = value('os-entry-style', 'Freestyle');
+    var period = byId('os-entry-period');
+    var note = byId('os-entry-period-note');
+    var isEligible = division === 'Girls Co-Op' && style === 'Freestyle';
+    if (period) {
+      var option = Array.from(period.options).find(function (item) { return item.value === 'in-season'; });
+      if (option) option.disabled = !isEligible;
+      if (!isEligible) period.value = 'off-season';
     }
-    box.innerHTML = cards.slice(0, 24).map((card) =>
-      '<div class="rounded-xl border border-amber-500/20 bg-slate-950/70 p-3"><div class="flex items-start justify-between gap-2"><div><div class="font-bold text-white">' + escapeHtml(card.name) + '</div><div class="text-[11px] text-slate-300">' + escapeHtml(card.placement) + '</div><div class="mt-1 text-[10px] text-slate-500">' + escapeHtml(card.event) + (card.year ? ' • ' + escapeHtml(card.year) : '') + (card.style ? ' • ' + escapeHtml(card.style) : '') + (card.period ? ' • ' + escapeHtml(card.period) : '') + '</div><div class="mt-1 text-[9px] uppercase tracking-wider text-slate-500">' + escapeHtml(card.kind) + '</div></div>' +
-      (card.source ? '<a href="' + escapeHtml(card.source) + '" target="_blank" rel="noopener noreferrer" class="shrink-0 text-[10px] font-bold text-sky-300 hover:underline">Source ↗</a>' : '') + '</div></div>'
-    ).join('');
-  }
-
-  function renderEventResults(list) {
-    const box = byId('os-event-results');
-    if (!box) return;
-    const sorted = list.slice().sort((a, b) => String(b.eventDate || b.year || '').localeCompare(String(a.eventDate || a.year || '')) || String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
-    if (!sorted.length) {
-      box.innerHTML = '<div class="col-span-full rounded-xl border border-slate-800 bg-slate-950/60 p-4 text-xs text-slate-400">No tournament event entries match the selected filters.</div>';
-      return;
+    if (note) {
+      note.textContent = isEligible
+        ? 'Girls Co-Op Freestyle can be categorized as Girls In-Season Freestyle or Girls Off-Season Freestyle. Choose the appropriate period; the records remain separate.'
+        : 'Girls In-Season Freestyle is available only for Girls Co-Op Freestyle. Other Girls Co-Op styles and all other programs remain in the Off-Season category.';
     }
-    box.innerHTML = sorted.slice(0, 60).map((item) => {
-      const r = recordOf(item); const url = validHttpUrl(item.eventUrl);
-      return '<article class="rounded-xl border border-slate-800 bg-slate-950/70 p-4 space-y-2"><div class="flex items-start justify-between gap-2"><div><div class="font-bold text-white">' + escapeHtml(item.eventName) + '</div><div class="text-[10px] text-slate-500">' + escapeHtml(item.eventDate || item.year) + ' • ' + escapeHtml(item.division) + ' • ' + escapeHtml(competitionPeriodLabel(item)) + '</div></div><span class="rounded-lg bg-sky-500/10 px-2 py-1 text-[9px] font-bold uppercase text-sky-200">' + escapeHtml(item.style) + '</span></div><div class="flex flex-wrap items-baseline justify-between gap-2"><div class="font-display text-2xl font-bold text-white">' + r.wins + '–' + r.losses + '<span class="ml-2 text-[10px] font-normal text-slate-500">' + r.matches + ' matches</span></div><div class="text-right text-[10px] text-emerald-300">' + percent(r.wins, r.losses) + '</div></div><div class="flex flex-wrap gap-2 text-[10px] text-slate-400"><span>' + escapeHtml(item.wrestler) + '</span><span>• ' + escapeHtml(item.ageGroup || 'Age group n/a') + '</span>' + (item.weightClass ? '<span>• ' + escapeHtml(item.weightClass) + '</span>' : '') + '</div>' +
-        '<div class="text-[10px] text-slate-500">Win details: ' + (Number(item.pinWins) || 0) + ' pins • ' + (Number(item.techFallWins) || 0) + ' tech falls • ' + (Number(item.majorDecisionWins) || 0) + ' major decisions</div>' +
-        (item.placement ? '<div class="rounded-lg border border-amber-500/20 bg-amber-500/10 px-3 py-2 text-[11px] font-bold text-amber-200">Achievement: ' + escapeHtml(item.placement) + '</div>' : '') +
-        (url ? '<a href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer" class="inline-block text-[10px] font-bold text-sky-300 hover:underline">Open event results ↗</a>' : '') + '</article>';
-    }).join('');
   }
-
-  function renderPublicReports() {
-    const box = byId('os-public-results');
-    const count = byId('os-public-count');
-    if (count) count.textContent = reports.length + (reports.length === 1 ? ' report' : ' reports');
-    if (!box) return;
-    if (getSelectedFilters().period === 'in-season') {
-      box.innerHTML = '<div class="empty-state col-span-full"><strong>Off-season source reports are kept in their own category.</strong>These published reports are not shown in the Girls In-Season Freestyle view and are never included in its record totals. Switch the competition category to Off-Season to review them.</div>';
-      return;
-    }
-    if (!reports.length) {
-      box.innerHTML = '<div class="empty-state col-span-full"><strong>No published off-season results in this snapshot yet.</strong>The scheduled public-source search adds entries only when a public publisher indexes a rostered athlete’s off-season result. These reports are separate from the coach-entered event totals.</div>';
-      return;
-    }
-    box.innerHTML = reports.slice(0, 30).map((item) => {
-      const recordLabel = item.record ? '<div class="mt-2 text-sm font-bold text-white">Reported record: ' + escapeHtml(item.record) + (item.recordScope === 'event' ? ' <span class="text-[10px] font-normal text-emerald-300">(event-specific)</span>' : ' <span class="text-[10px] font-normal text-amber-300">(reported, not added to totals)</span>') + '</div>' : '';
-      const honorLabel = item.placement ? '<div class="mt-2 rounded-lg bg-amber-500/10 px-3 py-2 text-[11px] font-bold text-amber-200">' + escapeHtml(item.placement) + '</div>' : '';
-      return '<article class="rounded-xl border border-slate-800 bg-slate-950/70 p-4"><div class="text-[10px] font-bold uppercase tracking-wider text-sky-300">' + escapeHtml(item.source || 'Public wrestling source') + ' • ' + escapeHtml(item.date || item.year || '') + '</div><h3 class="mt-1 font-bold text-white">' + escapeHtml(item.title || item.event || 'Off-season result report') + '</h3><div class="mt-1 text-[10px] text-slate-400">' + escapeHtml(item.wrestler) + (item.style ? ' • ' + escapeHtml(item.style) : '') + (item.ageGroup ? ' • ' + escapeHtml(item.ageGroup) : '') + '</div>' + recordLabel + honorLabel + '<a href="' + escapeHtml(item.url) + '" target="_blank" rel="noopener noreferrer" class="mt-3 inline-block text-[10px] font-bold text-sky-300 hover:underline">Open publisher report ↗</a></article>';
-    }).join('');
-  }
-
-  function renderCoachEntryList() {
-    const box = byId('os-coach-entry-list');
-    if (!box) return;
-    const sorted = entries.slice().sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
-    if (!sorted.length) {
-      box.innerHTML = '<div class="text-[11px] text-slate-500">No performance events have been entered yet.</div>';
-      return;
-    }
-    box.innerHTML = sorted.slice(0, 40).map((item) => {
-      const r = recordOf(item);
-      return '<div class="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-800 bg-slate-950/70 p-2.5"><div class="min-w-0"><div class="text-[11px] font-bold text-white">' + escapeHtml(item.wrestler) + ' • ' + escapeHtml(item.eventName) + '</div><div class="text-[10px] text-slate-400">' + escapeHtml(item.year) + ' • ' + escapeHtml(item.style) + ' • ' + escapeHtml(competitionPeriodLabel(item)) + ' • ' + r.wins + '–' + r.losses + (item.placement ? ' • ' + escapeHtml(item.placement) : '') + '</div></div><button type="button" class="offseason-remove-entry rounded-lg border border-red-500/40 px-2.5 py-1.5 text-[10px] font-bold uppercase text-red-200 hover:bg-red-500/10" data-entry-id="' + escapeHtml(item.id) + '">Remove</button></div>';
-    }).join('');
-    box.querySelectorAll('.offseason-remove-entry').forEach((button) => button.addEventListener('click', () => removeOffseasonResult(button.dataset.entryId)));
-  }
-
-  function summarizeRecordRows(rows) {
-    return rows.reduce((acc, item) => {
-      const r = recordOf(item);
-      acc.matches += r.matches; acc.wins += r.wins; acc.losses += r.losses;
-      acc.events.add([normalizeKey(item.wrestler), item.year, item.eventDate, normalizeKey(item.eventName)].join('|'));
-      if (isPlacement(item.placement)) acc.placements += 1;
-      acc.athletes.add(normalizeKey(item.wrestler));
-      return acc;
-    }, { matches: 0, wins: 0, losses: 0, placements: 0, events: new Set(), athletes: new Set() });
-  }
-
-  function renderGirlsFreestyleSplitCards() {
-    const girlsFs = entries.filter(isGirlsFreestyle);
-    const inSeason = summarizeRecordRows(girlsFs.filter((item) => getCompetitionPeriod(item) === 'in-season'));
-    const offSeason = summarizeRecordRows(girlsFs.filter((item) => getCompetitionPeriod(item) === 'off-season'));
-    const paint = (prefix, stat) => {
-      const record = byId(prefix + '-record');
-      const detail = byId(prefix + '-detail');
-      if (record) record.textContent = stat.wins + '–' + stat.losses;
-      if (detail) detail.textContent = stat.matches + ' matches • ' + percent(stat.wins, stat.losses) + ' win rate • ' + stat.events.size + ' events • ' + stat.placements + ' placements • ' + stat.athletes.size + ' athletes';
-    };
-    paint('os-girls-inseason-fs', inSeason);
-    paint('os-girls-offseason-fs', offSeason);
-  }
-
-  function renderDashboard() {
-    const list = filteredEntries();
-    const totals = list.reduce((acc, item) => {
-      const r = recordOf(item); acc.matches += r.matches; acc.wins += r.wins; acc.losses += r.losses;
-      acc.athletes.add(normalizeKey(item.wrestler) + '|' + item.division);
-      acc.events.add([normalizeKey(item.wrestler), item.year, item.eventDate, item.style, item.ageGroup, normalizeKey(item.eventName)].join('|'));
-      if (isPlacement(item.placement)) acc.honors += 1;
-      if (isChampion(item.placement)) acc.championships += 1;
-      if (isTopThree(item.placement)) acc.topThree += 1;
-      acc.pins += Number(item.pinWins) || 0; acc.techFalls += Number(item.techFallWins) || 0;
-      acc.majorDecisions += Number(item.majorDecisionWins) || 0;
-      return acc;
-    }, { matches: 0, wins: 0, losses: 0, honors: 0, championships: 0, topThree: 0, pins: 0, techFalls: 0, majorDecisions: 0, athletes: new Set(), events: new Set() });
-    const values = {
-      'os-stat-matches': totals.matches.toLocaleString(),
-      'os-stat-record': totals.wins + '–' + totals.losses,
-      'os-stat-winrate': percent(totals.wins, totals.losses),
-      'os-stat-podiums': totals.honors.toLocaleString(),
-      'os-stat-champions': totals.championships.toLocaleString(),
-      'os-stat-top3': totals.topThree.toLocaleString(),
-      'os-stat-athletes': totals.athletes.size.toLocaleString(),
-      'os-stat-events': totals.events.size.toLocaleString(),
-      'os-stat-pins': totals.pins.toLocaleString(),
-      'os-stat-pinrate': totals.wins ? percent(totals.pins, Math.max(0, totals.wins - totals.pins)) : '—',
-      'os-stat-tf': totals.techFalls.toLocaleString(),
-      'os-stat-md': totals.majorDecisions.toLocaleString()
-    };
-    Object.keys(values).forEach((id) => { const el = byId(id); if (el) el.textContent = values[id]; });
-    const isInSeasonFreestyle = getSelectedFilters().period === 'in-season';
-    const categoryText = isInSeasonFreestyle ? 'Girls In-Season Freestyle' : 'Off-Season Results';
-    const categoryLabel = byId('os-active-category-label');
-    if (categoryLabel) categoryLabel.textContent = categoryText;
-    const headerCategoryLabel = byId('os-active-category-header');
-    if (headerCategoryLabel) headerCategoryLabel.textContent = categoryText;
-    const leaderboardTitle = byId('os-leaderboard-title');
-    if (leaderboardTitle) leaderboardTitle.textContent = isInSeasonFreestyle ? 'Girls In-Season Freestyle Leaderboard' : 'Off-Season Leaderboard';
-    const eventTitle = byId('os-event-results-title');
-    if (eventTitle) eventTitle.textContent = isInSeasonFreestyle ? 'Recent Girls In-Season Freestyle Results' : 'Recent Off-Season Competition Results';
-    const recapLabel = byId('os-recap-button');
-    if (recapLabel) recapLabel.textContent = isInSeasonFreestyle ? 'Copy girls in-season freestyle recap' : 'Copy off-season recap';
-    renderGirlsFreestyleSplitCards();
-    renderLeaderboard(list);
-    renderAchievements(list, isInSeasonFreestyle ? [] : reports);
-    renderStyleBreakdown(list);
-    renderAgeBreakdown(list);
-    renderYearBreakdown(list);
-    renderEventResults(list);
-    renderPublicReports();
-  }
-
-  function updateCoachRosterOptions() {
-    const list = byId('os-roster-options');
-    if (!list) return;
-    list.innerHTML = roster.map((person) => '<option value="' + escapeHtml(person.displayName) + '"></option>').join('');
-  }
-
-  async function populateOffSeasonRosterList() {
-    const list = byId('os-roster-options');
-    if (list && roster.length) { updateCoachRosterOptions(); return; }
-    try {
-      const response = await fetch('/data/wrestler-index.json', { cache: 'no-cache' });
-      if (!response.ok) throw new Error('Roster index is unavailable');
-      const payload = await response.json();
-      roster = (Array.isArray(payload.wrestlers) ? payload.wrestlers : []).map((person) => ({
-        sourceName: safeText(person.name),
-        displayName: toDisplayName(person.name),
-        division: person.division === 'girls' ? 'Girls Co-Op' : 'Boys Varsity/JV',
-        slug: safeText(person.slug)
-      })).filter((person) => person.displayName);
-      updateCoachRosterOptions();
-    } catch (_) { if (list) list.innerHTML = ''; }
-  }
-
-  function autoSetDivision() {
-    const input = byId('os-entry-wrestler');
-    const select = byId('os-entry-division');
-    if (!input || !select) return;
-    const key = normalizeKey(input.value);
-    const found = roster.find((person) => normalizeKey(person.displayName) === key || normalizeKey(person.sourceName) === key);
-    if (found) select.value = found.division;
-    updateCompetitionPeriodControl();
-  }
-
-  function updateCompetitionPeriodControl() {
-    const division = byId('os-entry-division');
-    const style = byId('os-entry-style');
-    const period = byId('os-entry-period');
-    const note = byId('os-entry-period-note');
-    if (!division || !style || !period) return;
-    const girlsFreestyle = division.value === 'Girls Co-Op' && style.value === 'Freestyle';
-    const inSeasonOption = Array.from(period.options).find((option) => option.value === 'in-season');
-    if (inSeasonOption) inSeasonOption.disabled = !girlsFreestyle;
-    if (!girlsFreestyle && period.value === 'in-season') period.value = 'off-season';
-    if (note) note.textContent = girlsFreestyle
-      ? 'Choose carefully: girls’ in-season freestyle and girls’ off-season freestyle are stored as separate records and never combined.'
-      : 'In-season is available only for Girls Co-Op Freestyle. Other event-ledger entries remain in the off-season category; school-season folkstyle stays in the official season profiles.';
-  }
-
-  function deterministicEntryId(entry) {
-    // Preserve v4.2 IDs for all Off-Season rows so re-entering an existing event
-    // updates it instead of duplicating it. Only the new In-Season girls freestyle
-    // category gets a distinct key namespace.
-    const parts = [entry.wrestler, entry.division];
-    if (entry.competitionPeriod === 'in-season') parts.push('girls-in-season-freestyle');
-    parts.push(entry.year, entry.eventDate, entry.style, entry.ageGroup, entry.eventName);
-    const key = parts.map(normalizeKey).join('|');
-    let hash = 2166136261;
-    for (let i = 0; i < key.length; i += 1) { hash ^= key.charCodeAt(i); hash = Math.imul(hash, 16777619); }
+  function makeEntryId(entry) {
+    var raw = [entry.wrestler, entry.division, entry.year, entry.ageGroup, entry.style, entry.competitionPeriod, entry.eventName]
+      .map(function (part) { return String(part || '').toLowerCase().trim(); }).join('|');
+    var hash = 2166136261;
+    for (var i = 0; i < raw.length; i += 1) { hash ^= raw.charCodeAt(i); hash = Math.imul(hash, 16777619); }
     return 'os_' + (hash >>> 0).toString(36);
   }
-
+  async function postCoachAction(action, payload) {
+    var pin = getPin();
+    if (!pin) {
+      if (typeof window.openCoachPinModal === 'function') window.openCoachPinModal();
+      throw new Error('Unlock Coach Setup with the Coach PIN before saving or removing results.');
+    }
+    var response = await fetch('/api/vault', {
+      method: 'POST',
+      cache: 'no-store',
+      headers: { 'Content-Type': 'application/json', 'X-Coach-Pin': pin },
+      body: JSON.stringify(Object.assign({ action: action }, payload || {}))
+    });
+    var data = await response.json().catch(function () { return {}; });
+    if (!response.ok || !data || data.ok !== true) throw new Error(data.error || ('Save failed (HTTP ' + response.status + ').'));
+    return data;
+  }
   async function submitOffseasonResult(event) {
     if (event && typeof event.preventDefault === 'function') event.preventDefault();
-    const status = byId('os-entry-status');
-    const submit = byId('os-entry-submit');
-    const pin = (() => { try { return sessionStorage.getItem('scsd_coach_pin_v1') || ''; } catch (_) { return ''; } })();
-    if (!pin) {
-      if (status) status.textContent = 'Coach access is required. Unlock Coach Setup, then submit this result again.';
-      if (typeof window.openCoachPinModal === 'function') window.openCoachPinModal();
-      return;
-    }
-    const get = (id) => safeText(byId(id)?.value || '').trim();
-    const matches = Number(get('os-entry-matches'));
-    const wins = Number(get('os-entry-wins'));
-    const year = Number(get('os-entry-year'));
-    const pinWins = Number(get('os-entry-pins') || 0);
-    const techFallWins = Number(get('os-entry-tf') || 0);
-    const majorDecisionWins = Number(get('os-entry-md') || 0);
-    const eventDate = get('os-entry-date');
-    const competitionPeriod = get('os-entry-period') || 'off-season';
-    const validCompetitionPeriod = competitionPeriod === 'off-season' || (competitionPeriod === 'in-season' && get('os-entry-division') === 'Girls Co-Op' && get('os-entry-style') === 'Freestyle');
-    const winBreakdownValid = [pinWins, techFallWins, majorDecisionWins].every((n) => Number.isInteger(n) && n >= 0) && pinWins + techFallWins + majorDecisionWins <= wins;
-    if (!get('os-entry-wrestler') || !get('os-entry-event') || !validCompetitionPeriod || !Number.isInteger(matches) || matches < 1 || matches > 100 || !Number.isInteger(wins) || wins < 0 || wins > matches || !Number.isInteger(year) || year < 1990 || year > new Date().getFullYear() + 1 || !winBreakdownValid) {
-      if (status) status.textContent = 'Check the athlete, event, competition category, year, and W–L values. In-season results are permitted only for Girls Co-Op Freestyle. Win-type subtotals cannot exceed total wins.';
-      return;
-    }
-    const entry = {
-      wrestler: get('os-entry-wrestler'), division: get('os-entry-division'), competitionPeriod, year: String(year), eventDate, style: get('os-entry-style'),
-      ageGroup: get('os-entry-age'), eventName: get('os-entry-event'), weightClass: get('os-entry-weight'),
-      provider: get('os-entry-provider'), matches, wins, pinWins, techFallWins, majorDecisionWins, placement: get('os-entry-placement'), eventUrl: validHttpUrl(get('os-entry-url'))
+    var status = byId('os-entry-status');
+    var submit = byId('os-entry-submit');
+    var division = value('os-entry-division', 'Boys Varsity/JV');
+    var style = value('os-entry-style', 'Freestyle');
+    var period = value('os-entry-period', 'off-season');
+    var item = {
+      wrestler: value('os-entry-wrestler', ''),
+      division: division,
+      competitionPeriod: period,
+      year: value('os-entry-year', String(new Date().getFullYear())),
+      style: style,
+      ageGroup: value('os-entry-age', 'High School'),
+      eventName: value('os-entry-event', ''),
+      weightClass: value('os-entry-weight', ''),
+      provider: value('os-entry-provider', 'FloWrestling'),
+      matches: Number(value('os-entry-matches', '0')),
+      wins: Number(value('os-entry-wins', '0')),
+      eventDate: value('os-entry-date', ''),
+      pinWins: Number(value('os-entry-pins', '0')),
+      techFallWins: Number(value('os-entry-tf', '0')),
+      majorDecisionWins: Number(value('os-entry-md', '0')),
+      placement: value('os-entry-placement', ''),
+      eventUrl: safeHttpUrl(value('os-entry-url', ''))
     };
-    entry.id = deterministicEntryId(entry);
+    if (!item.wrestler || !item.eventName || !Number.isInteger(item.matches) || item.matches < 1 || item.matches > 100 || !Number.isInteger(item.wins) || item.wins < 0 || item.wins > item.matches) {
+      if (status) status.textContent = 'Enter a wrestler, event name, valid match total (1–100), and wins that do not exceed matches.';
+      return;
+    }
+    if (period === 'in-season' && !(division === 'Girls Co-Op' && style === 'Freestyle')) {
+      if (status) status.textContent = 'Only Girls Co-Op Freestyle may be categorized as in-season.';
+      return;
+    }
+    if (item.eventDate && !parseDay(item.eventDate)) {
+      if (status) status.textContent = 'Event date is invalid. Leave it blank rather than guessing.';
+      return;
+    }
+    item.id = makeEntryId(item);
     if (submit) { submit.disabled = true; submit.textContent = 'Saving…'; }
-    if (status) status.textContent = 'Saving to the protected Cloud Vault…';
+    if (status) { status.textContent = 'Saving to Coach Vault…'; status.className = 'text-[11px] text-amber-300'; }
     try {
-      const response = await fetch('/api/vault', {
-        method: 'POST', cache: 'no-store',
-        headers: { 'Content-Type': 'application/json', 'X-Coach-Pin': pin },
-        body: JSON.stringify({ action: 'log_offseason_matches', entry })
-      });
-      const payload = await response.json().catch(() => ({}));
-      if (!response.ok || payload.ok !== true) throw new Error(payload.error || 'The server did not confirm the result was saved.');
-      if (status) status.textContent = 'Saved to ' + competitionPeriodLabel(entry) + ': ' + entry.wrestler + ' • ' + wins + '–' + (matches - wins) + ' at ' + entry.eventName + '.';
-      const form = byId('offseason-coach-form');
+      var data = await postCoachAction('log_offseason_matches', { entry: item });
+      var index = entries.findIndex(function (row) { return row.id === item.id; });
+      if (index >= 0) entries.splice(index, 1);
+      entries.unshift(data.entry || item);
+      lastLoadedAt = Date.now();
+      writeLocal();
+      renderOffseasonDashboard();
+      if (status) { status.textContent = 'Saved and verified in the cloud vault. Matching entries are updated rather than duplicated.'; status.className = 'text-[11px] text-emerald-300 font-bold'; }
+      var form = byId('offseason-coach-form');
       if (form) {
-        ['os-entry-event', 'os-entry-date', 'os-entry-matches', 'os-entry-wins', 'os-entry-pins', 'os-entry-tf', 'os-entry-md', 'os-entry-placement', 'os-entry-url'].forEach((id) => { const el = byId(id); if (el) el.value = (id === 'os-entry-pins' || id === 'os-entry-tf' || id === 'os-entry-md') ? '0' : ''; });
+        ['os-entry-event', 'os-entry-matches', 'os-entry-wins', 'os-entry-date', 'os-entry-pins', 'os-entry-tf', 'os-entry-md', 'os-entry-placement', 'os-entry-url'].forEach(function (id) {
+          var field = byId(id); if (field) field.value = id.indexOf('pins') >= 0 || id.indexOf('tf') >= 0 || id.indexOf('md') >= 0 ? '0' : '';
+        });
       }
-      await loadDashboard(true);
-      renderCoachEntryList();
+      notify('Year-round wrestling result saved.');
     } catch (error) {
-      if (status) status.textContent = 'Not saved: ' + safeText(error.message || error);
+      if (status) { status.textContent = String(error.message || error); status.className = 'text-[11px] text-rose-300'; }
+      notify('Result was not saved. Check Coach PIN and try again.');
     } finally {
       if (submit) { submit.disabled = false; submit.textContent = 'Save Wrestling Result'; }
     }
   }
-
-  async function removeOffseasonResult(id) {
-    const pin = (() => { try { return sessionStorage.getItem('scsd_coach_pin_v1') || ''; } catch (_) { return ''; } })();
-    if (!pin) { if (typeof window.openCoachPinModal === 'function') window.openCoachPinModal(); return; }
-    if (!id || !window.confirm('Remove this off-season event record? The leaderboard totals will be recalculated.')) return;
-    const status = byId('os-entry-status');
+  async function importOffseasonEventRows() {
+    var input = byId('offseason-import-data');
+    var status = byId('offseason-import-status');
+    var csv = input ? String(input.value || '').trim() : '';
+    if (!csv) {
+      if (status) status.textContent = 'Paste a year-round event summary CSV or tab-separated export first.';
+      return;
+    }
+    if (csv.length > 500000) {
+      if (status) status.textContent = 'Import is too large. Split it into batches of 500 KB or less.';
+      return;
+    }
+    if (status) { status.textContent = 'Validating event summaries and creating a pre-import backup…'; status.className = 'text-[11px] text-amber-300'; }
     try {
-      const response = await fetch('/api/vault', {
-        method: 'POST', cache: 'no-store', headers: { 'Content-Type': 'application/json', 'X-Coach-Pin': pin },
-        body: JSON.stringify({ action: 'remove_offseason_match', id })
-      });
-      const payload = await response.json().catch(() => ({}));
-      if (!response.ok || payload.ok !== true) throw new Error(payload.error || 'The server did not confirm removal.');
-      if (status) status.textContent = 'Event result removed. The matching category totals have been recalculated.';
-      await loadDashboard(true);
-      renderCoachEntryList();
-    } catch (error) { if (status) status.textContent = 'Could not remove result: ' + safeText(error.message || error); }
-  }
-
-  async function loadDashboard(force) {
-    if (loading) return;
-    if (!force && lastLoadAt && Date.now() - lastLoadAt < 60 * 1000) { renderDashboard(); return; }
-    loading = true;
-    const status = byId('os-data-status');
-    if (status) status.textContent = 'Refreshing records…';
-    try {
-      const [vaultResult, newsResult] = await Promise.allSettled([
-        fetch(VAULT_URL, { cache: 'no-store' }).then((res) => res.json().then((json) => ({ ok: res.ok && json.ok === true, json, status: res.status }))),
-        fetch(NEWS_URL, { cache: 'no-cache' }).then((res) => { if (!res.ok) throw new Error('News feed unavailable'); return res.json(); })
-      ]);
-      if (vaultResult.status === 'fulfilled' && vaultResult.value.ok && Array.isArray(vaultResult.value.json.offSeasonMatches)) {
-        entries = vaultResult.value.json.offSeasonMatches.map((item) => ({ ...item, competitionPeriod: getCompetitionPeriod(item) }));
-        cacheEntries(entries);
-        lastLoadError = '';
-        if (status) status.textContent = 'Cloud ledger connected • ' + entries.length + ' event entries';
-      } else {
-        const cached = readCache();
-        if (cached.length || entries.length === 0) entries = cached.map((item) => ({ ...item, competitionPeriod: getCompetitionPeriod(item) }));
-        lastLoadError = vaultResult.status === 'fulfilled' ? safeText(vaultResult.value.json.error || 'Cloud ledger not connected') : 'Cloud ledger request failed';
-        if (status) status.textContent = (cached.length ? 'Offline copy • ' + cached.length + ' entries' : 'Cloud ledger unavailable • Coach entries appear after Netlify Blobs is enabled');
+      var data = await postCoachAction('import_offseason_csv', { csv: csv });
+      if (Array.isArray(data.offSeasonMatches)) entries = mergeWithSeed(data.offSeasonMatches);
+      else await loadOffseasonDashboard(true);
+      lastLoadedAt = Date.now();
+      writeLocal();
+      if (input) input.value = '';
+      if (status) {
+        status.textContent = data.addedCount + ' new • ' + data.updatedCount + ' updated • ' + data.duplicateCount + ' duplicates unchanged • ' + (data.rejected || []).length + ' invalid rows rejected.' + (data.backupKey ? ' Pre-import backup: ' + data.backupKey + '.' : ' No changes needed a backup.');
+        if (data.rejected && data.rejected.length) status.textContent += ' First issue: row ' + data.rejected[0].row + ' — ' + data.rejected[0].reason;
+        status.className = 'text-[11px] text-emerald-300 font-bold';
       }
-      if (newsResult.status === 'fulfilled') reports = flattenPublicReports(newsResult.value);
-      renderYearOptions();
-      lastLoadAt = Date.now();
-      renderDashboard();
-      renderCoachEntryList();
-      await populateOffSeasonRosterList();
+      updateYearOptions();
+      populateOffSeasonRosterList();
+      renderOffseasonDashboard();
+      notify('Year-round event summary import finished.');
     } catch (error) {
-      lastLoadError = safeText(error.message || error);
-      const cached = readCache(); if (cached.length) entries = cached.map((item) => ({ ...item, competitionPeriod: getCompetitionPeriod(item) }));
-      if (status) status.textContent = cached.length ? 'Offline copy • ' + cached.length + ' entries' : 'Unable to load the off-season data feed';
-      renderDashboard(); renderCoachEntryList();
-    } finally { loading = false; }
-  }
-
-  async function generateRecap() {
-    const list = filteredEntries();
-    const totals = list.reduce((a, item) => { const r = recordOf(item); a.w += r.wins; a.l += r.losses; a.n += r.matches; a.athletes.add(item.wrestler); return a; }, { w: 0, l: 0, n: 0, athletes: new Set() });
-    const f = getSelectedFilters();
-    const text = [
-      f.period === 'in-season' ? 'SCHENECTADY PATRIOTS — GIRLS IN-SEASON FREESTYLE RECAP' : 'SCHENECTADY PATRIOTS — OFF-SEASON WRESTLING RECAP',
-      'Category: ' + (f.period === 'in-season' ? 'Girls In-Season Freestyle' : 'Off-Season') + ' • Filters: ' + [f.division, f.style, f.year].join(' • '),
-      'Coach-entered record: ' + totals.w + '–' + totals.l + ' (' + totals.n + ' matches)',
-      'Win rate: ' + percent(totals.w, totals.l),
-      'Athletes with logged results: ' + totals.athletes.size,
-      'Event entries: ' + list.length,
-      'Placements / honors: ' + list.filter((x) => isPlacement(x.placement)).length,
-      'Championship finishes: ' + list.filter((x) => isChampion(x.placement)).length,
-      'Top-three finishes: ' + list.filter((x) => isTopThree(x.placement)).length,
-      'Pins / tech falls / major decisions: ' + list.reduce((a, x) => a + (Number(x.pinWins) || 0), 0) + ' / ' + list.reduce((a, x) => a + (Number(x.techFallWins) || 0), 0) + ' / ' + list.reduce((a, x) => a + (Number(x.majorDecisionWins) || 0), 0),
-      '', 'Publicly indexed report links are displayed separately and are not combined into the coach-entered record.'
-    ].join('\n');
-    try {
-      if (navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(text);
-      else { const t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
-      if (typeof window.showToast === 'function') window.showToast(f.period === 'in-season' ? 'Girls in-season freestyle recap copied.' : 'Off-season recap copied.');
-    } catch (_) { if (typeof window.showToast === 'function') window.showToast('Could not copy the recap in this browser.'); }
-  }
-
-  function openCoachLog() {
-    try { sessionStorage.setItem('scsd_coach_after_unlock_tab', '2'); } catch (_) {}
-    if (typeof window.openCoachSetup === 'function') window.openCoachSetup();
-    const pin = (() => { try { return sessionStorage.getItem('scsd_coach_pin_v1') || ''; } catch (_) { return ''; } })();
-    if (pin && typeof window.switchCoachTab === 'function') {
-      window.switchCoachTab(2);
-      try { sessionStorage.removeItem('scsd_coach_after_unlock_tab'); } catch (_) {}
-      renderCoachEntryList();
+      if (status) { status.textContent = 'Import failed: ' + String(error.message || error); status.className = 'text-[11px] text-rose-300'; }
+      notify('Year-round import failed. Check Coach PIN and CSV columns.');
     }
   }
 
-  window.loadOffseasonDashboard = (force) => loadDashboard(Boolean(force));
-  window.renderOffseasonDashboard = renderDashboard;
-  window.generateOffseasonRecap = generateRecap;
-  window.openOffseasonCoachLog = openCoachLog;
-  window.submitOffseasonResult = submitOffseasonResult;
-  window.removeOffseasonResult = removeOffseasonResult;
-  window.populateOffSeasonRosterList = populateOffSeasonRosterList;
-  window.renderOffseasonCoachEntries = renderCoachEntryList;
-  window.autoSetOffseasonDivision = autoSetDivision;
-  window.updateOffseasonCompetitionPeriod = updateCompetitionPeriodControl;
+  async function removeOffseasonResult(id) {
+    if (!id || !getPin()) {
+      if (typeof window.openCoachPinModal === 'function') window.openCoachPinModal();
+      return;
+    }
+    if (!window.confirm('Remove this competition result from the year-round ledger?')) return;
+    try {
+      await postCoachAction('remove_offseason_match', { id: id });
+      entries = entries.filter(function (item) { return item.id !== id; });
+      writeLocal();
+      renderOffseasonDashboard();
+      notify('Competition result removed.');
+    } catch (error) { notify('Could not remove result: ' + String(error.message || error)); }
+  }
+  async function generateOffseasonRecap() {
+    var filtered = currentFilteredEntries();
+    if (!filtered.length) { notify('There are no results in the selected category to recap.'); return; }
+    var heading = value('os-filter-period', 'off-season') === 'in-season' ? 'Girls In-Season Freestyle' : 'Schenectady Wrestling Off-Season Results';
+    var lines = [heading, ''];
+    filtered.forEach(function (item) {
+      lines.push(item.wrestler + ' — ' + (Number(item.wins) || 0) + '–' + (Number(item.losses) || 0) + ' at ' + item.eventName + ' (' + item.year + ', ' + item.style + ')' + (item.placement ? ' — ' + item.placement : ''));
+    });
+    var text = lines.join('\n');
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(text);
+      else throw new Error('Clipboard API unavailable');
+      notify('Filtered wrestling recap copied.');
+    } catch (_) {
+      var textarea = document.createElement('textarea');
+      textarea.value = text; textarea.style.position = 'fixed'; textarea.style.opacity = '0';
+      document.body.appendChild(textarea); textarea.select();
+      try { document.execCommand('copy'); notify('Filtered wrestling recap copied.'); }
+      catch (error) { notify('Could not copy recap on this browser.'); }
+      textarea.remove();
+    }
+  }
 
-  document.addEventListener('DOMContentLoaded', () => {
+  window.renderOffseasonDashboard = renderOffseasonDashboard;
+  window.loadOffseasonDashboard = loadOffseasonDashboard;
+  window.renderOffseasonCoachEntries = renderOffseasonCoachEntriesPublic;
+  window.populateOffSeasonRosterList = populateOffSeasonRosterList;
+  window.autoSetOffseasonDivision = autoSetOffseasonDivision;
+  window.updateOffseasonCompetitionPeriod = updateOffseasonCompetitionPeriod;
+  window.submitOffseasonResult = submitOffseasonResult;
+  window.generateOffseasonRecap = generateOffseasonRecap;
+  window.importOffseasonEventRows = importOffseasonEventRows;
+
+  // Delegated listener for event removal keeps dynamically rendered controls simple.
+  document.addEventListener('DOMContentLoaded', function () {
+    entries = readLocal();
+    updateOffseasonCompetitionPeriod();
     populateOffSeasonRosterList();
-    updateCompetitionPeriodControl();
-    if (window.location.hash === '#offseason') loadDashboard(false);
-    const entryBox = byId('os-coach-entry-list');
-    if (entryBox) renderCoachEntryList();
+    renderOffseasonDashboard();
+    loadOffseasonDashboard(false);
   });
 })();

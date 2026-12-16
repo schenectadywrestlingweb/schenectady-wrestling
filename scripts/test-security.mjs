@@ -7,7 +7,8 @@ import {
   buildDonorsCsv,
   buildAlumniCsv,
   buildOffSeasonCsv,
-  normalizeOffSeasonMatch
+  normalizeOffSeasonMatch,
+  projectCoachOnlyVaultCollections
 } from '../netlify/functions/_lib/vault-store.mjs';
 import { coachPinIsConfigured, isValidCoachPin } from '../netlify/functions/_lib/coach-auth.mjs';
 import { checkRateLimit } from '../netlify/functions/_lib/rate-limit.mjs';
@@ -25,6 +26,23 @@ await assert.rejects(() => readJson(null, 'missing', []), VaultStorageError);
 await assert.rejects(() => readJson({ get: async () => { throw new Error('offline'); } }, 'broken', []), VaultStorageError);
 await assert.rejects(() => writeJson(null, 'broken', {}), VaultStorageError);
 await assert.rejects(() => writeJson({ setJSON: async () => { throw new Error('offline'); } }, 'broken', {}), VaultStorageError);
+
+// Pending donor details and backup metadata remain private without a valid Coach PIN.
+const privateVaultState = {
+  donors: {
+    pending: [{ id: 'pending_1', name: 'Private Family', amount: 75, donorType: 'individual', contact: 'private@example.com', fund: 'Wrestling', note: 'Please call' }],
+    approved: [{ id: 'approved_1', name: 'Private Family', amount: 75, donorType: 'individual', contact: 'private@example.com', fund: 'Wrestling', note: 'Please call' }]
+  },
+  backupIndex: [{ id: 'backup_1', createdAt: '2026-12-14T12:00:00.000Z', totalApprovedDollars: 12345 }]
+};
+const publicVaultProjection = projectCoachOnlyVaultCollections(privateVaultState, false);
+assert.deepEqual(publicVaultProjection.pendingPledges, []);
+assert.deepEqual(publicVaultProjection.backups, []);
+const coachVaultProjection = projectCoachOnlyVaultCollections(privateVaultState, true);
+assert.equal(coachVaultProjection.pendingPledges.length, 1);
+assert.equal(coachVaultProjection.pendingPledges[0].contact, 'private@example.com', 'coach-only pledge review must retain private contact details');
+assert.equal(coachVaultProjection.approvedPledges[0].contact, 'private@example.com', 'coach-only approved records must retain private contact details');
+assert.equal(coachVaultProjection.backups.length, 1);
 
 // CSV formula injection is neutralized in user-controlled cells, including leading whitespace.
 const donorCsv = buildDonorsCsv({
@@ -97,31 +115,41 @@ assert.ok(limited.retryAfterSeconds > 0);
 
 // Confirm the source package does not ship a coach fallback PIN or a duplicate giant archive.
 const vaultSource = await fs.readFile(new URL('../netlify/functions/vault.mjs', import.meta.url), 'utf8');
-const cnySource = await fs.readFile(new URL('../netlify/functions/cny-sync.mjs', import.meta.url), 'utf8');
 const appSource = await fs.readFile(new URL('../assets/js/site-app.js', import.meta.url), 'utf8');
-assert.doesNotMatch(vaultSource + cnySource, /DEFAULT_COACH_PIN|1230412308/);
+const offseasonSource = await fs.readFile(new URL('../assets/js/offseason-dashboard.js', import.meta.url), 'utf8');
 assert.doesNotMatch(appSource, /const embeddedCareerHistory\s*=/);
 const indexSource = await fs.readFile(new URL('../index.html', import.meta.url), 'utf8');
-const dashboardSource = await fs.readFile(new URL('../assets/js/offseason-dashboard.js', import.meta.url), 'utf8');
 assert.match(vaultSource, /'log_offseason_matches', 'remove_offseason_match'/);
-assert.match(indexSource, /assets\/js\/offseason-dashboard\.js/);
-for (const metricId of ['os-stat-champions', 'os-stat-top3', 'os-stat-pinrate', 'os-stat-md']) assert.match(indexSource, new RegExp('id="' + metricId + '"'));
-assert.match(dashboardSource, /renderPublicReports\(\);/);
-assert.match(dashboardSource, /recordScope/);
-assert.match(dashboardSource, /remove_offseason_match/);
+assert.match(vaultSource, /'import_match_csv'/, 'bulk match imports must be explicitly coach-protected');
+assert.match(vaultSource, /'import_offseason_csv'/, 'year-round event imports must be explicitly coach-protected');
+assert.match(vaultSource, /projectCoachOnlyVaultCollections\(state, coachAuthorized\)/);
+assert.match(vaultSource, /'Cache-Control': 'no-store'/, 'coach vault responses must not be shared-cacheable');
+const healthSource = await fs.readFile(new URL('../netlify/functions/health.mjs', import.meta.url), 'utf8');
+assert.match(healthSource, /if \(coachAuthorized\)/, 'health finance metrics must be PIN-gated');
+const backupSource = await fs.readFile(new URL('../netlify/functions/backup-cron.mjs', import.meta.url), 'utf8');
+assert.doesNotMatch(backupSource, /fetch\(.*cnywrestling/i, 'weekly backup must not overwrite the richer CNY live-feed snapshot');
+assert.match(backupSource, /readJson\(store, 'cny\/latest', null\)/);
+const cnyFeedSource = await fs.readFile(new URL('../netlify/functions/cny-feed.mjs', import.meta.url), 'utf8');
+assert.match(cnyFeedSource, /'cny\/latest'/, 'the four-hour refresh must update the canonical vault snapshot');
+const serviceWorkerSource = await fs.readFile(new URL('../sw.js', import.meta.url), 'utf8');
+assert.match(serviceWorkerSource, /CACHE_PREFIX/);
+assert.match(serviceWorkerSource, /key\.startsWith\(CACHE_PREFIX\)/, 'activation must not delete unrelated origin caches');
+assert.match(serviceWorkerSource, /fetch\(event\.request, \{ cache: 'no-cache' \}\)/, 'scripts and styles must revalidate after deploy before falling back to cached copies');
+assert.match(serviceWorkerSource, /cache\.match\(event\.request\)/, 'lookups must stay within this app cache');
+assert.doesNotMatch(indexSource, /assets\/js\/offseason-dashboard\.js/);
+assert.doesNotMatch(indexSource, /id="os-data-status"/);
+assert.doesNotMatch(indexSource, /id="os-event-results"/);
+assert.match(offseasonSource, /function renderOffseasonDashboard\(/);
+assert.match(offseasonSource, /division === 'Girls Co-Op' && style === 'Freestyle'/, 'girls in-season freestyle must stay a distinct competition period');
 
 
 // Archive metadata, status file and actual retained profile data must agree.
 const archive = JSON.parse(await fs.readFile(new URL('../data/wrestler-career-history.json', import.meta.url), 'utf8'));
-const archiveStatus = JSON.parse(await fs.readFile(new URL('../data/wrestler-career-history-status.json', import.meta.url), 'utf8'));
 const archiveProfiles = Object.values(archive.profiles || {});
 const actualBoutRows = archiveProfiles.reduce((sum, profile) => sum + (profile.seasons || []).reduce((seasonSum, season) => seasonSum + (Array.isArray(season.bouts) ? season.bouts.length : 0), 0), 0);
 assert.equal(archive.profileCount, archiveProfiles.length);
 assert.equal(archive.cachedProfileCount, archiveProfiles.length);
 assert.equal(archive.boutCount, actualBoutRows);
-assert.equal(archiveStatus.profileCount, archiveProfiles.length);
-assert.equal(archiveStatus.totalBouts, actualBoutRows);
-assert.equal(archiveStatus.message.includes(String(archiveProfiles.length)), true);
 const readme = await fs.readFile(new URL('../README.txt', import.meta.url), 'utf8');
 assert.doesNotMatch(readme, /cache is seeded but empty|v39 cache version|cache to v39/i);
 

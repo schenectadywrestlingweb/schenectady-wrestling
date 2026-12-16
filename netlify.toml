@@ -17,6 +17,12 @@
   to = "/404.html"
   status = 404
   force = true
+
+[[redirects]]
+  from = "/package-lock.json"
+  to = "/404.html"
+  status = 404
+  force = true
 [[redirects]]
   from = "/tailwind.config.cjs"
   to = "/404.html"
@@ -49,6 +55,11 @@
   status = 200
 
 [[redirects]]
+  from = "/api/cny-feed"
+  to = "/.netlify/functions/cny-feed"
+  status = 200
+
+[[redirects]]
   from = "/api/vault"
   to = "/.netlify/functions/vault"
   status = 200
@@ -68,6 +79,7 @@
     Permissions-Policy = "geolocation=(), microphone=(), camera=()"
     X-XSS-Protection = "1; mode=block"
     Strict-Transport-Security = "max-age=31536000; includeSubDomains; preload"
+    Content-Security-Policy = "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self' https://app.netlify.com; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https:; frame-src 'self' https:; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; form-action 'self' https:"
 
 [[headers]]
   for = "/sw.js"

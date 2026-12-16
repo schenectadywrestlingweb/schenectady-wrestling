@@ -16,17 +16,11 @@ export async function fetchHtmlOnce(url, timeoutMs) {
   try {
     const res = await fetch(url, {
       headers: {
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
-        'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8',
-        'Accept-Language': 'en-US,en;q=0.9',
-        'Referer': 'https://www.cnywrestling.com/ii/teams/',
-        'Sec-CH-UA': '"Google Chrome";v="131", "Chromium";v="131", "Not_A Brand";v="24"',
-        'Sec-CH-UA-Mobile': '?0',
-        'Sec-CH-UA-Platform': '"Windows"',
-        'Sec-Fetch-Dest': 'document',
-        'Sec-Fetch-Mode': 'navigate',
-        'Sec-Fetch-Site': 'same-origin',
-        'Upgrade-Insecure-Requests': '1'
+        // Identify this scheduled public fetch honestly; do not impersonate a
+        // logged-in browser or attempt to evade the source's access controls.
+        'User-Agent': 'SchenectadyPatriotsWrestlingBot/1.0 (public roster and dual-results refresh)',
+        'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+        'Accept-Language': 'en-US,en;q=0.8'
       },
       redirect: 'follow',
       signal: controller.signal
@@ -328,17 +322,31 @@ export function parseDualMeetBoxScore(rawInput, division = 'boys', boxScoreUrl =
 
   // Extract date if present (e.g. "Thursday, December 10, 2026" or "12/10/26")
   let dateShort = '';
-  const fullDateM = text.match(/\b(January|February|March|November|December)\s+(\d{1,2}),?\s+(\d{4})\b/i);
+  const fullDateM = text.match(/\b(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2}),?\s+(\d{4})\b/i);
   if (fullDateM) {
-    const months = { january: '01', february: '02', march: '03', november: '11', december: '12' };
-    const mm = months[fullDateM[1].toLowerCase()] || '12';
-    const dd = String(fullDateM[2]).padStart(2, '0');
-    const yy = fullDateM[3].slice(-2);
-    dateShort = `${mm}/${dd}/${yy}`;
+    const months = {
+      january: '01', february: '02', march: '03', april: '04',
+      may: '05', june: '06', july: '07', august: '08',
+      september: '09', october: '10', november: '11', december: '12'
+    };
+    const mm = months[fullDateM[1].toLowerCase()];
+    const dd = Number(fullDateM[2]);
+    const yyyy = Number(fullDateM[3]);
+    const dateCheck = new Date(Date.UTC(yyyy, Number(mm) - 1, dd));
+    if (dateCheck.getUTCFullYear() === yyyy && dateCheck.getUTCMonth() === Number(mm) - 1 && dateCheck.getUTCDate() === dd) {
+      dateShort = `${mm}/${String(dd).padStart(2, '0')}/${String(yyyy).slice(-2)}`;
+    }
   } else {
     const slashM = text.match(/\b(\d{1,2})\/(\d{1,2})\/(\d{2,4})\b/);
     if (slashM) {
-      dateShort = `${slashM[1].padStart(2, '0')}/${slashM[2].padStart(2, '0')}/${slashM[3].slice(-2)}`;
+      const mm = Number(slashM[1]);
+      const dd = Number(slashM[2]);
+      const rawYear = Number(slashM[3]);
+      const yyyy = slashM[3].length === 2 ? 2000 + rawYear : rawYear;
+      const dateCheck = new Date(Date.UTC(yyyy, mm - 1, dd));
+      if (mm >= 1 && mm <= 12 && dateCheck.getUTCFullYear() === yyyy && dateCheck.getUTCMonth() === mm - 1 && dateCheck.getUTCDate() === dd) {
+        dateShort = `${String(mm).padStart(2, '0')}/${String(dd).padStart(2, '0')}/${String(yyyy).slice(-2)}`;
+      }
     }
   }
 

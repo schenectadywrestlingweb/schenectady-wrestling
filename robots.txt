@@ -1,10 +1,21 @@
 User-agent: *
 Allow: /
-Disallow: /api/
-Disallow: /.netlify/
-Disallow: /data/
+
+# App shell & data endpoints (public)
+Allow: /data/
+Allow: /api/news-feed
+Allow: /api/cny-feed
+Allow: /api/health
+
+# Private / source
+Disallow: /api/vault
+Disallow: /netlify/
 Disallow: /scripts/
 Disallow: /src/
+Disallow: /.github/
+Disallow: /README.txt
+Disallow: /package.json
+Disallow: /package-lock.json
+Disallow: /tailwind.config.cjs
 
-# Prefer the canonical domain
-Host: https://schenectadywrestling.com
+Sitemap: https://schenectadywrestling.com/sitemap.xml

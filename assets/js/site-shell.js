@@ -1,13 +1,15 @@
 (function () {
-    // 1) Hide the quick-tab strip when scrolling down, show on scroll up (phones only)
+    // 1) Hide the quick-tab strip when scrolling down, show on scroll up (mobile breakpoint < 768px)
     var lastY = window.scrollY, ticking = false;
     window.addEventListener('scroll', function () {
       if (ticking) return; ticking = true;
       requestAnimationFrame(function () {
         var y = window.scrollY, d = y - lastY;
-        if (window.innerWidth < 1024) {
+        if (window.innerWidth < 768) {
           if (y > 160 && d > 6) document.body.classList.add('qt-hidden');
           else if (d < -6 || y < 80) document.body.classList.remove('qt-hidden');
+        } else {
+          document.body.classList.remove('qt-hidden');
         }
         lastY = y; ticking = false;
       });

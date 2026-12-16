@@ -10,6 +10,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { extractOffseasonPerformance } from '../netlify/functions/_lib/offseason-parser.mjs';
+import { extractDateText, parsePublishedTimestamp, formatPublishedDate, getArticleTimestamp } from '../netlify/functions/_lib/news-date.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const CNY_FILE = path.resolve(__dirname, '../data/cny-latest.json');
@@ -105,15 +106,14 @@ async function fetchGoogleNewsRss(query, fallbackTeam) {
       const titleM = block.match(/<title>([\s\S]*?)<\/title>/i);
       const descM = block.match(/<description>([\s\S]*?)<\/description>/i);
       const linkM = block.match(/<link>([\s\S]*?)<\/link>/i);
-      const pubM = block.match(/<pubDate>([\s\S]*?)<\/pubDate>/i);
+      const publishedText = extractDateText(block);
       const srcM = block.match(/<source[^>]*>([\s\S]*?)<\/source>/i);
       const rawTitle = decodeXml(titleM ? titleM[1] : '');
       const title = rawTitle.replace(/\s+-\s+[^-]+$/, '').trim() || rawTitle;
       const desc = decodeXml(descM ? descM[1] : '');
       const link = decodeXml(linkM ? linkM[1] : '');
       const source = decodeXml(srcM ? srcM[1] : 'Wrestling News');
-      const pubDate = pubM ? new Date(decodeXml(pubM[1])) : new Date();
-      const ts = Number.isNaN(pubDate.getTime()) ? Date.now() : pubDate.getTime();
+      const ts = parsePublishedTimestamp(publishedText);
       if (!title || !link) continue;
       if (COLLEGE_NEWS_RE.test(title) || COLLEGE_NEWS_RE.test(link)) continue;
       if (isBasicFloOrProfileLink(title, source, link)) continue;
@@ -123,8 +123,9 @@ async function fetchGoogleNewsRss(query, fallbackTeam) {
         title,
         searchText: title + ' ' + desc,
         source,
-        date: pubDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+        date: formatPublishedDate(ts),
         timestamp: ts,
+        publishedAt: ts ? new Date(ts).toISOString() : '',
         url: link
       });
     }
@@ -159,10 +160,16 @@ async function main() {
 
   try {
     const cny = JSON.parse(await fs.readFile(CNY_FILE, 'utf8'));
-    if (Array.isArray(cny?.boys?.roster)) addRoster(cny.boys.roster.map((w) => w.name), 'boys');
-    if (Array.isArray(cny?.girls?.roster)) addRoster(cny.girls.roster.map((w) => w.name), 'girls');
+    const snapshotTs = Date.parse(cny?.syncedAt || '');
+    const snapshotAgeMs = Date.now() - snapshotTs;
+    const snapshotIsCurrent = cny?.teamPagesComplete === true &&
+      Number.isFinite(snapshotTs) && snapshotAgeMs >= -5 * 60 * 1000 &&
+      snapshotAgeMs <= 30 * 24 * 60 * 60 * 1000;
+    if (snapshotIsCurrent && Array.isArray(cny?.boys?.roster)) addRoster(cny.boys.roster.map((w) => w.name), 'boys');
+    if (snapshotIsCurrent && Array.isArray(cny?.girls?.roster)) addRoster(cny.girls.roster.map((w) => w.name), 'girls');
+    if (!snapshotIsCurrent) console.warn('CNY roster snapshot is missing, stale, or incomplete; using the built-in active roster fallback for news matching.');
   } catch {
-    // Use built-in active roster fallback
+    // Use built-in active roster fallback only when a verified current snapshot is unavailable.
   }
 
   const matchers = Array.from(matcherMap.values());
@@ -263,7 +270,7 @@ async function main() {
   const now = Date.now();
   const recentCutoff = now - (45 * 24 * 60 * 60 * 1000);
   const priorArticles = (Array.isArray(previous.articles) ? previous.articles : []).filter((item) => {
-    const ts = Number(item.timestamp) || Date.parse(item.date || '') || 0;
+    const ts = getArticleTimestamp(item);
     return ts >= recentCutoff;
   });
   const articleMap = [];
@@ -277,7 +284,7 @@ async function main() {
     if (titleKey) seenArticleTitles.add(titleKey);
     articleMap.push(item);
   }
-  const retainedArticles = articleMap.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+  const retainedArticles = articleMap.sort((a, b) => getArticleTimestamp(b) - getArticleTimestamp(a));
 
   const mergedAchievements = {};
   for (const collection of [previous.achievementsByWrestler || {}, achievementsByWrestler]) {
