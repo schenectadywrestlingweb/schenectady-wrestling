@@ -1,10 +1,12 @@
 {
   "ok": true,
-  "source": "CNY Wrestling public athlete results (Section II)",
-  "syncedAt": "2026-12-13T19:32:00-05:00",
+  "source": "CNY Wrestling public athlete career pages",
+  "syncedAt": "2026-12-16T06:06:38.206Z",
   "rosterCount": 84,
-  "linkedProfileCount": 38,
+  "linkedProfileCount": 55,
   "cachedProfileCount": 35,
+  "profileCount": 35,
+  "boutCount": 1079,
   "coverageNote": "35 verified public athlete profiles currently cached with 1,079 bout rows. CNY high-school match history only; off-season results are sourced separately from public event and news pages, and missing records are not inferred.",
   "profiles": {
     "bladge-letlough": {
@@ -9339,7 +9341,5 @@
         }
       ]
     }
-  },
-  "profileCount": 35,
-  "boutCount": 1079
+  }
 }
