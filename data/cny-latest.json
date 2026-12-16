@@ -1,19 +1,545 @@
 {
-  "schemaVersion": 1,
-  "syncedAt": "2026-12-15T21:00:00.000Z",
-  "source": "cny-public-pages",
-  "teamPagesComplete": true,
-  "dualResultsPartial": false,
-  "scheduleCoverage": {},
+  "ok": true,
+  "source": "github-actions-polite-static",
+  "syncedAt": "2026-12-16T04:09:25.918Z",
+  "fetchedSids": [
+    "59",
+    "84",
+    "128",
+    "237",
+    "1102",
+    "1107",
+    "1111",
+    "1116",
+    "1120"
+  ],
   "boys": {
     "teamRecord": "6-2, 3-0 Lg",
     "roster": [],
     "schedule": []
   },
   "girls": {
-    "teamRecord": "1-0",
-    "roster": [],
-    "schedule": []
+    "teamRecord": "",
+    "latestCompleted": {
+      "date": "12/02",
+      "time": "",
+      "opponent": "Bethlehem",
+      "venue": "Bethlehem",
+      "type": "away",
+      "tag": "Dual",
+      "isDmtSummary": false,
+      "isDmtSubRow": false,
+      "status": "completed",
+      "result": "W 44–15",
+      "teamScore": "44",
+      "oppScore": "15",
+      "boxScoreUrl": "https://www.cnywrestling.com/ii/results/dualmeet.php?sid=237&amp;s=2026"
+    },
+    "roster": [
+      {
+        "name": "Baez, Leilani",
+        "grade": 12,
+        "weight": "170",
+        "record": "0-0",
+        "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=445414"
+      },
+      {
+        "name": "Blair, Charlotte",
+        "grade": 8,
+        "weight": "110",
+        "record": "1-0",
+        "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=445400"
+      },
+      {
+        "name": "Brown, Davia",
+        "grade": 12,
+        "weight": "155",
+        "record": "1-0",
+        "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=428626"
+      },
+      {
+        "name": "Chisholm, Mia",
+        "grade": 10,
+        "weight": "155",
+        "record": "0-0",
+        "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=451888"
+      },
+      {
+        "name": "Cross, Iliana",
+        "grade": 12,
+        "weight": "125",
+        "record": "0-0",
+        "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=439246"
+      },
+      {
+        "name": "Cuevas, Emillie",
+        "grade": 9,
+        "weight": "155",
+        "record": "0-0",
+        "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=451889"
+      },
+      {
+        "name": "Dalberiste, Khloe",
+        "grade": 11,
+        "weight": "135",
+        "record": "1-0",
+        "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=445410"
+      },
+      {
+        "name": "Davila, Josmary",
+        "grade": 12,
+        "weight": "—",
+        "record": "0-0",
+        "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=451895"
+      },
+      {
+        "name": "Eggert, Hannah",
+        "grade": 12,
+        "weight": "105",
+        "record": "0-1",
+        "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=432691"
+      },
+      {
+        "name": "Erikson, Amy",
+        "grade": 12,
+        "weight": "140",
+        "record": "1-0",
+        "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=428621"
+      },
+      {
+        "name": "Figueroa, Anaya",
+        "grade": 10,
+        "weight": "135",
+        "record": "0-0",
+        "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=445834"
+      },
+      {
+        "name": "Guzewski, Alexa",
+        "grade": 9,
+        "weight": "140",
+        "record": "0-0",
+        "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=451887"
+      },
+      {
+        "name": "Guzman, Lydia",
+        "grade": 12,
+        "weight": "235",
+        "record": "0-0",
+        "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=439256"
+      },
+      {
+        "name": "Hanton, Jade",
+        "grade": 12,
+        "weight": "235",
+        "record": "1-0",
+        "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=439257"
+      },
+      {
+        "name": "Kumar, Akshara",
+        "grade": 10,
+        "weight": "115",
+        "record": "0-0",
+        "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=451884"
+      },
+      {
+        "name": "Meshkov, Eva",
+        "grade": 12,
+        "weight": "135",
+        "record": "0-0",
+        "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=428628"
+      },
+      {
+        "name": "Montimore, Anaiece",
+        "grade": 9,
+        "weight": "190",
+        "record": "0-0",
+        "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=451891"
+      },
+      {
+        "name": "Neil, Natalie",
+        "grade": 10,
+        "weight": "145",
+        "record": "1-0",
+        "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=445411"
+      },
+      {
+        "name": "Ngoto Waldo, Blessie",
+        "grade": 11,
+        "weight": "145",
+        "record": "0-0",
+        "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=445412"
+      },
+      {
+        "name": "Oppong, Caitlin",
+        "grade": 7,
+        "weight": "190",
+        "record": "0-0",
+        "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=451892"
+      },
+      {
+        "name": "Pandey, Bhavya",
+        "grade": 10,
+        "weight": "125",
+        "record": "0-1",
+        "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=445401"
+      },
+      {
+        "name": "Patrick, Santika",
+        "grade": 10,
+        "weight": "235",
+        "record": "0-0",
+        "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=445419"
+      },
+      {
+        "name": "Pigeon, Aaliyah",
+        "grade": 8,
+        "weight": "130",
+        "record": "1-0",
+        "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=445404"
+      },
+      {
+        "name": "Pigeon, Annabella",
+        "grade": 9,
+        "weight": "120",
+        "record": "1-0",
+        "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=445403"
+      },
+      {
+        "name": "Polk, Alexcya",
+        "grade": 8,
+        "weight": "120",
+        "record": "0-0",
+        "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=445405"
+      },
+      {
+        "name": "Rawlins, Cheamoni",
+        "grade": 8,
+        "weight": "235",
+        "record": "0-0",
+        "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=451894"
+      },
+      {
+        "name": "Riar, Mandeep",
+        "grade": 10,
+        "weight": "190",
+        "record": "1-0",
+        "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=439252"
+      },
+      {
+        "name": "Salvi, Maddie",
+        "grade": 8,
+        "weight": "105",
+        "record": "0-0",
+        "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=451883"
+      },
+      {
+        "name": "Santiago, Natalie",
+        "grade": 9,
+        "weight": "170",
+        "record": "0-1",
+        "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=451890"
+      },
+      {
+        "name": "Sturdivant, Va'jahnay",
+        "grade": 9,
+        "weight": "235",
+        "record": "0-0",
+        "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=451893"
+      },
+      {
+        "name": "Villalongo, Karalyn",
+        "grade": 9,
+        "weight": "120",
+        "record": "0-0",
+        "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=451885"
+      },
+      {
+        "name": "West, Aniyah",
+        "grade": 9,
+        "weight": "—",
+        "record": "0-0",
+        "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=451896"
+      },
+      {
+        "name": "Woods, Ni'yelli",
+        "grade": 9,
+        "weight": "135",
+        "record": "0-0",
+        "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=451886"
+      }
+    ],
+    "schedule": [
+      {
+        "date": "12/02",
+        "time": "",
+        "opponent": "Bethlehem",
+        "venue": "Bethlehem",
+        "type": "away",
+        "tag": "Dual",
+        "isDmtSummary": false,
+        "isDmtSubRow": false,
+        "status": "completed",
+        "result": "W 44–15",
+        "teamScore": "44",
+        "oppScore": "15",
+        "boxScoreUrl": "https://www.cnywrestling.com/ii/results/dualmeet.php?sid=237&amp;s=2026"
+      },
+      {
+        "date": "12/16",
+        "time": "06:00",
+        "opponent": "Shaker",
+        "venue": "Home",
+        "type": "home",
+        "tag": "Home Dual",
+        "isDmtSummary": false,
+        "isDmtSubRow": false,
+        "status": "upcoming",
+        "result": "",
+        "teamScore": "",
+        "oppScore": "",
+        "boxScoreUrl": "https://www.cnywrestling.com/ii/teams/?id=0931"
+      },
+      {
+        "date": "12/18",
+        "time": "05:30",
+        "opponent": "Holiday Headlocks",
+        "venue": "Niskayuna",
+        "type": "tournament",
+        "tag": "Tournament",
+        "isDmtSummary": false,
+        "isDmtSubRow": false,
+        "status": "upcoming",
+        "result": "",
+        "teamScore": "",
+        "oppScore": "",
+        "boxScoreUrl": "https://www.cnywrestling.com/ii/teams/?id=0931"
+      },
+      {
+        "date": "12/22",
+        "time": "06:00",
+        "opponent": "Averill Park",
+        "venue": "Averill Park",
+        "type": "away",
+        "tag": "Dual",
+        "isDmtSummary": false,
+        "isDmtSubRow": false,
+        "status": "upcoming",
+        "result": "",
+        "teamScore": "",
+        "oppScore": "",
+        "boxScoreUrl": "https://www.cnywrestling.com/ii/teams/?id=0931"
+      },
+      {
+        "date": "12/30",
+        "time": "09:00",
+        "opponent": "Northern Peaks Holiday Tournament",
+        "venue": "Northern Peaks",
+        "type": "tournament",
+        "tag": "Tournament",
+        "isDmtSummary": false,
+        "isDmtSubRow": false,
+        "status": "upcoming",
+        "result": "",
+        "teamScore": "",
+        "oppScore": "",
+        "boxScoreUrl": "https://www.cnywrestling.com/ii/teams/?id=0931"
+      },
+      {
+        "date": "01/06",
+        "time": "06:00",
+        "opponent": "Columbia",
+        "venue": "Columbia",
+        "type": "away",
+        "tag": "Dual",
+        "isDmtSummary": false,
+        "isDmtSubRow": false,
+        "status": "upcoming",
+        "result": "",
+        "teamScore": "",
+        "oppScore": "",
+        "boxScoreUrl": "https://www.cnywrestling.com/ii/teams/?id=0931"
+      },
+      {
+        "date": "01/09",
+        "time": "09:00",
+        "opponent": "Kristie Stenglein Davis Tournament",
+        "venue": "Colonie",
+        "type": "tournament",
+        "tag": "Tournament",
+        "isDmtSummary": false,
+        "isDmtSubRow": false,
+        "status": "upcoming",
+        "result": "",
+        "teamScore": "",
+        "oppScore": "",
+        "boxScoreUrl": "https://www.cnywrestling.com/ii/teams/?id=0931"
+      },
+      {
+        "date": "01/14",
+        "time": "06:00",
+        "opponent": "Shenendehowa",
+        "venue": "Home",
+        "type": "home",
+        "tag": "Home Dual",
+        "isDmtSummary": false,
+        "isDmtSubRow": false,
+        "status": "upcoming",
+        "result": "",
+        "teamScore": "",
+        "oppScore": "",
+        "boxScoreUrl": "https://www.cnywrestling.com/ii/teams/?id=0931"
+      },
+      {
+        "date": "01/16",
+        "time": "05:00",
+        "opponent": "Hoosick Falls Multi-Meet",
+        "venue": "Hoosick Falls",
+        "type": "tournament",
+        "tag": "Tournament",
+        "isDmtSummary": false,
+        "isDmtSubRow": false,
+        "status": "upcoming",
+        "result": "",
+        "teamScore": "",
+        "oppScore": "",
+        "boxScoreUrl": "https://www.cnywrestling.com/ii/teams/?id=0931"
+      },
+      {
+        "date": "01/17",
+        "time": "09:00",
+        "opponent": "Eastern States Girls Classic",
+        "venue": "Impact Athletic Center",
+        "type": "tournament",
+        "tag": "Tournament",
+        "isDmtSummary": false,
+        "isDmtSubRow": false,
+        "status": "upcoming",
+        "result": "",
+        "teamScore": "",
+        "oppScore": "",
+        "boxScoreUrl": "https://www.cnywrestling.com/ii/teams/?id=0931"
+      },
+      {
+        "date": "01/21",
+        "time": "06:00",
+        "opponent": "Guilderland",
+        "venue": "Guilderland",
+        "type": "away",
+        "tag": "Dual",
+        "isDmtSummary": false,
+        "isDmtSubRow": false,
+        "status": "upcoming",
+        "result": "",
+        "teamScore": "",
+        "oppScore": "",
+        "boxScoreUrl": "https://www.cnywrestling.com/ii/teams/?id=0931"
+      },
+      {
+        "date": "01/24",
+        "time": "09:30",
+        "opponent": "Queen Bison Invitational",
+        "venue": "Shaker",
+        "type": "tournament",
+        "tag": "Tournament",
+        "isDmtSummary": false,
+        "isDmtSubRow": false,
+        "status": "upcoming",
+        "result": "",
+        "teamScore": "",
+        "oppScore": "",
+        "boxScoreUrl": "https://www.cnywrestling.com/ii/teams/?id=0931"
+      },
+      {
+        "date": "01/25",
+        "time": "06:00",
+        "opponent": "Burnt Hills-Scotia-Ballston Spa",
+        "venue": "Home",
+        "type": "home",
+        "tag": "Home Dual",
+        "isDmtSummary": false,
+        "isDmtSubRow": false,
+        "status": "upcoming",
+        "result": "",
+        "teamScore": "",
+        "oppScore": "",
+        "boxScoreUrl": "https://www.cnywrestling.com/ii/teams/?id=0931"
+      },
+      {
+        "date": "01/28",
+        "time": "06:00",
+        "opponent": "Colonie",
+        "venue": "Home",
+        "type": "home",
+        "tag": "Home Dual",
+        "isDmtSummary": false,
+        "isDmtSubRow": false,
+        "status": "upcoming",
+        "result": "",
+        "teamScore": "",
+        "oppScore": "",
+        "boxScoreUrl": "https://www.cnywrestling.com/ii/teams/?id=0931"
+      },
+      {
+        "date": "01/30",
+        "time": "06:00",
+        "opponent": "Coxsackie-Athens Girls Scramble",
+        "venue": "Coxsackie-Athens",
+        "type": "tournament",
+        "tag": "Tournament",
+        "isDmtSummary": false,
+        "isDmtSubRow": false,
+        "status": "upcoming",
+        "result": "",
+        "teamScore": "",
+        "oppScore": "",
+        "boxScoreUrl": "https://www.cnywrestling.com/ii/teams/?id=0931"
+      },
+      {
+        "date": "02/07",
+        "time": "10:00",
+        "opponent": "Section 2 Class 1 Girls Qualfier",
+        "venue": "Guilderland",
+        "type": "tournament",
+        "tag": "Tournament",
+        "isDmtSummary": false,
+        "isDmtSubRow": false,
+        "status": "upcoming",
+        "result": "",
+        "teamScore": "",
+        "oppScore": "",
+        "boxScoreUrl": "https://www.cnywrestling.com/ii/teams/?id=0931"
+      },
+      {
+        "date": "02/15",
+        "time": "04:30",
+        "opponent": "Section 2 Girls Championship",
+        "venue": "Shenendehowa",
+        "type": "tournament",
+        "tag": "Tournament",
+        "isDmtSummary": false,
+        "isDmtSubRow": false,
+        "status": "upcoming",
+        "result": "",
+        "teamScore": "",
+        "oppScore": "",
+        "boxScoreUrl": "https://www.cnywrestling.com/ii/teams/?id=0931"
+      },
+      {
+        "date": "02/25",
+        "time": "10:00",
+        "opponent": "NYSPHSAA Girls Championship",
+        "venue": "MVP Arena, Albany",
+        "type": "tournament",
+        "tag": "Tournament",
+        "isDmtSummary": false,
+        "isDmtSubRow": false,
+        "status": "upcoming",
+        "result": "",
+        "teamScore": "",
+        "oppScore": "",
+        "boxScoreUrl": "https://www.cnywrestling.com/ii/teams/?id=0931"
+      }
+    ]
   },
-  "_note": "Placeholder snapshot. Run the CNY Public Roster & Dual Results Refresh workflow (or npm run sync:cny against a live deploy) to populate real roster and schedule rows for news matching."
+  "bouts": []
 }
