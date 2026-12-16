@@ -1,31 +1,48 @@
 {
   "ok": true,
-  "source": "verified-news-sync-2026-12-15",
+  "source": "github-actions-10h-news",
   "wrestlingOnly": true,
-  "syncedAt": "2026-12-15T21:35:00-05:00",
+  "rosterOnly": true,
+  "postGradWindowMonths": 12,
+  "eligibleWrestlerCount": 85,
+  "syncedAt": "2026-12-16T10:37:01.425Z",
   "ttlSeconds": 36000,
   "achievementsByWrestler": {
     "amy-erikson": [
       {
-        "label": "2026\u201327 NYS #3 Ranked at 135 lbs (Grappler Gold, Dec. 11, 2026)",
+        "label": "2026–27 NYS #3 Ranked at 135 lbs (Grappler Gold, Dec. 11, 2026)",
         "category": "State Place"
       },
       {
-        "label": "2026\u201327 Sports Illustrated Girls HS National Rankings (Dec. 3, 2026)",
+        "label": "2026–27 Sports Illustrated Girls HS National Rankings (Dec. 3, 2026)",
         "category": "National Place"
       },
       {
-        "label": "NY Girls Class of 2027 Big Board \u2014 #16 Overall (Nov. 2026)",
+        "label": "NY Girls Class of 2027 Big Board — #16 Overall (Nov. 2026)",
         "category": "State Place"
       }
     ],
     "jade-hanton": [
       {
-        "label": "NY Girls Class of 2027 Big Board \u2014 Honorable Mention (Nov. 2026)",
+        "label": "NY Girls Class of 2027 Big Board — Honorable Mention (Nov. 2026)",
         "category": "State Place"
       }
     ]
   },
+  "offseasonByWrestler": {},
+  "sourcesMonitored": [
+    "CNY Wrestling public athlete history",
+    "FloWrestling public articles and public event pages",
+    "Trackwrestling public viewer reports / FloWrestling event hubs",
+    "USA Bracketing public event pages when indexed",
+    "New York USA Wrestling",
+    "USA Wrestling / TheMat",
+    "Grappler Gold",
+    "New York Wrestling News",
+    "The Daily Gazette",
+    "Times Union",
+    "NHSCA, Fargo, Super 32, Journeymen, USA Wrestling Nationals and regional event coverage when publicly indexed"
+  ],
   "articles": [
     {
       "team": "boys",
@@ -40,17 +57,9 @@
       "url": "https://grapplergold.com/featured/dual-team-rankings-12-15/"
     },
     {
-      "team": "girls",
-      "matchedWrestler": "Amy Erikson",
-      "title": "Niskayuna\u2013Schenectady Girls Co-Op Hosts NYS #10 Shaker Wednesday Night (Dec. 16, 6:00 PM)",
-      "source": "Grappler Gold / ScheduleGalaxy",
-      "date": "Dec 15, 2026",
-      "url": "https://grapplergold.com/featured/dual-team-rankings-12-15/"
-    },
-    {
       "team": "boys",
       "matchedWrestler": "Bladge Letlough",
-      "title": "Patriots Go 11\u20135 at 2026\u201327 Wrangle on the Plains; Bladge Letlough Improves to 10\u20132",
+      "title": "Patriots Go 11–5 at 2026–27 Wrangle on the Plains; Bladge Letlough Improves to 10–2",
       "source": "CNY Wrestling Tournament Results",
       "date": "Dec 12, 2026",
       "url": "https://www.cnywrestling.com/iii/results/tournament.php?sid=491"
@@ -82,7 +91,7 @@
     {
       "team": "boys",
       "matchedWrestler": "Bladge Letlough",
-      "title": "Schenectady Rolls Past Saratoga Springs 46\u201323 at Home to Move to 6\u20132 (3\u20130 Suburban Council)",
+      "title": "Schenectady Rolls Past Saratoga Springs 46–23 at Home to Move to 6–2 (3–0 Suburban Council)",
       "source": "CNY Wrestling #0258",
       "date": "Dec 10, 2026",
       "url": "https://www.cnywrestling.com/ii/results/dualmeet.php?sid=128"
@@ -90,7 +99,7 @@
     {
       "team": "boys",
       "matchedWrestler": "Abdullah Monassar",
-      "title": "Patriots Top Christian Brothers Academy 46\u201336 on the Road with Six Pins & Major Decision",
+      "title": "Patriots Top Christian Brothers Academy 46–36 on the Road with Six Pins & Major Decision",
       "source": "CNY Wrestling #0258",
       "date": "Dec 8, 2026",
       "url": "https://www.cnywrestling.com/ii/results/dualmeet.php?sid=84"
@@ -98,7 +107,7 @@
     {
       "team": "boys",
       "matchedWrestler": "Abdullah Monassar",
-      "title": "Schenectady Patriots Place 5th (3\u20132) at Ballston Spa Duals; Abdullah Monassar Opens 5\u20130",
+      "title": "Schenectady Patriots Place 5th (3–2) at Ballston Spa Duals; Abdullah Monassar Opens 5–0",
       "source": "CNY Wrestling #0258",
       "date": "Dec 5, 2026",
       "url": "https://www.cnywrestling.com/ii/results/tournament.php?sid=500&s=2026"
@@ -110,7 +119,7 @@
         "label": "SI National Rankings",
         "category": "National Place"
       },
-      "title": "Amy Erikson Featured in Sports Illustrated 2026\u201327 Girls High School Wrestling National Rankings",
+      "title": "Amy Erikson Featured in Sports Illustrated 2026–27 Girls High School Wrestling National Rankings",
       "source": "Sports Illustrated (High School On SI)",
       "date": "Dec 3, 2026",
       "url": "https://www.si.com/high-school/wrestling/2026-27-girls-high-school-wrestling-national-rankings-dec-3-2026-01m8y8pddbm7"
@@ -118,7 +127,7 @@
     {
       "team": "boys",
       "matchedWrestler": "Malek Fittahey",
-      "title": "Patriots Open Suburban Council 1\u20130 with 51\u201319 Win at Albany (Malek Fittahey 0:22 Pin)",
+      "title": "Patriots Open Suburban Council 1–0 with 51–19 Win at Albany (Malek Fittahey 0:22 Pin)",
       "source": "CNY Wrestling #0258",
       "date": "Dec 2, 2026",
       "url": "https://www.cnywrestling.com/ii/results/dualmeet.php?sid=59"
@@ -126,7 +135,7 @@
     {
       "team": "girls",
       "matchedWrestler": "Davia Brown",
-      "title": "Davia Brown Pin Highlights Niskayuna\u2013Schenectady Girls 44\u201315 Dual Victory at Bethlehem",
+      "title": "Davia Brown Pin Highlights Niskayuna–Schenectady Girls 44–15 Dual Victory at Bethlehem",
       "source": "CNY Wrestling #0931",
       "date": "Dec 2, 2026",
       "url": "https://www.cnywrestling.com/ii/results/dualmeet.php?sid=237&s=2026"
@@ -145,60 +154,33 @@
     },
     {
       "team": "girls",
-      "matchedWrestler": "Amy Erikson",
-      "achievement": {
-        "label": "Preseason NYS #2 (132 lbs)",
-        "category": "State Place"
-      },
-      "title": "Amy Erikson Ranked #2 in NYS at 132 lbs in 2026\u201327 Way Too Early Girls Rankings",
-      "source": "Grappler Gold (NY Wrestling News)",
-      "date": "Aug 20, 2026",
-      "url": "https://grapplergold.com/featured/2026-27-way-too-early-girls-rankings/"
+      "matchedWrestler": "Annabella Pigeon",
+      "achievement": null,
+      "title": "120-125 lbs Champ. Round 3 - Annabella Pigeon, Hammer Wrestling Club vs Grayson Richburg, Outsiders Wrestling Club",
+      "source": "FloWrestling",
+      "date": "May 8, 2026",
+      "timestamp": 1778223600000,
+      "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxPWnlWQWo3V004VkR1akRPQ2h5c0pCSlRnS2pRbnhuclhtN0dGZkRLZzY5bm9EWVctUk5wZ1JjT2tycHlwOXhtakd2cktUeGtQTDdtYzR5V1Zqc21TaUhoY3pMMi00RUxGMUNiamFHZV9fMUFwMEU2SHp4WlVhZFZLRmJjcVh0Y0tsWWxnRjVwUnc4clk2V1A0UGZVbG4zS1VrN1lTRDJ3RXJ2Z29XbFdtVkdIdjd3VUUzUWxUT3BfdmN5V1dBRy1RZnIwR2tqcElTcGNVZlNzUFdVcVFfZU5vZGF0ZWdHZHNj?oc=5"
     },
     {
       "team": "girls",
-      "matchedWrestler": "Aaliyah Pigeon",
-      "achievement": {
-        "label": "USA Wrestling Northeast Regional Champion",
-        "category": "Regional Title"
-      },
-      "title": "Aaliyah Pigeon Captures 125-lb Freestyle Crown at 2026 USA Wrestling Phil Portuese Northeast Regional",
-      "source": "USA Wrestling (TheMat.com)",
-      "date": "May 10, 2026",
-      "url": "https://www.themat.com/news/2026/may/10/age-group-world-medalists-coles-bouzakis-fernandez-headline-double-champions-at-usa-wrestling-phil-portuese-northeast-regional-championships"
+      "matchedWrestler": "Annabella Pigeon",
+      "achievement": null,
+      "title": "116 lbs 1st Place Match - Ashlyn Rich, Mohawk Valley WC vs Annabella Pigeon, Shaker Youth Wrestling",
+      "source": "FloWrestling",
+      "date": "Mar 15, 2026",
+      "timestamp": 1773558000000,
+      "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNczhGTW85NVpiRWc3V1JpYndtRTJMMkJqTUVJWXliTjZDUDFRemJYc2M0NC1GT2c2X2lwOHBGbENDYU43VV9aSHNFOUVBR3FpNjhkVk9yd19kWHVJUVE2dk5nU3pnSlFENURQUzJBc3NQSVExSjlWcENJZmxEckFBekZPRjZkN2o0eXJLTlJTdmpjQ3ZTRGhtN2Z4N1c2QU5GazNib2NjVHM3X21FM0E1MXlsaVNsNG9oVU03ai1Tc1NfT2ZNRC1wbEkxQlFMMUNuMnV5cG1R?oc=5"
     },
     {
       "team": "girls",
-      "matchedWrestler": "Amy Erikson",
-      "achievement": {
-        "label": "NY Wrestling News Girls Dream Team",
-        "category": "State Place"
-      },
-      "title": "Amy Erikson Named to 2026 New York Wrestling News Girls Dream Team Following State 4th-Place Finish",
-      "source": "Grappler Gold",
-      "date": "Apr 9, 2026",
-      "url": "https://grapplergold.com/featured/2026-new-york-wrestling-news-girls-dream-team/"
-    },
-    {
-      "team": "boys",
-      "matchedWrestler": "Bladge Letlough",
-      "title": "Bladge Letlough (126) & Eliezer Ventura (215) Capture 2026 Schenectady Invitational Titles",
-      "source": "CNY Wrestling Tournament Results",
-      "date": "Jan 17, 2026",
-      "url": "https://www.cnywrestling.com/vii/results/tournament.php?sid=316&s=2025"
+      "matchedWrestler": "Annabella Pigeon",
+      "achievement": null,
+      "title": "106 lbs Champ. Round 2 - Kimber Swanson, Club Not Listed vs Annabella Pigeon, Niskayuna Youth Wrestling",
+      "source": "FloWrestling",
+      "date": "Mar 9, 2025",
+      "timestamp": 1741507200000,
+      "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPcHpkYmhsZ255eWhIV2dmQTA3SDYxUzhRa1BIQl93ZmgyTDkzVF9tNFBWeHFOX1BKdnE1MzBnazd5Z3FYYVcyY25Tc1ZfOHZLUzhQZkRMWTk3OFFFTE5mSTdmV1ZNSXBpWWhQUVpFblplX255bzRrbDlBQ2VUamhFLVotQmt0UVZGVVhYT2VkY0JTVlhRUEw1WjZ4MGxoOEhjUlpGX2FPVmRiS3Z1RVpjbU8wei0yTVlCWElqdk1fUDF1Zzl4cnBMWnJpTnhfRy1PV1dycHFuRC02Zw?oc=5"
     }
-  ],
-  "offseasonByWrestler": {},
-  "sourcesMonitored": [
-    "CNY Wrestling public athlete career pages",
-    "FloWrestling public news / event pages",
-    "Trackwrestling public viewer reports and FloWrestling event hubs",
-    "USA Bracketing public indexed event pages",
-    "New York USA Wrestling",
-    "USA Wrestling / TheMat",
-    "Grappler Gold",
-    "New York Wrestling News",
-    "The Daily Gazette",
-    "Times Union"
   ]
 }
