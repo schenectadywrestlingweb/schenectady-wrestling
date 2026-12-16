@@ -199,8 +199,6 @@
 
   <!-- Tailwind CSS & Athletic Typography -->
   <link rel="preload" href="/tailwind.css" as="style" />
-  <link rel="preload" href="/assets/css/patriots.css" as="style" />
-  <link rel="preload" href="/assets/js/site-app.js" as="script" />
   <link rel="stylesheet" href="/tailwind.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -907,7 +905,7 @@
                   <span class="rounded bg-amber-500/20 px-2 py-0.5 text-[10px] font-extrabold uppercase text-amber-300">1959–2026</span>
                 </div>
                 <h3 class="font-display text-2xl font-bold uppercase text-white leading-tight">Hall of Champions</h3>
-                <p class="text-xs text-slate-400 leading-relaxed">3 NYS State Champs, 18 100-Win Club Legends (Boys &amp; Girls) &amp; School Heritage Profiles.</p>
+                <p class="text-xs text-slate-400 leading-relaxed">9 Program Legends (3 NYS Champs &amp; 6 State Placers), 18 100-Win Club &amp; School Heritage Profiles.</p>
               </div>
               <button type="button" onclick="switchTab('history')" class="mt-4 w-full rounded-xl bg-amber-500/20 border border-amber-400/40 py-2 text-xs font-bold uppercase text-amber-200 hover:bg-amber-500 hover:text-slate-950 transition">Explore Legends &rarr;</button>
             </div>
@@ -2015,8 +2013,8 @@
         <div class="border-b border-slate-800 pb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
             <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Schenectady HS • Mont Pleasant HS • Linton HS • Girls Co-Op</span>
-            <h1 class="font-display text-4xl sm:text-5xl font-bold uppercase text-white mt-1">Hall of Champions &amp; Legends</h1>
-            <p class="text-xs sm:text-sm text-slate-400 mt-1">Click any school below to open its full School Heritage Profile, or click any wrestler to view their Legend Profile &amp; honors.</p>
+            <h1 class="font-display text-4xl sm:text-5xl font-bold uppercase text-white mt-1">Hall of Champions &amp; Program Legends</h1>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">Program Legends are reserved exclusively for NYSPHSAA State Champions &amp; State Placers. Section II/Class A Champions, State Qualifiers, and 100-Win Club members are honored in their dedicated tiers below.</p>
           </div>
         </div>
 
@@ -2042,16 +2040,32 @@
         </div>
 
 
-        <!-- NYSPHSAA State Champions Gold Showcase -->
-        <div class="glass-card rounded-2xl p-6 space-y-4 border-t-4 border-t-yellow-400">
+        <!-- PROGRAM LEGENDS SHOWCASE: NYSPHSAA State Champions & State Placers Only -->
+        <div class="glass-card rounded-2xl p-6 space-y-6 border-t-4 border-t-yellow-400">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <span class="text-[10px] font-extrabold uppercase tracking-widest text-yellow-300">&#9733; Electric City Gold Standard</span>
-              <h2 class="font-display text-3xl font-bold uppercase gold-shimmer">New York State Champions</h2>
+              <span class="text-[10px] font-extrabold uppercase tracking-widest text-yellow-300">&#9733; Program Legends • State Medalists Only</span>
+              <h2 class="font-display text-3xl font-bold uppercase gold-shimmer">Program Legends: NYS State Champions &amp; Placers</h2>
+              <p class="text-xs text-slate-400 mt-0.5">Reserved strictly for NYSPHSAA State Champions and All-State Medalists (State Placers).</p>
             </div>
-            <span class="rounded-full bg-yellow-500/20 border border-yellow-400/40 px-3 py-1 text-xs font-extrabold text-yellow-200">3 NYSPHSAA State Titles</span>
+            <span class="rounded-full bg-yellow-500/20 border border-yellow-400/40 px-3 py-1 text-xs font-extrabold text-yellow-200">9 Program Legends (3 Champs • 6 Placers)</span>
           </div>
-          <div id="state-champs-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="font-display text-xl font-bold uppercase text-yellow-300 tracking-wide">NYSPHSAA State Champions</h3>
+              <span class="text-[11px] font-bold text-slate-400">3 State Titles</span>
+            </div>
+            <div id="state-champs-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+          </div>
+
+          <div class="space-y-3 pt-4 border-t border-slate-800/80">
+            <div class="flex items-center justify-between">
+              <h3 class="font-display text-xl font-bold uppercase text-amber-300 tracking-wide">NYSPHSAA State Placers (All-State)</h3>
+              <span class="text-[11px] font-bold text-slate-400">6 State Medalists</span>
+            </div>
+            <div id="state-placers-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+          </div>
         </div>
 
         <!-- Clickable 100-Career-Win Club Metallic Leaderboard -->
@@ -2059,21 +2073,29 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 class="font-display text-3xl font-bold uppercase gold-shimmer">Schenectady 100-Career-Win Club</h2>
-              <p class="text-xs text-slate-400">Official 18-member Boys &amp; Girls career win leaderboard — every 100-win legend is highlighted in gold across the hub.</p>
+              <p class="text-xs text-slate-400">Official 18-member Boys &amp; Girls career win leaderboard — members who also earned State medals carry the &#9733; Legend tag.</p>
             </div>
-            <span class="rounded-full bg-amber-500/20 border border-amber-400/40 px-3 py-1 text-xs font-extrabold text-amber-300">18 Century-Club Legends</span>
+            <span class="rounded-full bg-amber-500/20 border border-amber-400/40 px-3 py-1 text-xs font-extrabold text-amber-300">18 Century-Club Members</span>
           </div>
           <div id="hundred-win-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
         </div>
 
-        <!-- Searchable & School-Filterable Historic Champions Roll Call -->
+        <!-- Searchable & Filterable Honor Roll (Section II Champions, Class A Champions & State Qualifiers) -->
         <div class="glass-card rounded-2xl p-6 space-y-4">
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
             <div>
-              <h2 class="font-display text-2xl font-bold uppercase text-white">Section II, Class A &amp; State Qualifiers Roll Call (1959–2026)</h2>
-              <p class="text-xs text-slate-400">Every wrestler &amp; school is clickable — filter by school or search by name, year, or weight.</p>
+              <span class="text-[10px] font-extrabold uppercase tracking-widest text-sky-300">Honor Roll • 1959–2026</span>
+              <h2 class="font-display text-2xl font-bold uppercase text-white">Section II, Class A &amp; State Qualifiers Roll Call</h2>
+              <p class="text-xs text-slate-400">Every wrestler &amp; school is clickable — filter by tier, school, or search by name, year, or weight.</p>
             </div>
             <div class="flex flex-wrap gap-2">
+              <select id="history-tier-filter" onchange="renderHistory()" class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white" aria-label="Filter honor roll by tier">
+                <option value="all">All Tiers</option>
+                <option value="legends">Program Legends (State Champs &amp; Placers)</option>
+                <option value="section2">Section II Champions</option>
+                <option value="classA">Class A Champions</option>
+                <option value="qualifier">NYSPHSAA State Qualifiers</option>
+              </select>
               <select id="history-school-filter" onchange="renderHistory()" class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white" aria-label="Filter champions by school">
                 <option value="all">All Schools</option>
                 <option value="schenectady-hs">Schenectady HS</option>
@@ -2081,7 +2103,7 @@
                 <option value="linton-hs">Linton HS</option>
                 <option value="girls-coop">Niskayuna–Schenectady Girls</option>
               </select>
-              <input id="history-search" type="text" oninput="renderHistory()" placeholder="Search legend, year, weight..." class="rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2 text-xs text-white placeholder-slate-400 focus:border-amber-400 focus:outline-none" aria-label="Search legend, year, weight..." />
+              <input id="history-search" type="text" oninput="renderHistory()" placeholder="Search wrestler, year, weight..." class="rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2 text-xs text-white placeholder-slate-400 focus:border-amber-400 focus:outline-none" aria-label="Search wrestler, year, weight..." />
             </div>
           </div>
           <div id="champions-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>

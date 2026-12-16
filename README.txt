@@ -1,22 +1,6 @@
 SCHENECTADY PATRIOTS WRESTLING — WEBSITE BUNDLE v4.4.2
 ======================================================
 
-PACKAGING NOTES (v74 news-update bundle polish)
------------------------------------------------
-• Restored non-empty manifest.json (PWA install / icons).
-• Restored non-empty package.json with the documented npm scripts and
-  @netlify/blobs + Tailwind tooling dependencies.
-• Bumped service-worker cache name from v70 → v74 so clients receive this
-  release cleanly after deploy.
-• Added data/cny-latest.json placeholder (schema v1). Run the CNY GitHub
-  Action (or npm run sync:cny against a live deploy) to populate real
-  roster/schedule rows used by the news matcher.
-• Compressed pin-a-thon-flyer.jpg (~1.0 MB → ~0.7 MB).
-• Added Content-Security-Policy header (Netlify), sitemap.xml, and a clearer
-  robots.txt. Resource preloads for critical CSS/JS retained/added.
-• No application logic changes beyond the items above.
-
-
 This release focuses on reliable dates, public-source results refresh, and a safe
 coach-assisted import route. It preserves the existing site layout and the separate
 girls freestyle competition-period categories.

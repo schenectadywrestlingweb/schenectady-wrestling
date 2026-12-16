@@ -1,33 +1,27 @@
 {
-  "name": "schenectady-patriots-wrestling",
-  "version": "4.4.2",
+  "name": "schenectady-patriots-wrestling-hub",
+  "version": "4.4.12",
   "private": true,
-  "description": "Official Schenectady Patriots Wrestling website — Netlify Functions, PWA, CNY sync, news wire, and coach vault.",
-  "type": "module",
-  "engines": {
-    "node": ">=20"
+  "description": "Schenectady Patriots Wrestling hub with date-safe news updates, public CNY roster/schedule/dual-result refresh with current-roster news matching, coach-protected school-match and year-round event CSV imports, separate girls in-season/off-season freestyle categories, Netlify vault, PWA and responsive site.",
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0"
   },
   "scripts": {
-    "build:css": "npx tailwindcss -i ./src/tailwind.css -o ./tailwind.css --minify",
     "sync:cny": "node scripts/trigger-cny-feed.mjs",
     "sync:news": "node scripts/sync-news-static.mjs",
     "sync:all": "npm run sync:cny && npm run sync:news",
+    "build:css": "tailwindcss -c tailwind.config.cjs -i src/tailwind.css -o tailwind.css --minify",
     "test:news-date": "node scripts/test-news-date.mjs",
     "test:match-import": "node scripts/test-match-csv-import.mjs",
     "test:year-round-import": "node scripts/test-offseason-csv-import.mjs",
     "test:offseason": "node scripts/test-offseason-parser.mjs",
     "test:classification": "node scripts/test-season-classification.mjs",
     "test:security": "node scripts/test-security.mjs",
+    "test:all": "npm run test:news-date && npm run test:match-import && npm run test:year-round-import && npm run test:offseason && npm run test:classification && npm run test:security && npm run test:cny-parser && npm run test:cny-snapshot",
     "test:cny-parser": "node scripts/test-cny-parser.mjs",
-    "test:cny-snapshot": "node scripts/test-cny-static-snapshot.mjs",
-    "test:all": "node scripts/test-news-date.mjs && node scripts/test-match-csv-import.mjs && node scripts/test-offseason-csv-import.mjs && node scripts/test-offseason-parser.mjs && node scripts/test-season-classification.mjs && node scripts/test-security.mjs && node scripts/test-cny-parser.mjs && node scripts/test-cny-static-snapshot.mjs"
-  },
-  "dependencies": {
-    "@netlify/blobs": "^8.1.0"
+    "test:cny-snapshot": "node scripts/test-cny-static-snapshot.mjs"
   },
   "devDependencies": {
-    "autoprefixer": "^10.4.20",
-    "postcss": "^8.4.49",
-    "tailwindcss": "^3.4.16"
+    "tailwindcss": "3.4.17"
   }
 }

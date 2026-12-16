@@ -131,12 +131,12 @@
 
     // Authentic Historic Champions & State Qualifiers (1959–2026) Across All 4 Schools
     let championsList = [
-      { year: "2026", name: "Ella Gregg", weight: "145 lbs", record: "101–22 Career", honor: "2023 NYSPHSAA Qualifier • 2025 & 2026 NYSPHSAA 3rd Place • 2026 Section II Champion", school: "Niskayuna–Schenectady Girls", schoolSlug: "girls-coop", tier: "Section II / State Medalist", bio: "Two-time 3rd-place NYSPHSAA State Medalist (2025 & 2026) and 2026 Section II Girls Champion at 145 lbs." },
-      { year: "2026", name: "Amy Erikson", weight: "126 / 140 lbs", record: "106–31 Career", honor: "2024 NYSPHSAA Qualifier • 2025 Section II Champion • 2026 NYSPHSAA 4th Place", school: "Niskayuna–Schenectady Girls", schoolSlug: "girls-coop", tier: "Section II / State Medalist", activeDivision: "girls", bio: "2025 Section II Girls Champion and 2026 NYSPHSAA 4th-Place State Medalist leading the 2026–27 Co-Op squad." },
+      { year: "2026", name: "Ella Gregg", weight: "145 lbs", record: "101–22 Career", honor: "2023 NYSPHSAA Qualifier • 2025 & 2026 NYSPHSAA 3rd Place • 2026 Section II Champion", school: "Niskayuna–Schenectady Girls", schoolSlug: "girls-coop", tier: "Section II / State Medalist", isStatePlacer: true, bio: "Two-time 3rd-place NYSPHSAA State Medalist (2025 & 2026) and 2026 Section II Girls Champion at 145 lbs." },
+      { year: "2026", name: "Amy Erikson", weight: "126 / 140 lbs", record: "106–31 Career", honor: "2024 NYSPHSAA Qualifier • 2025 Section II Champion • 2026 NYSPHSAA 4th Place", school: "Niskayuna–Schenectady Girls", schoolSlug: "girls-coop", tier: "Section II / State Medalist", isStatePlacer: true, activeDivision: "girls", bio: "2025 Section II Girls Champion and 2026 NYSPHSAA 4th-Place State Medalist leading the 2026–27 Co-Op squad." },
       { year: "2026", name: "Jade Hanton", weight: "235 lbs", record: "42–30 Career", honor: "NYSPHSAA State Qualifier", school: "Niskayuna–Schenectady Girls", schoolSlug: "girls-coop", tier: "State Qualifier", activeDivision: "girls", bio: "2026 NYSPHSAA Girls State Tournament qualifier at 235 lbs returning as a senior leader in 2026–27." },
       { year: "2025", name: "Jamel Johnson", weight: "285 lbs", record: "56–12 (2023–25)", honor: "NYSPHSAA State Qualifier (33–3 Sr.)", school: "Schenectady HS", schoolSlug: "schenectady-hs", tier: "State Qualifier", bio: "Earned a 2025 NYSPHSAA Division I State Tournament berth at heavyweight (285 lbs) for the Patriots." },
       { year: "2024", name: "Xavier Vargas", weight: "116 lbs", record: "93–39 Career", honor: "NYSPHSAA State Qualifier", school: "Schenectady HS", schoolSlug: "schenectady-hs", tier: "State Qualifier", bio: "Represented Schenectady High School at the 2024 NYSPHSAA Division I State Championships at 116 lbs." },
-      { year: "2023", name: "Brianna Newton", weight: "235 lbs", record: "10–1 (2022–23)", honor: "3rd Place NYSPHSAA Girls Invitational", school: "Niskayuna–Schenectady Girls", schoolSlug: "girls-coop", tier: "State Medalist", bio: "First NYSPHSAA Girls State Medalist in Niskayuna–Schenectady Co-Op history, placing 3rd at 235 lbs in the program's inaugural 2022–23 season (10-1 record)." },
+      { year: "2023", name: "Brianna Newton", weight: "235 lbs", record: "10–1 (2022–23)", honor: "3rd Place NYSPHSAA Girls Invitational", school: "Niskayuna–Schenectady Girls", schoolSlug: "girls-coop", tier: "State Medalist", isStatePlacer: true, bio: "First NYSPHSAA Girls State Medalist in Niskayuna–Schenectady Co-Op history, placing 3rd at 235 lbs in the program's inaugural 2022–23 season (10-1 record)." },
       { year: "2024", name: "Makayla Matson", weight: "107 lbs", record: "2x State Qualifier", honor: "2023 & 2024 NYSPHSAA State Qualifier", school: "Niskayuna–Schenectady Girls", schoolSlug: "girls-coop", tier: "State Qualifier", bio: "Two-time NYSPHSAA Girls State Qualifier (2023 & 2024) who helped launch and establish the Niskayuna–Schenectady Girls Co-Op program." },
       { year: "2023", name: "Kalissa Albright", weight: "94 lbs", record: "12–6 (2022–23)", honor: "2023 NYSPHSAA State Qualifier", school: "Niskayuna–Schenectady Girls", schoolSlug: "girls-coop", tier: "State Qualifier", bio: "Inaugural 2023 NYSPHSAA Girls State Qualifier for Niskayuna–Schenectady Girls Wrestling." },
       { year: "2023", name: "Maryann Persad", weight: "126 lbs", record: "State Qualifier", honor: "2023 NYSPHSAA State Qualifier", school: "Niskayuna–Schenectady Girls", schoolSlug: "girls-coop", tier: "State Qualifier", bio: "Inaugural 2023 NYSPHSAA Girls State Qualifier representing Niskayuna–Schenectady Girls Wrestling." },
@@ -145,7 +145,7 @@
       { year: "2018", name: "Billal Zamani", weight: "132 lbs", record: "43–11 (2016–18)", honor: "Section II Division I Champion (22–6)", school: "Schenectady HS", schoolSlug: "schenectady-hs", tier: "Section II Champion", bio: "Won the 2018 Section II Division I Championship at 132 lbs for Schenectady High School." },
       { year: "2017", name: "Deyker Edwards", weight: "132 lbs", record: "72–26 (2014–17)", honor: "Section II Division I & Class A Champion (37–4 Sr.)", school: "Schenectady HS", schoolSlug: "schenectady-hs", tier: "Section II Champion", bio: "Swept the 2017 Class A and Section II Division I Championships at 132 lbs for Schenectady HS." },
       { year: "2016", name: "Antonio Zamora", weight: "145 lbs", record: "103 Career Wins", honor: "Section II Division I & Class A Champion", school: "Schenectady HS", schoolSlug: "schenectady-hs", tier: "Section II Champion" },
-      { year: "2016", name: "Collin Derboghossian", weight: "170 lbs", record: "104 Career Wins", honor: "4th NYSPHSAA States • 2015 Class A Champ", school: "Schenectady HS", schoolSlug: "schenectady-hs", tier: "State Medalist" },
+      { year: "2016", name: "Collin Derboghossian", weight: "170 lbs", record: "104 Career Wins", honor: "4th NYSPHSAA States • 2015 Class A Champ", school: "Schenectady HS", schoolSlug: "schenectady-hs", tier: "State Medalist", isStatePlacer: true },
       { year: "2016", name: "Josh Reed", weight: "126 lbs", record: "112 Career Wins", honor: "NYSPHSAA State Qualifier", school: "Schenectady HS", schoolSlug: "schenectady-hs", tier: "State Qualifier" },
       { year: "2012", name: "Gus Clark", weight: "138 lbs", honor: "NYSPHSAA State Qualifier", school: "Schenectady HS", schoolSlug: "schenectady-hs", tier: "State Qualifier", bio: "Qualified for the 2012 NYSPHSAA Division I State Championships at 138 lbs for Schenectady High School." },
       { year: "2007", name: "Jahi Chandler", weight: "Varsity", honor: "Section II Class A Champion", school: "Schenectady HS", schoolSlug: "schenectady-hs", tier: "Class A Champion", bio: "Won the 2007 Section II Class A Championship for Schenectady High School." },
@@ -162,8 +162,8 @@
       { year: "1982", name: "Anthony Bellai", weight: "105 lbs", record: "122 Career Wins", honor: "NYSPHSAA State Champion • Section II HOF", school: "Mont Pleasant HS", schoolSlug: "mont-pleasant-hs", tier: "NYS State Champion", isStateChamp: true, cnyUrl: "https://www.cnywrestling.com/ii/hof/halloffamer.php?id=159" },
       { year: "1978", name: "Mark DeMeo", weight: "132 lbs", record: "110 Career Wins", honor: "NYSPHSAA State Champion • 2x Sec II Champ", school: "Mont Pleasant HS", schoolSlug: "mont-pleasant-hs", tier: "NYS State Champion", isStateChamp: true },
       { year: "1978", name: "Pete Toporowski", weight: "145 lbs", honor: "Section II Champion", school: "Linton HS", schoolSlug: "linton-hs", tier: "Section II Champion", bio: "Won the 1978 Section II Championship at 145 lbs." },
-      { year: "1974", name: "John DeMeo", weight: "126 lbs", honor: "2x Section II Champion (1973, 1974)", school: "Mont Pleasant HS", schoolSlug: "mont-pleasant-hs", tier: "Section II Champion", bio: "Mont Pleasant Red Raiders two-time Section II Champion (1973 and 1974 at 126 lbs), NYSPHSAA State Tournament medalist, and Section II Wrestling Hall of Fame inductee (Class of 2010)." },
-      { year: "1973", name: "Sev Popolizio", weight: "126 / 132 lbs", honor: "2x Section II Champion (1972, 1973) • NYS Placewinner", school: "Linton HS", schoolSlug: "linton-hs", tier: "Section II Champion", bio: "Linton Blue Devils Class of 1973 legend who immigrated from Italy and won 95% of his high school bouts, including unbeaten junior and senior seasons, back-to-back Section II Championships (1972 at 126 lbs defeating John DeMeo 5–2; 1973 at 132 lbs), and a 1973 NYSPHSAA State Runner-Up finish at 132 lbs. Went on to become the first wrestler ever inducted into the Boston University Hall of Fame, compiling a 68–4–2 collegiate dual meet record, qualifying for three NCAA Championships, and leading the Terriers to four Greater Boston, three Yankee Conference, and two New England titles. Inducted into the Section II Wrestling Hall of Fame (Class of 2008)." },
+      { year: "1974", name: "John DeMeo", weight: "126 lbs", honor: "2x Section II Champion (1973, 1974) • NYSPHSAA State Medalist", school: "Mont Pleasant HS", schoolSlug: "mont-pleasant-hs", tier: "Section II / State Medalist", isStatePlacer: true, bio: "Mont Pleasant Red Raiders two-time Section II Champion (1973 and 1974 at 126 lbs), NYSPHSAA State Tournament medalist, and Section II Wrestling Hall of Fame inductee (Class of 2010)." },
+      { year: "1973", name: "Sev Popolizio", weight: "126 / 132 lbs", honor: "2x Section II Champion (1972, 1973) • 1973 NYS Runner-Up", school: "Linton HS", schoolSlug: "linton-hs", tier: "Section II / State Medalist", isStatePlacer: true, bio: "Linton Blue Devils Class of 1973 legend who immigrated from Italy and won 95% of his high school bouts, including unbeaten junior and senior seasons, back-to-back Section II Championships (1972 at 126 lbs defeating John DeMeo 5–2; 1973 at 132 lbs), and a 1973 NYSPHSAA State Runner-Up finish at 132 lbs. Went on to become the first wrestler ever inducted into the Boston University Hall of Fame, compiling a 68–4–2 collegiate dual meet record, qualifying for three NCAA Championships, and leading the Terriers to four Greater Boston, three Yankee Conference, and two New England titles. Inducted into the Section II Wrestling Hall of Fame (Class of 2008)." },
       { year: "1973", name: "John Fiorillo", weight: "215 lbs", honor: "Section II Champion", school: "Mont Pleasant HS", schoolSlug: "mont-pleasant-hs", tier: "Section II Champion", bio: "Won the 1973 Section II Championship at 215 lbs." },
       { year: "1972", name: "Pete Newkirk", weight: "138 lbs", honor: "Section II Champion", school: "Linton HS", schoolSlug: "linton-hs", tier: "Section II Champion", bio: "Won the 1972 Section II Championship at 138 lbs." },
       { year: "1968", name: "Gale Knull", weight: "180 lbs", record: "27–0 (1968)", honor: "NYSPHSAA State Champion • Section II HOF", school: "Mont Pleasant HS", schoolSlug: "mont-pleasant-hs", tier: "NYS State Champion", isStateChamp: true, cnyUrl: "https://www.cnywrestling.com/ii/hof/halloffamer.php?id=220", bio: "Three-sport Mont Pleasant HS standout (wrestling, football, and track) who completed a perfect 27–0 senior season in 1968 to win both the Section II title and the NYSPHSAA State Championship at 180 lbs—becoming the first NYSPHSAA State Wrestling Champion in Schenectady history. Inducted into the Section II Wrestling Hall of Fame." },
@@ -337,8 +337,10 @@
           weight: h.weight || 'Varsity',
           years: h.years || '',
           honors: [h.note],
-          tier: h.wins >= 100 ? '100-Career-Win Club' : 'Legend',
+          tier: '100-Career-Win Club',
           isStateChamp: false,
+          isStatePlacer: false,
+          isProgramLegend: false,
           cnyUrl: h.cnyUrl || '',
           bio: h.bio || '',
           records: [{ year: h.years || 'Career', weight: h.weight || 'Varsity', honor: h.wins + ' Career Wins — ' + h.note, school: h.school }]
@@ -349,6 +351,8 @@
       championsList.forEach(function (c) {
         const slug = getWrestlerSlug(c.name);
         const sSlug = c.schoolSlug || guessSchoolSlug(c.school);
+        const isChamp = Boolean(c.isStateChamp);
+        const isPlacer = Boolean(c.isStatePlacer);
         if (!map[slug]) {
           map[slug] = {
             slug: slug,
@@ -364,7 +368,9 @@
             years: c.year || '',
             honors: [c.year + ' ' + c.honor],
             tier: c.tier || 'Section II Champion',
-            isStateChamp: Boolean(c.isStateChamp),
+            isStateChamp: isChamp,
+            isStatePlacer: isPlacer,
+            isProgramLegend: isChamp || isPlacer,
             cnyUrl: c.cnyUrl || '',
             activeDivision: c.activeDivision || null,
             bio: c.bio || (c.name + ' earned ' + c.honor + ' (' + c.weight + ') in ' + c.year + ' representing ' + c.school + '.'),
@@ -374,9 +380,14 @@
         } else {
           const existing = map[slug];
           existing.honors.push(c.year + ' ' + c.honor);
-          if (c.isStateChamp) {
+          if (isChamp) {
             existing.isStateChamp = true;
+            existing.isProgramLegend = true;
             existing.tier = 'NYSPHSAA State Champion';
+          } else if (isPlacer) {
+            existing.isStatePlacer = true;
+            existing.isProgramLegend = true;
+            if (!existing.isStateChamp) existing.tier = 'NYSPHSAA State Placer';
           }
           if (c.cnyUrl && !existing.cnyUrl) existing.cnyUrl = c.cnyUrl;
           if (c.record && !existing.recordLabel) existing.recordLabel = c.record;
@@ -3500,6 +3511,7 @@
       const schoolHundred = hundredWinClub.filter(function (h) { return (h.schoolSlug || guessSchoolSlug(h.school)) === school.slug; });
       const schoolChamps = championsList.filter(function (c) { return (c.schoolSlug || guessSchoolSlug(c.school)) === school.slug; });
       const stateTitles = schoolChamps.filter(function (c) { return c.isStateChamp; }).length;
+      const programLegendsCount = schoolLegends.filter(function (l) { return l.isProgramLegend; }).length;
 
       const hero = document.getElementById('school-hero-card');
       if (hero) {
@@ -3526,9 +3538,9 @@
         const activeCount = school.activeDivision === 'varsity' ? varsityRoster.length : school.activeDivision === 'girls' ? girlsRoster.length : 0;
         metrics.innerHTML =
           '<div class="glass-card rounded-2xl p-4 border-t-2 border-t-amber-400">' +
-            '<div class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Legend Profiles</div>' +
-            '<div class="font-display text-3xl font-bold text-white mt-1">' + schoolLegends.length + '</div>' +
-            '<div class="text-[11px] text-amber-300 font-semibold">All Clickable Below</div>' +
+            '<div class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Program Legends</div>' +
+            '<div class="font-display text-3xl font-bold text-white mt-1">' + programLegendsCount + '</div>' +
+            '<div class="text-[11px] text-amber-300 font-semibold">NYS Champs &amp; State Placers</div>' +
           '</div>' +
           '<div class="glass-card rounded-2xl p-4 border-t-2 border-t-yellow-400">' +
             '<div class="text-[10px] font-bold uppercase tracking-widest text-slate-400">NYSPHSAA State Titles</div>' +
@@ -3536,7 +3548,7 @@
             '<div class="text-[11px] text-slate-400 font-semibold">Electric City Gold</div>' +
           '</div>' +
           '<div class="glass-card rounded-2xl p-4 border-t-2 border-t-red-500">' +
-            '<div class="text-[10px] font-bold uppercase tracking-widest text-slate-400">100-Win Club Legends</div>' +
+            '<div class="text-[10px] font-bold uppercase tracking-widest text-slate-400">100-Win Club</div>' +
             '<div class="font-display text-3xl font-bold text-red-400 mt-1">' + schoolHundred.length + '</div>' +
             '<div class="text-[11px] text-slate-400 font-semibold">Century-Club Members</div>' +
           '</div>' +
@@ -3556,7 +3568,7 @@
           hWrap.innerHTML =
             '<div class="flex items-center justify-between gap-2">' +
               '<h2 class="font-display text-2xl font-bold uppercase gold-shimmer">' + escapeHtml(school.shortName) + ' — 100-Career-Win Club (' + schoolHundred.length + ')</h2>' +
-              '<span class="text-xs text-slate-400">Click any legend for full profile</span>' +
+              '<span class="text-xs text-slate-400">Click any wrestler for full profile</span>' +
             '</div>' +
             '<div class="grid grid-cols-1 md:grid-cols-2 gap-3">' +
               schoolHundred.map(function (m) {
@@ -3583,13 +3595,13 @@
       if (cWrap) {
         cWrap.innerHTML =
           '<div class="flex items-center justify-between gap-2">' +
-            '<h2 class="font-display text-2xl font-bold uppercase text-white">' + escapeHtml(school.shortName) + ' — Champions &amp; State Qualifiers (' + schoolChamps.length + ')</h2>' +
-            '<span class="text-xs text-slate-400">Click any champion to open profile</span>' +
+            '<h2 class="font-display text-2xl font-bold uppercase text-white">' + escapeHtml(school.shortName) + ' — Legends &amp; Honor Roll (' + schoolChamps.length + ')</h2>' +
+            '<span class="text-xs text-slate-400">Click any wrestler to open profile</span>' +
           '</div>' +
           '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">' +
             schoolChamps.map(function (c) {
               const slug = getWrestlerSlug(c.name);
-              const borderCls = c.isStateChamp ? 'border-l-yellow-400 bg-yellow-500/5' : 'border-l-amber-400 bg-slate-950/70';
+              const borderCls = c.isStateChamp ? 'border-l-yellow-400 bg-yellow-500/5' : (c.isStatePlacer ? 'border-l-amber-400 bg-amber-500/5' : 'border-l-slate-600 bg-slate-950/70');
               return (
                 '<a href="#wrestler/legend/' + slug + '" onclick="event.preventDefault(); openWrestlerProfile(\'legend\', \'' + slug + '\', false, \'' + school.slug + '\')" class="group block rounded-xl border border-slate-800 ' + borderCls + ' p-4 space-y-1 border-l-4 hover:border-amber-400/70 transition">' +
                   '<div class="flex items-center justify-between text-[11px] font-bold">' +
@@ -3663,8 +3675,22 @@
 
       const divBadge = document.getElementById('wp-division-badge');
       if (divBadge) {
-        divBadge.textContent = legend.isStateChamp ? '★ NYSPHSAA State Champion' : (legend.wins ? '★ 100-Career-Win Club Legend' : '★ Hall of Champions Legend');
-        divBadge.className = 'rounded-full bg-amber-500/20 border border-amber-400/50 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-widest text-amber-200';
+        if (legend.isStateChamp) {
+          divBadge.textContent = '★ NYSPHSAA State Champion • Program Legend';
+          divBadge.className = 'rounded-full bg-yellow-500/20 border border-yellow-400/60 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-widest text-yellow-200';
+        } else if (legend.isStatePlacer) {
+          divBadge.textContent = '★ NYSPHSAA State Placer • Program Legend';
+          divBadge.className = 'rounded-full bg-amber-500/20 border border-amber-400/60 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-widest text-amber-200';
+        } else if (legend.isHundredWin) {
+          divBadge.textContent = '★ 100-Career-Win Club';
+          divBadge.className = 'rounded-full bg-amber-500/15 border border-amber-400/40 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-widest text-amber-200';
+        } else if (legend.tier === 'State Qualifier') {
+          divBadge.textContent = 'NYSPHSAA State Qualifier • Honor Roll';
+          divBadge.className = 'rounded-full bg-sky-500/15 border border-sky-400/40 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-widest text-sky-200';
+        } else {
+          divBadge.textContent = (legend.tier || 'Section II Champion') + ' • Honor Roll';
+          divBadge.className = 'rounded-full bg-emerald-500/15 border border-emerald-400/40 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-widest text-emerald-200';
+        }
       }
 
       const schoolBtn = document.getElementById('wp-school-link-btn');
@@ -3674,7 +3700,7 @@
         schoolBtn.classList.remove('hidden');
       }
 
-      document.getElementById('wp-grade-badge').textContent = legend.years || 'All-Time Legend';
+      document.getElementById('wp-grade-badge').textContent = legend.years || (legend.isProgramLegend ? 'Program Legend' : 'Honor Roll');
       document.getElementById('wp-weight-badge').textContent = legend.weight || 'Varsity';
       document.getElementById('wp-name').textContent = displayName;
 
@@ -3696,7 +3722,7 @@
       document.getElementById('wp-stat-winpct').textContent = legend.winRank ? ('#' + legend.winRank + ' All-Time • 100-Win Club') : 'Verified Program Record';
 
       document.getElementById('wp-stat2-label').textContent = 'Highest Classification';
-      document.getElementById('wp-stat-pins').textContent = legend.isStateChamp ? 'NYS #1' : (legend.tier.indexOf('Section II') !== -1 ? 'Sec II' : 'Hall');
+      document.getElementById('wp-stat-pins').textContent = legend.isStateChamp ? 'NYS #1' : (legend.isStatePlacer ? 'All-State' : (legend.tier === 'State Qualifier' ? 'State Qual' : (legend.tier.indexOf('Section II') !== -1 ? 'Sec II' : (legend.tier.indexOf('Class A') !== -1 ? 'Class A' : '100-Win'))));
       document.getElementById('wp-stat-fastpin').textContent = legend.tier;
 
       document.getElementById('wp-stat3-label').textContent = 'Era / Weight Class';
@@ -4445,6 +4471,7 @@
 
       const schoolCardsHtml = schoolProfiles.map(function (s) {
         const sLegends = getAllLegends().filter(function (l) { return l.schoolSlug === s.slug; });
+        const sProgramLegends = sLegends.filter(function (l) { return l.isProgramLegend; });
         const sHundred = hundredWinClub.filter(function (h) { return (h.schoolSlug || guessSchoolSlug(h.school)) === s.slug; });
         return (
           '<a href="#school/' + s.slug + '" onclick="event.preventDefault(); openSchoolProfile(\'' + s.slug + '\')" class="group glass-card glass-card-hover rounded-2xl p-5 border ' + s.cardClass + ' flex flex-col justify-between space-y-3">' +
@@ -4454,7 +4481,7 @@
                 '<span class="text-[10px] font-bold text-slate-400">' + escapeHtml(s.era) + '</span>' +
               '</div>' +
               '<h3 class="font-display text-2xl font-bold uppercase text-white group-hover:text-amber-300 transition leading-tight">' + escapeHtml(s.name) + '</h3>' +
-              '<div class="text-[11px] text-slate-300">' + sLegends.length + ' Legend Profiles • ' + sHundred.length + ' 100-Win Club</div>' +
+              '<div class="text-[11px] text-slate-300">' + sProgramLegends.length + ' Program Legend' + (sProgramLegends.length === 1 ? '' : 's') + ' • ' + sLegends.length + ' Hall Profiles • ' + sHundred.length + ' 100-Win Club</div>' +
             '</div>' +
             '<div class="text-xs font-extrabold uppercase tracking-wider ' + s.accentText + ' group-hover:underline">Open School Profile &rarr;</div>' +
           '</a>'
@@ -4743,12 +4770,18 @@
 
       getAllLegends().forEach(function (l) {
         if ((l.name + ' ' + l.school + ' ' + l.honors.join(' ') + ' ' + l.years).toLowerCase().indexOf(q) !== -1) {
+          const searchBadge = l.isStateChamp
+            ? 'NYS #1'
+            : (l.isStatePlacer ? 'LEGEND' : (l.isHundredWin ? '100-WIN' : (l.tier === 'State Qualifier' ? 'QUALIFIER' : 'HONOR ROLL')));
+          const searchBadgeCls = l.isStateChamp
+            ? 'bg-yellow-500/20 text-yellow-200'
+            : (l.isStatePlacer ? 'bg-amber-500/20 text-amber-300' : (l.isHundredWin ? 'bg-amber-500/15 text-amber-200' : (l.tier === 'State Qualifier' ? 'bg-sky-500/20 text-sky-300' : 'bg-slate-700/80 text-slate-200')));
           matches.push({
             kind: 'legend',
             title: l.name,
             sub: l.school + ' • ' + (l.wins ? l.wins + ' Career Wins' : l.tier),
-            badge: l.isStateChamp ? 'NYS #1' : 'LEGEND',
-            badgeCls: 'bg-amber-500/20 text-amber-300',
+            badge: searchBadge,
+            badgeCls: searchBadgeCls,
             action: "openWrestlerProfile('legend', '" + l.slug + "')"
           });
         }
@@ -5453,7 +5486,7 @@
     function renderHistory() {
       renderHomeSpotlightAndSchools();
 
-      // 3 NYSPHSAA State Champions Gold Showcase
+      // Program Legends Tier 1A: 3 NYSPHSAA State Champions
       const stateGrid = document.getElementById('state-champs-grid');
       if (stateGrid) {
         const stateChamps = championsList.filter(function (c) { return c.isStateChamp; });
@@ -5479,7 +5512,38 @@
         }).join('');
       }
 
+      // Program Legends Tier 1B: 6 NYSPHSAA State Placers (All-State Medalists)
+      const placersGrid = document.getElementById('state-placers-grid');
+      if (placersGrid) {
+        const statePlacers = championsList.filter(function (c) { return c.isStatePlacer && !c.isStateChamp; });
+        placersGrid.innerHTML = statePlacers.map(function (c) {
+          const slug = getWrestlerSlug(c.name);
+          const sSlug = c.schoolSlug || guessSchoolSlug(c.school);
+          return (
+            '<div class="rounded-2xl border border-amber-500/35 bg-gradient-to-br from-amber-500/10 via-slate-950 to-slate-900 p-4 space-y-2 flex flex-col justify-between">' +
+              '<div class="space-y-1">' +
+                '<div class="flex items-center justify-between text-[11px] font-extrabold">' +
+                  '<span class="text-amber-300">&#9733; ' + escapeHtml(c.year) + ' NYS STATE PLACER</span>' +
+                  '<span class="rounded bg-slate-900 px-2 py-0.5 text-slate-200">' + escapeHtml(c.weight) + '</span>' +
+                '</div>' +
+                '<a href="#wrestler/legend/' + slug + '" onclick="event.preventDefault(); openWrestlerProfile(\'legend\', \'' + slug + '\')" class="block font-display text-2xl font-bold uppercase text-white hover:text-amber-300 transition">' + escapeHtml(c.name) + '</a>' +
+                (c.record ? '<div class="inline-block rounded bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.5 text-[10px] font-extrabold text-emerald-300">' + escapeHtml(c.record) + '</div>' : '') +
+                '<div class="text-xs text-slate-300">' + escapeHtml(c.honor) + '</div>' +
+              '</div>' +
+              '<div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800/80">' +
+                '<button type="button" onclick="openSchoolProfile(\'' + sSlug + '\')" class="text-[11px] font-bold uppercase text-rose-300 hover:underline">' + escapeHtml(c.school) + ' &rarr;</button>' +
+                '<button type="button" onclick="openWrestlerProfile(\'legend\', \'' + slug + '\')" class="rounded-lg bg-amber-500/20 border border-amber-400/40 px-2.5 py-1 text-[10px] font-extrabold uppercase text-amber-200 hover:bg-amber-500/30 transition">Legend Profile &rarr;</button>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
       // Clickable 100-Career-Win Club
+      const legendSlugs = {};
+      championsList.forEach(function (c) {
+        if (c.isStateChamp || c.isStatePlacer) legendSlugs[getWrestlerSlug(c.name)] = c.isStateChamp ? 'NYS Champ' : 'State Placer';
+      });
       const winGrid = document.getElementById('hundred-win-grid');
       if (winGrid) {
         const maxWins = 175;
@@ -5487,10 +5551,14 @@
           const slug = getWrestlerSlug(m.name);
           const sSlug = m.schoolSlug || guessSchoolSlug(m.school);
           const pct = Math.min(100, Math.round((m.wins / maxWins) * 100));
+          const legendTag = legendSlugs[slug];
           return (
             '<div onclick="openWrestlerProfile(\'legend\', \'' + slug + '\')" class="group cursor-pointer rounded-xl border border-slate-800 bg-slate-950/70 p-3.5 space-y-1.5 hover:border-amber-400/70 hover:bg-slate-900/90 transition">' +
               '<div class="flex items-center justify-between text-xs gap-2">' +
-                '<a href="#wrestler/legend/' + slug + '" onclick="event.preventDefault(); event.stopPropagation(); openWrestlerProfile(\'legend\', \'' + slug + '\')" class="font-bold text-white group-hover:text-amber-300 transition"><span class="text-amber-400 mr-1.5">#' + (i + 1) + '</span>' + escapeHtml(m.name) + '</a>' +
+                '<div class="flex items-center gap-1.5 flex-wrap">' +
+                  '<a href="#wrestler/legend/' + slug + '" onclick="event.preventDefault(); event.stopPropagation(); openWrestlerProfile(\'legend\', \'' + slug + '\')" class="font-bold text-white group-hover:text-amber-300 transition"><span class="text-amber-400 mr-1.5">#' + (i + 1) + '</span>' + escapeHtml(m.name) + '</a>' +
+                  (legendTag ? '<span class="rounded bg-yellow-500/20 border border-yellow-400/40 px-1.5 py-0.5 text-[9px] font-extrabold uppercase text-yellow-200">&#9733; Legend</span>' : '') +
+                '</div>' +
                 '<span class="font-display text-xl font-bold text-amber-300 shrink-0">' + m.wins + ' Wins</span>' +
               '</div>' +
               '<div class="h-2 w-full rounded-full bg-slate-800 overflow-hidden">' +
@@ -5508,16 +5576,23 @@
         }).join('');
       }
 
-      // Clickable & School-Filterable Historic Champions Roll Call
+      // Clickable & Filterable Honor Roll (Section II Champions, Class A Champions & State Qualifiers)
       const champGrid = document.getElementById('champions-grid');
       if (!champGrid) return;
       const q = getElVal('history-search', '').toLowerCase().trim();
       const sFilter = getElVal('history-school-filter', 'all') || 'all';
+      const tFilter = getElVal('history-tier-filter', 'all') || 'all';
       const filtered = championsList.filter(function (c) {
         const sSlug = c.schoolSlug || guessSchoolSlug(c.school);
         const matchesSchool = sFilter === 'all' || sSlug === sFilter;
-        const matchesQ = !q || (c.name + ' ' + c.year + ' ' + c.weight + ' ' + c.honor + ' ' + c.school).toLowerCase().indexOf(q) !== -1;
-        return matchesSchool && matchesQ;
+        const isLegend = Boolean(c.isStateChamp || c.isStatePlacer);
+        let matchesTier = true;
+        if (tFilter === 'legends') matchesTier = isLegend;
+        else if (tFilter === 'section2') matchesTier = (c.tier || '').indexOf('Section II') !== -1;
+        else if (tFilter === 'classA') matchesTier = c.tier === 'Class A Champion';
+        else if (tFilter === 'qualifier') matchesTier = c.tier === 'State Qualifier';
+        const matchesQ = !q || (c.name + ' ' + c.year + ' ' + c.weight + ' ' + c.honor + ' ' + c.school + ' ' + (c.tier || '')).toLowerCase().indexOf(q) !== -1;
+        return matchesSchool && matchesTier && matchesQ;
       });
       const hundredSlugs = {};
       hundredWinClub.forEach(function (h) { hundredSlugs[getWrestlerSlug(h.name)] = h; });
@@ -5527,14 +5602,24 @@
         const hEntry = hundredSlugs[slug];
         const is100 = Boolean(hEntry);
         const recText = c.record || (hEntry ? (hEntry.record || (hEntry.wins + ' Career Wins')) : '');
-        const borderCls = c.isStateChamp ? 'border-l-yellow-400' : (is100 ? 'border-l-amber-400 ring-1 ring-amber-400/30 bg-amber-500/5' : 'border-l-slate-600');
+        const borderCls = c.isStateChamp
+          ? 'border-l-yellow-400 bg-yellow-500/5'
+          : (c.isStatePlacer ? 'border-l-amber-400 bg-amber-500/5' : (c.tier === 'State Qualifier' ? 'border-l-sky-400' : 'border-l-slate-600'));
+        const tierBadge = c.isStateChamp
+          ? '<span class="rounded bg-yellow-500/20 border border-yellow-400/50 px-1.5 py-0.5 text-[9px] font-extrabold uppercase text-yellow-200">&#9733; NYS Champ</span>'
+          : (c.isStatePlacer
+            ? '<span class="rounded bg-amber-500/20 border border-amber-400/50 px-1.5 py-0.5 text-[9px] font-extrabold uppercase text-amber-200">&#9733; State Placer</span>'
+            : (c.tier === 'State Qualifier'
+              ? '<span class="rounded bg-sky-500/15 border border-sky-400/40 px-1.5 py-0.5 text-[9px] font-extrabold uppercase text-sky-200">State Qualifier</span>'
+              : '<span class="rounded bg-slate-800 border border-slate-700 px-1.5 py-0.5 text-[9px] font-bold uppercase text-slate-300">' + escapeHtml(c.tier || 'Honor Roll') + '</span>'));
         return (
           '<div onclick="openWrestlerProfile(\'legend\', \'' + slug + '\')" class="group cursor-pointer rounded-xl border border-slate-800 bg-slate-950/70 p-4 space-y-1.5 border-l-4 ' + borderCls + ' hover:border-amber-400/70 hover:bg-slate-900/90 transition flex flex-col justify-between">' +
             '<div class="space-y-1">' +
-              '<div class="flex items-center justify-between gap-1.5 text-[11px] font-bold">' +
+              '<div class="flex items-center justify-between gap-1.5 text-[11px] font-bold flex-wrap">' +
                 '<span class="text-amber-400">' + escapeHtml(c.year) + '</span>' +
-                '<div class="flex items-center gap-1.5">' +
-                  (is100 ? '<span class="rounded bg-amber-500/20 border border-amber-400/50 px-1.5 py-0.5 text-[9px] font-extrabold uppercase text-amber-200">&#9733; 100-Win Club</span>' : '') +
+                '<div class="flex items-center gap-1.5 flex-wrap">' +
+                  tierBadge +
+                  (is100 ? '<span class="rounded bg-amber-500/15 border border-amber-400/40 px-1.5 py-0.5 text-[9px] font-extrabold uppercase text-amber-200">100-Win</span>' : '') +
                   '<span class="text-slate-400">' + escapeHtml(c.weight) + '</span>' +
                 '</div>' +
               '</div>' +
