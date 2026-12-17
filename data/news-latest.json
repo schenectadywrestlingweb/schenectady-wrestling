@@ -5,7 +5,7 @@
   "rosterOnly": true,
   "postGradWindowMonths": 12,
   "eligibleWrestlerCount": 85,
-  "syncedAt": "2026-12-16T20:23:29.225Z",
+  "syncedAt": "2026-12-17T00:25:30.504Z",
   "ttlSeconds": 36000,
   "achievementsByWrestler": {
     "amy-erikson": [
@@ -161,6 +161,16 @@
       "date": "May 8, 2026",
       "timestamp": 1778223600000,
       "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxPWnlWQWo3V004VkR1akRPQ2h5c0pCSlRnS2pRbnhuclhtN0dGZkRLZzY5bm9EWVctUk5wZ1JjT2tycHlwOXhtakd2cktUeGtQTDdtYzR5V1Zqc21TaUhoY3pMMi00RUxGMUNiamFHZV9fMUFwMEU2SHp4WlVhZFZLRmJjcVh0Y0tsWWxnRjVwUnc4clk2V1A0UGZVbG4zS1VrN1lTRDJ3RXJ2Z29XbFdtVkdIdjd3VUUzUWxUT3BfdmN5V1dBRy1RZnIwR2tqcElTcGNVZlNzUFdVcVFfZU5vZGF0ZWdHZHNj?oc=5"
+    },
+    {
+      "team": "boys",
+      "matchedWrestler": "Joseph Moore",
+      "achievement": null,
+      "title": "175 lbs 5th Place Match - Joseph Moore, Freedom High School Wrestling vs Landon Brown, Wisconsin",
+      "source": "FloWrestling",
+      "date": "May 3, 2026",
+      "timestamp": 1777791600000,
+      "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxObTFETDJ0YVJYQmx3OEtjMTZUY2hLVXpwUU4wcVJWLVg2eXhiSDlualJjVWxlM3B6elp5c3pUV1pLTU40U3A2cHFQY2k3V1RLYTZLcllHWWxSZUQxYmxxb3FPRjlZenk4UzFXODVpdmNacVNaVWpQcHBOLUhvdmQ4V0Y5dFp1MlNWMzJSeHlfTEN4VXd1N3JNTndVZmVOeXdWeHRDV1BPQVVwY0Yta2prWGN2QkgzY0VLLVd4Umh4LW9TZjdUNmVpMEI5WEE0blF1VUE?oc=5"
     },
     {
       "team": "girls",
