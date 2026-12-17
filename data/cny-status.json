@@ -3,8 +3,8 @@
   "blocked": false,
   "partial": true,
   "message": "Partial sync: Boys: HTTP 511",
-  "verifiedAt": "2026-12-16T04:09:25.918Z",
-  "lastSuccess": "2026-12-16T04:09:25.918Z",
+  "verifiedAt": "2026-12-17T04:08:54.087Z",
+  "lastSuccess": "2026-12-17T04:08:54.087Z",
   "errors": [
     "Boys: HTTP 511"
   ]
