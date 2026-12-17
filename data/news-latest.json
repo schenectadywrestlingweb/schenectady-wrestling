@@ -5,7 +5,7 @@
   "rosterOnly": true,
   "postGradWindowMonths": 12,
   "eligibleWrestlerCount": 85,
-  "syncedAt": "2026-12-17T10:29:02.712Z",
+  "syncedAt": "2026-12-17T20:23:14.622Z",
   "ttlSeconds": 36000,
   "achievementsByWrestler": {
     "amy-erikson": [
@@ -44,6 +44,16 @@
     "NHSCA, Fargo, Super 32, Journeymen, USA Wrestling Nationals and regional event coverage when publicly indexed"
   ],
   "articles": [
+    {
+      "team": "boys",
+      "matchedWrestler": "",
+      "achievement": null,
+      "title": "PHOTOS: Shaker at Niskayuna/Schenectady girls' wrestling",
+      "source": "The Daily Gazette",
+      "date": "Dec 17, 2026",
+      "timestamp": 1797520500000,
+      "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQQ0JWMUJfQ3NXSGdoRkV0ZG1TOVJzWHFoNE1fYmQ1ZGdrdWZISVZad0Z1ZFJGWlBiVUNsZ0M4TzZNbnNxSGo1S2NMRjZLaHktekwzbTBVeHRNcGVMRFl3ajdmY0JCVVF5N3g1WjduTmZCSk1PM1NfWGFrTjFWeWlLMUhGbjJncEpJSmFLNlJSc3dJM2FrR1pKRTRfVzZEa0cwX3ZEbl8yNS1PdjdMNmdkTFU5ZVNqb2ZvQUNWdURKb05UZ283YkktLXFYc1pkeE5VcVNQaHdHYVl4em9CV25z?oc=5"
+    },
     {
       "team": "boys",
       "matchedWrestler": "Bladge Letlough",
@@ -151,6 +161,16 @@
       "source": "Grappler Gold (NY Wrestling News)",
       "date": "Nov 17, 2026",
       "url": "https://grapplergold.com/featured/girls-class-of-2027-big-board-2/"
+    },
+    {
+      "team": "boys",
+      "matchedWrestler": "Bladge Letlough",
+      "achievement": null,
+      "title": "145 lbs Round Of 16 - Bladge Letlough, Journeymen vs Dylan Wright, Milford High School",
+      "source": "FloWrestling",
+      "date": "Oct 3, 2026",
+      "timestamp": 1791010800000,
+      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQc1dLLUJ4dUxneFNMVUtPaWN1by1sUTJxSkh3YUxXZTZHcEtzT2NFaWdEMXlEd0llVTU1UWFKT3FJUS1DOXluQ0ktSDYzbU5LVVdPUnlmdkFYZHdaNm5MeFJLMU5tVTNxaE1TUmdJZnpBb2ZnWkJXY29RMTE0X0hSWFdVYW5QeDNJdlY0SC0tVjYxbG96LUV3MTZIc2wwcHpyUndLZWdsUmV2OU15MlliMUNOblRmcHRiWUZOQnVrTVZnQnZ3?oc=5"
     },
     {
       "team": "girls",
