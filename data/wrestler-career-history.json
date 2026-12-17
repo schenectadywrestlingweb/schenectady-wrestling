@@ -1,13 +1,13 @@
 {
   "ok": true,
   "source": "CNY Wrestling public athlete career pages",
-  "syncedAt": "2026-12-16T06:06:38.206Z",
+  "syncedAt": "2026-12-17T06:09:47.627Z",
   "rosterCount": 84,
   "linkedProfileCount": 55,
-  "cachedProfileCount": 35,
-  "profileCount": 35,
+  "cachedProfileCount": 45,
+  "profileCount": 45,
   "boutCount": 1079,
-  "coverageNote": "35 verified public athlete profiles currently cached with 1,079 bout rows. CNY high-school match history only; off-season results are sourced separately from public event and news pages, and missing records are not inferred.",
+  "coverageNote": "45 verified public athlete profiles currently cached with 1,079 bout rows. CNY high-school match history only; off-season results are sourced separately from public event and news pages, and missing records are not inferred.",
   "profiles": {
     "bladge-letlough": {
       "ok": true,
@@ -677,7 +677,7 @@
       "ok": true,
       "name": "Eliezer Ventura",
       "division": "boys",
-      "sourceUrl": "https://www.cnywrestling.com/x/results/wrestler.php?id=439029",
+      "sourceUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=439029",
       "syncedAt": "2026-12-13T18:50:00-05:00",
       "seasons": [
         {
@@ -958,7 +958,8 @@
             }
           ]
         }
-      ]
+      ],
+      "lastCheckedAt": "2026-12-17T06:09:23.944Z"
     },
     "sean-jenkins": {
       "ok": true,
@@ -1860,7 +1861,8 @@
             }
           ]
         }
-      ]
+      ],
+      "lastCheckedAt": "2026-12-17T06:09:25.222Z"
     },
     "malek-fittahey": {
       "ok": true,
@@ -2360,7 +2362,7 @@
       "ok": true,
       "name": "Immanuel Tolliver",
       "division": "boys",
-      "sourceUrl": "https://www.cnywrestling.com/x/results/wrestler.php?id=439034",
+      "sourceUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=439034",
       "syncedAt": "2026-12-13T18:50:00-05:00",
       "seasons": [
         {
@@ -2434,7 +2436,8 @@
             }
           ]
         }
-      ]
+      ],
+      "lastCheckedAt": "2026-12-17T06:09:22.698Z"
     },
     "jahnai-folds": {
       "ok": true,
@@ -4335,7 +4338,8 @@
             }
           ]
         }
-      ]
+      ],
+      "lastCheckedAt": "2026-12-17T06:09:38.915Z"
     },
     "davia-brown": {
       "ok": true,
@@ -5244,7 +5248,8 @@
             }
           ]
         }
-      ]
+      ],
+      "lastCheckedAt": "2026-12-17T06:09:30.209Z"
     },
     "jade-hanton": {
       "ok": true,
@@ -5843,7 +5848,8 @@
             }
           ]
         }
-      ]
+      ],
+      "lastCheckedAt": "2026-12-17T06:09:43.893Z"
     },
     "hannah-eggert": {
       "ok": true,
@@ -6641,7 +6647,8 @@
             }
           ]
         }
-      ]
+      ],
+      "lastCheckedAt": "2026-12-17T06:09:37.671Z"
     },
     "khloe-dalberiste": {
       "ok": true,
@@ -6825,7 +6832,8 @@
             }
           ]
         }
-      ]
+      ],
+      "lastCheckedAt": "2026-12-17T06:09:35.184Z"
     },
     "charlotte-blair": {
       "ok": true,
@@ -7001,7 +7009,8 @@
             }
           ]
         }
-      ]
+      ],
+      "lastCheckedAt": "2026-12-17T06:09:28.965Z"
     },
     "mandeep-riar": {
       "ok": true,
@@ -7791,7 +7800,8 @@
             }
           ]
         }
-      ]
+      ],
+      "lastCheckedAt": "2026-12-17T06:09:42.649Z"
     },
     "eva-meshkov": {
       "ok": true,
@@ -8412,7 +8422,8 @@
             }
           ]
         }
-      ]
+      ],
+      "lastCheckedAt": "2026-12-17T06:09:46.379Z"
     },
     "alexcya-polk": {
       "ok": true,
@@ -8867,7 +8878,8 @@
             }
           ]
         }
-      ]
+      ],
+      "lastCheckedAt": "2026-12-17T06:09:32.697Z"
     },
     "santika-patrick": {
       "ok": true,
@@ -9075,7 +9087,8 @@
             }
           ]
         }
-      ]
+      ],
+      "lastCheckedAt": "2026-12-17T06:09:27.710Z"
     },
     "anaya-figueroa": {
       "ok": true,
@@ -9203,7 +9216,8 @@
             }
           ]
         }
-      ]
+      ],
+      "lastCheckedAt": "2026-12-17T06:09:40.163Z"
     },
     "blessie-ngoto-waldo": {
       "ok": true,
@@ -9340,6 +9354,126 @@
           ]
         }
       ]
+    },
+    "steven-persaud": {
+      "wrestler": "Steven Persaud",
+      "slug": "steven-persaud",
+      "division": "boys",
+      "cnyWrestlerId": "445515",
+      "source": "CNY Wrestling",
+      "sourceUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=445515",
+      "syncedAt": "2026-12-17T06:09:18.963Z",
+      "seasonCount": 0,
+      "totalBouts": 0,
+      "seasons": []
+    },
+    "keyshawn-rowe": {
+      "wrestler": "Keyshawn Rowe",
+      "slug": "keyshawn-rowe",
+      "division": "boys",
+      "cnyWrestlerId": "445519",
+      "source": "CNY Wrestling",
+      "sourceUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=445519",
+      "syncedAt": "2026-12-17T06:09:20.208Z",
+      "seasonCount": 0,
+      "totalBouts": 0,
+      "seasons": []
+    },
+    "aaron-thompson": {
+      "wrestler": "Aaron Thompson",
+      "slug": "aaron-thompson",
+      "division": "boys",
+      "cnyWrestlerId": "451989",
+      "source": "CNY Wrestling",
+      "sourceUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=451989",
+      "syncedAt": "2026-12-17T06:09:21.453Z",
+      "seasonCount": 0,
+      "totalBouts": 0,
+      "seasons": []
+    },
+    "jamelle-ward": {
+      "wrestler": "Jamelle Ward",
+      "slug": "jamelle-ward",
+      "division": "boys",
+      "cnyWrestlerId": "439014",
+      "source": "CNY Wrestling",
+      "sourceUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=439014",
+      "syncedAt": "2026-12-17T06:09:26.465Z",
+      "seasonCount": 0,
+      "totalBouts": 0,
+      "seasons": []
+    },
+    "mia-chisholm": {
+      "wrestler": "Mia Chisholm",
+      "slug": "mia-chisholm",
+      "division": "girls",
+      "cnyWrestlerId": "451888",
+      "source": "CNY Wrestling",
+      "sourceUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=451888",
+      "syncedAt": "2026-12-17T06:09:31.453Z",
+      "seasonCount": 0,
+      "totalBouts": 0,
+      "seasons": []
+    },
+    "emillie-cuevas": {
+      "wrestler": "Emillie Cuevas",
+      "slug": "emillie-cuevas",
+      "division": "girls",
+      "cnyWrestlerId": "451889",
+      "source": "CNY Wrestling",
+      "sourceUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=451889",
+      "syncedAt": "2026-12-17T06:09:33.939Z",
+      "seasonCount": 0,
+      "totalBouts": 0,
+      "seasons": []
+    },
+    "josmary-davila": {
+      "wrestler": "Josmary Davila",
+      "slug": "josmary-davila",
+      "division": "girls",
+      "cnyWrestlerId": "451895",
+      "source": "CNY Wrestling",
+      "sourceUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=451895",
+      "syncedAt": "2026-12-17T06:09:36.427Z",
+      "seasonCount": 0,
+      "totalBouts": 0,
+      "seasons": []
+    },
+    "alexa-guzewski": {
+      "wrestler": "Alexa Guzewski",
+      "slug": "alexa-guzewski",
+      "division": "girls",
+      "cnyWrestlerId": "451887",
+      "source": "CNY Wrestling",
+      "sourceUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=451887",
+      "syncedAt": "2026-12-17T06:09:41.407Z",
+      "seasonCount": 0,
+      "totalBouts": 0,
+      "seasons": []
+    },
+    "akshara-kumar": {
+      "wrestler": "Akshara Kumar",
+      "slug": "akshara-kumar",
+      "division": "girls",
+      "cnyWrestlerId": "451884",
+      "source": "CNY Wrestling",
+      "sourceUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=451884",
+      "syncedAt": "2026-12-17T06:09:45.136Z",
+      "seasonCount": 0,
+      "totalBouts": 0,
+      "seasons": []
+    },
+    "anaiece-montimore": {
+      "wrestler": "Anaiece Montimore",
+      "slug": "anaiece-montimore",
+      "division": "girls",
+      "cnyWrestlerId": "451891",
+      "source": "CNY Wrestling",
+      "sourceUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=451891",
+      "syncedAt": "2026-12-17T06:09:47.625Z",
+      "seasonCount": 0,
+      "totalBouts": 0,
+      "seasons": []
     }
   }
 }
