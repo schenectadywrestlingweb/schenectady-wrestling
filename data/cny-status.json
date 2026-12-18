@@ -1,11 +1,11 @@
 {
-  "ok": true,
+  "ok": false,
   "blocked": false,
-  "partial": true,
-  "message": "Partial sync: Boys: HTTP 511",
+  "message": "Could not read CNY Wrestling: Boys: page loaded but only 0 wrestlers parsed (site layout may have changed) | Girls: page loaded but only 0 wrestlers parsed (site layout may have changed)",
   "verifiedAt": "2026-12-17T04:08:54.087Z",
   "lastSuccess": "2026-12-17T04:08:54.087Z",
   "errors": [
-    "Boys: HTTP 511"
+    "Boys: page loaded but only 0 wrestlers parsed (site layout may have changed)",
+    "Girls: page loaded but only 0 wrestlers parsed (site layout may have changed)"
   ]
 }
