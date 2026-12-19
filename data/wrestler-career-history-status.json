@@ -1,7 +1,7 @@
 {
   "ok": true,
   "blocked": true,
-  "message": "Neil, Natalie: CNY returned HTTP 511; public page is not accessible from this runner.",
+  "message": "Folds, Jahnai: CNY returned HTTP 511; public page is not accessible from this runner.",
   "rosterCount": 84,
   "linkedProfileCount": 55,
   "cachedProfileCount": 45,
@@ -9,17 +9,17 @@
   "totalBouts": 1079,
   "processedThisRun": 0,
   "failedThisRun": 24,
-  "nextIndex": 8,
-  "lastAttemptAt": "2026-12-18T06:06:49.285Z",
+  "nextIndex": 32,
+  "lastAttemptAt": "2026-12-19T06:00:06.220Z",
   "verifiedAt": "2026-12-17T06:09:47.627Z",
   "errors": [
-    "Neil, Natalie: CNY returned HTTP 511; public page is not accessible from this runner.",
-    "Ngoto Waldo, Blessie: CNY returned HTTP 511; public page is not accessible from this runner.",
-    "Oppong, Caitlin: CNY returned HTTP 511; public page is not accessible from this runner.",
-    "Pandey, Bhavya: CNY returned HTTP 511; public page is not accessible from this runner.",
-    "Patrick, Santika: CNY returned HTTP 511; public page is not accessible from this runner.",
-    "Pigeon, Aaliyah: CNY returned HTTP 511; public page is not accessible from this runner.",
-    "Pigeon, Annabella: CNY returned HTTP 511; public page is not accessible from this runner.",
-    "Polk, Alexcya: CNY returned HTTP 511; public page is not accessible from this runner."
+    "Folds, Jahnai: CNY returned HTTP 511; public page is not accessible from this runner.",
+    "Jenkins, Sean: CNY returned HTTP 511; public page is not accessible from this runner.",
+    "Lalman, Ritesh: CNY returned HTTP 511; public page is not accessible from this runner.",
+    "Letlough, Bladge: CNY returned HTTP 511; public page is not accessible from this runner.",
+    "Mercier, Michael: CNY returned HTTP 511; public page is not accessible from this runner.",
+    "Monassar, Abdullah: CNY returned HTTP 511; public page is not accessible from this runner.",
+    "Moore, Joseph: CNY returned HTTP 511; public page is not accessible from this runner.",
+    "Persaud, Steven: CNY returned HTTP 511; public page is not accessible from this runner."
   ]
 }
