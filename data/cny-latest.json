@@ -1,7 +1,7 @@
 {
   "ok": true,
   "source": "github-actions-polite-static",
-  "syncedAt": "2026-12-17T04:08:54.087Z",
+  "syncedAt": "2026-12-20T04:08:52.803Z",
   "fetchedSids": [
     "59",
     "84",
@@ -14,7 +14,7 @@
     "1120"
   ],
   "sidAttempts": {
-    "284": 1
+    "284": 2
   },
   "boys": {
     "teamRecord": "6-2, 3-0 Lg",
@@ -24,19 +24,19 @@
   "girls": {
     "teamRecord": "",
     "latestCompleted": {
-      "date": "12/16",
+      "date": "12/18",
       "time": "",
-      "opponent": "Shaker",
-      "venue": "Home",
-      "type": "home",
-      "tag": "Home Dual",
+      "opponent": "Holiday Headlocks",
+      "venue": "Niskayuna",
+      "type": "tournament",
+      "tag": "Tournament",
       "isDmtSummary": false,
       "isDmtSubRow": false,
       "status": "completed",
-      "result": "L 15–57",
-      "teamScore": "15",
-      "oppScore": "57",
-      "boxScoreUrl": "https://www.cnywrestling.com/ii/results/dualmeet.php?sid=284&amp;s=2026"
+      "result": "1st",
+      "teamScore": "",
+      "oppScore": "",
+      "boxScoreUrl": "https://www.cnywrestling.com/ii/results/tournament.php?sid=261&amp;s=2026"
     },
     "roster": [
       {
@@ -50,14 +50,14 @@
         "name": "Blair, Charlotte",
         "grade": 8,
         "weight": "110",
-        "record": "1-1",
+        "record": "4-1",
         "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=445400"
       },
       {
         "name": "Brown, Davia",
         "grade": 12,
         "weight": "155",
-        "record": "2-0",
+        "record": "4-1",
         "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=428626"
       },
       {
@@ -85,7 +85,7 @@
         "name": "Dalberiste, Khloe",
         "grade": 11,
         "weight": "135",
-        "record": "1-1",
+        "record": "3-2",
         "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=445410"
       },
       {
@@ -99,28 +99,28 @@
         "name": "Eggert, Hannah",
         "grade": 12,
         "weight": "105",
-        "record": "0-2",
+        "record": "2-3",
         "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=432691"
       },
       {
         "name": "Erikson, Amy",
         "grade": 12,
         "weight": "140",
-        "record": "2-0",
+        "record": "4-0",
         "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=428621"
       },
       {
         "name": "Figueroa, Anaya",
         "grade": 10,
         "weight": "135",
-        "record": "0-0",
+        "record": "0-3",
         "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=445834"
       },
       {
         "name": "Guzewski, Alexa",
         "grade": 9,
         "weight": "140",
-        "record": "0-0",
+        "record": "0-3",
         "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=451887"
       },
       {
@@ -134,7 +134,7 @@
         "name": "Hanton, Jade",
         "grade": 12,
         "weight": "235",
-        "record": "1-1",
+        "record": "3-2",
         "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=439257"
       },
       {
@@ -155,84 +155,84 @@
         "name": "Montimore, Anaiece",
         "grade": 9,
         "weight": "190",
-        "record": "0-0",
+        "record": "0-2",
         "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=451891"
       },
       {
         "name": "Neil, Natalie",
         "grade": 10,
         "weight": "145",
-        "record": "1-1",
+        "record": "4-2",
         "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=445411"
       },
       {
         "name": "Ngoto Waldo, Blessie",
         "grade": 11,
         "weight": "145",
-        "record": "0-0",
+        "record": "1-2",
         "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=445412"
       },
       {
         "name": "Oppong, Caitlin",
         "grade": 7,
         "weight": "190",
-        "record": "0-1",
+        "record": "1-3",
         "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=451892"
       },
       {
         "name": "Pandey, Bhavya",
         "grade": 10,
         "weight": "125",
-        "record": "0-2",
+        "record": "2-4",
         "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=445401"
       },
       {
         "name": "Patrick, Santika",
         "grade": 10,
         "weight": "235",
-        "record": "0-0",
+        "record": "3-0",
         "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=445419"
       },
       {
         "name": "Pigeon, Aaliyah",
         "grade": 8,
         "weight": "130",
-        "record": "2-0",
+        "record": "4-1",
         "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=445404"
       },
       {
         "name": "Pigeon, Annabella",
         "grade": 9,
         "weight": "120",
-        "record": "1-0",
+        "record": "3-2",
         "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=445403"
       },
       {
         "name": "Polk, Alexcya",
         "grade": 8,
         "weight": "120",
-        "record": "0-1",
+        "record": "3-1",
         "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=445405"
       },
       {
         "name": "Rawlins, Cheamoni",
         "grade": 8,
         "weight": "235",
-        "record": "0-0",
+        "record": "1-2",
         "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=451894"
       },
       {
         "name": "Riar, Mandeep",
         "grade": 10,
         "weight": "190",
-        "record": "1-1",
+        "record": "2-3",
         "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=439252"
       },
       {
         "name": "Salvi, Maddie",
         "grade": 8,
         "weight": "105",
-        "record": "0-1",
+        "record": "0-4",
         "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=451883"
       },
       {
@@ -253,7 +253,7 @@
         "name": "Villalongo, Karalyn",
         "grade": 9,
         "weight": "120",
-        "record": "0-1",
+        "record": "3-2",
         "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=451885"
       },
       {
@@ -304,18 +304,18 @@
       },
       {
         "date": "12/18",
-        "time": "05:30",
+        "time": "",
         "opponent": "Holiday Headlocks",
         "venue": "Niskayuna",
         "type": "tournament",
         "tag": "Tournament",
         "isDmtSummary": false,
         "isDmtSubRow": false,
-        "status": "upcoming",
-        "result": "",
+        "status": "completed",
+        "result": "1st",
         "teamScore": "",
         "oppScore": "",
-        "boxScoreUrl": "https://www.cnywrestling.com/ii/teams/?id=0931"
+        "boxScoreUrl": "https://www.cnywrestling.com/ii/results/tournament.php?sid=261&amp;s=2026"
       },
       {
         "date": "12/22",
