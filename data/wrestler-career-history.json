@@ -1,13 +1,13 @@
 {
   "ok": true,
   "source": "CNY Wrestling public athlete career pages",
-  "syncedAt": "2026-12-19T06:00:06.220Z",
+  "syncedAt": "2026-12-20T05:59:25.447Z",
   "rosterCount": 84,
   "linkedProfileCount": 55,
-  "cachedProfileCount": 45,
-  "profileCount": 45,
+  "cachedProfileCount": 53,
+  "profileCount": 53,
   "boutCount": 1079,
-  "coverageNote": "45 verified public athlete profiles currently cached with 1,079 bout rows. CNY high-school match history only; off-season results are sourced separately from public event and news pages, and missing records are not inferred.",
+  "coverageNote": "53 verified public athlete profiles currently cached with 1,079 bout rows. CNY high-school match history only; off-season results are sourced separately from public event and news pages, and missing records are not inferred.",
   "profiles": {
     "bladge-letlough": {
       "ok": true,
@@ -2589,7 +2589,8 @@
             }
           ]
         }
-      ]
+      ],
+      "lastCheckedAt": "2026-12-20T05:59:25.445Z"
     },
     "ritesh-lalman": {
       "ok": true,
@@ -2925,7 +2926,8 @@
             }
           ]
         }
-      ]
+      ],
+      "lastCheckedAt": "2026-12-20T05:59:11.701Z"
     },
     "annabella-pigeon": {
       "ok": true,
@@ -3213,7 +3215,8 @@
             }
           ]
         }
-      ]
+      ],
+      "lastCheckedAt": "2026-12-20T05:59:12.951Z"
     },
     "amy-erikson": {
       "ok": true,
@@ -5849,7 +5852,7 @@
           ]
         }
       ],
-      "lastCheckedAt": "2026-12-17T06:09:43.893Z"
+      "lastCheckedAt": "2026-12-20T05:59:00.457Z"
     },
     "hannah-eggert": {
       "ok": true,
@@ -7513,7 +7516,8 @@
             }
           ]
         }
-      ]
+      ],
+      "lastCheckedAt": "2026-12-20T05:59:16.700Z"
     },
     "lydia-guzman": {
       "ok": true,
@@ -7801,7 +7805,7 @@
           ]
         }
       ],
-      "lastCheckedAt": "2026-12-17T06:09:42.649Z"
+      "lastCheckedAt": "2026-12-20T05:58:59.208Z"
     },
     "eva-meshkov": {
       "ok": true,
@@ -8423,7 +8427,7 @@
           ]
         }
       ],
-      "lastCheckedAt": "2026-12-17T06:09:46.379Z"
+      "lastCheckedAt": "2026-12-20T05:59:02.956Z"
     },
     "alexcya-polk": {
       "ok": true,
@@ -8583,7 +8587,8 @@
             }
           ]
         }
-      ]
+      ],
+      "lastCheckedAt": "2026-12-20T05:59:14.200Z"
     },
     "iliana-cross": {
       "ok": true,
@@ -8959,7 +8964,8 @@
             }
           ]
         }
-      ]
+      ],
+      "lastCheckedAt": "2026-12-20T05:59:10.452Z"
     },
     "natalie-neil": {
       "ok": true,
@@ -9039,7 +9045,8 @@
             }
           ]
         }
-      ]
+      ],
+      "lastCheckedAt": "2026-12-20T05:59:05.454Z"
     },
     "leilani-baez": {
       "ok": true,
@@ -9217,7 +9224,7 @@
           ]
         }
       ],
-      "lastCheckedAt": "2026-12-17T06:09:40.163Z"
+      "lastCheckedAt": "2026-12-20T05:58:56.708Z"
     },
     "blessie-ngoto-waldo": {
       "ok": true,
@@ -9281,7 +9288,8 @@
             }
           ]
         }
-      ]
+      ],
+      "lastCheckedAt": "2026-12-20T05:59:06.703Z"
     },
     "bhavya-pandey": {
       "ok": true,
@@ -9353,7 +9361,8 @@
             }
           ]
         }
-      ]
+      ],
+      "lastCheckedAt": "2026-12-20T05:59:09.202Z"
     },
     "steven-persaud": {
       "wrestler": "Steven Persaud",
@@ -9446,7 +9455,7 @@
       "cnyWrestlerId": "451887",
       "source": "CNY Wrestling",
       "sourceUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=451887",
-      "syncedAt": "2026-12-17T06:09:41.407Z",
+      "syncedAt": "2026-12-20T05:58:57.959Z",
       "seasonCount": 0,
       "totalBouts": 0,
       "seasons": []
@@ -9458,7 +9467,7 @@
       "cnyWrestlerId": "451884",
       "source": "CNY Wrestling",
       "sourceUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=451884",
-      "syncedAt": "2026-12-17T06:09:45.136Z",
+      "syncedAt": "2026-12-20T05:59:01.706Z",
       "seasonCount": 0,
       "totalBouts": 0,
       "seasons": []
@@ -9470,7 +9479,103 @@
       "cnyWrestlerId": "451891",
       "source": "CNY Wrestling",
       "sourceUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=451891",
-      "syncedAt": "2026-12-17T06:09:47.625Z",
+      "syncedAt": "2026-12-20T05:59:04.205Z",
+      "seasonCount": 0,
+      "totalBouts": 0,
+      "seasons": []
+    },
+    "caitlin-oppong": {
+      "wrestler": "Caitlin Oppong",
+      "slug": "caitlin-oppong",
+      "division": "girls",
+      "cnyWrestlerId": "451892",
+      "source": "CNY Wrestling",
+      "sourceUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=451892",
+      "syncedAt": "2026-12-20T05:59:07.952Z",
+      "seasonCount": 0,
+      "totalBouts": 0,
+      "seasons": []
+    },
+    "cheamoni-rawlins": {
+      "wrestler": "Cheamoni Rawlins",
+      "slug": "cheamoni-rawlins",
+      "division": "girls",
+      "cnyWrestlerId": "451894",
+      "source": "CNY Wrestling",
+      "sourceUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=451894",
+      "syncedAt": "2026-12-20T05:59:15.450Z",
+      "seasonCount": 0,
+      "totalBouts": 0,
+      "seasons": []
+    },
+    "maddie-salvi": {
+      "wrestler": "Maddie Salvi",
+      "slug": "maddie-salvi",
+      "division": "girls",
+      "cnyWrestlerId": "451883",
+      "source": "CNY Wrestling",
+      "sourceUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=451883",
+      "syncedAt": "2026-12-20T05:59:17.950Z",
+      "seasonCount": 0,
+      "totalBouts": 0,
+      "seasons": []
+    },
+    "natalie-santiago": {
+      "wrestler": "Natalie Santiago",
+      "slug": "natalie-santiago",
+      "division": "girls",
+      "cnyWrestlerId": "451890",
+      "source": "CNY Wrestling",
+      "sourceUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=451890",
+      "syncedAt": "2026-12-20T05:59:19.198Z",
+      "seasonCount": 0,
+      "totalBouts": 0,
+      "seasons": []
+    },
+    "va-jahnay-sturdivant": {
+      "wrestler": "Va'jahnay Sturdivant",
+      "slug": "va-jahnay-sturdivant",
+      "division": "girls",
+      "cnyWrestlerId": "451893",
+      "source": "CNY Wrestling",
+      "sourceUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=451893",
+      "syncedAt": "2026-12-20T05:59:20.447Z",
+      "seasonCount": 0,
+      "totalBouts": 0,
+      "seasons": []
+    },
+    "karalyn-villalongo": {
+      "wrestler": "Karalyn Villalongo",
+      "slug": "karalyn-villalongo",
+      "division": "girls",
+      "cnyWrestlerId": "451885",
+      "source": "CNY Wrestling",
+      "sourceUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=451885",
+      "syncedAt": "2026-12-20T05:59:21.698Z",
+      "seasonCount": 0,
+      "totalBouts": 0,
+      "seasons": []
+    },
+    "aniyah-west": {
+      "wrestler": "Aniyah West",
+      "slug": "aniyah-west",
+      "division": "girls",
+      "cnyWrestlerId": "451896",
+      "source": "CNY Wrestling",
+      "sourceUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=451896",
+      "syncedAt": "2026-12-20T05:59:22.947Z",
+      "seasonCount": 0,
+      "totalBouts": 0,
+      "seasons": []
+    },
+    "ni-yelli-woods": {
+      "wrestler": "Ni'yelli Woods",
+      "slug": "ni-yelli-woods",
+      "division": "girls",
+      "cnyWrestlerId": "451886",
+      "source": "CNY Wrestling",
+      "sourceUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=451886",
+      "syncedAt": "2026-12-20T05:59:24.197Z",
       "seasonCount": 0,
       "totalBouts": 0,
       "seasons": []

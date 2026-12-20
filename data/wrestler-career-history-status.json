@@ -1,25 +1,16 @@
 {
   "ok": true,
-  "blocked": true,
-  "message": "Folds, Jahnai: CNY returned HTTP 511; public page is not accessible from this runner.",
+  "blocked": false,
+  "message": "Checked 24 of 24 profiles this run; 53 verified athlete histories and 1,079 bout rows are retained in the archive.",
   "rosterCount": 84,
   "linkedProfileCount": 55,
-  "cachedProfileCount": 45,
-  "profileCount": 45,
+  "cachedProfileCount": 53,
+  "profileCount": 53,
   "totalBouts": 1079,
-  "processedThisRun": 0,
-  "failedThisRun": 24,
-  "nextIndex": 32,
-  "lastAttemptAt": "2026-12-19T06:00:06.220Z",
-  "verifiedAt": "2026-12-17T06:09:47.627Z",
-  "errors": [
-    "Folds, Jahnai: CNY returned HTTP 511; public page is not accessible from this runner.",
-    "Jenkins, Sean: CNY returned HTTP 511; public page is not accessible from this runner.",
-    "Lalman, Ritesh: CNY returned HTTP 511; public page is not accessible from this runner.",
-    "Letlough, Bladge: CNY returned HTTP 511; public page is not accessible from this runner.",
-    "Mercier, Michael: CNY returned HTTP 511; public page is not accessible from this runner.",
-    "Monassar, Abdullah: CNY returned HTTP 511; public page is not accessible from this runner.",
-    "Moore, Joseph: CNY returned HTTP 511; public page is not accessible from this runner.",
-    "Persaud, Steven: CNY returned HTTP 511; public page is not accessible from this runner."
-  ]
+  "processedThisRun": 24,
+  "failedThisRun": 0,
+  "nextIndex": 1,
+  "lastAttemptAt": "2026-12-20T05:59:25.447Z",
+  "verifiedAt": "2026-12-20T05:59:25.447Z",
+  "errors": []
 }

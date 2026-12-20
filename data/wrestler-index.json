@@ -2,7 +2,7 @@
   "ok": true,
   "season": "2026-27",
   "source": "Site roster + current CNY team roster + verified athlete profile links",
-  "syncedAt": "2026-12-19T06:00:06.204Z",
+  "syncedAt": "2026-12-20T05:59:25.445Z",
   "wrestlers": [
     {
       "name": "Baker, Jayvion",
@@ -415,7 +415,7 @@
       "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=445400",
       "slug": "charlotte-blair",
       "weight": "110",
-      "currentRecord": "1-1"
+      "currentRecord": "4-1"
     },
     {
       "name": "Brown, Davia",
@@ -424,7 +424,7 @@
       "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=428626",
       "slug": "davia-brown",
       "weight": "155",
-      "currentRecord": "2-0"
+      "currentRecord": "4-1"
     },
     {
       "name": "Chisholm, Mia",
@@ -460,7 +460,7 @@
       "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=445410",
       "slug": "khloe-dalberiste",
       "weight": "135",
-      "currentRecord": "1-1"
+      "currentRecord": "3-2"
     },
     {
       "name": "Davila, Josmary",
@@ -478,7 +478,7 @@
       "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=432691",
       "slug": "hannah-eggert",
       "weight": "105",
-      "currentRecord": "0-2"
+      "currentRecord": "2-3"
     },
     {
       "name": "Erikson, Amy",
@@ -487,7 +487,7 @@
       "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=428621",
       "slug": "amy-erikson",
       "weight": "140",
-      "currentRecord": "2-0"
+      "currentRecord": "4-0"
     },
     {
       "name": "Figueroa, Anaya",
@@ -496,7 +496,7 @@
       "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=445834",
       "slug": "anaya-figueroa",
       "weight": "135",
-      "currentRecord": "0-0"
+      "currentRecord": "0-3"
     },
     {
       "name": "Guzewski, Alexa",
@@ -505,7 +505,7 @@
       "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=451887",
       "slug": "alexa-guzewski",
       "weight": "140",
-      "currentRecord": "0-0"
+      "currentRecord": "0-3"
     },
     {
       "name": "Guzman, Lydia",
@@ -523,7 +523,7 @@
       "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=439257",
       "slug": "jade-hanton",
       "weight": "235",
-      "currentRecord": "1-1"
+      "currentRecord": "3-2"
     },
     {
       "name": "Kumar, Akshara",
@@ -550,7 +550,7 @@
       "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=451891",
       "slug": "anaiece-montimore",
       "weight": "190",
-      "currentRecord": "0-0"
+      "currentRecord": "0-2"
     },
     {
       "name": "Neil, Natalie",
@@ -559,7 +559,7 @@
       "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=445411",
       "slug": "natalie-neil",
       "weight": "145",
-      "currentRecord": "1-1"
+      "currentRecord": "4-2"
     },
     {
       "name": "Ngoto Waldo, Blessie",
@@ -568,7 +568,7 @@
       "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=445412",
       "slug": "blessie-ngoto-waldo",
       "weight": "145",
-      "currentRecord": "0-0"
+      "currentRecord": "1-2"
     },
     {
       "name": "Oppong, Caitlin",
@@ -577,7 +577,7 @@
       "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=451892",
       "slug": "caitlin-oppong",
       "weight": "190",
-      "currentRecord": "0-1"
+      "currentRecord": "1-3"
     },
     {
       "name": "Pandey, Bhavya",
@@ -586,7 +586,7 @@
       "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=445401",
       "slug": "bhavya-pandey",
       "weight": "125",
-      "currentRecord": "0-2"
+      "currentRecord": "2-4"
     },
     {
       "name": "Patrick, Santika",
@@ -595,7 +595,7 @@
       "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=445419",
       "slug": "santika-patrick",
       "weight": "235",
-      "currentRecord": "0-0"
+      "currentRecord": "3-0"
     },
     {
       "name": "Pigeon, Aaliyah",
@@ -604,7 +604,7 @@
       "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=445404",
       "slug": "aaliyah-pigeon",
       "weight": "130",
-      "currentRecord": "2-0"
+      "currentRecord": "4-1"
     },
     {
       "name": "Pigeon, Annabella",
@@ -613,7 +613,7 @@
       "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=445403",
       "slug": "annabella-pigeon",
       "weight": "120",
-      "currentRecord": "1-0"
+      "currentRecord": "3-2"
     },
     {
       "name": "Polk, Alexcya",
@@ -622,7 +622,7 @@
       "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=445405",
       "slug": "alexcya-polk",
       "weight": "120",
-      "currentRecord": "0-1"
+      "currentRecord": "3-1"
     },
     {
       "name": "Rawlins, Cheamoni",
@@ -631,7 +631,7 @@
       "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=451894",
       "slug": "cheamoni-rawlins",
       "weight": "235",
-      "currentRecord": "0-0"
+      "currentRecord": "1-2"
     },
     {
       "name": "Riar, Mandeep",
@@ -640,7 +640,7 @@
       "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=439252",
       "slug": "mandeep-riar",
       "weight": "190",
-      "currentRecord": "1-1"
+      "currentRecord": "2-3"
     },
     {
       "name": "Salvi, Maddie",
@@ -649,7 +649,7 @@
       "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=451883",
       "slug": "maddie-salvi",
       "weight": "105",
-      "currentRecord": "0-1"
+      "currentRecord": "0-4"
     },
     {
       "name": "Santiago, Natalie",
@@ -676,7 +676,7 @@
       "cnyUrl": "https://www.cnywrestling.com/ii/results/wrestler.php?id=451885",
       "slug": "karalyn-villalongo",
       "weight": "120",
-      "currentRecord": "0-1"
+      "currentRecord": "3-2"
     },
     {
       "name": "West, Aniyah",
