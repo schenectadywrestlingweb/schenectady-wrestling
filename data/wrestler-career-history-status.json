@@ -1,16 +1,25 @@
 {
   "ok": true,
-  "blocked": false,
-  "message": "Checked 24 of 24 profiles this run; 53 verified athlete histories and 1,079 bout rows are retained in the archive.",
+  "blocked": true,
+  "message": "Brown, Raheem: CNY returned HTTP 511; public page is not accessible from this runner.",
   "rosterCount": 84,
   "linkedProfileCount": 55,
   "cachedProfileCount": 53,
   "profileCount": 53,
   "totalBouts": 1079,
-  "processedThisRun": 24,
-  "failedThisRun": 0,
-  "nextIndex": 1,
-  "lastAttemptAt": "2026-12-20T05:59:25.447Z",
+  "processedThisRun": 0,
+  "failedThisRun": 24,
+  "nextIndex": 25,
+  "lastAttemptAt": "2026-12-21T06:24:57.007Z",
   "verifiedAt": "2026-12-20T05:59:25.447Z",
-  "errors": []
+  "errors": [
+    "Brown, Raheem: CNY returned HTTP 511; public page is not accessible from this runner.",
+    "Chattergoon, Kelvin: CNY returned HTTP 511; public page is not accessible from this runner.",
+    "Clay, Cassius: CNY returned HTTP 511; public page is not accessible from this runner.",
+    "Dearaujo, Syquel: CNY returned HTTP 511; public page is not accessible from this runner.",
+    "Deere, Ja'son: CNY returned HTTP 511; public page is not accessible from this runner.",
+    "Eltayeb, Yazeed: CNY returned HTTP 511; public page is not accessible from this runner.",
+    "Fittahey, Malek: CNY returned HTTP 511; public page is not accessible from this runner.",
+    "Folds, Jahnai: CNY returned HTTP 511; public page is not accessible from this runner."
+  ]
 }
