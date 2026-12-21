@@ -1,9 +1,9 @@
-/* Schenectady Patriots Wrestling — Service Worker v76
+/* Schenectady Patriots Wrestling — Service Worker v83
    Network-first for HTML + data JSON + JS/CSS (fresh deploys & archive), cache-first for static media.
    Offline fallback returns the app shell ONLY for navigation requests (never for scripts, styles, JSON, or images).
 */
 const CACHE_PREFIX = 'schenectady-wrestling-';
-const CACHE_NAME = `${CACHE_PREFIX}v76`;
+const CACHE_NAME = `${CACHE_PREFIX}v83`;
 const REQUIRED_ASSETS = ['/index.html', '/assets/css/patriots.css', '/assets/js/site-app.js'];
 const CORE_ASSETS = [
   '/',

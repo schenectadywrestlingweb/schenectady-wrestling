@@ -1,6 +1,6 @@
 {
   "name": "schenectady-patriots-wrestling-hub",
-  "version": "4.4.12",
+  "version": "4.4.19",
   "private": true,
   "description": "Schenectady Patriots Wrestling hub with date-safe news updates, public CNY roster/schedule/dual-result refresh with current-roster news matching, coach-protected school-match and year-round event CSV imports, separate girls in-season/off-season freestyle categories, Netlify vault, PWA and responsive site.",
   "dependencies": {
