@@ -1,7 +1,7 @@
 {
   "ok": true,
   "source": "github-actions-polite-static",
-  "syncedAt": "2026-12-20T04:08:52.803Z",
+  "syncedAt": "2026-12-21T04:23:58.874Z",
   "fetchedSids": [
     "59",
     "84",
@@ -14,7 +14,7 @@
     "1120"
   ],
   "sidAttempts": {
-    "284": 2
+    "284": 3
   },
   "boys": {
     "teamRecord": "6-2, 3-0 Lg",
@@ -24,19 +24,19 @@
   "girls": {
     "teamRecord": "",
     "latestCompleted": {
-      "date": "12/18",
+      "date": "12/20",
       "time": "",
-      "opponent": "Holiday Headlocks",
-      "venue": "Niskayuna",
+      "opponent": "Amsterdam Girls Tournament",
+      "venue": "Amsterdam",
       "type": "tournament",
       "tag": "Tournament",
       "isDmtSummary": false,
       "isDmtSubRow": false,
       "status": "completed",
-      "result": "1st",
+      "result": "2nd",
       "teamScore": "",
       "oppScore": "",
-      "boxScoreUrl": "https://www.cnywrestling.com/ii/results/tournament.php?sid=261&amp;s=2026"
+      "boxScoreUrl": "https://www.cnywrestling.com/ii/results/tournament.php?sid=632&amp;s=2026"
     },
     "roster": [
       {
@@ -316,6 +316,21 @@
         "teamScore": "",
         "oppScore": "",
         "boxScoreUrl": "https://www.cnywrestling.com/ii/results/tournament.php?sid=261&amp;s=2026"
+      },
+      {
+        "date": "12/20",
+        "time": "",
+        "opponent": "Amsterdam Girls Tournament",
+        "venue": "Amsterdam",
+        "type": "tournament",
+        "tag": "Tournament",
+        "isDmtSummary": false,
+        "isDmtSubRow": false,
+        "status": "completed",
+        "result": "2nd",
+        "teamScore": "",
+        "oppScore": "",
+        "boxScoreUrl": "https://www.cnywrestling.com/ii/results/tournament.php?sid=632&amp;s=2026"
       },
       {
         "date": "12/22",
