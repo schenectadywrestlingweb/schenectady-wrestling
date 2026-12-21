@@ -5,7 +5,7 @@
   "rosterOnly": true,
   "postGradWindowMonths": 12,
   "eligibleWrestlerCount": 85,
-  "syncedAt": "2026-12-21T10:39:46.212Z",
+  "syncedAt": "2026-12-21T20:27:05.499Z",
   "ttlSeconds": 36000,
   "achievementsByWrestler": {
     "amy-erikson": [
@@ -201,16 +201,6 @@
       "date": "Mar 15, 2026",
       "timestamp": 1773558000000,
       "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNczhGTW85NVpiRWc3V1JpYndtRTJMMkJqTUVJWXliTjZDUDFRemJYc2M0NC1GT2c2X2lwOHBGbENDYU43VV9aSHNFOUVBR3FpNjhkVk9yd19kWHVJUVE2dk5nU3pnSlFENURQUzJBc3NQSVExSjlWcENJZmxEckFBekZPRjZkN2o0eXJLTlJTdmpjQ3ZTRGhtN2Z4N1c2QU5GazNib2NjVHM3X21FM0E1MXlsaVNsNG9oVU03ai1Tc1NfT2ZNRC1wbEkxQlFMMUNuMnV5cG1R?oc=5"
-    },
-    {
-      "team": "girls",
-      "matchedWrestler": "Annabella Pigeon",
-      "achievement": null,
-      "title": "106 lbs Champ. Round 2 - Kimber Swanson, Club Not Listed vs Annabella Pigeon, Niskayuna Youth Wrestling",
-      "source": "FloWrestling",
-      "date": "Mar 9, 2025",
-      "timestamp": 1741507200000,
-      "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPcHpkYmhsZ255eWhIV2dmQTA3SDYxUzhRa1BIQl93ZmgyTDkzVF9tNFBWeHFOX1BKdnE1MzBnazd5Z3FYYVcyY25Tc1ZfOHZLUzhQZkRMWTk3OFFFTE5mSTdmV1ZNSXBpWWhQUVpFblplX255bzRrbDlBQ2VUamhFLVotQmt0UVZGVVhYT2VkY0JTVlhRUEw1WjZ4MGxoOEhjUlpGX2FPVmRiS3Z1RVpjbU8wei0yTVlCWElqdk1fUDF1Zzl4cnBMWnJpTnhfRy1PV1dycHFuRC02Zw?oc=5"
     },
     {
       "team": "girls",
