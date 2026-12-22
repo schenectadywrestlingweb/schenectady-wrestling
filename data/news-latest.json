@@ -1,9 +1,9 @@
 {
   "ok": true,
-  "source": "verified-news-sync-2026-12-20-with-2026-12-21-team-result-corrections",
+  "source": "github-actions-24h-news-sync",
   "wrestlingOnly": true,
-  "syncedAt": "2026-12-20T20:32:00-05:00",
-  "ttlSeconds": 36000,
+  "syncedAt": "2026-12-22T02:04:28.411Z",
+  "ttlSeconds": 86400,
   "achievementsByWrestler": {
     "amy-erikson": [
       {
@@ -101,6 +101,14 @@
     },
     {
       "team": "girls",
+      "matchedWrestler": "",
+      "title": "Vote now for the Section 2 girls’ sports Team of the Week",
+      "source": "Times Union",
+      "date": "Dec 17, 2026",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOdEc0bkNrcEZMNk1nUmZEM2Q0S3hpaVlmYWNRNFlyNHVYRTFrM2d0ZEV6TzFkTTE2emZvUmEtX2JRN3hPMXZGQ3ZzVWhqUC1pa3hJSzQ5dUE0YzFrRnRxUVdsY3JWUG9jYXJFeXJoYlpCbzJzNVZvLW1vVGxtWGtYU1V4NmpNdw?oc=5"
+    },
+    {
+      "team": "girls",
       "matchedWrestler": "Aaliyah Pigeon",
       "title": "Aaliyah Pigeon, Amy Erikson Pin & Davia Brown Tech Fall Highlight Girls Co-Op Dual vs. NYS #10 Shaker",
       "source": "CNY Wrestling #0931",
@@ -116,14 +124,6 @@
       },
       "title": "Schenectady Patriots Ranked #16 in New York State Division I Dual Team Rankings (Dec. 15)",
       "source": "Grappler Gold (NY Wrestling News)",
-      "date": "Dec 15, 2026",
-      "url": "https://grapplergold.com/featured/dual-team-rankings-12-15/"
-    },
-    {
-      "team": "girls",
-      "matchedWrestler": "Amy Erikson",
-      "title": "Niskayuna–Schenectady Girls Co-Op Hosts NYS #10 Shaker Wednesday Night (Dec. 16, 6:00 PM)",
-      "source": "Grappler Gold / ScheduleGalaxy",
       "date": "Dec 15, 2026",
       "url": "https://grapplergold.com/featured/dual-team-rankings-12-15/"
     },
@@ -184,6 +184,14 @@
       "url": "https://www.cnywrestling.com/ii/results/tournament.php?sid=500&s=2026"
     },
     {
+      "team": "boys",
+      "matchedWrestler": "Yazeed Eltayeb",
+      "title": "126 lbs Round 3 (8 Team) - Jacob Hammond, Hudson Falls Sr HS vs Yazeed Eltayeb, Schenectady",
+      "source": "FloWrestling",
+      "date": "Dec 5, 2026",
+      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPX1RUX2FhLW1HWXQyUmg2S2FNZUpESzFhaVFIV3J4RzJBOC1hQnNHTjhNT3l6Y3NIWG9ZQkR5VWZaMGVGUS12MUxNaGJwbmNkQlJYQk1YRmRUR0JUbkhpWEl2S3MwQm8tUTdaMm1DUldKc3M0cmxGRHc1MXZMYmdSazBsSlVDNkxYb2FqTHVOcTNaRXZGRk1FVnlhcW1rSk00WU9CbElPMlNJM1A5Q1ZRcGVmcm5tUXZTekZpMjloYUdWbkRoejZzZA?oc=5"
+    },
+    {
       "team": "girls",
       "matchedWrestler": "Amy Erikson",
       "achievement": {
@@ -212,6 +220,22 @@
       "url": "https://www.cnywrestling.com/ii/results/dualmeet.php?sid=237&s=2026"
     },
     {
+      "team": "boys",
+      "matchedWrestler": "Aaron Thompson",
+      "title": "Aaron Thompson",
+      "source": "FloWrestling",
+      "date": "Dec 1, 2026",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQY3JUNWt2R1loWGxvbFZvZmtCSE00Sk5NcVJHX1NENno3azRiMVVxdGo0OTNoUzQ3cjZmRmNzSEllVlVkaS1hcjBrb1U1eVdScXBBQkc2UFdRLXc5WHFsRDFZU04yMDBEbEotZmlEbWdjaUhjejRYWHJ5ZzYybUhLbnRiWm5KNGh5?oc=5"
+    },
+    {
+      "team": "boys",
+      "matchedWrestler": "Ahmari Tanner",
+      "title": "Ahmari Tanner",
+      "source": "FloWrestling",
+      "date": "Dec 1, 2026",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE04bzNtMUo3QjIzQkpCSWpwMjZzZVdCNXVBb1lqbS16ODFfNUg4R0ZEb0Vxd3FkTEVJeksxMUlMV0JuWmU4bWhyX2diMWpuckpJYkhHZUJPQmwtc0hoOHItYnVnWHpPemdaLVBteTRPMGFFaEo0UEE?oc=5"
+    },
+    {
       "team": "girls",
       "matchedWrestler": "Jade Hanton",
       "achievement": {
@@ -222,6 +246,62 @@
       "source": "Grappler Gold (NY Wrestling News)",
       "date": "Nov 17, 2026",
       "url": "https://grapplergold.com/featured/girls-class-of-2027-big-board-2/"
+    },
+    {
+      "team": "boys",
+      "matchedWrestler": "Malek Fittahey",
+      "title": "Malek Fittahey",
+      "source": "FloWrestling",
+      "date": "Nov 12, 2026",
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1tM1lyWTlSYXJCc3JMWVRBT0E4c2hQUW85TmFEcnl3SGVIbmVvbnpKSzZpMF9sY0hUVi1obTJTV3pmOU5PQldMdmRfcDVvdzZuUE9WNkpCT1JESlRQWlFNNlFXN2Rmbm1ZMmRkTUIzakxsZXA5ay0w?oc=5"
+    },
+    {
+      "team": "boys",
+      "matchedWrestler": "Jahnai Folds",
+      "title": "Jahnai Folds",
+      "source": "FloWrestling",
+      "date": "Nov 4, 2026",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE45NGt1YVA1YkxySXd5b01qQWNXSjFhOG12MV9fUkoxVXNrVFpSWGctN3dFV1BpODI3TkJfQnZub0k4c0lxcVpadV82NVN4dnlUVHhrdGFjRVhpTV9PcFBYVjRROWRydnljRFpDZzB6NUJMLWpW?oc=5"
+    },
+    {
+      "team": "girls",
+      "matchedWrestler": "",
+      "title": "Brackets: 2026 Section 2 girls' tennis individual, team tournaments full results",
+      "source": "Yahoo Sports",
+      "date": "Oct 22, 2026",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOX0tJMkt3NExvRjZPYmZ3YjkzVkZla29mMmJpdWtOT01OYi0tajRLMUdwNlNGOUYyMkdiZFhNMmNDMmFGcW5XOUdodlVXNXZCdWVVUndDbnlBNXV5TDc1cVo1S2lLSENJWTh4YkJyR1h4WUFaaHU5eG5RWkEta09mWldnLUE?oc=5"
+    },
+    {
+      "team": "girls",
+      "matchedWrestler": "",
+      "title": "Scotia-Glenville's Amurao knocks off defending sectional, state champ Chichak to win Section 2 girls' tennis title",
+      "source": "Yahoo Sports",
+      "date": "Oct 21, 2026",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPSUx4NWwxcEpOTWlCQW03YUZqSmtMYzhJM190XzBfUXpUdXRXSVZ4NWZuZHlKbm9KZ25TRHpHMmVZRHNBMktpdzhCUFQxQ3F0N0ZKck9ySmhaOGR2a0tWbDZQRzl5TzRqbUVQOEIwNXNKcjVEQ2x0NmVLRS1lMFJ4ZG43LW9jNmstNnMwTw?oc=5"
+    },
+    {
+      "team": "boys",
+      "matchedWrestler": "Eliezer Ventura",
+      "title": "215 lbs Semifinal - Eliezer Ventura, Schenectady High School vs Mariusz Bibla, Mat Assassins",
+      "source": "FloWrestling",
+      "date": "Oct 3, 2026",
+      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxORW1rNWFHUU41akdIYVF1WWtxbzc5cGgzYTNkdWJpb1RHZ0F6ZWQ1cGJVR0RuUllvTnJTSlJCek1mY1ZES20yOXBDcllMSWtNaldsTXd2emp6bEk4SlpicGtWNzRybEtkd3h5eFZnS3E3Q0c1eXRfVk8zMElhdG9MdVpJSk9BaDBJYUdFWmtyMk5zOWJvVzhFVXY3MHVDZkpFQ3NObDRBdjF2Y005WVNSRUN4RnlJdWdwaG5xOFppNktpWlJsWDNuN3RiLVI?oc=5"
+    },
+    {
+      "team": "boys",
+      "matchedWrestler": "Bladge Letlough",
+      "title": "145 lbs Round Of 16 - Bladge Letlough, Journeymen vs Dylan Wright, Milford High School",
+      "source": "FloWrestling",
+      "date": "Oct 3, 2026",
+      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQc1dLLUJ4dUxneFNMVUtPaWN1by1sUTJxSkh3YUxXZTZHcEtzT2NFaWdEMXlEd0llVTU1UWFKT3FJUS1DOXluQ0ktSDYzbU5LVVdPUnlmdkFYZHdaNm5MeFJLMU5tVTNxaE1TUmdJZnpBb2ZnWkJXY29RMTE0X0hSWFdVYW5QeDNJdlY0SC0tVjYxbG96LUV3MTZIc2wwcHpyUndLZWdsUmV2OU15MlliMUNOblRmcHRiWUZOQnVrTVZnQnZ3?oc=5"
+    },
+    {
+      "team": "girls",
+      "matchedWrestler": "",
+      "title": "122 lbs Rr Rnd 9 - Madalyn Hill, Journeymen Wrestling - Girls vs Eliana Grubb, Kraken Red - Girls",
+      "source": "FloWrestling",
+      "date": "Sep 13, 2026",
+      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNNVBid3NvTnVrbkZEZWpqYUtCRlF1ZWhhZ2F0ekRZTl80amlqRlkxbFRuMGluLS16c3NDSjJxNjU1cVNha2tOX1pCQlZqTDVZVjU2TGIxbzloQ21PTkhsS0xXU2hVU1Nidl9fbFc0TWR2VzBTRkFucnB3dDZRLXBSeGRIZTI2bEZhLVdkZ1VEV1ljZ3RHNmtjaF9MQjROaEg1Uk1md3c0TUxGQXJHV1lwcjY4MlhhMWZPMEJKcEZqM0JWRGFZZ3hNeVVZQXR3dw?oc=5"
     },
     {
       "team": "girls",
@@ -260,12 +340,52 @@
       "url": "https://grapplergold.com/featured/2026-new-york-wrestling-news-girls-dream-team/"
     },
     {
+      "team": "girls",
+      "matchedWrestler": "",
+      "title": "Shenendehowa shines at NYSPHSAA girls' wrestling championships",
+      "source": "Times Union",
+      "date": "Feb 27, 2026",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNNFN2enpJX1ItdmZRZWJoT1dxQUc0Yy1Wd0pqUlFFYWF6T3lHOXRaNGVTcm9uZnpHZlh6ekJma1F4TUVXX3ppSFVpenZ5MTB0MVYtS1ZuQzRYYURidTgwVEtTTVN4VU1JUm5MTVpuYWp5bXJURDRZS2tSSjVfWDNSQ3JmSWtoZTNERzV5dHJ0N2pRZl9MVVA3Q0lKT29Ka1A4YnNlLWRQYUw?oc=5"
+    },
+    {
+      "team": "girls",
+      "matchedWrestler": "",
+      "title": "Bella Satalino enters NYSPHSAA girls' wrestling championships with everything on the line",
+      "source": "Times Union",
+      "date": "Feb 26, 2026",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQOTVwR05FSmhZdU43UWNucGlyM1JWT3JubFM5SFpBb0xVTnpUbEFwZTBjZHpkRktKX0gyQm1hSVREbTFxdEdadE94VGRJLWRJZlBFQmliQ3hSSExYbmpmcGVLX0F5dko5YVBHNndrVEU1eVBtZ0NsUmd3THljV01YdmV2UlY5QzE3dHRtNU9tVDk4MWVJblJ1bTRRWFlUdEZyQnZpekNkdw?oc=5"
+    },
+    {
+      "team": "girls",
+      "matchedWrestler": "",
+      "title": "Section 2 girls' wrestlers carry momentum into NYSPHSAA championships",
+      "source": "Times Union",
+      "date": "Feb 23, 2026",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQOTdxb1NfRFZpSVJub0JOLUJ3Q29USmZadnVnaXNGakx5UG9xbjhyMjNEYWJvSXh1aDJJcjU2Ul9Ba09xa05FQ1RWOFZabzJsbUplVUh0YnhiQUhOcVBfTEc4eGFhMEUwNTR5R0lKaUZnS3dIcDNxTGg4bGdodkpJa05EODdabEplWHM5OU9pbHhLaTJfamVGNVNia0JDeUVlc0l4ZE80TFhwbjg?oc=5"
+    },
+    {
+      "team": "girls",
+      "matchedWrestler": "",
+      "title": "Seeds announced for Section 2 girls' wrestling state qualifier at Guilderland",
+      "source": "Times Union",
+      "date": "Feb 11, 2026",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOczZfT2hwSE93R2k2S1B4ZXJWNEZtNkZPVGh2RXJqdmpfVVJHLWMzOUdLYzNkOFlTTElLbThadEtnWktTUWIxWjN0WnIyeXdnaGFaRGlmVmhrTjNDOTR2emVYeWF6bmE5blZBcUJfajVtSk01aERWY3lsVXAtTVV4dlZmODBCVlg4Q0ticVZFdGwtNDVGUjFIOFFpdURaa040MVVTV0hFUQ?oc=5"
+    },
+    {
       "team": "boys",
       "matchedWrestler": "Bladge Letlough",
       "title": "Bladge Letlough (126) & Eliezer Ventura (215) Capture 2026 Schenectady Invitational Titles",
       "source": "CNY Wrestling Tournament Results",
       "date": "Jan 17, 2026",
       "url": "https://www.cnywrestling.com/vii/results/tournament.php?sid=316&s=2025"
+    },
+    {
+      "team": "girls",
+      "matchedWrestler": "Amy Erikson",
+      "title": "126 lbs 3rd Place - Delaney Frost, Noble vs Amy Erikson, Niskayuna-schenectady",
+      "source": "FloWrestling",
+      "date": "Jan 11, 2026",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPUGRLSEhjQ1RoNFpSM2NBRkV2eGFCN1h6c2liQ1dOWFlLc1l6YUFfa1g0d3ZlTVByUFR1bWJyMEhxNXRqeGViSEJWRVptUWh1YzRBdFM0VGs5bzNiWWI5LU9MQmJUcjVURFhtOUY5eHExM0hZbGFfMkNzbTlJZmpOWFRpUXJpSEZHT3NNZ2c5RC1HLUdJUEtXU0NubTBpc3lOUXVISW9vZDV2cEE3dm5FRGNXSU9XbnFNRnc?oc=5"
     }
   ],
   "offseasonByWrestler": {},
