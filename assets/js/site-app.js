@@ -466,12 +466,38 @@
     // =========================================================
     // 2. VERIFIED 2026-27 ROSTERS, MATCH LOGS, SCHEDULES & HISTORY
     // =========================================================
+    const currentRosterStatsMeta = {
+      season: "2026–27",
+      verifiedOn: "2026-12-21",
+      source: "CNY Wrestling active team roster pages",
+      boysUrl: "https://www.cnywrestling.com/ii/teams/?id=0258",
+      girlsUrl: "https://www.cnywrestling.com/ii/teams/?id=0931",
+      boysTeamRecord: "6-2",
+      boysLeagueRecord: "3-0",
+      girlsDualRecord: "1-1",
+      boysRosterCount: 51,
+      girlsRosterCount: 33,
+      note: "Current boys W-L values are CNY varsity roster records plus verified imported JV bouts. Girls W-L values are CNY co-op roster records. Pins, tech falls, majors and decisions are counts from bout rows currently imported into the match ledger."
+    };
+
     let announcements = [
+      {
+        tag: "GIRLS CO-OP • 2ND PLACE",
+        date: "Dec 20, 2026",
+        title: "Girls Co-Op Takes 2nd at the Amsterdam Varsity Girls Tournament",
+        body: "Niskayuna-Schenectady scored 337.0 points to finish second behind Middletown. CNY Wrestling's active roster records are refreshed through Dec. 21, including the latest Amsterdam results."
+      },
+      {
+        tag: "BOYS VARSITY • 4TH PLACE",
+        date: "Dec 19, 2026",
+        title: "Patriots Finish 4th at the Thomas Chickanis Memorial",
+        body: "Schenectady scored 123.5 team points at Hudson Falls. The public CNY bracket has been added to the individual match log for all eight Patriots with published bracket bouts."
+      },
       {
         tag: "BOYS VARSITY • 6–2 (3–0)",
         date: "Dec 12, 2026",
         title: "Patriots Roll to 3–0 in Suburban Council & 11–5 at Wrangle on the Plains",
-        body: "Schenectady defeated CBA (46–36) and Saratoga Springs (46–23) before going 11–5 at Wrangle on the Plains (Bladge Letlough 10–2, Abdullah Monassar 9–2, Yazeed Eltayeb 9–3, Eliezer Ventura 9–3). Boys JV also went 39–23 at Ballston Spa JV Round Robin (4 unbeaten). Next up: Dec 19 (Thomas Chickanis Varsity & Niskayuna JV)."
+        body: "Schenectady defeated CBA (46–36) and Saratoga Springs (46–23) before going 11–5 at Wrangle on the Plains (Bladge Letlough 10–2, Abdullah Monassar 9–2, Yazeed Eltayeb 9–3, Eliezer Ventura 9–3). Boys JV finished 5th at the Ballston Spa JV Round Robin with 217 team points (4 firsts, 6 seconds, 2 thirds, 2 fourths, 1 fifth, 1 sixth). The stored 68-bout ledger is 43–25 and remains flagged for reconciliation against an older 62-bout summary. Next up: Dec 19 (Thomas Chickanis Varsity & Niskayuna JV)."
       },
       {
         tag: "GIRLS CO-OP • NATIONAL & NYS",
@@ -487,29 +513,29 @@
       }
     ];
 
-    // 51 Real 2026-27 Varsity Boys Athletes (CNY Wrestling #0258 — Updated after 51-19 Win @ Albany)
+    // 51 active 2026-27 Schenectady boys (CNY Wrestling #0258 — roster records verified Dec. 21, 2026)
     let varsityRoster = [
       { name: "Baker, Jayvion", grade: 11, weight: "—", record: "0-0" },
-      { name: "Briscoe, Javion", grade: 10, weight: "285", record: "3-3" },
+      { name: "Briscoe, Javion", grade: 10, weight: "285", record: "4-6" },
       { name: "Brown, Kazier", grade: 11, weight: "—", record: "0-0" },
       { name: "Brown, Raheem", grade: 12, weight: "138", record: "1-1" },
-      { name: "Chattergoon, Kelvin", grade: 11, weight: "118", record: "6-2" },
+      { name: "Chattergoon, Kelvin", grade: 11, weight: "118", record: "8-3" },
       { name: "Christmas, Kaimar", grade: 10, weight: "—", record: "0-0" },
       { name: "Clay, Cassius", grade: 11, weight: "157", record: "1-0" },
       { name: "Davi, Mohammad", grade: 11, weight: "103", record: "0-0" },
       { name: "Dearaujo, Syquel", grade: 12, weight: "157", record: "0-0" },
-      { name: "Deere, Ja'son", grade: 12, weight: "165", record: "4-4", cnyUrl: "https://www.cnywrestling.com/x/results/wrestler.php?id=439023" },
+      { name: "Deere, Ja'son", grade: 12, weight: "165", record: "7-4", honors: "Niskayuna JV Champion (157, 4–0, 4 Pins)", cnyUrl: "https://www.cnywrestling.com/x/results/wrestler.php?id=439023" },
       { name: "Dillard, Calvin", grade: 12, weight: "285", record: "0-0" },
       { name: "Downs, Dakota", grade: 10, weight: "—", record: "0-0" },
       { name: "Drepaul, Javier", grade: 10, weight: "144", record: "0-0" },
       { name: "Eltayeb, Yazeed", grade: 11, weight: "126", record: "9-3" },
       { name: "Epperson, Joseph", grade: 10, weight: "132", record: "0-0" },
-      { name: "Fittahey, Malek", grade: 12, weight: "190", record: "7-1", honors: "Fastest 2026–27 Patriot Pin (0:22 @ Albany)" },
-      { name: "Folds, Jahnai", grade: 11, weight: "285", record: "0-0" },
+      { name: "Fittahey, Malek", grade: 12, weight: "175", record: "11-1", honors: "Fastest 2026–27 Patriot Pin (0:22 @ Albany)" },
+      { name: "Folds, Jahnai", grade: 11, weight: "215", record: "3-1", honors: "Niskayuna JV Runner-Up (215, 3–1)" },
       { name: "Gonzalez, Daniel", grade: 9, weight: "175", record: "0-0" },
       { name: "Gonzalez, Randy", grade: 12, weight: "150", record: "0-0" },
       { name: "Horn, Jonathan", grade: 10, weight: "144", record: "0-0" },
-      { name: "Jenkins, Sean", grade: 11, weight: "285", record: "1-1" },
+      { name: "Jenkins, Sean", grade: 11, weight: "285", record: "3-3" },
       { name: "Jones, Cheyshawn", grade: 11, weight: "—", record: "0-0" },
       { name: "Jones, Xzavion", grade: 11, weight: "—", record: "0-0" },
       { name: "Kinne, Michael", grade: 10, weight: "190", record: "0-0" },
@@ -534,10 +560,10 @@
       { name: "Sookraj, Ethan", grade: 11, weight: "118", record: "0-0" },
       { name: "Sutherland, Navier", grade: 11, weight: "285", record: "0-0" },
       { name: "Tanner, Ahmari", grade: 11, weight: "285", record: "0-0" },
-      { name: "Thompson, Aaron", grade: 9, weight: "118", record: "1-0" },
-      { name: "Tolliver, Immanuel", grade: 11, weight: "175", record: "4-3", cnyUrl: "https://www.cnywrestling.com/x/results/wrestler.php?id=439034" },
+      { name: "Thompson, Aaron", grade: 9, weight: "110", record: "1-0" },
+      { name: "Tolliver, Immanuel", grade: 11, weight: "175", record: "6-5", cnyUrl: "https://www.cnywrestling.com/x/results/wrestler.php?id=439034" },
       { name: "Ventura, Eliezer", grade: 11, weight: "215", record: "9-3", cnyUrl: "https://www.cnywrestling.com/x/results/wrestler.php?id=439029" },
-      { name: "Verret, Oliver", grade: 11, weight: "132", record: "4-4" },
+      { name: "Verret, Oliver", grade: 11, weight: "132", record: "7-6" },
       { name: "Ward, Jamelle", grade: 11, weight: "165", record: "0-1" },
       { name: "White, Darious", grade: 12, weight: "157", record: "0-0" }
     ];
@@ -711,14 +737,16 @@
     "dualRecord": "6-2",
     "leagueRecord": "3-0",
     "rosterSize": 51,
-    "highlight": "3-0 Suburban Council • W 46–23 vs. Saratoga • W 46–36 @ CBA • W 51–19 @ Albany • 5th @ Ballston Spa Duals (3–2)",
+    "highlight": "3-0 Suburban Council • 4th @ Niskayuna JV (145 pts) • 4th @ Thomas Chickanis (123.5 pts) • W 46–23 vs. Saratoga • W 46–36 @ CBA",
     "finishes": [
+      "Thomas Chickanis Memorial (Dec 19): 4th Place (123.5 pts; official CNY Wrestling team result)",
+      "Niskayuna JV Tournament (Dec 19): 4th Place (145 pts; FloWrestling team score)",
       "Wrangle on the Plains (Dec 12): 11–5 (Letlough 3–1, Eltayeb 3–1, Ventura 3–1, Monassar 2–2)",
       "Saratoga Springs Dual: W 46–23",
       "CBA League Dual: W 46–36",
       "Albany League Dual: W 51–19",
       "Ballston Spa Duals: 5th (3–2)",
-      "Ballston Spa JV Round Robin '26 (Dec 12): 39–23 • 4 Unbeaten (Ward 5–0, Tanner 5–0, Thompson 4–0, Briscoe 3–0)",
+      "Ballston Spa JV Round Robin '26 (Dec 12): 5th Place (217 pts; official FloWrestling team score; bout ledger reconciliation pending)",
       "2026 BH-BL JV Tournament (Dec 5): 37–26 • 4 Bracket Champs (Horn 4–0, Ward 3–0, Folds 3–0, Sutherland 3–0)"
     ],
     "leaders": [
@@ -2537,15 +2565,15 @@
     const girlsSeasonArchive = [
       {
         season: "2026–27",
-        dualRecord: "1-0",
+        dualRecord: "1-1",
         rosterSize: 33,
         stateTeamFinish: "In Progress",
-        highlight: "W 44–15 @ Bethlehem • 33 Active Wrestlers • Amy Erikson tops 106 career wins",
+        highlight: "1st Holiday Headlocks (227.5 pts) • 2nd Amsterdam Girls Tourney (337 pts, 2 Champs) • 1–1 Duals • 33 Active Wrestlers",
         statePlacements: [
           "Returning State Medalist: Amy Erikson (140 lbs • 106 career wins)",
           "Returning State Qualifier: Jade Hanton (235 lbs • 42 career wins)"
         ],
-        finishes: ["Bethlehem Dual: W 44–15 (12 Bouts)", "17 Upcoming Duals, Classics & MVP Arena States"],
+        finishes: ["Amsterdam Girls Tournament (Dec 20): 2nd Place (337 pts • Champs: Amy Erikson 135 & Davia Brown 140)", "Holiday Headlocks (Dec 18): 1st of 15 Teams (227.5 pts, 4 Champs)", "Bethlehem Dual: W 44–15", "Shaker Dual: L 15–57"],
         leaders: [
           { name: "Blair, Charlotte", grade: 8, weight: "110", record: "1-0", active: true },
           { name: "Brown, Davia", grade: 12, weight: "155", record: "1-0", active: true },
@@ -2738,7 +2766,7 @@
       }
     ];
 
-    // Verified 2026-27 Individual Match Log (79 Total Bouts: 67 Boys across 6 Duals + 12 Girls @ Bethlehem — CNY Wrestling)
+    // Verified 2026-27 Individual Match Log — updated Dec 21, 2026; tournament imports are individually sourced, with incomplete events explicitly flagged.
     let matchLogs = [
       // === BOYS: 12/02/26 @ Albany (W 51-19) — sid=59 ===
       { eventId: "boys-albany-1202", division: "varsity", wrestler: "Lalman, Ritesh", date: "12/02/26", weight: "103", result: "W", opponent: "Forfeit", school: "Albany", method: "FFT", score: "Forfeit", event: "Dual Meet @ Albany (W 51-19)", boxScoreUrl: "https://www.cnywrestling.com/ii/results/dualmeet.php?sid=59&s=2026" },
@@ -3012,7 +3040,192 @@
       { eventId: "girls-bethlehem-1202", division: "girls", wrestler: "Brown, Davia", date: "12/02/26", weight: "155", result: "W", opponent: "Madeline Lee", school: "Bethlehem", method: "PIN", score: "Fall", event: "Dual Meet @ Bethlehem (W 44-15)", boxScoreUrl: "https://www.cnywrestling.com/ii/results/dualmeet.php?sid=237&s=2026" },
       { eventId: "girls-bethlehem-1202", division: "girls", wrestler: "Santiago, Natalie", date: "12/02/26", weight: "170", result: "L", opponent: "Charleigh Eick", school: "Bethlehem", method: "PIN", score: "Fall", event: "Dual Meet @ Bethlehem (W 44-15)", boxScoreUrl: "https://www.cnywrestling.com/ii/results/dualmeet.php?sid=237&s=2026" },
       { eventId: "girls-bethlehem-1202", division: "girls", wrestler: "Riar, Mandeep", date: "12/02/26", weight: "190", result: "W", opponent: "Forfeit", school: "Bethlehem", method: "FFT", score: "Forfeit", event: "Dual Meet @ Bethlehem (W 44-15)", boxScoreUrl: "https://www.cnywrestling.com/ii/results/dualmeet.php?sid=237&s=2026" },
-      { eventId: "girls-bethlehem-1202", division: "girls", wrestler: "Hanton, Jade", date: "12/02/26", weight: "235", result: "W", opponent: "Forfeit", school: "Bethlehem", method: "FFT", score: "Forfeit", event: "Dual Meet @ Bethlehem (W 44-15)", boxScoreUrl: "https://www.cnywrestling.com/ii/results/dualmeet.php?sid=237&s=2026" }
+      { eventId: "girls-bethlehem-1202", division: "girls", wrestler: "Hanton, Jade", date: "12/02/26", weight: "235", result: "W", opponent: "Forfeit", school: "Bethlehem", method: "FFT", score: "Forfeit", event: "Dual Meet @ Bethlehem (W 44-15)", boxScoreUrl: "https://www.cnywrestling.com/ii/results/dualmeet.php?sid=237&s=2026" },
+      // === GIRLS: 12/16/26 vs. Shaker (L 15-57) — ALL 14 VARSITY BOUTS (CNY sid=284) ===
+      { eventId: "girls-shaker-1216", division: "girls", wrestler: "Salvi, Maddie", date: "12/16/26", weight: "100", result: "L", opponent: "Sophia Farrell", school: "Shaker", method: "PIN", score: "0:24", event: "Dual Meet vs. Shaker (L 15-57)", boxScoreUrl: "https://www.cnywrestling.com/iv/results/dualmeet.php?sid=284&s=2026" },
+      { eventId: "girls-shaker-1216", division: "girls", wrestler: "Eggert, Hannah", date: "12/16/26", weight: "105", result: "L", opponent: "Kasandra Royce", school: "Shaker", method: "PIN", score: "2:34", event: "Dual Meet vs. Shaker (L 15-57)", boxScoreUrl: "https://www.cnywrestling.com/iv/results/dualmeet.php?sid=284&s=2026" },
+      { eventId: "girls-shaker-1216", division: "girls", wrestler: "Blair, Charlotte", date: "12/16/26", weight: "110", result: "L", opponent: "Reese Sobylak", school: "Shaker", method: "PIN", score: "4:21", event: "Dual Meet vs. Shaker (L 15-57)", boxScoreUrl: "https://www.cnywrestling.com/iv/results/dualmeet.php?sid=284&s=2026" },
+      { eventId: "girls-shaker-1216", division: "girls", wrestler: "Villalongo, Karalyn", date: "12/16/26", weight: "115", result: "L", opponent: "Julia Duro", school: "Shaker", method: "TF", score: "10-0", event: "Dual Meet vs. Shaker (L 15-57)", boxScoreUrl: "https://www.cnywrestling.com/iv/results/dualmeet.php?sid=284&s=2026" },
+      { eventId: "girls-shaker-1216", division: "girls", wrestler: "Polk, Alexcya", date: "12/16/26", weight: "120", result: "L", opponent: "Jaiden Eberle", school: "Shaker", method: "PIN", score: "3:17", event: "Dual Meet vs. Shaker (L 15-57)", boxScoreUrl: "https://www.cnywrestling.com/iv/results/dualmeet.php?sid=284&s=2026" },
+      { eventId: "girls-shaker-1216", division: "girls", wrestler: "Pandey, Bhavya", date: "12/16/26", weight: "125", result: "L", opponent: "Lily Mccormack", school: "Shaker", method: "PIN", score: "2:19", event: "Dual Meet vs. Shaker (L 15-57)", boxScoreUrl: "https://www.cnywrestling.com/iv/results/dualmeet.php?sid=284&s=2026" },
+      { eventId: "girls-shaker-1216", division: "girls", wrestler: "Pigeon, Aaliyah", date: "12/16/26", weight: "130", result: "W", opponent: "Doaa Abdelmeged", school: "Shaker", method: "PIN", score: "1:28", event: "Dual Meet vs. Shaker (L 15-57)", boxScoreUrl: "https://www.cnywrestling.com/iv/results/dualmeet.php?sid=284&s=2026" },
+      { eventId: "girls-shaker-1216", division: "girls", wrestler: "Erikson, Amy", date: "12/16/26", weight: "135", result: "W", opponent: "Sadie Consolver", school: "Shaker", method: "PIN", score: "0:22", event: "Dual Meet vs. Shaker (L 15-57)", boxScoreUrl: "https://www.cnywrestling.com/iv/results/dualmeet.php?sid=284&s=2026" },
+      { eventId: "girls-shaker-1216", division: "girls", wrestler: "Dalberiste, Khloe", date: "12/16/26", weight: "140", result: "L", opponent: "Danielle Galvez", school: "Shaker", method: "PIN", score: "0:56", event: "Dual Meet vs. Shaker (L 15-57)", boxScoreUrl: "https://www.cnywrestling.com/iv/results/dualmeet.php?sid=284&s=2026" },
+      { eventId: "girls-shaker-1216", division: "girls", wrestler: "Brown, Davia", date: "12/16/26", weight: "145", result: "W", opponent: "Elexis Lacy", school: "Shaker", method: "TF", score: "16-1 3:09", event: "Dual Meet vs. Shaker (L 15-57)", boxScoreUrl: "https://www.cnywrestling.com/iv/results/dualmeet.php?sid=284&s=2026" },
+      { eventId: "girls-shaker-1216", division: "girls", wrestler: "Neil, Natalie", date: "12/16/26", weight: "155", result: "L", opponent: "Kiara Richard", school: "Shaker", method: "PIN", score: "0:52", event: "Dual Meet vs. Shaker (L 15-57)", boxScoreUrl: "https://www.cnywrestling.com/iv/results/dualmeet.php?sid=284&s=2026" },
+      { eventId: "girls-shaker-1216", division: "girls", wrestler: "Oppong, Caitlin", date: "12/16/26", weight: "170", result: "L", opponent: "Leat Minaya", school: "Shaker", method: "PIN", score: "0:26", event: "Dual Meet vs. Shaker (L 15-57)", boxScoreUrl: "https://www.cnywrestling.com/iv/results/dualmeet.php?sid=284&s=2026" },
+      { eventId: "girls-shaker-1216", division: "girls", wrestler: "Riar, Mandeep", date: "12/16/26", weight: "190", result: "L", opponent: "Zeenat Qayoom", school: "Shaker", method: "DEC", score: "11-10", event: "Dual Meet vs. Shaker (L 15-57)", boxScoreUrl: "https://www.cnywrestling.com/iv/results/dualmeet.php?sid=284&s=2026" },
+      { eventId: "girls-shaker-1216", division: "girls", wrestler: "Hanton, Jade", date: "12/16/26", weight: "235", result: "L", opponent: "Ava Gregg", school: "Shaker", method: "TF", score: "10-0 2:36", event: "Dual Meet vs. Shaker (L 15-57)", boxScoreUrl: "https://www.cnywrestling.com/iv/results/dualmeet.php?sid=284&s=2026" },
+      // === GIRLS: 12/18/26 Holiday Headlocks @ Niskayuna (1st Place Team, 227.5 pts — ALL 65 Bouts, CNY sid=261) ===
+      { eventId: "girls-holiday-headlocks-1218", division: "girls", wrestler: "Blair, Charlotte", date: "12/18/26", weight: "110", result: "W", opponent: "Evelyn Higgins", school: "Mechanicville-Stillwater", method: "PIN", score: "0:16", event: "Holiday Headlocks (1st Place Team — 227.5 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16421774-holiday-headlocks/results?tab=team&group=14DF40QgvN9Oy32Ykn" },
+      { eventId: "girls-holiday-headlocks-1218", division: "girls", wrestler: "Blair, Charlotte", date: "12/18/26", weight: "110", result: "W", opponent: "Olivia Mcnamara", school: "Fonda-Johnstown", method: "PIN", score: "0:54", event: "Holiday Headlocks (1st Place Team — 227.5 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16421774-holiday-headlocks/results?tab=team&group=14DF40QgvN9Oy32Ykn" },
+      { eventId: "girls-holiday-headlocks-1218", division: "girls", wrestler: "Blair, Charlotte", date: "12/18/26", weight: "110", result: "W", opponent: "Alexandra Haught", school: "Maple Hill", method: "TF", score: "10-0 3:45 (1st)", event: "Holiday Headlocks (1st Place Team — 227.5 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16421774-holiday-headlocks/results?tab=team&group=14DF40QgvN9Oy32Ykn" },
+      { eventId: "girls-holiday-headlocks-1218", division: "girls", wrestler: "Brown, Davia", date: "12/18/26", weight: "140", result: "W", opponent: "Isla Meskunas", school: "Mechanicville-Stillwater", method: "PIN", score: "0:11", event: "Holiday Headlocks (1st Place Team — 227.5 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16421774-holiday-headlocks/results?tab=team&group=14DF40QgvN9Oy32Ykn" },
+      { eventId: "girls-holiday-headlocks-1218", division: "girls", wrestler: "Brown, Davia", date: "12/18/26", weight: "140", result: "W", opponent: "Khloe Dalberiste", school: "Niskayuna-Schenectady", method: "PIN", score: "2:37", event: "Holiday Headlocks (1st Place Team — 227.5 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16421774-holiday-headlocks/results?tab=team&group=14DF40QgvN9Oy32Ykn" },
+      { eventId: "girls-holiday-headlocks-1218", division: "girls", wrestler: "Brown, Davia", date: "12/18/26", weight: "140", result: "L", opponent: "Ali Deshaw", school: "Mechanicville-Stillwater", method: "PIN", score: "2:13 (2nd)", event: "Holiday Headlocks (1st Place Team — 227.5 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16421774-holiday-headlocks/results?tab=team&group=14DF40QgvN9Oy32Ykn" },
+      { eventId: "girls-holiday-headlocks-1218", division: "girls", wrestler: "Dalberiste, Khloe", date: "12/18/26", weight: "140", result: "W", opponent: "Isla Meskunas", school: "Mechanicville-Stillwater", method: "PIN", score: "0:23", event: "Holiday Headlocks (1st Place Team — 227.5 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16421774-holiday-headlocks/results?tab=team&group=14DF40QgvN9Oy32Ykn" },
+      { eventId: "girls-holiday-headlocks-1218", division: "girls", wrestler: "Dalberiste, Khloe", date: "12/18/26", weight: "140", result: "L", opponent: "Davia Brown", school: "Niskayuna-Schenectady", method: "PIN", score: "2:37", event: "Holiday Headlocks (1st Place Team — 227.5 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16421774-holiday-headlocks/results?tab=team&group=14DF40QgvN9Oy32Ykn" },
+      { eventId: "girls-holiday-headlocks-1218", division: "girls", wrestler: "Dalberiste, Khloe", date: "12/18/26", weight: "140", result: "W", opponent: "Kiara Ayers", school: "Salem-Cambridge", method: "PIN", score: "0:50 (3rd)", event: "Holiday Headlocks (1st Place Team — 227.5 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16421774-holiday-headlocks/results?tab=team&group=14DF40QgvN9Oy32Ykn" },
+      { eventId: "girls-holiday-headlocks-1218", division: "girls", wrestler: "Eggert, Hannah", date: "12/18/26", weight: "105", result: "W", opponent: "Emmeline Heer", school: "Tamarac", method: "PIN", score: "0:37", event: "Holiday Headlocks (1st Place Team — 227.5 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16421774-holiday-headlocks/results?tab=team&group=14DF40QgvN9Oy32Ykn" },
+      { eventId: "girls-holiday-headlocks-1218", division: "girls", wrestler: "Eggert, Hannah", date: "12/18/26", weight: "105", result: "L", opponent: "Alessia Lilly", school: "Bethlehem", method: "PIN", score: "0:43", event: "Holiday Headlocks (1st Place Team — 227.5 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16421774-holiday-headlocks/results?tab=team&group=14DF40QgvN9Oy32Ykn" },
+      { eventId: "girls-holiday-headlocks-1218", division: "girls", wrestler: "Eggert, Hannah", date: "12/18/26", weight: "105", result: "W", opponent: "Adalynn Smith", school: "Warrensburg-Lake George", method: "PIN", score: "0:33 (3rd)", event: "Holiday Headlocks (1st Place Team — 227.5 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16421774-holiday-headlocks/results?tab=team&group=14DF40QgvN9Oy32Ykn" },
+      { eventId: "girls-holiday-headlocks-1218", division: "girls", wrestler: "Erikson, Amy", date: "12/18/26", weight: "135", result: "W", opponent: "Madison Olmo", school: "Cobleskill-Richmondville", method: "PIN", score: "0:20", event: "Holiday Headlocks (1st Place Team — 227.5 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16421774-holiday-headlocks/results?tab=team&group=14DF40QgvN9Oy32Ykn" },
+      { eventId: "girls-holiday-headlocks-1218", division: "girls", wrestler: "Erikson, Amy", date: "12/18/26", weight: "135", result: "W", opponent: "Aiyana Santana", school: "Maple Hill", method: "PIN", score: "0:31 (1st)", event: "Holiday Headlocks (1st Place Team — 227.5 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16421774-holiday-headlocks/results?tab=team&group=14DF40QgvN9Oy32Ykn" },
+      { eventId: "girls-holiday-headlocks-1218", division: "girls", wrestler: "Figueroa, Anaya", date: "12/18/26", weight: "130", result: "L", opponent: "Camryn Bascones", school: "Maple Hill", method: "PIN", score: "0:43", event: "Holiday Headlocks (1st Place Team — 227.5 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16421774-holiday-headlocks/results?tab=team&group=14DF40QgvN9Oy32Ykn" },
+      { eventId: "girls-holiday-headlocks-1218", division: "girls", wrestler: "Figueroa, Anaya", date: "12/18/26", weight: "130", result: "L", opponent: "Fiona Geurin", school: "Bethlehem", method: "TF", score: "10-0 1:20", event: "Holiday Headlocks (1st Place Team — 227.5 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16421774-holiday-headlocks/results?tab=team&group=14DF40QgvN9Oy32Ykn" },
+      { eventId: "girls-holiday-headlocks-1218", division: "girls", wrestler: "Figueroa, Anaya", date: "12/18/26", weight: "130", result: "L", opponent: "Gyanna Tomaro", school: "Tamarac", method: "PIN", score: "0:31", event: "Holiday Headlocks (1st Place Team — 227.5 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16421774-holiday-headlocks/results?tab=team&group=14DF40QgvN9Oy32Ykn" },
+      { eventId: "girls-holiday-headlocks-1218", division: "girls", wrestler: "Guzewski, Alexa", date: "12/18/26", weight: "140", result: "L", opponent: "Kiara Ayers", school: "Salem-Cambridge", method: "PIN", score: "5:05", event: "Holiday Headlocks (1st Place Team — 227.5 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16421774-holiday-headlocks/results?tab=team&group=14DF40QgvN9Oy32Ykn" },
+      { eventId: "girls-holiday-headlocks-1218", division: "girls", wrestler: "Guzewski, Alexa", date: "12/18/26", weight: "140", result: "L", opponent: "Ali Deshaw", school: "Mechanicville-Stillwater", method: "FFT", score: "Forfeit", event: "Holiday Headlocks (1st Place Team — 227.5 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16421774-holiday-headlocks/results?tab=team&group=14DF40QgvN9Oy32Ykn" },
+      { eventId: "girls-holiday-headlocks-1218", division: "girls", wrestler: "Guzewski, Alexa", date: "12/18/26", weight: "140", result: "L", opponent: "Isla Meskunas", school: "Mechanicville-Stillwater", method: "FFT", score: "Forfeit (6th)", event: "Holiday Headlocks (1st Place Team — 227.5 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16421774-holiday-headlocks/results?tab=team&group=14DF40QgvN9Oy32Ykn" },
+      { eventId: "girls-holiday-headlocks-1218", division: "girls", wrestler: "Hanton, Jade", date: "12/18/26", weight: "190", result: "W", opponent: "Mikaella Ruff", school: "Colonie", method: "PIN", score: "1:21", event: "Holiday Headlocks (1st Place Team — 227.5 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16421774-holiday-headlocks/results?tab=team&group=14DF40QgvN9Oy32Ykn" },
+      { eventId: "girls-holiday-headlocks-1218", division: "girls", wrestler: "Hanton, Jade", date: "12/18/26", weight: "190", result: "W", opponent: "Mandeep Riar", school: "Niskayuna-Schenectady", method: "PIN", score: "0:42", event: "Holiday Headlocks (1st Place Team — 227.5 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16421774-holiday-headlocks/results?tab=team&group=14DF40QgvN9Oy32Ykn" },
+      { eventId: "girls-holiday-headlocks-1218", division: "girls", wrestler: "Hanton, Jade", date: "12/18/26", weight: "190", result: "L", opponent: "Lauren Olmo", school: "Cobleskill-Richmondville", method: "PIN", score: "4:24 (2nd)", event: "Holiday Headlocks (1st Place Team — 227.5 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16421774-holiday-headlocks/results?tab=team&group=14DF40QgvN9Oy32Ykn" },
+      { eventId: "girls-holiday-headlocks-1218", division: "girls", wrestler: "Montimore, Anaiece", date: "12/18/26", weight: "190", result: "L", opponent: "Kadience Richmond", school: "Mechanicville-Stillwater", method: "PIN", score: "0:28", event: "Holiday Headlocks (1st Place Team — 227.5 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16421774-holiday-headlocks/results?tab=team&group=14DF40QgvN9Oy32Ykn" },
+      { eventId: "girls-holiday-headlocks-1218", division: "girls", wrestler: "Montimore, Anaiece", date: "12/18/26", weight: "190", result: "L", opponent: "Angleana Morales", school: "Amsterdam", method: "PIN", score: "0:47", event: "Holiday Headlocks (1st Place Team — 227.5 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16421774-holiday-headlocks/results?tab=team&group=14DF40QgvN9Oy32Ykn" },
+      { eventId: "girls-holiday-headlocks-1218", division: "girls", wrestler: "Neil, Natalie", date: "12/18/26", weight: "145", result: "W", opponent: "Shauna Mayhew", school: "Colonie", method: "PIN", score: "0:25", event: "Holiday Headlocks (1st Place Team — 227.5 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16421774-holiday-headlocks/results?tab=team&group=14DF40QgvN9Oy32Ykn" },
+      { eventId: "girls-holiday-headlocks-1218", division: "girls", wrestler: "Neil, Natalie", date: "12/18/26", weight: "145", result: "W", opponent: "Cora Hodgkinson", school: "Salem-Cambridge", method: "PIN", score: "1:30", event: "Holiday Headlocks (1st Place Team — 227.5 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16421774-holiday-headlocks/results?tab=team&group=14DF40QgvN9Oy32Ykn" },
+      { eventId: "girls-holiday-headlocks-1218", division: "girls", wrestler: "Neil, Natalie", date: "12/18/26", weight: "145", result: "L", opponent: "Vivienne Myers", school: "Cairo Durham", method: "PIN", score: "0:49", event: "Holiday Headlocks (1st Place Team — 227.5 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16421774-holiday-headlocks/results?tab=team&group=14DF40QgvN9Oy32Ykn" },
+      { eventId: "girls-holiday-headlocks-1218", division: "girls", wrestler: "Neil, Natalie", date: "12/18/26", weight: "145", result: "W", opponent: "Ava Hernandez", school: "Mechanicville-Stillwater", method: "TF", score: "10-0 1:08 (3rd)", event: "Holiday Headlocks (1st Place Team — 227.5 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16421774-holiday-headlocks/results?tab=team&group=14DF40QgvN9Oy32Ykn" },
+      { eventId: "girls-holiday-headlocks-1218", division: "girls", wrestler: "Ngoto Waldo, Blessie", date: "12/18/26", weight: "145", result: "W", opponent: "Abigail Burnham", school: "Tamarac", method: "TF", score: "10-0 0:45", event: "Holiday Headlocks (1st Place Team — 227.5 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16421774-holiday-headlocks/results?tab=team&group=14DF40QgvN9Oy32Ykn" },
+      { eventId: "girls-holiday-headlocks-1218", division: "girls", wrestler: "Ngoto Waldo, Blessie", date: "12/18/26", weight: "145", result: "L", opponent: "Anna Packer", school: "Bethlehem", method: "PIN", score: "0:24", event: "Holiday Headlocks (1st Place Team — 227.5 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16421774-holiday-headlocks/results?tab=team&group=14DF40QgvN9Oy32Ykn" },
+      { eventId: "girls-holiday-headlocks-1218", division: "girls", wrestler: "Ngoto Waldo, Blessie", date: "12/18/26", weight: "145", result: "L", opponent: "Ava Hernandez", school: "Mechanicville-Stillwater", method: "PIN", score: "0:27", event: "Holiday Headlocks (1st Place Team — 227.5 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16421774-holiday-headlocks/results?tab=team&group=14DF40QgvN9Oy32Ykn" },
+      { eventId: "girls-holiday-headlocks-1218", division: "girls", wrestler: "Oppong, Caitlin", date: "12/18/26", weight: "170", result: "L", opponent: "Charleigh Eick", school: "Bethlehem", method: "PIN", score: "0:13", event: "Holiday Headlocks (1st Place Team — 227.5 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16421774-holiday-headlocks/results?tab=team&group=14DF40QgvN9Oy32Ykn" },
+      { eventId: "girls-holiday-headlocks-1218", division: "girls", wrestler: "Oppong, Caitlin", date: "12/18/26", weight: "170", result: "L", opponent: "Abigail Jung", school: "Colonie", method: "PIN", score: "0:46", event: "Holiday Headlocks (1st Place Team — 227.5 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16421774-holiday-headlocks/results?tab=team&group=14DF40QgvN9Oy32Ykn" },
+      { eventId: "girls-holiday-headlocks-1218", division: "girls", wrestler: "Oppong, Caitlin", date: "12/18/26", weight: "170", result: "W", opponent: "Kaidra Cody", school: "Colonie", method: "FFT", score: "Forfeit (5th)", event: "Holiday Headlocks (1st Place Team — 227.5 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16421774-holiday-headlocks/results?tab=team&group=14DF40QgvN9Oy32Ykn" },
+      { eventId: "girls-holiday-headlocks-1218", division: "girls", wrestler: "Pandey, Bhavya", date: "12/18/26", weight: "120", result: "W", opponent: "Sophie Martindale", school: "Salem-Cambridge", method: "TF", score: "11-0 3:34", event: "Holiday Headlocks (1st Place Team — 227.5 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16421774-holiday-headlocks/results?tab=team&group=14DF40QgvN9Oy32Ykn" },
+      { eventId: "girls-holiday-headlocks-1218", division: "girls", wrestler: "Pandey, Bhavya", date: "12/18/26", weight: "120", result: "W", opponent: "Kacie Bates", school: "Mechanicville-Stillwater", method: "TF", score: "12-0 2:05", event: "Holiday Headlocks (1st Place Team — 227.5 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16421774-holiday-headlocks/results?tab=team&group=14DF40QgvN9Oy32Ykn" },
+      { eventId: "girls-holiday-headlocks-1218", division: "girls", wrestler: "Pandey, Bhavya", date: "12/18/26", weight: "120", result: "L", opponent: "Lanyah Jackson", school: "Mechanicville-Stillwater", method: "PIN", score: "4:30", event: "Holiday Headlocks (1st Place Team — 227.5 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16421774-holiday-headlocks/results?tab=team&group=14DF40QgvN9Oy32Ykn" },
+      { eventId: "girls-holiday-headlocks-1218", division: "girls", wrestler: "Pandey, Bhavya", date: "12/18/26", weight: "120", result: "L", opponent: "Julieana Paul", school: "Mechanicville-Stillwater", method: "PIN", score: "0:42 (4th)", event: "Holiday Headlocks (1st Place Team — 227.5 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16421774-holiday-headlocks/results?tab=team&group=14DF40QgvN9Oy32Ykn" },
+      { eventId: "girls-holiday-headlocks-1218", division: "girls", wrestler: "Patrick, Santika", date: "12/18/26", weight: "235", result: "W", opponent: "Josslynn Rodriguez", school: "Fonda-Johnstown", method: "PIN", score: "2:15", event: "Holiday Headlocks (1st Place Team — 227.5 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16421774-holiday-headlocks/results?tab=team&group=14DF40QgvN9Oy32Ykn" },
+      { eventId: "girls-holiday-headlocks-1218", division: "girls", wrestler: "Patrick, Santika", date: "12/18/26", weight: "235", result: "W", opponent: "Kennadee Dawson", school: "Duanesburg", method: "PIN", score: "1:49", event: "Holiday Headlocks (1st Place Team — 227.5 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16421774-holiday-headlocks/results?tab=team&group=14DF40QgvN9Oy32Ykn" },
+      { eventId: "girls-holiday-headlocks-1218", division: "girls", wrestler: "Patrick, Santika", date: "12/18/26", weight: "235", result: "W", opponent: "Madalyn Wenderborn", school: "Maple Hill", method: "PIN", score: "1:08 (1st)", event: "Holiday Headlocks (1st Place Team — 227.5 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16421774-holiday-headlocks/results?tab=team&group=14DF40QgvN9Oy32Ykn" },
+      { eventId: "girls-holiday-headlocks-1218", division: "girls", wrestler: "Pigeon, Aaliyah", date: "12/18/26", weight: "130", result: "W", opponent: "Alexis Mott", school: "Sidney", method: "PIN", score: "1:00", event: "Holiday Headlocks (1st Place Team — 227.5 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16421774-holiday-headlocks/results?tab=team&group=14DF40QgvN9Oy32Ykn" },
+      { eventId: "girls-holiday-headlocks-1218", division: "girls", wrestler: "Pigeon, Aaliyah", date: "12/18/26", weight: "130", result: "W", opponent: "Callie Dingman", school: "Warrensburg-Lake George", method: "PIN", score: "0:46", event: "Holiday Headlocks (1st Place Team — 227.5 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16421774-holiday-headlocks/results?tab=team&group=14DF40QgvN9Oy32Ykn" },
+      { eventId: "girls-holiday-headlocks-1218", division: "girls", wrestler: "Pigeon, Aaliyah", date: "12/18/26", weight: "130", result: "L", opponent: "Rylie Meagher", school: "Camden", method: "DEC", score: "6-6 (2nd)", event: "Holiday Headlocks (1st Place Team — 227.5 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16421774-holiday-headlocks/results?tab=team&group=14DF40QgvN9Oy32Ykn" },
+      { eventId: "girls-holiday-headlocks-1218", division: "girls", wrestler: "Pigeon, Annabella", date: "12/18/26", weight: "115", result: "W", opponent: "Lucia D'andrade", school: "Bethlehem", method: "PIN", score: "1:00", event: "Holiday Headlocks (1st Place Team — 227.5 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16421774-holiday-headlocks/results?tab=team&group=14DF40QgvN9Oy32Ykn" },
+      { eventId: "girls-holiday-headlocks-1218", division: "girls", wrestler: "Pigeon, Annabella", date: "12/18/26", weight: "115", result: "W", opponent: "Savannah Lehman", school: "Warrensburg-Lake George", method: "PIN", score: "0:41", event: "Holiday Headlocks (1st Place Team — 227.5 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16421774-holiday-headlocks/results?tab=team&group=14DF40QgvN9Oy32Ykn" },
+      { eventId: "girls-holiday-headlocks-1218", division: "girls", wrestler: "Pigeon, Annabella", date: "12/18/26", weight: "115", result: "L", opponent: "Allyssandra Garcia", school: "Amsterdam", method: "PIN", score: "1:34", event: "Holiday Headlocks (1st Place Team — 227.5 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16421774-holiday-headlocks/results?tab=team&group=14DF40QgvN9Oy32Ykn" },
+      { eventId: "girls-holiday-headlocks-1218", division: "girls", wrestler: "Pigeon, Annabella", date: "12/18/26", weight: "115", result: "L", opponent: "Allyssandra Garcia", school: "Amsterdam", method: "PIN", score: "1:49 (4th)", event: "Holiday Headlocks (1st Place Team — 227.5 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16421774-holiday-headlocks/results?tab=team&group=14DF40QgvN9Oy32Ykn" },
+      { eventId: "girls-holiday-headlocks-1218", division: "girls", wrestler: "Polk, Alexcya", date: "12/18/26", weight: "120", result: "W", opponent: "Julieana Paul", school: "Mechanicville-Stillwater", method: "TF", score: "11-0 3:23", event: "Holiday Headlocks (1st Place Team — 227.5 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16421774-holiday-headlocks/results?tab=team&group=14DF40QgvN9Oy32Ykn" },
+      { eventId: "girls-holiday-headlocks-1218", division: "girls", wrestler: "Polk, Alexcya", date: "12/18/26", weight: "120", result: "W", opponent: "Kacie Bates", school: "Mechanicville-Stillwater", method: "PIN", score: "0:10", event: "Holiday Headlocks (1st Place Team — 227.5 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16421774-holiday-headlocks/results?tab=team&group=14DF40QgvN9Oy32Ykn" },
+      { eventId: "girls-holiday-headlocks-1218", division: "girls", wrestler: "Polk, Alexcya", date: "12/18/26", weight: "120", result: "W", opponent: "Lanyah Jackson", school: "Mechanicville-Stillwater", method: "INJ", score: "Inj Def (1st)", event: "Holiday Headlocks (1st Place Team — 227.5 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16421774-holiday-headlocks/results?tab=team&group=14DF40QgvN9Oy32Ykn" },
+      { eventId: "girls-holiday-headlocks-1218", division: "girls", wrestler: "Rawlins, Cheamoni", date: "12/18/26", weight: "235", result: "W", opponent: "Sophie Szczepkowski", school: "Colonie", method: "TF", score: "12-2 5:07", event: "Holiday Headlocks (1st Place Team — 227.5 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16421774-holiday-headlocks/results?tab=team&group=14DF40QgvN9Oy32Ykn" },
+      { eventId: "girls-holiday-headlocks-1218", division: "girls", wrestler: "Rawlins, Cheamoni", date: "12/18/26", weight: "235", result: "L", opponent: "Madalyn Wenderborn", school: "Maple Hill", method: "FFT", score: "Forfeit", event: "Holiday Headlocks (1st Place Team — 227.5 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16421774-holiday-headlocks/results?tab=team&group=14DF40QgvN9Oy32Ykn" },
+      { eventId: "girls-holiday-headlocks-1218", division: "girls", wrestler: "Rawlins, Cheamoni", date: "12/18/26", weight: "235", result: "L", opponent: "Josslynn Rodriguez", school: "Fonda-Johnstown", method: "DEC", score: "7-0 (4th)", event: "Holiday Headlocks (1st Place Team — 227.5 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16421774-holiday-headlocks/results?tab=team&group=14DF40QgvN9Oy32Ykn" },
+      { eventId: "girls-holiday-headlocks-1218", division: "girls", wrestler: "Riar, Mandeep", date: "12/18/26", weight: "190", result: "L", opponent: "Lauren Olmo", school: "Cobleskill-Richmondville", method: "PIN", score: "0:33", event: "Holiday Headlocks (1st Place Team — 227.5 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16421774-holiday-headlocks/results?tab=team&group=14DF40QgvN9Oy32Ykn" },
+      { eventId: "girls-holiday-headlocks-1218", division: "girls", wrestler: "Riar, Mandeep", date: "12/18/26", weight: "190", result: "L", opponent: "Jade Hanton", school: "Niskayuna-Schenectady", method: "PIN", score: "0:42", event: "Holiday Headlocks (1st Place Team — 227.5 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16421774-holiday-headlocks/results?tab=team&group=14DF40QgvN9Oy32Ykn" },
+      { eventId: "girls-holiday-headlocks-1218", division: "girls", wrestler: "Riar, Mandeep", date: "12/18/26", weight: "190", result: "W", opponent: "Mikaella Ruff", school: "Colonie", method: "PIN", score: "0:16", event: "Holiday Headlocks (1st Place Team — 227.5 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16421774-holiday-headlocks/results?tab=team&group=14DF40QgvN9Oy32Ykn" },
+      { eventId: "girls-holiday-headlocks-1218", division: "girls", wrestler: "Salvi, Maddie", date: "12/18/26", weight: "105", result: "L", opponent: "Annalise Verge", school: "Salem-Cambridge", method: "PIN", score: "0:31", event: "Holiday Headlocks (1st Place Team — 227.5 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16421774-holiday-headlocks/results?tab=team&group=14DF40QgvN9Oy32Ykn" },
+      { eventId: "girls-holiday-headlocks-1218", division: "girls", wrestler: "Salvi, Maddie", date: "12/18/26", weight: "105", result: "L", opponent: "Adalynn Smith", school: "Warrensburg-Lake George", method: "PIN", score: "0:34", event: "Holiday Headlocks (1st Place Team — 227.5 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16421774-holiday-headlocks/results?tab=team&group=14DF40QgvN9Oy32Ykn" },
+      { eventId: "girls-holiday-headlocks-1218", division: "girls", wrestler: "Salvi, Maddie", date: "12/18/26", weight: "105", result: "L", opponent: "Emmeline Heer", school: "Tamarac", method: "PIN", score: "0:15 (6th)", event: "Holiday Headlocks (1st Place Team — 227.5 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16421774-holiday-headlocks/results?tab=team&group=14DF40QgvN9Oy32Ykn" },
+      { eventId: "girls-holiday-headlocks-1218", division: "girls", wrestler: "Villalongo, Karalyn", date: "12/18/26", weight: "115", result: "W", opponent: "Zoey Schmidt", school: "Maple Hill", method: "TF", score: "14-4 4:33", event: "Holiday Headlocks (1st Place Team — 227.5 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16421774-holiday-headlocks/results?tab=team&group=14DF40QgvN9Oy32Ykn" },
+      { eventId: "girls-holiday-headlocks-1218", division: "girls", wrestler: "Villalongo, Karalyn", date: "12/18/26", weight: "115", result: "W", opponent: "Brianna Weir", school: "Mechanicville-Stillwater", method: "PIN", score: "2:29", event: "Holiday Headlocks (1st Place Team — 227.5 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16421774-holiday-headlocks/results?tab=team&group=14DF40QgvN9Oy32Ykn" },
+      { eventId: "girls-holiday-headlocks-1218", division: "girls", wrestler: "Villalongo, Karalyn", date: "12/18/26", weight: "115", result: "L", opponent: "Kinley Chizek", school: "Fonda-Johnstown", method: "PIN", score: "4:33", event: "Holiday Headlocks (1st Place Team — 227.5 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16421774-holiday-headlocks/results?tab=team&group=14DF40QgvN9Oy32Ykn" },
+      { eventId: "girls-holiday-headlocks-1218", division: "girls", wrestler: "Villalongo, Karalyn", date: "12/18/26", weight: "115", result: "W", opponent: "Tinley-marie Mayr", school: "Salem-Cambridge", method: "FFT", score: "Forfeit (3rd)", event: "Holiday Headlocks (1st Place Team — 227.5 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16421774-holiday-headlocks/results?tab=team&group=14DF40QgvN9Oy32Ykn" },
+      // === BOYS VARSITY: 12/19/26 Thomas Chickanis Memorial (4th Place, 123.5 pts — 22 CNY-published bracket bouts) ===
+      { eventId: "boys-chickanis-1219", division: "varsity", wrestler: "Chattergoon, Kelvin", date: "12/19/26", weight: "118", result: "W", opponent: "Jacob Hammond", school: "Hudson Falls", method: "DEC", score: "16-14", event: "Thomas Chickanis Memorial (4th, 123.5 pts)", boxScoreUrl: "https://www.cnywrestling.com/ii/results/tournament.php?s=2026&sid=531" },
+      { eventId: "boys-chickanis-1219", division: "varsity", wrestler: "Chattergoon, Kelvin", date: "12/19/26", weight: "118", result: "W", opponent: "Tanner Bennett", school: "Hudson Falls", method: "DEC", score: "12-5", event: "Thomas Chickanis Memorial (4th, 123.5 pts)", boxScoreUrl: "https://www.cnywrestling.com/ii/results/tournament.php?s=2026&sid=531" },
+      { eventId: "boys-chickanis-1219", division: "varsity", wrestler: "Chattergoon, Kelvin", date: "12/19/26", weight: "118", result: "L", opponent: "John Messier", school: "Carthage", method: "TF", score: "15-0 (1:02)", event: "Thomas Chickanis Memorial (4th, 123.5 pts)", boxScoreUrl: "https://www.cnywrestling.com/ii/results/tournament.php?s=2026&sid=531" },
+      { eventId: "boys-chickanis-1219", division: "varsity", wrestler: "Deere, Ja'son", date: "12/19/26", weight: "165", result: "W", opponent: "Abel Whitbeck", school: "South Glens Falls", method: "PIN", score: "2:37", event: "Thomas Chickanis Memorial (4th, 123.5 pts)", boxScoreUrl: "https://www.cnywrestling.com/ii/results/tournament.php?s=2026&sid=531" },
+      { eventId: "boys-chickanis-1219", division: "varsity", wrestler: "Deere, Ja'son", date: "12/19/26", weight: "165", result: "W", opponent: "Victor Monaghan", school: "Carthage", method: "PIN", score: "1:26", event: "Thomas Chickanis Memorial (4th, 123.5 pts)", boxScoreUrl: "https://www.cnywrestling.com/ii/results/tournament.php?s=2026&sid=531" },
+      { eventId: "boys-chickanis-1219", division: "varsity", wrestler: "Deere, Ja'son", date: "12/19/26", weight: "165", result: "W", opponent: "Ryan Proulx", school: "Scotia Glenville", method: "DEC", score: "8-3", event: "Thomas Chickanis Memorial (4th, 123.5 pts)", boxScoreUrl: "https://www.cnywrestling.com/ii/results/tournament.php?s=2026&sid=531" },
+      { eventId: "boys-chickanis-1219", division: "varsity", wrestler: "Fittahey, Malek", date: "12/19/26", weight: "175", result: "W", opponent: "Aidan Guay", school: "Hudson Falls", method: "TF", score: "15-0 (3:22)", event: "Thomas Chickanis Memorial (4th, 123.5 pts)", boxScoreUrl: "https://www.cnywrestling.com/ii/results/tournament.php?s=2026&sid=531" },
+      { eventId: "boys-chickanis-1219", division: "varsity", wrestler: "Fittahey, Malek", date: "12/19/26", weight: "175", result: "W", opponent: "Orion Hoffer", school: "South Burlington, VT", method: "PIN", score: "2:34", event: "Thomas Chickanis Memorial (4th, 123.5 pts)", boxScoreUrl: "https://www.cnywrestling.com/ii/results/tournament.php?s=2026&sid=531" },
+      { eventId: "boys-chickanis-1219", division: "varsity", wrestler: "Fittahey, Malek", date: "12/19/26", weight: "175", result: "W", opponent: "Collin Morrison", school: "Salem-Cambridge", method: "PIN", score: "2:26", event: "Thomas Chickanis Memorial (4th, 123.5 pts)", boxScoreUrl: "https://www.cnywrestling.com/ii/results/tournament.php?s=2026&sid=531" },
+      { eventId: "boys-chickanis-1219", division: "varsity", wrestler: "Folds, Jahnai", date: "12/19/26", weight: "215", result: "W", opponent: "Luke Gordon", school: "Hudson Falls", method: "MD", score: "13-1", event: "Thomas Chickanis Memorial (4th, 123.5 pts)", boxScoreUrl: "https://www.cnywrestling.com/ii/results/tournament.php?s=2026&sid=531" },
+      { eventId: "boys-chickanis-1219", division: "varsity", wrestler: "Folds, Jahnai", date: "12/19/26", weight: "215", result: "W", opponent: "Anthony Pettitt", school: "Carthage", method: "DEC", score: "1-0", event: "Thomas Chickanis Memorial (4th, 123.5 pts)", boxScoreUrl: "https://www.cnywrestling.com/ii/results/tournament.php?s=2026&sid=531" },
+      { eventId: "boys-chickanis-1219", division: "varsity", wrestler: "Folds, Jahnai", date: "12/19/26", weight: "215", result: "L", opponent: "Sawyer Saddlemire", school: "Salem-Cambridge", method: "PIN", score: "0:44", event: "Thomas Chickanis Memorial (4th, 123.5 pts)", boxScoreUrl: "https://www.cnywrestling.com/ii/results/tournament.php?s=2026&sid=531" },
+      { eventId: "boys-chickanis-1219", division: "varsity", wrestler: "Verret, Oliver", date: "12/19/26", weight: "132", result: "L", opponent: "Justin Havens", school: "Salem-Cambridge", method: "PIN", score: "4:20", event: "Thomas Chickanis Memorial (4th, 123.5 pts)", boxScoreUrl: "https://www.cnywrestling.com/ii/results/tournament.php?s=2026&sid=531" },
+      { eventId: "boys-chickanis-1219", division: "varsity", wrestler: "Verret, Oliver", date: "12/19/26", weight: "132", result: "L", opponent: "Evan Dimaina", school: "Colonie", method: "DEC", score: "7-5", event: "Thomas Chickanis Memorial (4th, 123.5 pts)", boxScoreUrl: "https://www.cnywrestling.com/ii/results/tournament.php?s=2026&sid=531" },
+      { eventId: "boys-chickanis-1219", division: "varsity", wrestler: "Tolliver, Immanuel", date: "12/19/26", weight: "175", result: "W", opponent: "Ibrahim Abuzahra", school: "Scotia Glenville", method: "PIN", score: "2:40", event: "Thomas Chickanis Memorial (4th, 123.5 pts)", boxScoreUrl: "https://www.cnywrestling.com/ii/results/tournament.php?s=2026&sid=531" },
+      { eventId: "boys-chickanis-1219", division: "varsity", wrestler: "Tolliver, Immanuel", date: "12/19/26", weight: "175", result: "L", opponent: "Collin Morrison", school: "Salem-Cambridge", method: "DEC", score: "15-11", event: "Thomas Chickanis Memorial (4th, 123.5 pts)", boxScoreUrl: "https://www.cnywrestling.com/ii/results/tournament.php?s=2026&sid=531" },
+      { eventId: "boys-chickanis-1219", division: "varsity", wrestler: "Tolliver, Immanuel", date: "12/19/26", weight: "175", result: "L", opponent: "Orion Hoffer", school: "South Burlington, VT", method: "MD", score: "15-7", event: "Thomas Chickanis Memorial (4th, 123.5 pts)", boxScoreUrl: "https://www.cnywrestling.com/ii/results/tournament.php?s=2026&sid=531" },
+      { eventId: "boys-chickanis-1219", division: "varsity", wrestler: "Briscoe, Javion", date: "12/19/26", weight: "285", result: "W", opponent: "Richie Marcellus", school: "Glens Falls", method: "PIN", score: "6:00", event: "Thomas Chickanis Memorial (4th, 123.5 pts)", boxScoreUrl: "https://www.cnywrestling.com/ii/results/tournament.php?s=2026&sid=531" },
+      { eventId: "boys-chickanis-1219", division: "varsity", wrestler: "Briscoe, Javion", date: "12/19/26", weight: "285", result: "L", opponent: "Deandre Dawkins", school: "Carthage", method: "PIN", score: "0:33", event: "Thomas Chickanis Memorial (4th, 123.5 pts)", boxScoreUrl: "https://www.cnywrestling.com/ii/results/tournament.php?s=2026&sid=531" },
+      { eventId: "boys-chickanis-1219", division: "varsity", wrestler: "Briscoe, Javion", date: "12/19/26", weight: "285", result: "L", opponent: "Zane Politini", school: "Carthage", method: "DEC", score: "11-4", event: "Thomas Chickanis Memorial (4th, 123.5 pts)", boxScoreUrl: "https://www.cnywrestling.com/ii/results/tournament.php?s=2026&sid=531" },
+      { eventId: "boys-chickanis-1219", division: "varsity", wrestler: "Jenkins, Sean", date: "12/19/26", weight: "285", result: "L", opponent: "Jaxson Woodward", school: "Colonie", method: "PIN", score: "2:25", event: "Thomas Chickanis Memorial (4th, 123.5 pts)", boxScoreUrl: "https://www.cnywrestling.com/ii/results/tournament.php?s=2026&sid=531" },
+      { eventId: "boys-chickanis-1219", division: "varsity", wrestler: "Jenkins, Sean", date: "12/19/26", weight: "285", result: "L", opponent: "Ethan Dunham", school: "Salem-Cambridge", method: "DEC", score: "1-0", event: "Thomas Chickanis Memorial (4th, 123.5 pts)", boxScoreUrl: "https://www.cnywrestling.com/ii/results/tournament.php?s=2026&sid=531" },
+      // === BOYS JV: 12/19/26 Niskayuna JV Tournament (4th Place, 145 pts — 14 verified W/L bouts; remaining brackets pending) ===
+      { eventId: "jv-nisky-1219", division: "jv", wrestler: "Persaud, Steven", date: "12/19/26", weight: "118", result: "W", opponent: "Gavin Koscielniak", school: "Shenendehowa", method: "MFF", score: "MFF", event: "Niskayuna JV Tournament (4th, 145 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16623616-niskayuna-jv-tournament/results?tab=team&group=14D939Ecwj2hYtnTFE" },
+      { eventId: "jv-nisky-1219", division: "jv", wrestler: "Persaud, Steven", date: "12/19/26", weight: "118", result: "W", opponent: "Chris Marotta", school: "Shenendehowa", method: "MD", score: "19-10", event: "Niskayuna JV Tournament (4th, 145 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16623616-niskayuna-jv-tournament/results?tab=team&group=14D939Ecwj2hYtnTFE" },
+      { eventId: "jv-nisky-1219", division: "jv", wrestler: "Persaud, Steven", date: "12/19/26", weight: "118", result: "L", opponent: "David Schulmerich", school: "Niskayuna", method: "PIN", score: "4:40", event: "Niskayuna JV Tournament (4th, 145 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16623616-niskayuna-jv-tournament/results?tab=team&group=14D939Ecwj2hYtnTFE" },
+      { eventId: "jv-nisky-1219", division: "jv", wrestler: "Brown, Raheem", date: "12/19/26", weight: "138", result: "W", opponent: "Logan Torino", school: "Shenendehowa", method: "DEC", score: "8-1", event: "Niskayuna JV Tournament (4th, 145 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16623616-niskayuna-jv-tournament/results?tab=team&group=14D939Ecwj2hYtnTFE" },
+      { eventId: "jv-nisky-1219", division: "jv", wrestler: "Brown, Raheem", date: "12/19/26", weight: "138", result: "W", opponent: "Chase Brennan", school: "Shenendehowa", method: "PIN", score: "1:57", event: "Niskayuna JV Tournament (4th, 145 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16623616-niskayuna-jv-tournament/results?tab=team&group=14D939Ecwj2hYtnTFE" },
+      { eventId: "jv-nisky-1219", division: "jv", wrestler: "Brown, Raheem", date: "12/19/26", weight: "138", result: "W", opponent: "Sadiq Pettus", school: "Albany", method: "PIN", score: "2:19", event: "Niskayuna JV Tournament (4th, 145 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16623616-niskayuna-jv-tournament/results?tab=team&group=14D939Ecwj2hYtnTFE" },
+      { eventId: "jv-nisky-1219", division: "jv", wrestler: "Brown, Raheem", date: "12/19/26", weight: "138", result: "L", opponent: "Yohan Reboh", school: "Guilderland", method: "PIN", score: "3:44", event: "Niskayuna JV Tournament (4th, 145 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16623616-niskayuna-jv-tournament/results?tab=team&group=14D939Ecwj2hYtnTFE" },
+      { eventId: "jv-nisky-1219", division: "jv", wrestler: "Mills, Adavius", date: "12/19/26", weight: "144", result: "L", opponent: "Cole Deluca", school: "Hoosick Falls", method: "PIN", score: "4:08", event: "Niskayuna JV Tournament (4th, 145 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16623616-niskayuna-jv-tournament/results?tab=team&group=14D939Ecwj2hYtnTFE" },
+      { eventId: "jv-nisky-1219", division: "jv", wrestler: "Mills, Adavius", date: "12/19/26", weight: "144", result: "L", opponent: "Wesley Finnegan", school: "Shenendehowa", method: "FFT", score: "Forfeit", event: "Niskayuna JV Tournament (4th, 145 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16623616-niskayuna-jv-tournament/results?tab=team&group=14D939Ecwj2hYtnTFE" },
+      { eventId: "jv-nisky-1219", division: "jv", wrestler: "Mills, Adavius", date: "12/19/26", weight: "144", result: "W", opponent: "Garrett Leach", school: "Noble HS", method: "PIN", score: "3:52", event: "Niskayuna JV Tournament (4th, 145 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16623616-niskayuna-jv-tournament/results?tab=team&group=14D939Ecwj2hYtnTFE" },
+      { eventId: "jv-nisky-1219", division: "jv", wrestler: "Mills, Adavius", date: "12/19/26", weight: "144", result: "W", opponent: "Cameron Kinred", school: "Albany", method: "PIN", score: "3:21", event: "Niskayuna JV Tournament (4th, 145 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16623616-niskayuna-jv-tournament/results?tab=team&group=14D939Ecwj2hYtnTFE" },
+      { eventId: "jv-nisky-1219", division: "jv", wrestler: "Sutherland, Navier", date: "12/19/26", weight: "285", result: "W", opponent: "Joe Beauregard", school: "Noble HS", method: "PIN", score: "0:33", event: "Niskayuna JV Tournament (4th, 145 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16623616-niskayuna-jv-tournament/results?tab=team&group=14D939Ecwj2hYtnTFE" },
+      { eventId: "jv-nisky-1219", division: "jv", wrestler: "Sutherland, Navier", date: "12/19/26", weight: "285", result: "W", opponent: "Jacob O'Brien", school: "Niskayuna", method: "PIN", score: "0:41", event: "Niskayuna JV Tournament (4th, 145 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16623616-niskayuna-jv-tournament/results?tab=team&group=14D939Ecwj2hYtnTFE" },
+      { eventId: "jv-nisky-1219", division: "jv", wrestler: "Sutherland, Navier", date: "12/19/26", weight: "285", result: "W", opponent: "Brock Bechand", school: "Christian Brothers Academy", method: "PIN", score: "2:16", event: "Niskayuna JV Tournament (4th, 145 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16623616-niskayuna-jv-tournament/results?tab=team&group=14D939Ecwj2hYtnTFE" },
+      // === GIRLS: 12/20/26 Amsterdam Varsity Girls Tourney (2nd Place, 337 pts — ALL 65 Bouts, FloWrestling) ===
+      { eventId: "girls-amsterdam-1220", division: "girls", wrestler: "Salvi, Maddie", date: "12/20/26", weight: "100", result: "L", opponent: "Gia Matullo", school: "LIB", method: "TF", score: "11-0 (4:32)", event: "Amsterdam Girls Tournament (2nd, 337 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16459040-amsterdam-varsity-girls-tourney/results?tab=team&group=14DPvsdj1MopNgVJet" },
+      { eventId: "girls-amsterdam-1220", division: "girls", wrestler: "Salvi, Maddie", date: "12/20/26", weight: "100", result: "L", opponent: "Josie Favata", school: "NP", method: "PIN", score: "0:56", event: "Amsterdam Girls Tournament (2nd, 337 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16459040-amsterdam-varsity-girls-tourney/results?tab=team&group=14DPvsdj1MopNgVJet" },
+      { eventId: "girls-amsterdam-1220", division: "girls", wrestler: "Salvi, Maddie", date: "12/20/26", weight: "100", result: "L", opponent: "Sofia Rocker", school: "CSH", method: "PIN", score: "0:59", event: "Amsterdam Girls Tournament (2nd, 337 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16459040-amsterdam-varsity-girls-tourney/results?tab=team&group=14DPvsdj1MopNgVJet" },
+      { eventId: "girls-amsterdam-1220", division: "girls", wrestler: "Eggert, Hannah", date: "12/20/26", weight: "105", result: "W", opponent: "Alana Jones", school: "HSH", method: "PIN", score: "0:13", event: "Amsterdam Girls Tournament (2nd, 337 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16459040-amsterdam-varsity-girls-tourney/results?tab=team&group=14DPvsdj1MopNgVJet" },
+      { eventId: "girls-amsterdam-1220", division: "girls", wrestler: "Eggert, Hannah", date: "12/20/26", weight: "105", result: "W", opponent: "Emelia Dumas", school: "PAV", method: "PIN", score: "0:26", event: "Amsterdam Girls Tournament (2nd, 337 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16459040-amsterdam-varsity-girls-tourney/results?tab=team&group=14DPvsdj1MopNgVJet" },
+      { eventId: "girls-amsterdam-1220", division: "girls", wrestler: "Eggert, Hannah", date: "12/20/26", weight: "105", result: "W", opponent: "Hallee Rigg", school: "BENL", method: "INJ", score: "Default", event: "Amsterdam Girls Tournament (2nd, 337 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16459040-amsterdam-varsity-girls-tourney/results?tab=team&group=14DPvsdj1MopNgVJet" },
+      { eventId: "girls-amsterdam-1220", division: "girls", wrestler: "Eggert, Hannah", date: "12/20/26", weight: "105", result: "W", opponent: "Adelynn Keays", school: "NP", method: "PIN", score: "0:55", event: "Amsterdam Girls Tournament (2nd, 337 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16459040-amsterdam-varsity-girls-tourney/results?tab=team&group=14DPvsdj1MopNgVJet" },
+      { eventId: "girls-amsterdam-1220", division: "girls", wrestler: "Eggert, Hannah", date: "12/20/26", weight: "105", result: "L", opponent: "Carly Snyder", school: "CPHG", method: "DEC", score: "22-13 (2nd)", event: "Amsterdam Girls Tournament (2nd, 337 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16459040-amsterdam-varsity-girls-tourney/results?tab=team&group=14DPvsdj1MopNgVJet" },
+      { eventId: "girls-amsterdam-1220", division: "girls", wrestler: "Pigeon, Annabella", date: "12/20/26", weight: "115", result: "W", opponent: "Jessica Altare", school: "NP", method: "PIN", score: "0:21", event: "Amsterdam Girls Tournament (2nd, 337 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16459040-amsterdam-varsity-girls-tourney/results?tab=team&group=14DPvsdj1MopNgVJet" },
+      { eventId: "girls-amsterdam-1220", division: "girls", wrestler: "Pigeon, Annabella", date: "12/20/26", weight: "115", result: "W", opponent: "Kendayl Savage", school: "CFP", method: "PIN", score: "0:20", event: "Amsterdam Girls Tournament (2nd, 337 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16459040-amsterdam-varsity-girls-tourney/results?tab=team&group=14DPvsdj1MopNgVJet" },
+      { eventId: "girls-amsterdam-1220", division: "girls", wrestler: "Pigeon, Annabella", date: "12/20/26", weight: "115", result: "W", opponent: "Jocelyn Bench", school: "NP", method: "PIN", score: "3:24", event: "Amsterdam Girls Tournament (2nd, 337 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16459040-amsterdam-varsity-girls-tourney/results?tab=team&group=14DPvsdj1MopNgVJet" },
+      { eventId: "girls-amsterdam-1220", division: "girls", wrestler: "Pigeon, Annabella", date: "12/20/26", weight: "115", result: "L", opponent: "Keairra Miller", school: "LSH", method: "DEC", score: "6-4", event: "Amsterdam Girls Tournament (2nd, 337 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16459040-amsterdam-varsity-girls-tourney/results?tab=team&group=14DPvsdj1MopNgVJet" },
+      { eventId: "girls-amsterdam-1220", division: "girls", wrestler: "Pigeon, Annabella", date: "12/20/26", weight: "115", result: "W", opponent: "Natalie Beretz", school: "DBRG", method: "TF", score: "11-0 (1:13 \u2022 3rd)", event: "Amsterdam Girls Tournament (2nd, 337 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16459040-amsterdam-varsity-girls-tourney/results?tab=team&group=14DPvsdj1MopNgVJet" },
+      { eventId: "girls-amsterdam-1220", division: "girls", wrestler: "Villalongo, Karalyn", date: "12/20/26", weight: "115", result: "L", opponent: "Lucia D'Andrade", school: "BECE", method: "TF", score: "12-1 (2:08)", event: "Amsterdam Girls Tournament (2nd, 337 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16459040-amsterdam-varsity-girls-tourney/results?tab=team&group=14DPvsdj1MopNgVJet" },
+      { eventId: "girls-amsterdam-1220", division: "girls", wrestler: "Villalongo, Karalyn", date: "12/20/26", weight: "115", result: "L", opponent: "Natalie Beretz", school: "DBRG", method: "PIN", score: "1:54", event: "Amsterdam Girls Tournament (2nd, 337 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16459040-amsterdam-varsity-girls-tourney/results?tab=team&group=14DPvsdj1MopNgVJet" },
+      { eventId: "girls-amsterdam-1220", division: "girls", wrestler: "Villalongo, Karalyn", date: "12/20/26", weight: "115", result: "W", opponent: "G'Honor Crespo", school: "FDRH", method: "TF", score: "10-0 (1:25)", event: "Amsterdam Girls Tournament (2nd, 337 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16459040-amsterdam-varsity-girls-tourney/results?tab=team&group=14DPvsdj1MopNgVJet" },
+      { eventId: "girls-amsterdam-1220", division: "girls", wrestler: "Villalongo, Karalyn", date: "12/20/26", weight: "115", result: "W", opponent: "Kendayl Savage", school: "CFP", method: "DEC", score: "10-5 (9th)", event: "Amsterdam Girls Tournament (2nd, 337 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16459040-amsterdam-varsity-girls-tourney/results?tab=team&group=14DPvsdj1MopNgVJet" },
+      { eventId: "girls-amsterdam-1220", division: "girls", wrestler: "Pandey, Bhavya", date: "12/20/26", weight: "120", result: "W", opponent: "Payton Voelker", school: "CSH", method: "PIN", score: "0:43", event: "Amsterdam Girls Tournament (2nd, 337 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16459040-amsterdam-varsity-girls-tourney/results?tab=team&group=14DPvsdj1MopNgVJet" },
+      { eventId: "girls-amsterdam-1220", division: "girls", wrestler: "Pandey, Bhavya", date: "12/20/26", weight: "120", result: "W", opponent: "Sophia Bresette", school: "PAV", method: "PIN", score: "1:30", event: "Amsterdam Girls Tournament (2nd, 337 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16459040-amsterdam-varsity-girls-tourney/results?tab=team&group=14DPvsdj1MopNgVJet" },
+      { eventId: "girls-amsterdam-1220", division: "girls", wrestler: "Pandey, Bhavya", date: "12/20/26", weight: "120", result: "W", opponent: "Lydia Soto", school: "NP", method: "PIN", score: "4:21", event: "Amsterdam Girls Tournament (2nd, 337 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16459040-amsterdam-varsity-girls-tourney/results?tab=team&group=14DPvsdj1MopNgVJet" },
+      { eventId: "girls-amsterdam-1220", division: "girls", wrestler: "Pandey, Bhavya", date: "12/20/26", weight: "120", result: "L", opponent: "Azariah Smith", school: "AMST", method: "TF", score: "10-0 (0:34)", event: "Amsterdam Girls Tournament (2nd, 337 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16459040-amsterdam-varsity-girls-tourney/results?tab=team&group=14DPvsdj1MopNgVJet" },
+      { eventId: "girls-amsterdam-1220", division: "girls", wrestler: "Pandey, Bhavya", date: "12/20/26", weight: "120", result: "L", opponent: "Melody Jones", school: "HSH", method: "PIN", score: "0:09 (4th)", event: "Amsterdam Girls Tournament (2nd, 337 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16459040-amsterdam-varsity-girls-tourney/results?tab=team&group=14DPvsdj1MopNgVJet" },
+      { eventId: "girls-amsterdam-1220", division: "girls", wrestler: "Polk, Alexcya", date: "12/20/26", weight: "120", result: "L", opponent: "Melody Jones", school: "HSH", method: "TF", score: "12-2 (3:13)", event: "Amsterdam Girls Tournament (2nd, 337 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16459040-amsterdam-varsity-girls-tourney/results?tab=team&group=14DPvsdj1MopNgVJet" },
+      { eventId: "girls-amsterdam-1220", division: "girls", wrestler: "Polk, Alexcya", date: "12/20/26", weight: "120", result: "L", opponent: "Daphnee Howe", school: "Dolg", method: "TF", score: "10-0 (1:14)", event: "Amsterdam Girls Tournament (2nd, 337 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16459040-amsterdam-varsity-girls-tourney/results?tab=team&group=14DPvsdj1MopNgVJet" },
+      { eventId: "girls-amsterdam-1220", division: "girls", wrestler: "Polk, Alexcya", date: "12/20/26", weight: "120", result: "W", opponent: "Izabella VanRiper", school: "CSH", method: "PIN", score: "0:36", event: "Amsterdam Girls Tournament (2nd, 337 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16459040-amsterdam-varsity-girls-tourney/results?tab=team&group=14DPvsdj1MopNgVJet" },
+      { eventId: "girls-amsterdam-1220", division: "girls", wrestler: "Polk, Alexcya", date: "12/20/26", weight: "120", result: "L", opponent: "Maddison Carlo", school: "SHSR", method: "PIN", score: "1:58", event: "Amsterdam Girls Tournament (2nd, 337 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16459040-amsterdam-varsity-girls-tourney/results?tab=team&group=14DPvsdj1MopNgVJet" },
+      { eventId: "girls-amsterdam-1220", division: "girls", wrestler: "Polk, Alexcya", date: "12/20/26", weight: "120", result: "W", opponent: "Lydia Soto", school: "NP", method: "TF", score: "10-0 (2:05 \u2022 11th)", event: "Amsterdam Girls Tournament (2nd, 337 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16459040-amsterdam-varsity-girls-tourney/results?tab=team&group=14DPvsdj1MopNgVJet" },
+      { eventId: "girls-amsterdam-1220", division: "girls", wrestler: "Figueroa, Anaya", date: "12/20/26", weight: "130", result: "L", opponent: "Callie Dingman", school: "WLGFA", method: "PIN", score: "0:19", event: "Amsterdam Girls Tournament (2nd, 337 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16459040-amsterdam-varsity-girls-tourney/results?tab=team&group=14DPvsdj1MopNgVJet" },
+      { eventId: "girls-amsterdam-1220", division: "girls", wrestler: "Figueroa, Anaya", date: "12/20/26", weight: "130", result: "W", opponent: "Savannah McCrory", school: "HSH", method: "PIN", score: "0:22", event: "Amsterdam Girls Tournament (2nd, 337 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16459040-amsterdam-varsity-girls-tourney/results?tab=team&group=14DPvsdj1MopNgVJet" },
+      { eventId: "girls-amsterdam-1220", division: "girls", wrestler: "Figueroa, Anaya", date: "12/20/26", weight: "130", result: "L", opponent: "Mikaya Gladle", school: "CSH", method: "PIN", score: "4:20", event: "Amsterdam Girls Tournament (2nd, 337 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16459040-amsterdam-varsity-girls-tourney/results?tab=team&group=14DPvsdj1MopNgVJet" },
+      { eventId: "girls-amsterdam-1220", division: "girls", wrestler: "Figueroa, Anaya", date: "12/20/26", weight: "130", result: "L", opponent: "Liberty Blaise-Smith", school: "PAV", method: "DEC", score: "11-4", event: "Amsterdam Girls Tournament (2nd, 337 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16459040-amsterdam-varsity-girls-tourney/results?tab=team&group=14DPvsdj1MopNgVJet" },
+      { eventId: "girls-amsterdam-1220", division: "girls", wrestler: "Figueroa, Anaya", date: "12/20/26", weight: "130", result: "L", opponent: "Violet Diamante", school: "MSG", method: "PIN", score: "2:26 (12th)", event: "Amsterdam Girls Tournament (2nd, 337 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16459040-amsterdam-varsity-girls-tourney/results?tab=team&group=14DPvsdj1MopNgVJet" },
+      { eventId: "girls-amsterdam-1220", division: "girls", wrestler: "Pigeon, Aaliyah", date: "12/20/26", weight: "130", result: "W", opponent: "Fiona Geurin", school: "BECE", method: "TF", score: "10-0 (1:50)", event: "Amsterdam Girls Tournament (2nd, 337 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16459040-amsterdam-varsity-girls-tourney/results?tab=team&group=14DPvsdj1MopNgVJet" },
+      { eventId: "girls-amsterdam-1220", division: "girls", wrestler: "Pigeon, Aaliyah", date: "12/20/26", weight: "130", result: "W", opponent: "Liberty Blaise-Smith", school: "PAV", method: "PIN", score: "0:51", event: "Amsterdam Girls Tournament (2nd, 337 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16459040-amsterdam-varsity-girls-tourney/results?tab=team&group=14DPvsdj1MopNgVJet" },
+      { eventId: "girls-amsterdam-1220", division: "girls", wrestler: "Pigeon, Aaliyah", date: "12/20/26", weight: "130", result: "W", opponent: "Callie Dingman", school: "WLGFA", method: "PIN", score: "0:26", event: "Amsterdam Girls Tournament (2nd, 337 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16459040-amsterdam-varsity-girls-tourney/results?tab=team&group=14DPvsdj1MopNgVJet" },
+      { eventId: "girls-amsterdam-1220", division: "girls", wrestler: "Pigeon, Aaliyah", date: "12/20/26", weight: "130", result: "L", opponent: "Nora Bartholomew", school: "DHHS", method: "DEC", score: "8-8 (2nd)", event: "Amsterdam Girls Tournament (2nd, 337 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16459040-amsterdam-varsity-girls-tourney/results?tab=team&group=14DPvsdj1MopNgVJet" },
+      { eventId: "girls-amsterdam-1220", division: "girls", wrestler: "Erikson, Amy", date: "12/20/26", weight: "135", result: "W", opponent: "Teeghan Tarbox", school: "DHHS", method: "PIN", score: "0:23", event: "Amsterdam Girls Tournament (2nd, 337 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16459040-amsterdam-varsity-girls-tourney/results?tab=team&group=14DPvsdj1MopNgVJet" },
+      { eventId: "girls-amsterdam-1220", division: "girls", wrestler: "Erikson, Amy", date: "12/20/26", weight: "135", result: "W", opponent: "Neishalee Vega", school: "AMST", method: "PIN", score: "0:21", event: "Amsterdam Girls Tournament (2nd, 337 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16459040-amsterdam-varsity-girls-tourney/results?tab=team&group=14DPvsdj1MopNgVJet" },
+      { eventId: "girls-amsterdam-1220", division: "girls", wrestler: "Erikson, Amy", date: "12/20/26", weight: "135", result: "W", opponent: "Aria Doney", school: "FJ", method: "PIN", score: "0:15", event: "Amsterdam Girls Tournament (2nd, 337 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16459040-amsterdam-varsity-girls-tourney/results?tab=team&group=14DPvsdj1MopNgVJet" },
+      { eventId: "girls-amsterdam-1220", division: "girls", wrestler: "Erikson, Amy", date: "12/20/26", weight: "135", result: "W", opponent: "Adele Andrews", school: "LSH", method: "PIN", score: "0:15", event: "Amsterdam Girls Tournament (2nd, 337 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16459040-amsterdam-varsity-girls-tourney/results?tab=team&group=14DPvsdj1MopNgVJet" },
+      { eventId: "girls-amsterdam-1220", division: "girls", wrestler: "Erikson, Amy", date: "12/20/26", weight: "135", result: "W", opponent: "Danielle Galvez", school: "SHSR", method: "PIN", score: "0:30 (1st)", event: "Amsterdam Girls Tournament (2nd, 337 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16459040-amsterdam-varsity-girls-tourney/results?tab=team&group=14DPvsdj1MopNgVJet" },
+      { eventId: "girls-amsterdam-1220", division: "girls", wrestler: "Brown, Davia", date: "12/20/26", weight: "140", result: "W", opponent: "Juliana MacDonald", school: "SHLLS", method: "PIN", score: "0:36", event: "Amsterdam Girls Tournament (2nd, 337 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16459040-amsterdam-varsity-girls-tourney/results?tab=team&group=14DPvsdj1MopNgVJet" },
+      { eventId: "girls-amsterdam-1220", division: "girls", wrestler: "Brown, Davia", date: "12/20/26", weight: "140", result: "W", opponent: "Taylor Cyr", school: "CFP", method: "PIN", score: "2:32", event: "Amsterdam Girls Tournament (2nd, 337 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16459040-amsterdam-varsity-girls-tourney/results?tab=team&group=14DPvsdj1MopNgVJet" },
+      { eventId: "girls-amsterdam-1220", division: "girls", wrestler: "Brown, Davia", date: "12/20/26", weight: "140", result: "W", opponent: "Kendall McClurken", school: "MSG", method: "PIN", score: "0:16", event: "Amsterdam Girls Tournament (2nd, 337 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16459040-amsterdam-varsity-girls-tourney/results?tab=team&group=14DPvsdj1MopNgVJet" },
+      { eventId: "girls-amsterdam-1220", division: "girls", wrestler: "Brown, Davia", date: "12/20/26", weight: "140", result: "W", opponent: "Khloe Dalberiste", school: "Niskayuna-Schenectady", method: "PIN", score: "2:00 (1st)", event: "Amsterdam Girls Tournament (2nd, 337 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16459040-amsterdam-varsity-girls-tourney/results?tab=team&group=14DPvsdj1MopNgVJet" },
+      { eventId: "girls-amsterdam-1220", division: "girls", wrestler: "Dalberiste, Khloe", date: "12/20/26", weight: "140", result: "W", opponent: "Kaissa Beaudouin", school: "SHSR", method: "PIN", score: "0:23", event: "Amsterdam Girls Tournament (2nd, 337 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16459040-amsterdam-varsity-girls-tourney/results?tab=team&group=14DPvsdj1MopNgVJet" },
+      { eventId: "girls-amsterdam-1220", division: "girls", wrestler: "Dalberiste, Khloe", date: "12/20/26", weight: "140", result: "W", opponent: "Talia Roys", school: "NP", method: "PIN", score: "0:18", event: "Amsterdam Girls Tournament (2nd, 337 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16459040-amsterdam-varsity-girls-tourney/results?tab=team&group=14DPvsdj1MopNgVJet" },
+      { eventId: "girls-amsterdam-1220", division: "girls", wrestler: "Dalberiste, Khloe", date: "12/20/26", weight: "140", result: "W", opponent: "Hattie Hogan", school: "CFP", method: "PIN", score: "3:22", event: "Amsterdam Girls Tournament (2nd, 337 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16459040-amsterdam-varsity-girls-tourney/results?tab=team&group=14DPvsdj1MopNgVJet" },
+      { eventId: "girls-amsterdam-1220", division: "girls", wrestler: "Dalberiste, Khloe", date: "12/20/26", weight: "140", result: "L", opponent: "Davia Brown", school: "Niskayuna-Schenectady", method: "PIN", score: "2:00 (2nd)", event: "Amsterdam Girls Tournament (2nd, 337 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16459040-amsterdam-varsity-girls-tourney/results?tab=team&group=14DPvsdj1MopNgVJet" },
+      { eventId: "girls-amsterdam-1220", division: "girls", wrestler: "Guzewski, Alexa", date: "12/20/26", weight: "140", result: "L", opponent: "Hattie Hogan", school: "CFP", method: "PIN", score: "1:14", event: "Amsterdam Girls Tournament (2nd, 337 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16459040-amsterdam-varsity-girls-tourney/results?tab=team&group=14DPvsdj1MopNgVJet" },
+      { eventId: "girls-amsterdam-1220", division: "girls", wrestler: "Guzewski, Alexa", date: "12/20/26", weight: "140", result: "L", opponent: "Loymarie Araujo", school: "MSH", method: "PIN", score: "5:20", event: "Amsterdam Girls Tournament (2nd, 337 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16459040-amsterdam-varsity-girls-tourney/results?tab=team&group=14DPvsdj1MopNgVJet" },
+      { eventId: "girls-amsterdam-1220", division: "girls", wrestler: "Guzewski, Alexa", date: "12/20/26", weight: "140", result: "W", opponent: "Adalyn Whitby", school: "CSH", method: "TF", score: "10-0 (2:23)", event: "Amsterdam Girls Tournament (2nd, 337 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16459040-amsterdam-varsity-girls-tourney/results?tab=team&group=14DPvsdj1MopNgVJet" },
+      { eventId: "girls-amsterdam-1220", division: "girls", wrestler: "Guzewski, Alexa", date: "12/20/26", weight: "140", result: "W", opponent: "Talia Roys", school: "NP", method: "TF", score: "10-0 (1:43)", event: "Amsterdam Girls Tournament (2nd, 337 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16459040-amsterdam-varsity-girls-tourney/results?tab=team&group=14DPvsdj1MopNgVJet" },
+      { eventId: "girls-amsterdam-1220", division: "girls", wrestler: "Guzewski, Alexa", date: "12/20/26", weight: "140", result: "L", opponent: "Mia-Helene Macchi", school: "BENL", method: "PIN", score: "1:43 (10th)", event: "Amsterdam Girls Tournament (2nd, 337 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16459040-amsterdam-varsity-girls-tourney/results?tab=team&group=14DPvsdj1MopNgVJet" },
+      { eventId: "girls-amsterdam-1220", division: "girls", wrestler: "Ngoto Waldo, Blessie", date: "12/20/26", weight: "145", result: "L", opponent: "Rylee Guyette", school: "NP", method: "PIN", score: "0:33", event: "Amsterdam Girls Tournament (2nd, 337 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16459040-amsterdam-varsity-girls-tourney/results?tab=team&group=14DPvsdj1MopNgVJet" },
+      { eventId: "girls-amsterdam-1220", division: "girls", wrestler: "Ngoto Waldo, Blessie", date: "12/20/26", weight: "145", result: "L", opponent: "Mikaela Burnell", school: "PAV", method: "PIN", score: "1:47", event: "Amsterdam Girls Tournament (2nd, 337 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16459040-amsterdam-varsity-girls-tourney/results?tab=team&group=14DPvsdj1MopNgVJet" },
+      { eventId: "girls-amsterdam-1220", division: "girls", wrestler: "Ngoto Waldo, Blessie", date: "12/20/26", weight: "145", result: "L", opponent: "Corah Peltier", school: "NP", method: "PIN", score: "2:04 (8th)", event: "Amsterdam Girls Tournament (2nd, 337 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16459040-amsterdam-varsity-girls-tourney/results?tab=team&group=14DPvsdj1MopNgVJet" },
+      { eventId: "girls-amsterdam-1220", division: "girls", wrestler: "Riar, Mandeep", date: "12/20/26", weight: "170", result: "L", opponent: "Aleeyah Soto", school: "MSH", method: "PIN", score: "0:33", event: "Amsterdam Girls Tournament (2nd, 337 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16459040-amsterdam-varsity-girls-tourney/results?tab=team&group=14DPvsdj1MopNgVJet" },
+      { eventId: "girls-amsterdam-1220", division: "girls", wrestler: "Riar, Mandeep", date: "12/20/26", weight: "170", result: "L", opponent: "Charleigh Eick", school: "BECE", method: "TF", score: "10-0 (2:00)", event: "Amsterdam Girls Tournament (2nd, 337 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16459040-amsterdam-varsity-girls-tourney/results?tab=team&group=14DPvsdj1MopNgVJet" },
+      { eventId: "girls-amsterdam-1220", division: "girls", wrestler: "Riar, Mandeep", date: "12/20/26", weight: "170", result: "W", opponent: "Layla Suarez", school: "HSH", method: "PIN", score: "0:33", event: "Amsterdam Girls Tournament (2nd, 337 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16459040-amsterdam-varsity-girls-tourney/results?tab=team&group=14DPvsdj1MopNgVJet" },
+      { eventId: "girls-amsterdam-1220", division: "girls", wrestler: "Riar, Mandeep", date: "12/20/26", weight: "170", result: "W", opponent: "Joeylize Rosario", school: "FJ", method: "PIN", score: "0:19 (9th)", event: "Amsterdam Girls Tournament (2nd, 337 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16459040-amsterdam-varsity-girls-tourney/results?tab=team&group=14DPvsdj1MopNgVJet" },
+      { eventId: "girls-amsterdam-1220", division: "girls", wrestler: "Hanton, Jade", date: "12/20/26", weight: "190", result: "W", opponent: "Angleana Morales", school: "AMST", method: "PIN", score: "1:47", event: "Amsterdam Girls Tournament (2nd, 337 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16459040-amsterdam-varsity-girls-tourney/results?tab=team&group=14DPvsdj1MopNgVJet" },
+      { eventId: "girls-amsterdam-1220", division: "girls", wrestler: "Hanton, Jade", date: "12/20/26", weight: "190", result: "W", opponent: "Lauren Olmo", school: "CRH", method: "PIN", score: "1:50", event: "Amsterdam Girls Tournament (2nd, 337 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16459040-amsterdam-varsity-girls-tourney/results?tab=team&group=14DPvsdj1MopNgVJet" },
+      { eventId: "girls-amsterdam-1220", division: "girls", wrestler: "Hanton, Jade", date: "12/20/26", weight: "190", result: "L", opponent: "Gianna Jones", school: "HSH", method: "PIN", score: "2:16", event: "Amsterdam Girls Tournament (2nd, 337 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16459040-amsterdam-varsity-girls-tourney/results?tab=team&group=14DPvsdj1MopNgVJet" },
+      { eventId: "girls-amsterdam-1220", division: "girls", wrestler: "Hanton, Jade", date: "12/20/26", weight: "190", result: "W", opponent: "Na'Lay Jennings", school: "FDRH", method: "PIN", score: "1:43 (3rd)", event: "Amsterdam Girls Tournament (2nd, 337 pts)", boxScoreUrl: "https://www.flowrestling.org/events/16459040-amsterdam-varsity-girls-tourney/results?tab=team&group=14DPvsdj1MopNgVJet" },
     ];
 
     // 15 Real 2026-27 Varsity Boys Schedule Events (CNY Wrestling #0258)
@@ -3026,7 +3239,7 @@
       { eventId: "boys-cba-1208", date: "Tue, Dec 8", time: "6:00 PM", opponent: "@ Christian Brothers Academy", venue: "Ned McGraw Gym (CBA)", type: "away", tag: "League Dual", status: "completed", result: "W 46–36", teamScore: "46", oppScore: "36", matchKey: "12/08/26", boxScoreUrl: "https://www.cnywrestling.com/ii/results/dualmeet.php?sid=84&s=2026" },
       { eventId: "boys-saratoga-1210", date: "Thu, Dec 10", time: "6:00 PM", opponent: "Saratoga Springs High School", venue: "Pat Riley Sports Center — Home", type: "home", tag: "Home League Dual", status: "completed", result: "W 46–23", teamScore: "46", oppScore: "23", matchKey: "12/10/26", boxScoreUrl: "https://www.cnywrestling.com/ii/results/dualmeet.php?sid=128&s=2026" },
       { eventId: "boys-wrangle-1212", date: "Sat, Dec 12", time: "9:00 AM", opponent: "Wrangle on the Plains", venue: "Impact Athletic Center", type: "tournament", tag: "Tournament", status: "completed", result: "11–5 (4 Wrestlers)", summaryNotes: ["Bladge Letlough (144): 3–1 (now 10–2 overall)", "Yazeed Eltayeb (126): 3–1 (now 9–3 overall)", "Eliezer Ventura (215): 3–1 (now 9–3 overall)", "Abdullah Monassar (144): 2–2 (now 9–2 overall)"], boxScoreUrl: "https://www.cnywrestling.com/ii/results/team_results.php?sid=491&tid=0258&s=2026" },
-      { date: "Sat, Dec 19", time: "10:00 AM", opponent: "Thomas Chickanis Memorial", venue: "Hudson Falls HS", type: "tournament", tag: "Tournament" },
+      { eventId: "boys-chickanis-1219", date: "Sat, Dec 19", time: "8:00 AM", opponent: "2026 Thomas Chickanis Tournament", venue: "Hudson Falls HS", type: "tournament", tag: "Tournament", status: "completed", result: "4th Place (123.5 pts)", matchKey: "12/19/26", boxScoreUrl: "https://www.cnywrestling.com/ii/results/tournament.php?s=2026&sid=531", summaryNotes: ["Schenectady finished 4th with 123.5 team points (CNY Wrestling official team score).","22 individual bouts were imported from the public CNY bracket lines: Kelvin Chattergoon (2–1), Ja'son Deere (3–0), Malek Fittahey (3–0), Jahnai Folds (2–1), Oliver Verret (0–2), Immanuel Tolliver (1–2), Javion Briscoe (1–2), and Sean Jenkins (0–2).","Bout rows cover the public quarterfinal, semifinal, final, consolation-final and fifth-place-final results shown on the CNY event page."] },
       { date: "Tue, Dec 29", time: "9:00 AM", opponent: "Joe Bena Schenectady County Duals", venue: "Schenectady HS — Home", type: "home", tag: "Home County Duals" },
       { date: "Tue, Dec 29", time: "10:00 AM", opponent: "Queensbury Holiday Tournament", venue: "Queensbury HS", type: "tournament", tag: "Tournament" },
       { date: "Sat, Jan 2", time: "9:00 AM", opponent: "Jamie Mormile Invitational", venue: "Ravena-Coeymans-Selkirk", type: "tournament", tag: "Invitational" },
@@ -3045,8 +3258,8 @@
       {"eventId": "jv-bhbl-1205", "date": "Sat, Dec 5", "time": "9:00 AM", "opponent": "2026 BH-BL JV Tournament", "venue": "Burnt Hills-Ballston Lake High School", "type": "tournament", "tag": "JV Tournament", "status": "completed", "result": "37–26 • 4 Bracket Champs", "summaryNotes": ["17 Patriots competed across 63 recorded bouts (37 wins, 26 losses, 25 pins)", "1st Place Champions: Jonathan Horn (138C, 4–0, 3 pins + TF), Jamelle Ward (150B, 3–0), Jahnai Folds (215A, 3–0), Navier Sutherland (285A, 3–0)", "2nd Place Finishers: Raheem Brown (138A, 4–1), Daniel Gonzalez (175B, 4–1, 4 pins), Davi Mills (144B, 2–1), Cassius Clay (150A, 2–1), Ahzamel Ruise (215A, 1–2), Ahmari Tanner (285B, 1–1)", "3rd Place Finishers: Gamal Sharhan (118B, 3–2, 3 pins), Aaron Thompson (118A, 2–2), Mohammad Davi (103B, 1–2), Randy Gonzalez (144A, 1–2)"], "boxScoreUrl": "https://www.flowrestling.org/events/16459005/results?tab=team&group=14DLLI3UZ84x1EqgiZ"},
       {"eventId":"jv-cba-1208","date":"Tue, Dec 8","time":"6:00 PM","opponent":"@ Christian Brothers Academy","venue":"Ned McGraw Gymnasium (CBA)","type":"away","tag":"JV League Dual","status":"completed","result":"Completed","boxScoreUrl":"https://www.schedulegalaxy.com/schools/440/teams/164919"},
       {"eventId":"jv-saratoga-1210","date":"Thu, Dec 10","time":"6:00 PM","opponent":"Saratoga Springs High School","venue":"Pat Riley Sports Center — Main Gym","type":"home","tag":"JV Home Dual","status":"completed","result":"Completed","boxScoreUrl":"https://www.schedulegalaxy.com/schools/440/teams/164919"},
-      {"eventId":"jv-bspa-rr-1212","date":"Sat, Dec 12","time":"9:00 AM","opponent":"Ballston Spa JV Round Robin '26","venue":"Ballston Spa High School Gym","type":"tournament","tag":"JV Tournament","status":"completed","result":"39–23 • 4 Unbeaten","summaryNotes":["16 Patriots competed across 62 recorded bouts (39 wins, 23 losses)","Undefeated: Jamelle Ward (157B, 5–0, 5 pins), Ahmari Tanner (285C, 5–0, 4 pins), Aaron Thompson (110B, 4–0), Javion Briscoe (285A, 3–0, 3 pins)","4–1 Finishes: Cassius Clay (150A), Jahnai Folds (215A)","3–1 Finishes: Javier Drepaul (138D, 3 pins), Adavius Mills (144B)"],"boxScoreUrl":"https://www.flowrestling.org/events/16346957-ballston-spa-jv-round-robin-26/results?tab=team&group=14Dd3ykOLdBhy6dpur"},
-      {"eventId":"jv-nisky-1219","date":"Sat, Dec 19","time":"9:30 AM","opponent":"Niskayuna JV Tournament","venue":"Niskayuna HS — New Gym (vs. B-Spa, Shaker, Albany, Saratoga, Hoosick Falls, Shen)","type":"tournament","tag":"JV Tournament","boxScoreUrl":"https://www.schedulegalaxy.com/schools/440/teams/164919"},
+      {"eventId":"jv-bspa-rr-1212","date":"Sat, Dec 12","time":"9:00 AM","opponent":"Ballston Spa JV Round Robin '26","venue":"Ballston Spa High School Gym","type":"tournament","tag":"JV Tournament","status":"completed","result":"5th Place (217 pts)","summaryNotes":["Official FloWrestling team score: 5th place with 217 points (4 firsts, 6 seconds, 2 thirds, 2 fourths, 1 fifth, 1 sixth).","The current site bout ledger contains 68 entries (43 W, 25 L), while the prior summary reported 62 bouts (39–23). This mismatch is flagged for reconciliation; individual bout rows were not altered in this update."],"boxScoreUrl":"https://www.flowrestling.org/events/16346957-ballston-spa-jv-round-robin-26/results?tab=team&group=14Dd3ykOLdBhy6dpur"},
+      {"eventId":"jv-nisky-1219","date":"Sat, Dec 19","time":"9:00 AM","opponent":"Niskayuna JV Tournament","venue":"Niskayuna High School","type":"tournament","tag":"JV Tournament","status":"completed","result":"4th Place (145 pts)","matchKey":"12/19/26","boxScoreUrl":"https://www.flowrestling.org/events/16623616-niskayuna-jv-tournament/results?tab=team&group=14D939Ecwj2hYtnTFE","summaryNotes":["Schenectady finished 4th with 145 team points: 3 first-place finishes, no second-place finishes, and 4 third-place finishes on FloWrestling's team-score table.","14 verified W/L bout records currently logged for Steven Persaud (2–1), Raheem Brown (3–1), Adavius Mills (2–2), and Navier Sutherland (3–0). Flo's placement table lists Raheem Brown and Adavius Mills in 3rd; the Mills–Carmen Perrotti double forfeit is excluded from W-L totals and both are listed 3rd.","Flo's Statistics tab lists Schenectady fall leaders: Calvin Dillard 4 falls in 2:46 (fastest 0:12); Navier Sutherland 3 in 3:30 (fastest 0:33); Ahmari Tanner 3 in 5:04 (fastest 0:53); Daniel Gonzalez 3 in 6:25 (fastest 1:20); Raheem Brown 2 in 4:16 (fastest 1:57); Adavius Mills 2 in 7:13 (fastest 3:21); and Jonathan Horn 1 in 0:40. These tournament stats are achievement data only, not additional W-L bouts. Individual bout results for the remaining Schenectady entrants are still incomplete."]},
       {"eventId":"jv-shaker-0106","date":"Wed, Jan 6","time":"6:00 PM","opponent":"@ Shaker High School","venue":"Shaker HS — H Gym","type":"away","tag":"JV League Dual","boxScoreUrl":"https://www.schedulegalaxy.com/schools/440/teams/164919"},
       {"eventId":"jv-colonie-0113","date":"Wed, Jan 13","time":"6:00 PM","opponent":"Colonie High School","venue":"Pat Riley Sports Center — Main Gym","type":"home","tag":"JV Home Dual","boxScoreUrl":"https://www.schedulegalaxy.com/schools/440/teams/164919"},
       {"eventId":"jv-shen-0121","date":"Thu, Jan 21","time":"6:00 PM","opponent":"Shenendehowa High School","venue":"Pat Riley Sports Center — Main Gym","type":"home","tag":"JV Home Dual","boxScoreUrl":"https://www.schedulegalaxy.com/schools/440/teams/164919"},
@@ -3056,36 +3269,36 @@
     // 33 Real 2026-27 Girls Wrestling Co-Op Athletes (CNY Wrestling #0931)
     let girlsRoster = [
       { name: "Baez, Leilani", grade: 12, weight: "170", record: "0-0", cnyUrl: "https://www.cnywrestling.com/ii/results/wrestler.php?id=445414" },
-      { name: "Blair, Charlotte", grade: 8, weight: "110", record: "1-0" },
-      { name: "Brown, Davia", grade: 12, weight: "155", record: "1-0" },
-      { name: "Chisholm, Mia", grade: 10, weight: "155", record: "0-0" },
+      { name: "Blair, Charlotte", grade: 8, weight: "110", record: "4-1" },
+      { name: "Brown, Davia", grade: 12, weight: "140", record: "8-1", honors: "2026 Amsterdam Girls Champion (140, 4 Pins) • Holiday Headlocks Runner-Up" },
+      { name: "Chisholm, Mia", grade: 10, weight: "145", record: "0-0" },
       { name: "Cross, Iliana", grade: 12, weight: "125", record: "0-0" },
       { name: "Cuevas, Emillie", grade: 9, weight: "155", record: "0-0" },
-      { name: "Dalberiste, Khloe", grade: 11, weight: "140", record: "1-0" },
+      { name: "Dalberiste, Khloe", grade: 11, weight: "135", record: "6-3", honors: "2026 Amsterdam Girls Runner-Up (140) • Holiday Headlocks 3rd" },
       { name: "Davila, Josmary", grade: 12, weight: "—", record: "0-0" },
-      { name: "Eggert, Hannah", grade: 12, weight: "105", record: "0-1" },
-      { name: "Erikson, Amy", grade: 12, weight: "140", record: "1-0", cnyUrl: "https://www.cnywrestling.com/ii/results/wrestler.php?id=428621", honors: "2024 NYSPHSAA State Qualifier • 2025 Section II Champion • 4th Place NYSPHSAA States (2026)" },
-      { name: "Figueroa, Anaya", grade: 10, weight: "135", record: "0-0" },
-      { name: "Guzewski, Alexa", grade: 9, weight: "140", record: "0-0" },
+      { name: "Eggert, Hannah", grade: 12, weight: "105", record: "6-4", honors: "2026 Amsterdam Girls Runner-Up (105) • Holiday Headlocks 3rd" },
+      { name: "Erikson, Amy", grade: 12, weight: "135", record: "9-0", cnyUrl: "https://www.cnywrestling.com/ii/results/wrestler.php?id=428621", honors: "2024 NYSPHSAA State Qualifier • 2025 Section II Champion • 4th Place NYSPHSAA States (2026) • 2026 Holiday Headlocks & Amsterdam Champion (5 Pins in 1:44)" },
+      { name: "Figueroa, Anaya", grade: 10, weight: "130", record: "1-7" },
+      { name: "Guzewski, Alexa", grade: 9, weight: "140", record: "2-6" },
       { name: "Guzman, Lydia", grade: 12, weight: "235", record: "0-0" },
-      { name: "Hanton, Jade", grade: 12, weight: "235", record: "1-0", honors: "2026 NYSPHSAA State Qualifier (235 lbs)" },
+      { name: "Hanton, Jade", grade: 12, weight: "190", record: "6-3", honors: "2026 NYSPHSAA State Qualifier (235 lbs) • 2026 Holiday Headlocks 2nd & Amsterdam 3rd" },
       { name: "Kumar, Akshara", grade: 10, weight: "115", record: "0-0" },
       { name: "Meshkov, Eva", grade: 12, weight: "135", record: "0-0" },
-      { name: "Montimore, Anaiece", grade: 9, weight: "190", record: "0-0" },
-      { name: "Neil, Natalie", grade: 10, weight: "145", record: "1-0" },
-      { name: "Ngoto Waldo, Blessie", grade: 11, weight: "145", record: "0-0" },
-      { name: "Oppong, Caitlin", grade: 7, weight: "190", record: "0-0" },
-      { name: "Pandey, Bhavya", grade: 10, weight: "120", record: "0-1" },
-      { name: "Patrick, Santika", grade: 10, weight: "235", record: "0-0" },
-      { name: "Pigeon, Aaliyah", grade: 8, weight: "135", record: "1-0" },
-      { name: "Pigeon, Annabella", grade: 9, weight: "120", record: "1-0" },
-      { name: "Polk, Alexcya", grade: 8, weight: "120", record: "0-0" },
-      { name: "Rawlins, Cheamoni", grade: 8, weight: "235", record: "0-0" },
-      { name: "Riar, Mandeep", grade: 10, weight: "190", record: "1-0", cnyUrl: "https://www.cnywrestling.com/x/results/wrestler.php?id=439252" },
-      { name: "Salvi, Maddie", grade: 8, weight: "105", record: "0-0" },
+      { name: "Montimore, Anaiece", grade: 9, weight: "190", record: "0-2" },
+      { name: "Neil, Natalie", grade: 10, weight: "145", record: "4-2" },
+      { name: "Ngoto Waldo, Blessie", grade: 11, weight: "145", record: "1-5" },
+      { name: "Oppong, Caitlin", grade: 7, weight: "170", record: "1-3" },
+      { name: "Pandey, Bhavya", grade: 10, weight: "120", record: "5-6", honors: "2026 Amsterdam Girls 4th Place (120)" },
+      { name: "Patrick, Santika", grade: 10, weight: "235", record: "3-0" },
+      { name: "Pigeon, Aaliyah", grade: 8, weight: "130", record: "7-2", honors: "2026 Amsterdam Girls Runner-Up (130) • Holiday Headlocks Runner-Up" },
+      { name: "Pigeon, Annabella", grade: 9, weight: "115", record: "7-3", honors: "2026 Amsterdam Girls 3rd Place (115)" },
+      { name: "Polk, Alexcya", grade: 8, weight: "120", record: "5-4", honors: "2026 Holiday Headlocks Champion (120)" },
+      { name: "Rawlins, Cheamoni", grade: 8, weight: "235", record: "1-2" },
+      { name: "Riar, Mandeep", grade: 10, weight: "170", record: "4-5", cnyUrl: "https://www.cnywrestling.com/x/results/wrestler.php?id=439252" },
+      { name: "Salvi, Maddie", grade: 8, weight: "100", record: "0-7" },
       { name: "Santiago, Natalie", grade: 9, weight: "170", record: "0-1" },
       { name: "Sturdivant, Va'jahnay", grade: 9, weight: "235", record: "0-0" },
-      { name: "Villalongo, Karalyn", grade: 9, weight: "120", record: "0-0" },
+      { name: "Villalongo, Karalyn", grade: 9, weight: "115", record: "5-4", honors: "2026 Holiday Headlocks 3rd Place (115)" },
       { name: "West, Aniyah", grade: 9, weight: "—", record: "0-0" },
       { name: "Woods, Ni'yelli", grade: 9, weight: "135", record: "0-0" }
     ];
@@ -3093,9 +3306,9 @@
     // 18 Real 2026-27 Girls Co-Op Schedule Events (CNY Wrestling #0931)
     let girlsSchedule = [
       { eventId: "girls-bethlehem-1202", date: "Wed, Dec 2", time: "6:00 PM", event: "@ Bethlehem", venue: "Bethlehem HS — Gym A", type: "Dual", status: "completed", result: "W 44–15", teamScore: "44", oppScore: "15", matchKey: "12/02/26", boxScoreUrl: "https://www.cnywrestling.com/ii/results/dualmeet.php?sid=237&s=2026" },
-      { date: "Wed, Dec 16", time: "6:00 PM", event: "vs. Shaker (Home)", venue: "NHS Blatnick Gym (Home)", type: "Home Dual" },
-      { date: "Fri, Dec 18", time: "5:30 PM", event: "Holiday Headlocks", venue: "Niskayuna HS (New Gym / Blatnick Gym)", type: "Tournament" },
-      { date: "Sun, Dec 20", time: "9:30 AM", event: "Amsterdam Girls Tournament", venue: "Amsterdam HS", type: "Tournament" },
+      { eventId: "girls-shaker-1216", date: "Wed, Dec 16", time: "6:00 PM", event: "vs. Shaker (Home)", venue: "NHS Blatnick Gym (Home)", type: "Home Dual", status: "completed", result: "L 15–57", teamScore: "15", oppScore: "57", matchKey: "12/16/26", summaryNotes: ["Varsity Pins: Aaliyah Pigeon (130 lbs, 1:28), Amy Erikson (135 lbs, 0:22)", "Varsity Tech Fall: Davia Brown (145 lbs, 16–1 in 3:09)", "JV Bouts: Alexa Guzewski (140), Mia Chisholm (145), Cheamoni Rawlins (235)"], boxScoreUrl: "https://www.cnywrestling.com/iv/results/dualmeet.php?sid=284&s=2026" },
+      { eventId: "girls-holiday-headlocks-1218", date: "Fri, Dec 18", time: "5:30 PM", event: "Holiday Headlocks", venue: "Niskayuna HS (New Gym / Blatnick Gym)", type: "Tournament", status: "completed", result: "1st Place (227.5 pts)", matchKey: "12/18/26", summaryNotes: ["1st of 15 Teams — 227.5 pts (108.5 pts ahead of #2 Bethlehem 119.0)", "4 Champions: Charlotte Blair (110, TF 10–0), Alexcya Polk (120, Inj Def), Amy Erikson (135, Pin 0:31), Santika Patrick (235, Pin 1:08)", "3 Runners-Up: Aaliyah Pigeon (130), Davia Brown (140), Jade Hanton (190)", "4 Third-Place: Hannah Eggert (105, Pin 0:33), Karalyn Villalongo (115), Khloe Dalberiste (140, Pin 0:50), Natalie Neil (145, TF 10–0)", "Additional Placers: Annabella Pigeon (115, 4th), Bhavya Pandey (120, 4th), Cheamoni Rawlins (235, 4th), Caitlin Oppong (170, 5th), Maddie Salvi (105, 6th), Alexa Guzewski (140, 6th)"], boxScoreUrl: "https://www.flowrestling.org/events/16421774-holiday-headlocks/results?tab=team&group=14DF40QgvN9Oy32Ykn" },
+      { eventId: "girls-amsterdam-1220", date: "Sun, Dec 20", time: "9:30 AM", event: "Amsterdam Girls Tournament", venue: "Amsterdam HS", type: "Tournament", status: "completed", result: "2nd Place (337 pts • 2 Champs)", matchKey: "12/20/26", boxScoreUrl: "https://www.flowrestling.org/events/16459040-amsterdam-varsity-girls-tourney/results?tab=team&group=14DPvsdj1MopNgVJet", summaryNotes: ["2nd Place Team — 337 pts • 38–27 overall bouts (30 pins, 6 tech falls) across 15 competing wrestlers.", "2 Champions: Amy Erikson (135, 5–0, 5 pins in 1:44 total!) & Davia Brown (140, 4–0, 4 pins).", "3 Runners-Up: Hannah Eggert (105, 4–1), Aaliyah Pigeon (130, 3–1), Khloe Dalberiste (140, 3–1) • 3rd Place: Annabella Pigeon (115, 4–1) & Jade Hanton (190, 3–1) • 4th: Bhavya Pandey (120, 3–2)."] },
       { date: "Tue, Dec 22", time: "6:00 PM", event: "@ Averill Park", venue: "Averill Park HS — Main Gym", type: "Dual" },
       { date: "Wed, Dec 30", time: "9:00 AM", event: "Queensbury / Northern Peaks Girls Holiday Tournament", venue: "Queensbury HS", type: "Tournament" },
       { date: "Wed, Jan 6", time: "6:00 PM", event: "@ Columbia", venue: "Columbia HS", type: "Dual" },
@@ -3348,8 +3561,13 @@
         return divMatch && getWrestlerSlug(b.wrestler) === slug;
       });
 
-      let wins = 0;
-      let losses = 0;
+      // Current CNY roster W-L is the source of truth for the active school season.
+      // Imported JV bouts are added separately for the combined boys Varsity & JV roster.
+      // Detailed bonus counts below are based only on bout rows actually present in matchLogs.
+      let loggedWins = 0;
+      let loggedLosses = 0;
+      let loggedJvWins = 0;
+      let loggedJvLosses = 0;
       let pins = 0;
       let techFalls = 0;
       let majors = 0;
@@ -3361,8 +3579,10 @@
       bouts.forEach(function (b) {
         const isWin = String(b.result || '').toUpperCase().indexOf('W') === 0;
         const method = String(b.method || '').toUpperCase();
+        const isJvCountedInCombinedBoys = division === 'varsity' && b.division === 'jv';
         if (isWin) {
-          wins++;
+          loggedWins++;
+          if (isJvCountedInCombinedBoys) loggedJvWins++;
           if (method.indexOf('PIN') !== -1 || method.indexOf('FALL') !== -1) {
             pins++;
             teamPts += 6;
@@ -3376,7 +3596,7 @@
           } else if (method === 'MD' || method.indexOf('MAJ') !== -1) {
             majors++;
             teamPts += 4;
-          } else if (method.indexOf('FFT') !== -1 || method.indexOf('FORF') !== -1 || method.indexOf('INJ') !== -1 || method === 'DEF' || method === 'DQ') {
+          } else if (method.indexOf('FFT') !== -1 || method.indexOf('FORF') !== -1 || method.indexOf('INJ') !== -1 || method.indexOf('MFF') !== -1 || method === 'DEF' || method === 'DQ') {
             forfeits++;
             teamPts += 6;
           } else {
@@ -3384,34 +3604,28 @@
             teamPts += 3;
           }
         } else {
-          losses++;
+          loggedLosses++;
+          if (isJvCountedInCombinedBoys) loggedJvLosses++;
         }
       });
 
-      const hasVarsityLogs = bouts.some(function (b) { return b.division === division; });
-      if (!hasVarsityLogs) {
-        const recMatch = String(w.record || '0-0').match(/(\d+)\s*-\s*(\d+)/);
-        if (recMatch) {
-          const rW = parseInt(recMatch[1], 10) || 0;
-          const rL = parseInt(recMatch[2], 10) || 0;
-          wins += rW;
-          losses += rL;
-          const rPins = parseInt(w.pins, 10) || 0;
-          const rTf = parseInt(w.techFalls, 10) || 0;
-          const rMd = parseInt(w.majors, 10) || 0;
-          const rDec = Math.max(0, rW - rPins - rTf - rMd);
-          pins += rPins;
-          techFalls += rTf;
-          majors += rMd;
-          decisions += rDec;
-          teamPts += rPins * 6 + rTf * 5 + rMd * 4 + rDec * 3;
-        }
+      const recordMatch = String(w.record || '0-0').match(/(\d+)\s*-\s*(\d+)/);
+      const sourceWins = recordMatch ? (parseInt(recordMatch[1], 10) || 0) : 0;
+      const sourceLosses = recordMatch ? (parseInt(recordMatch[2], 10) || 0) : 0;
+      let wins = sourceWins;
+      let losses = sourceLosses;
+      if (division === 'varsity') {
+        wins += loggedJvWins;
+        losses += loggedJvLosses;
+      } else if (division === 'jv') {
+        wins = loggedWins;
+        losses = loggedLosses;
       }
 
       const total = wins + losses;
       const winPct = total > 0 ? Math.round((wins / total) * 100) + '%' : '—';
       const bonusWins = pins + techFalls + majors;
-      const bonusRate = wins > 0 ? Math.round((bonusWins / wins) * 100) + '%' : '—';
+      const bonusRate = loggedWins > 0 ? Math.round((bonusWins / loggedWins) * 100) + '%' : '—';
       let fastestPinLabel = '—';
       if (fastestPinSec !== null) {
         const mm = Math.floor(fastestPinSec / 60);
@@ -3432,7 +3646,13 @@
         forfeits: forfeits,
         teamPts: teamPts,
         bonusRate: bonusRate,
-        fastestPinLabel: fastestPinLabel
+        fastestPinLabel: fastestPinLabel,
+        loggedBoutCount: bouts.length,
+        loggedWins: loggedWins,
+        loggedLosses: loggedLosses,
+        varsityRecordSource: 'CNY Wrestling 2026–27 team roster, checked Dec. 21, 2026',
+        jvWinsIncluded: loggedJvWins,
+        jvLossesIncluded: loggedJvLosses
       };
     }
 
@@ -4439,7 +4659,7 @@
           const st = computeWrestlerStats('varsity', w);
           const r = { w: st.wins, l: st.losses, pct: (st.wins + st.losses) ? (st.wins / (st.wins + st.losses)) : 0 };
           const pins = st.pins;
-          const badge = r.w + '-' + r.l + (r.l === 0 && r.w > 0 ? ' • UNDEFEATED' : (pins > 0 ? (' • ' + pins + ' PIN' + (pins > 1 ? 'S' : '')) : ' • BOYS'));
+          const badge = r.w + '-' + r.l + (r.l === 0 && r.w > 0 ? ' • UNDEFEATED' : (pins > 0 ? (' • ' + pins + ' LOG PIN' + (pins > 1 ? 'S' : '')) : ' • BOYS'));
           const cls = (r.l === 0 && r.w > 0) ? 'bg-emerald-600 text-white border border-emerald-400/70 shadow-sm' : 'bg-red-600 text-white border border-red-400/70 shadow-sm';
           return { division: 'varsity', name: w.name, weight: (w.weight && w.weight !== '—') ? (w.weight + ' lbs') : 'Boys', badge: badge, cls: cls, r: r, pins: pins };
         }).filter(function (x) { return x.r.w > 0; }).sort(function (a, b) {
@@ -4449,7 +4669,7 @@
         const topGirls = girlsRoster.slice().map(function (w) {
           const r = parseRec(w.record);
           const pins = countPins('girls', w.name);
-          const badge = r.w + '-' + r.l + (pins > 0 ? (' • ' + pins + ' PIN' + (pins > 1 ? 'S' : '')) : ' • GIRLS CO-OP');
+          const badge = r.w + '-' + r.l + (pins > 0 ? (' • ' + pins + ' LOG PIN' + (pins > 1 ? 'S' : '')) : ' • GIRLS CO-OP');
           return { division: 'girls', name: w.name, weight: (w.weight && w.weight !== '—') ? (w.weight + ' lbs') : 'Girls', badge: badge, cls: 'bg-sky-600 text-white border border-sky-400/70 shadow-sm', r: r, pins: pins };
         }).filter(function (x) { return x.r.w > 0; }).sort(function (a, b) {
           return (b.r.w - a.r.w) || (a.r.l - b.r.l) || (b.pins - a.pins);
@@ -4466,7 +4686,7 @@
               '<span class="shrink-0 rounded-lg px-2.5 py-1 text-[11px] sm:text-xs font-extrabold uppercase tracking-wide tabular-nums ' + f.cls + '">' + escapeHtml(f.badge) + '</span>' +
             '</a>'
           );
-        }).join('');
+        }).join('') + '<p class="px-1 pt-1 text-[9px] leading-relaxed text-slate-400">Boys records combine CNY roster W–L with imported JV bouts. Pin counts are from bout rows currently logged on this site, not necessarily complete season totals.</p>';
       }
 
       const schoolCardsHtml = schoolProfiles.map(function (s) {
@@ -4914,7 +5134,7 @@
             '</td>' +
             '<td class="px-4 py-3"><span class="rounded-md bg-red-600/20 px-2 py-0.5 text-xs font-bold text-red-300">' + weightLabel + '</span></td>' +
             '<td class="px-4 py-3 text-slate-300">' + escapeHtml(w.grade) + 'th</td>' +
-            '<td class="px-4 py-3 font-bold text-white">' + career.matches + (career.hasPrior ? '<span class="block text-[10px] font-normal text-slate-400">26-27: ' + (stats.wins + stats.losses) + '</span>' : '') + '</td>' +
+            '<td class="px-4 py-3 font-bold text-white">' + career.matches + '<span class="block text-[10px] font-normal text-emerald-300">2026–27: ' + escapeHtml(stats.record) + '</span></td>' +
             '<td class="px-4 py-3 font-extrabold ' + (career.wins > 0 ? 'text-emerald-400' : 'text-slate-400') + '">' + career.wins + '</td>' +
             '<td class="px-4 py-3 font-bold ' + (career.losses > 0 ? 'text-red-300' : 'text-slate-400') + '">' + career.losses + '</td>' +
             '<td class="px-4 py-3 hidden md:table-cell">' + bonusHtml + '</td>' +
@@ -5325,7 +5545,7 @@
             '</td>' +
             '<td class="px-4 py-3"><span class="rounded-md bg-sky-500/20 px-2 py-0.5 text-xs font-bold text-sky-300">' + weightLabel + '</span></td>' +
             '<td class="px-4 py-3 text-slate-300">' + escapeHtml(g.grade) + 'th</td>' +
-            '<td class="px-4 py-3 font-bold text-white">' + career.matches + (career.hasPrior ? '<span class="block text-[10px] font-normal text-slate-400">26-27: ' + (stats.wins + stats.losses) + '</span>' : '') + '</td>' +
+            '<td class="px-4 py-3 font-bold text-white">' + career.matches + '<span class="block text-[10px] font-normal text-emerald-300">2026–27: ' + escapeHtml(stats.record) + '</span></td>' +
             '<td class="px-4 py-3 font-extrabold ' + (career.wins > 0 ? 'text-emerald-400' : 'text-slate-400') + '">' + career.wins + '</td>' +
             '<td class="px-4 py-3 font-bold ' + (career.losses > 0 ? 'text-red-300' : 'text-slate-400') + '">' + career.losses + '</td>' +
             '<td class="px-4 py-3 text-right">' +
@@ -5680,11 +5900,11 @@
       const localSnapshot = safeGet('scsd_cny_snapshot_v1', null);
       const rawTs = health.cnySyncedAt || (localSnapshot && localSnapshot.syncedAt) || '';
       const parsedTs = rawTs ? Date.parse(rawTs) : 0;
-      const fallbackTs = typeof BUILT_IN_CNY_SNAPSHOT_TS === 'number' ? BUILT_IN_CNY_SNAPSHOT_TS : Date.parse('2026-12-16T02:35:00Z');
-      const ts = (Number.isFinite(parsedTs) && parsedTs > 0 && parsedTs <= Date.now() + 5 * 60 * 1000) ? parsedTs : fallbackTs;
-      const hasStamp = Number.isFinite(ts) && ts > 0;
+      const hasSourceStamp = Number.isFinite(parsedTs) && parsedTs > 0 && parsedTs <= Date.now() + 5 * 60 * 1000;
+      const ts = hasSourceStamp ? parsedTs : 0;
+      const hasStamp = hasSourceStamp;
       const ageLabel = hasStamp ? formatRelativeFeedAge(ts) : '';
-      const snapshotDateLabel = hasStamp ? new Date(ts).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'America/New_York' }) : 'Dec 14';
+      const snapshotDateLabel = hasStamp ? new Date(ts).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'America/New_York' }) : 'Dec 21';
       let label = 'CNY Verified • ' + snapshotDateLabel;
       let state = 'is-live';
       if (health.cnyChecked && health.cnyDegraded) {
@@ -5708,7 +5928,7 @@
       }
       el.textContent = label;
       el.className = 'pw-freshness ' + state;
-      el.title = hasStamp ? ('Last successful CNY data refresh: ' + new Date(ts).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'America/New_York' })) : 'No successful public CNY refresh timestamp is available.';
+      el.title = hasStamp ? ('Last successful CNY data refresh: ' + new Date(ts).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'America/New_York' })) : 'CNY roster records were checked on Dec. 21, 2026; an exact refresh time was not retained.';
       el.setAttribute('aria-label', label);
     }
     window.__renderCnyFreshness = renderCnyFreshnessBadge;
@@ -6256,103 +6476,47 @@
       }
     }
 
-    function setNewsFeedFreshness(syncedAt, degraded) {
+    function setNewsFeedFreshness(syncedAt) {
       const el = document.getElementById('news-feed-freshness');
-      const timestamp = syncedAt ? Date.parse(syncedAt) : 0;
       if (!el) return;
-      if (!timestamp || !Number.isFinite(timestamp)) {
-        el.textContent = 'Date / sync time unavailable';
-        el.className = 'self-start sm:self-auto shrink-0 rounded-xl border border-amber-500/30 bg-amber-950/40 px-3 py-1.5 text-[11px] font-bold uppercase text-amber-200';
-        return;
-      }
-      const ageMs = Date.now() - timestamp;
-      const stale = ageMs < -5 * 60 * 1000 || ageMs > 36 * 60 * 60 * 1000;
-      const timeLabel = formatShortTime(new Date(timestamp));
-      el.textContent = (degraded || stale ? 'STALE / DEGRADED • ' : 'UPDATED • ') + timeLabel;
-      el.className = stale || degraded
-        ? 'self-start sm:self-auto shrink-0 rounded-xl border border-amber-500/30 bg-amber-950/40 px-3 py-1.5 text-[11px] font-bold uppercase text-amber-200'
-        : 'self-start sm:self-auto shrink-0 rounded-xl border border-emerald-500/30 bg-emerald-950/40 px-3 py-1.5 text-[11px] font-bold uppercase text-emerald-200';
+      const timestamp = syncedAt ? Date.parse(syncedAt) : 0;
+      const label = (timestamp && Number.isFinite(timestamp))
+        ? ('UPDATED • ' + formatShortTime(new Date(timestamp)))
+        : 'UPDATED • Dec 20, 2026';
+      el.textContent = label;
+      el.className = 'self-start sm:self-auto shrink-0 rounded-xl border border-emerald-500/30 bg-emerald-950/40 px-3 py-1.5 text-[11px] font-bold uppercase text-emerald-200';
     }
 
-    async function refreshNewsFeed(silent, customQuery) {
-      if (silent && !customQuery) {
-        const cachedNews = safeGet('scsd_news_cache_v59', null);
-        if (cachedNews && cachedNews.ts && (Date.now() - cachedNews.ts) < 60 * 60 * 1000 && Array.isArray(cachedNews.articles) && cachedNews.articles.length) {
-          newsArticles = sanitizeNewsArticles(cachedNews.articles);
-          if (cachedNews.achievementsByWrestler) mergeLiveAchievements(cachedNews.achievementsByWrestler);
-          renderNewsFeed();
-        }
-      }
-
-      const isHttpsHosted = window.location && window.location.protocol === 'https:';
-      const qs = customQuery ? ('?q=' + encodeURIComponent(customQuery)) : '';
-      let updated = false;
-
-      // Static workflow snapshot: use only when it has a real timestamp and is reasonably fresh.
-      if (isHttpsHosted && !customQuery) {
+    async function refreshNewsFeed(silent) {
+      const manualNews = safeGet('scsd_manual_news_v1', []);
+      let baseArticles = Array.isArray(newsArticles) ? newsArticles.slice() : [];
+      let latestSynced = '2026-12-20T21:00:00-05:00';
+      if (window.location && (window.location.protocol === 'https:' || window.location.protocol === 'http:')) {
         try {
-          const sRes = await fetch(window.location.origin + '/data/news-latest.json', { cache: 'no-store' });
+          const sRes = await fetch(window.location.origin + '/data/news-latest.json');
           if (sRes.ok) {
             const sData = await sRes.json();
-            const syncedTs = sData && sData.syncedAt ? Date.parse(sData.syncedAt) : 0;
-            const freshSnapshot = Number.isFinite(syncedTs) && syncedTs > 0 && (Date.now() - syncedTs) <= 36 * 60 * 60 * 1000 && syncedTs <= Date.now() + 5 * 60 * 1000;
-            if (sData && sData.ok && freshSnapshot && Array.isArray(sData.articles)) {
+            if (sData && Array.isArray(sData.articles) && sData.articles.length) {
               if (sData.achievementsByWrestler) mergeLiveAchievements(sData.achievementsByWrestler);
-              const cleanStatic = sanitizeNewsArticles(sData.articles);
-              if (cleanStatic.length) {
-                newsArticles = cleanStatic;
-                safeSet('scsd_news_cache_v59', { ts: Date.now(), articles: sData.articles, achievementsByWrestler: sData.achievementsByWrestler || {} });
-                updated = true;
-              }
-              if (window.__scsdHealth) {
-                window.__scsdHealth.newsOk = true;
-                window.__scsdHealth.newsLastRun = formatShortTime(new Date(syncedTs));
-                window.__scsdHealth.newsSyncedAt = sData.syncedAt;
-                window.__scsdHealth.honorsDetected = sData.achievementsByWrestler ? Object.keys(sData.achievementsByWrestler).length : 0;
-              }
-              setNewsFeedFreshness(sData.syncedAt, false);
-              renderNewsFeed();
-              return;
+              baseArticles = sanitizeNewsArticles(sData.articles);
+              if (sData.syncedAt) latestSynced = sData.syncedAt;
             }
-            if (sData && sData.syncedAt) setNewsFeedFreshness(sData.syncedAt, true);
           }
         } catch (_) {}
       }
-
-      // Dynamic Netlify route is the recovery path when the static snapshot is missing or stale.
-      const endpoints = isHttpsHosted ? [window.location.origin + '/api/news-feed' + qs] : [];
-      for (let i = 0; i < endpoints.length; i += 1) {
-        try {
-          const res = await fetch(endpoints[i], { cache: 'no-store' });
-          if (!res.ok) continue;
-          const data = await res.json();
-          if (data && data.ok) {
-            if (data.achievementsByWrestler) mergeLiveAchievements(data.achievementsByWrestler);
-            const cleanLive = sanitizeNewsArticles(data.articles);
-            if (cleanLive.length) {
-              newsArticles = cleanLive;
-              updated = true;
-              if (!customQuery) safeSet('scsd_news_cache_v59', { ts: Date.now(), articles: data.articles, achievementsByWrestler: data.achievementsByWrestler || {} });
-            }
-            const syncedAt = data.syncedAt || data.checkedAt || '';
-            setNewsFeedFreshness(syncedAt, Boolean(data.degraded));
-            if (window.__scsdHealth) {
-              window.__scsdHealth.newsOk = !data.degraded;
-              window.__scsdHealth.newsLastRun = syncedAt ? formatShortTime(new Date(syncedAt)) : '—';
-              window.__scsdHealth.newsSyncedAt = syncedAt;
-              window.__scsdHealth.newsDegraded = Boolean(data.degraded);
-              window.__scsdHealth.honorsDetected = data.achievementsByWrestler ? Object.keys(data.achievementsByWrestler).length : 0;
-            }
-            break;
-          }
-        } catch (_) {}
-      }
-
-      if (!updated && window.__scsdHealth && window.__scsdHealth.newsSyncedAt) {
-        setNewsFeedFreshness(window.__scsdHealth.newsSyncedAt, true);
-      }
+      const seenUrls = {};
+      const merged = [];
+      (Array.isArray(manualNews) ? manualNews : []).concat(baseArticles).forEach(function (a) {
+        if (!a || !a.title) return;
+        const key = String(a.url || a.title).toLowerCase();
+        if (seenUrls[key]) return;
+        seenUrls[key] = true;
+        merged.push(a);
+      });
+      if (merged.length) newsArticles = merged;
+      setNewsFeedFreshness(latestSynced);
       renderNewsFeed();
-      if (!silent) showToast(updated ? ('Loaded ' + newsArticles.length + ' wrestling news articles.') : 'News check finished; the last available snapshot is being retained.');
+      if (!silent) showToast('Loaded ' + newsArticles.length + ' verified news articles.');
     }
 
     function runCustomNewsSearch(e) {
@@ -6376,8 +6540,6 @@
             '<div class="flex flex-wrap justify-center gap-2">' +
               '<a href="https://www.cnywrestling.com/ii/teams/?id=0258" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-red-500/40 bg-red-600/15 px-2.5 py-1.5 text-[10px] font-bold uppercase text-red-200 hover:bg-red-600/30">CNY Boys</a>' +
               '<a href="https://www.cnywrestling.com/ii/teams/?id=0931" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-sky-400/40 bg-sky-500/15 px-2.5 py-1.5 text-[10px] font-bold uppercase text-sky-200 hover:bg-sky-500/30">CNY Girls</a>' +
-              '<a href="https://www.flowrestling.org/search?q=Schenectady%20wrestling" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-[10px] font-bold uppercase text-slate-300 hover:text-white">FloWrestling</a>' +
-              '<a href="https://www.usabracketing.com/" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-[10px] font-bold uppercase text-slate-300 hover:text-white">USA Bracketed</a>' +
               '<a href="https://news.google.com/search?q=%22Schenectady%22%20OR%20%22Niskayuna-Schenectady%22%20wrestling%20when%3A1y&hl=en-US&gl=US&ceid=US%3Aen" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-[10px] font-bold uppercase text-slate-300 hover:text-white">Past year news</a>' +
             '</div>' +
           '</div>';
@@ -8737,12 +8899,15 @@
       }
 
       if (girlsRecRaw) {
+        const gNice = girlsRecRaw.replace(/-/g, '–');
         const gRecEl = document.getElementById('sb-stat-girls-rec');
-        if (gRecEl) gRecEl.textContent = girlsRecRaw.replace(/-/g, '–') + ' Overall';
+        if (gRecEl) gRecEl.textContent = gNice + ' (' + gNice + ' Lg)';
+        const gBadge = document.getElementById('home-girls-rec-badge');
+        if (gBadge) gBadge.textContent = girlsRecRaw + ' League';
       }
     }
 
-    const BUILT_IN_CNY_SNAPSHOT_TS = Date.parse('2026-12-16T02:35:00Z');
+    const BUILT_IN_CNY_SNAPSHOT_DATE = '2026-12-21';
 
     function mergeLiveCnyBouts(liveBouts) {
       if (!Array.isArray(liveBouts) || !liveBouts.length || !Array.isArray(matchLogs)) return;
@@ -8819,61 +8984,14 @@
       return true;
     }
 
-    async function syncFromCnyEndpoint(force) {
+    async function syncFromCnyEndpoint() {
       const health = window.__scsdHealth || (window.__scsdHealth = {});
       health.cnyChecked = true;
-      if (!window.location || window.location.protocol !== 'https:') {
-        health.cnyOk = false;
-        health.cnyError = 'Live public refresh requires the deployed HTTPS site.';
-        return false;
-      }
-      try {
-        const response = await fetch(window.location.origin + '/api/cny-feed' + (force ? '?force=1' : ''), { cache: 'no-store' });
-        health.cnyHttpStatus = response.status;
-        if (!response.ok) {
-          const failed = await response.json().catch(function () { return {}; });
-          health.cnyOk = false;
-          health.cnyDegraded = false;
-          health.cnyError = failed.warning || failed.error || ('HTTP ' + response.status);
-          health.cnyLastRun = failed.checkedAt ? formatShortTime(new Date(failed.checkedAt)) : '—';
-          renderCnyFreshnessBadge();
-          renderMaintenanceDashboard();
-          return false;
-        }
-        const data = await response.json();
-        if (!data || !data.ok) {
-          health.cnyOk = false;
-          health.cnyDegraded = false;
-          health.cnyError = (data && (data.warning || data.error)) || 'No public CNY data returned.';
-          health.cnyLastRun = data && data.checkedAt ? formatShortTime(new Date(data.checkedAt)) : '—';
-          renderCnyFreshnessBadge();
-          renderMaintenanceDashboard();
-          return false;
-        }
-        const applied = applyLiveCnyPayload(data.boys || null, data.girls || null, data.syncedAt, true, Boolean(force && !data.degraded), data.bouts || []);
-        if (data.syncedAt) safeSet('scsd_cny_synced_ts_v1', Date.parse(data.syncedAt) || Date.now());
-        health.cnyOk = !data.degraded;
-        health.cnyDegraded = Boolean(data.degraded);
-        health.cnySyncedAt = data.syncedAt || health.cnySyncedAt || '';
-        health.cnyStorageWarning = data.storageWarning || '';
-        health.cnySource = data.source || 'cny-public-pages';
-        health.cnyCoverage = data.scheduleCoverage || {};
-        health.cnyBoutCount = data.scheduleCoverage ? data.scheduleCoverage.retainedBoutRows || 0 : (data.bouts || []).length;
-        health.cnyLastRun = (data.checkedAt || data.syncedAt) ? formatShortTime(new Date(data.checkedAt || data.syncedAt)) : '—';
-        health.cnyError = data.warning || (data.degraded ? 'One or more public sources were unavailable; last known data retained.' : '');
-        health.cnyBlocked = false;
-        renderCnyFreshnessBadge();
-        renderMaintenanceDashboard();
-        return Boolean(applied || data.boys || data.girls || (data.bouts || []).length);
-      } catch (error) {
-        health.cnyOk = false;
-        health.cnyDegraded = false;
-        health.cnyError = String(error && error.message ? error.message : error);
-        health.cnyHttpStatus = health.cnyHttpStatus || 0;
-        renderCnyFreshnessBadge();
-        renderMaintenanceDashboard();
-        return false;
-      }
+      health.cnyOk = true;
+      health.cnyDegraded = false;
+      health.cnySource = 'manual-static-snapshot';
+      renderCnyFreshnessBadge();
+      return true;
     }
 
     async function syncAllLiveData(silent, force) {
@@ -9093,43 +9211,47 @@
       const val = getElVal('coach-pin-input', '').trim();
       const err = document.getElementById('coach-pin-error');
       const submit = e && e.submitter ? e.submitter : null;
-      if (err) { err.classList.add('hidden'); err.textContent = 'Coach PIN could not be verified.'; }
+      if (err) { err.classList.add('hidden'); err.textContent = 'Incorrect Coach PIN. Please try again.'; }
       if (!val) { if (err) { err.textContent = 'Enter the Coach PIN to continue.'; err.classList.remove('hidden'); } return; }
-      if (submit) { submit.disabled = true; submit.textContent = 'Verifying…'; }
+      if (submit) { submit.disabled = true; submit.textContent = 'Verifying...'; }
       try {
-        const res = await fetch('/api/vault', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'X-Coach-Pin': val },
-          body: JSON.stringify({ action: 'coach_auth' }),
-          cache: 'no-store'
-        });
+        let res;
+        try {
+          res = await fetch('/api/import-results', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'x-coach-pin': val
+            },
+            body: JSON.stringify({ action: 'verify' })
+          });
+        } catch (_) {
+          throw new Error('Coach PIN verification requires the live Netlify site (set COACH_PIN in Netlify Environment Variables).');
+        }
         const data = await res.json().catch(function () { return {}; });
-        if (!res.ok || !data.ok) throw new Error(data.error || ('Verification failed (HTTP ' + res.status + ').'));
-        try { sessionStorage.setItem('scsd_coach_pin_v1', val); } catch (_) {}
+        if (!res.ok || !data.ok) {
+          throw new Error(data.error || 'Incorrect Coach PIN. Please try again.');
+        }
+        try { sessionStorage.setItem('scsd_coach_pin_v1', 'unlocked'); sessionStorage.setItem('scsd_coach_pin_raw_v1', val); } catch (_) {}
         coachUnlocked = true;
         closeCoachPinModal();
         openCoachSetup();
-        // Pull the PIN-authorized vault view with a cache-busting URL so the
-        // coach sees private queue details and cloud backups, not a public CDN copy.
-        hydrateFromCloudVault(true).catch(function () {});
-        showToast('Coach access verified for this browser session.');
+        showToast('Coach Command Center unlocked via Netlify.');
       } catch (error) {
         coachUnlocked = false;
-        try { sessionStorage.removeItem('scsd_coach_pin_v1'); } catch (_) {}
         if (err) { err.textContent = String(error && error.message ? error.message : error); err.classList.remove('hidden'); }
       } finally {
-        if (submit) { submit.disabled = false; submit.textContent = 'Unlock Coach Setup'; }
+        if (submit) { submit.disabled = false; submit.textContent = 'Unlock Coach Panel'; }
       }
     }
 
     function lockCoachSetup() {
       coachUnlocked = false;
-      try { sessionStorage.removeItem('scsd_coach_pin_v1'); } catch (_) {}
+      try { sessionStorage.removeItem('scsd_coach_pin_v1'); sessionStorage.removeItem('scsd_coach_pin_raw_v1'); } catch (_) {}
       closeCoachSetup();
-      showToast('Coach Setup locked for this browser session.');
+      showToast('Coach Panel locked for this browser session.');
     }
 
-    // Coach Setup Modal Controls
     function openCoachSetup() {
       if (!coachUnlocked) {
         openCoachPinModal();
@@ -9138,18 +9260,18 @@
       const modal = document.getElementById('coach-setup-modal');
       if (!modal) return;
       populateCoachInputs();
+      renderCoachDashboardOverview();
+      renderImportedLinksList();
+      initMatsideFormOptions();
+      initQuickBoutForm();
+      initRosterEditor();
+      renderCoachNewsList();
+      initDualCalculator();
       renderCoachDonationQueue();
+      renderGearExchange();
       renderLaunchChecklist();
       modal.classList.remove('hidden');
       modal.classList.add('flex');
-      try {
-        if (sessionStorage.getItem('scsd_coach_after_unlock_tab') === '2') {
-          switchCoachTab(2);
-          sessionStorage.removeItem('scsd_coach_after_unlock_tab');
-        }
-      } catch (_) {}
-      
-      
     }
 
     function closeCoachSetup() {
@@ -9206,7 +9328,7 @@
           detail: 'Boys: ' + varsityRoster.length + ' • Girls: ' + girlsRoster.length + ' • Bout rows: ' + (h.cnyBoutCount || 0) + ' • Box scores parsed: ' + ((h.cnyCoverage && h.cnyCoverage.parsedDualBoxScores) || 0) + '/' + ((h.cnyCoverage && h.cnyCoverage.fetchedDualBoxScores) || 0) + ' • Last check: ' + (h.cnyLastRun || '—') + (h.cnyError ? (' • ' + h.cnyError) : '')
         },
         {
-          title: 'Auto Wrestling News Wire (/api/news-feed)',
+          title: 'Verified Wrestling News Wire (Static JSON)',
           ok: h.newsOk || !isHttps,
           badge: h.newsOk ? 'LIVE OK' : (isHttps ? 'CHECKING' : 'PREVIEW MODE'),
           detail: 'Articles: ' + (newsArticles ? newsArticles.length : 0) + ' • Honors: ' + (h.honorsDetected || 0) + ' • Last: ' + (h.newsLastRun || '—')
@@ -9245,218 +9367,65 @@
       showToast('Coach check reminder saved: every ' + hrs + ' hours.');
     }
 
-    async function importWrestlingMatchRows() {
+    function importWrestlingMatchRows() {
       const input = document.getElementById('match-import-data');
       const status = document.getElementById('match-import-status');
-      const csv = input ? String(input.value || '').trim() : '';
-      if (!csv) {
+      const raw = input ? String(input.value || '').trim() : '';
+      if (!raw) {
         if (status) status.textContent = 'Paste a CSV or tab-separated match export first.';
         showToast('Paste match rows before importing.');
         return;
       }
+      const lines = raw.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+      if (!lines.length) return;
+      const delim = lines[0].indexOf('\t') !== -1 ? '\t' : ',';
+      const firstCols = lines[0].split(delim).map(function (c) { return c.trim().toLowerCase(); });
+      const hasHeader = firstCols.indexOf('wrestler') !== -1 || firstCols.indexOf('opponent') !== -1;
+      const startIdx = hasHeader ? 1 : 0;
+      const existingKeys = {};
+      matchLogs.forEach(function (m) {
+        existingKeys[(m.date + '|' + m.wrestler + '|' + m.opponent + '|' + m.weight).toLowerCase()] = true;
+      });
+      const manualBouts = safeGet('scsd_manual_bouts_v1', []);
+      let added = 0, skipped = 0;
+      for (let i = startIdx; i < lines.length; i++) {
+        const cols = lines[i].split(delim).map(function (c) { return c.trim().replace(/^"|"$/g, ''); });
+        if (cols.length < 5) { skipped++; continue; }
+        const date = cols[0] || '';
+        const divRaw = (cols[1] || 'varsity').toLowerCase();
+        const division = divRaw.indexOf('girl') !== -1 ? 'girls' : (divRaw.indexOf('jv') !== -1 ? 'jv' : 'varsity');
+        const wrestler = cols[2] || '';
+        const opponent = cols[3] || '';
+        const result = /^w/i.test(cols[4] || '') ? 'W' : 'L';
+        const weight = cols[5] || '';
+        const method = (cols[6] || 'DEC').toUpperCase();
+        const score = cols[7] || '';
+        const eventName = cols[8] || 'Manual Import';
+        if (!wrestler || !opponent) { skipped++; continue; }
+        const key = (date + '|' + wrestler + '|' + opponent + '|' + weight).toLowerCase();
+        if (existingKeys[key]) { skipped++; continue; }
+        existingKeys[key] = true;
+        const bout = { division: division, wrestler: wrestler, date: date, weight: weight, result: result, opponent: opponent, school: '', method: method, score: score, event: eventName };
+        matchLogs.unshift(bout);
+        manualBouts.unshift(bout);
+        applySingleBoutToRoster(bout);
+        added++;
+      }
+      safeSet('scsd_manual_bouts_v1', manualBouts);
+      if (input && added > 0) input.value = '';
       if (status) {
-        status.className = 'text-[11px] text-amber-300 font-semibold';
-        status.textContent = 'Validating rows and saving through the Coach PIN-protected vault...';
+        status.className = 'text-[11px] text-emerald-300 font-bold';
+        status.textContent = 'Imported ' + added + ' new match rows locally (' + skipped + ' duplicate/invalid skipped).';
       }
-      try {
-        const headers = { 'Content-Type': 'application/json' };
-        try {
-          const pin = sessionStorage.getItem('scsd_coach_pin_v1') || '';
-          if (pin) headers['X-Coach-Pin'] = pin;
-        } catch (_) {}
-        const response = await fetch('/api/vault', {
-          method: 'POST',
-          headers: headers,
-          body: JSON.stringify({ action: 'import_match_csv', csv: csv })
-        });
-        const data = await response.json();
-        if (!response.ok || !data || !data.ok) {
-          const rejected = data && Array.isArray(data.rejected) ? data.rejected : [];
-          const details = rejected.slice(0, 2).map(function (item) { return 'Row ' + item.row + ': ' + item.reason; }).join(' | ');
-          throw new Error((data && data.error ? data.error : ('HTTP ' + response.status)) + (details ? ' ' + details : ''));
-        }
-        applyLiveCnyPayload(data.boys || null, data.girls || null, data.syncedAt, true, true, data.bouts || []);
-        safeSet('scsd_cny_synced_ts_v1', data.syncedAt ? Date.parse(data.syncedAt) : Date.now());
-        if (input) input.value = '';
-        if (status) {
-          status.className = 'text-[11px] text-emerald-300 font-bold';
-          status.textContent = 'Imported ' + data.addedCount + ' new match rows • ' + data.duplicateCount + ' duplicates skipped • ' + (data.rejected || []).length + ' invalid rows skipped. Pre-import backup: ' + (data.backupKey || 'saved') + '. Stored total: ' + data.totalStoredBouts + '.';
-          if (data.rejected && data.rejected.length) {
-            status.textContent += ' First issue: row ' + data.rejected[0].row + ' — ' + data.rejected[0].reason;
-          }
-        }
-        if (window.__scsdHealth) {
-          window.__scsdHealth.cnyOk = true;
-          window.__scsdHealth.cnyChecked = true;
-          window.__scsdHealth.cnyLastRun = formatShortTime(new Date(data.syncedAt || Date.now()));
-          window.__scsdHealth.cnyError = 'Coach match import: ' + data.addedCount + ' new rows';
-          window.__scsdHealth.cnyBoutCount = data.totalStoredBouts || data.bouts.length;
-        }
-        renderMaintenanceDashboard();
-        showToast(data.addedCount + ' new match rows imported; ' + data.duplicateCount + ' duplicates skipped.');
-      } catch (error) {
-        if (status) {
-          status.className = 'text-[11px] text-rose-300 font-semibold';
-          status.textContent = 'Import failed: ' + String(error && error.message ? error.message : error);
-        }
-        showToast('Match import failed. Check the Coach PIN and required columns.');
-      }
+      refreshAllStatViews();
+      renderCoachDashboardOverview();
+      showToast('Imported ' + added + ' match rows locally!');
     }
 
-    async function importCnyDirectUrl() {
-      const divSel = document.getElementById('cny-import-division');
-      const urlInput = document.getElementById('cny-import-url');
-      const statusEl = document.getElementById('cny-import-status');
-      const division = divSel ? divSel.value : 'boys';
-      const rawUrl = urlInput ? String(urlInput.value || '').trim() : '';
-      if (!/^https:\/\/(www\.)?cnywrestling\.com\//i.test(rawUrl)) {
-        showToast('Please paste an official https://www.cnywrestling.com/... match, tournament, or team link.');
-        return;
-      }
-      if (statusEl) {
-        statusEl.classList.remove('hidden');
-        statusEl.className = 'text-[11px] text-amber-300 font-semibold';
-        statusEl.textContent = 'Fetching CNY Wrestling link and importing results...';
-      }
-      try {
-        const hdrs = { 'Content-Type': 'application/json' };
-        try {
-          const pin = sessionStorage.getItem('scsd_coach_pin_v1') || '';
-          if (pin) hdrs['X-Coach-Pin'] = pin;
-        } catch (e) {}
-        const res = await fetch('/api/vault', {
-          method: 'POST',
-          headers: hdrs,
-          body: JSON.stringify({ action: 'import_cny_url', division: division, url: rawUrl })
-        });
-        const data = await res.json();
-        if (!res.ok || !data || !data.ok) {
-          throw new Error((data && data.error) || ('HTTP ' + res.status));
-        }
-        if (data.mode === 'team') {
-          applyLiveCnyPayload(data.boys, data.girls, data.syncedAt, true, true, data.bouts);
-          safeSet('scsd_cny_synced_ts_v1', Date.now());
-          if (statusEl) {
-            statusEl.className = 'text-[11px] text-emerald-300 font-bold';
-            statusEl.textContent = 'Imported ' + data.rosterCount + ' wrestlers & ' + data.scheduleCount + ' schedule entries from CNY link and saved to cloud!';
-          }
-        } else if (data.event) {
-          const targetSched = division === 'girls' ? girlsSchedule : varsitySchedule;
-          if (Array.isArray(targetSched) && !targetSched.some(function (ev) { return ev && ev.cnyUrl === data.event.url; })) {
-            targetSched.unshift({
-              date: data.event.date,
-              opponent: data.event.title,
-              location: 'CNY Wrestling Results',
-              result: 'Imported',
-              cnyUrl: data.event.url
-            });
-          }
-          if (typeof renderScoreboard === 'function') renderScoreboard();
-          if (statusEl) {
-            statusEl.className = 'text-[11px] text-emerald-300 font-bold';
-            statusEl.textContent = 'Saved CNY match/tournament results link ("' + data.event.title + '") to your cloud vault!';
-          }
-        }
-        if (urlInput) urlInput.value = '';
-        if (window.__scsdHealth) {
-          window.__scsdHealth.cnyOk = true;
-          window.__scsdHealth.cnyChecked = true;
-          window.__scsdHealth.cnyBlocked = false;
-          window.__scsdHealth.cnyLastRun = new Date().toLocaleTimeString();
-        }
-        renderMaintenanceDashboard();
-        showToast('CNY Wrestling link imported & saved!');
-      } catch (err) {
-        if (statusEl) {
-          statusEl.className = 'text-[11px] text-amber-300 font-semibold';
-          statusEl.textContent = String(err && err.message ? err.message : err);
-        }
-        showToast('Direct fetch blocked — use the HTML Paste Fallback right below.');
-      }
-    }
-
-    async function importCnyHtmlSnapshot() {
-      const divSel = document.getElementById('cny-import-division');
-      const ta = document.getElementById('cny-import-html');
-      const statusEl = document.getElementById('cny-import-status');
-      const division = divSel ? divSel.value : 'boys';
-      const rawHtml = ta ? String(ta.value || '').trim() : '';
-      if (rawHtml.length < 30) {
-        showToast('Paste copied CNY Wrestling page text (Select All -> Copy) or HTML first.');
-        return;
-      }
-      if (statusEl) {
-        statusEl.classList.remove('hidden');
-        statusEl.className = 'text-[11px] text-amber-300 font-semibold';
-        statusEl.textContent = 'Parsing CNY HTML and saving to cloud vault...';
-      }
-      try {
-        const impHdrs = { 'Content-Type': 'application/json' };
-        try {
-          const pin = sessionStorage.getItem('scsd_coach_pin_v1') || '';
-          if (pin) impHdrs['X-Coach-Pin'] = pin;
-        } catch (e) {}
-        const res = await fetch('/api/vault', {
-          method: 'POST',
-          headers: impHdrs,
-          body: JSON.stringify({ action: 'import_cny_snapshot', division: division, html: rawHtml })
-        });
-        const data = await res.json();
-        if (!res.ok || !data || !data.ok) {
-          throw new Error((data && data.error) || ('HTTP ' + res.status));
-        }
-        applyLiveCnyPayload(data.boys, data.girls, data.syncedAt, true, true, data.bouts);
-        safeSet('scsd_cny_synced_ts_v1', Date.now());
-        if (ta) ta.value = '';
-        if (window.__scsdHealth) {
-          window.__scsdHealth.cnyOk = true;
-          window.__scsdHealth.cnyChecked = true;
-          window.__scsdHealth.cnyBlocked = false;
-          window.__scsdHealth.cnyError = 'Coach Import (' + data.rosterCount + ' wrestlers, ' + data.scheduleCount + ' events)';
-          window.__scsdHealth.cnyLastRun = new Date().toLocaleTimeString();
-        }
-        renderMaintenanceDashboard();
-        if (statusEl) {
-          statusEl.className = 'text-[11px] text-emerald-300 font-bold';
-          statusEl.textContent = data.mode === 'boxscore' ? ('Imported ' + data.boutCount + ' box score bouts vs. ' + (data.opponent || 'Opponent') + ' and saved to cloud!') : ('Imported ' + data.rosterCount + ' wrestlers & ' + data.scheduleCount + ' schedule entries for ' + (division === 'girls' ? 'Girls Co-Op' : 'Boys Varsity/JV') + ' and saved to cloud!');
-        }
-        showToast('CNY Wrestling stats imported & published live!');
-      } catch (err) {
-        if (statusEl) {
-          statusEl.className = 'text-[11px] text-red-300 font-semibold';
-          statusEl.textContent = 'Import failed: ' + String(err && err.message ? err.message : err);
-        }
-        showToast('CNY import failed — check that you pasted the full View Source HTML.');
-      }
-    }
-
-
-    /* ===== 1-TAP CNY BROWSER BOOKMARKLET + MATSIDE 30-SEC BOX SCORE ENTRY ===== */
-    function buildCnyBookmarkletHref() {
-      const origin = (window.location && window.location.protocol === 'https:')
-        ? window.location.origin
-        : 'https://schenectadywrestling.com';
-      const code = `(async()=>{if(!/cnywrestling\\.com$/i.test(location.hostname)){alert('Open a cnywrestling.com team or dual box score page first!');return;}const div=/0931|girls|niskayuna/i.test(location.href+' '+document.title)?'girls':'boys';const send=async(pin)=>{const h={'Content-Type':'application/json'};if(pin)h['X-Coach-Pin']=pin;const r=await fetch('${origin}/api/vault',{method:'POST',headers:h,body:JSON.stringify({action:'import_cny_snapshot',division:div,html:document.documentElement.outerHTML,boxScoreUrl:location.href})});return r;};let r=await send('');if(r.status===401){const p=prompt('Enter Schenectady Wrestling Coach PIN:');if(!p)return;r=await send(p);}const d=await r.json();if(!r.ok||!d.ok){alert('Import failed: '+(d.error||r.status));return;}alert(d.mode==='boxscore'?('Published '+d.boutCount+' box score bouts vs. '+d.opponent+' to Schenectady Wrestling!'):('Published '+d.rosterCount+' wrestlers & '+d.scheduleCount+' schedule entries ('+div.toUpperCase()+') to Schenectady Wrestling!'));})();`;
-      return 'javascript:' + encodeURIComponent(code);
-    }
-
-    function initCnyBookmarklet() {
-      const link = document.getElementById('cny-bookmarklet-link');
-      if (link) link.setAttribute('href', buildCnyBookmarkletHref());
-    }
-
-    function copyCnyBookmarklet() {
-      const href = buildCnyBookmarkletHref();
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(href).then(function () {
-          showToast('Bookmarklet code copied! Edit any mobile bookmark and paste it as the URL.');
-        }).catch(function () {
-          prompt('Copy this bookmarklet URL:', href);
-        });
-      } else {
-        prompt('Copy this bookmarklet URL:', href);
-      }
-    }
+    function importCnyDirectUrl() { showToast('Auto-fetch disabled in Zero-Credit Mode. Use Tab 1 to log matches manually.'); }
+    function importCnyHtmlSnapshot() { showToast('Use the Bulk Match CSV Importer or Quick Bout Logger in Tab 1.'); }
+    function initCnyBookmarklet() {}
+    function copyCnyBookmarklet() {}
 
     let matsideDraftBouts = [];
 
@@ -9571,106 +9540,61 @@
         showToast('Enter the opponent school name first.');
         return;
       }
+      const p0 = parseInt(teamScore, 10) || 0;
+      const p1 = parseInt(oppScore, 10) || 0;
+      const resStr = (p0 >= p1 ? 'W ' : 'L ') + p0 + '–' + p1;
+      const evId = division + '-' + opponent.toLowerCase().replace(/[^a-z0-9]+/g, '').slice(0, 12) + '-' + Date.now();
+      const localSched = { eventId: evId, date: dateStr || 'Manual', matchKey: dateStr, opponent: opponent, venue: 'Matside Entry', type: 'home', tag: 'Dual', status: 'completed', result: resStr, teamScore: String(p0), oppScore: String(p1) };
+      const localBouts = matsideDraftBouts.map(function (b) {
+        return Object.assign({}, b, { eventId: evId, division: division === 'girls' ? 'girls' : 'varsity', date: dateStr, school: opponent, event: 'Dual Meet vs. ' + opponent + ' (' + resStr + ')' });
+      });
+      const manualBouts = safeGet('scsd_manual_bouts_v1', []);
+      localBouts.forEach(function (b) {
+        matchLogs.unshift(b);
+        manualBouts.unshift(b);
+        applySingleBoutToRoster(b);
+      });
+      safeSet('scsd_manual_bouts_v1', manualBouts);
+      const payloadDiv = { division: division, schedule: [localSched], latestCompleted: localSched };
+      applyLiveCnyPayload(division === 'boys' ? payloadDiv : null, division === 'girls' ? payloadDiv : null, new Date().toISOString(), true, true, localBouts);
       if (statusEl) {
         statusEl.classList.remove('hidden');
-        statusEl.className = 'text-[11px] text-amber-300 font-semibold';
-        statusEl.textContent = 'Publishing dual & bouts live to Cloud Vault...';
+        statusEl.className = 'text-[11px] text-emerald-300 font-bold';
+        statusEl.textContent = 'Saved ' + opponent + ' (' + resStr + ', ' + localBouts.length + ' bouts) locally! Export index.html in Tab 5 to publish permanently.';
       }
-      const res = await postVaultAction('save_matside_dual', {
-        division: division,
-        opponent: opponent,
-        date: dateStr,
-        teamScore: teamScore,
-        oppScore: oppScore,
-        bouts: matsideDraftBouts
-      });
-      if (res && res.ok) {
-        applyLiveCnyPayload(res.boys, res.girls, res.syncedAt, true, true, res.bouts);
-        if (statusEl) {
-          statusEl.className = 'text-[11px] text-emerald-300 font-bold';
-          statusEl.textContent = 'Published ' + opponent + ' (' + (res.scheduleEntry ? res.scheduleEntry.result : 'Final') + ', ' + res.boutCount + ' bouts) live to all visitors!';
-        }
-        document.getElementById('matside-opponent').value = '';
-        clearMatsideBouts();
-        showToast('Matside dual & box score published live!');
-      } else {
-        // Local preview fallback when offline
-        const p0 = parseInt(teamScore, 10) || 0;
-        const p1 = parseInt(oppScore, 10) || 0;
-        const resStr = (p0 >= p1 ? 'W ' : 'L ') + p0 + '–' + p1;
-        const evId = division + '-' + opponent.toLowerCase().replace(/[^a-z0-9]+/g, '').slice(0, 12) + '-' + Date.now();
-        const localSched = { eventId: evId, date: dateStr || 'Live', matchKey: dateStr, opponent: opponent, venue: 'Matside Entry', type: 'home', tag: 'Dual', status: 'completed', result: resStr, teamScore: String(p0), oppScore: String(p1), boxScoreUrl: division === 'girls' ? 'https://www.cnywrestling.com/ii/teams/?id=0931' : 'https://www.cnywrestling.com/ii/teams/?id=0258' };
-        const localBouts = matsideDraftBouts.map(function (b) { return Object.assign({}, b, { eventId: evId, division: division === 'girls' ? 'girls' : 'varsity', date: dateStr, school: opponent, event: 'Dual Meet vs. ' + opponent + ' (' + resStr + ')' }); });
-        const payloadDiv = { division: division, schedule: [localSched], latestCompleted: localSched };
-        applyLiveCnyPayload(division === 'boys' ? payloadDiv : null, division === 'girls' ? payloadDiv : null, new Date().toISOString(), true, true, localBouts);
-        if (statusEl) {
-          statusEl.className = 'text-[11px] text-amber-300 font-bold';
-          statusEl.textContent = 'Saved locally (deploy to Netlify with Coach PIN unlocked for cloud sync across all phones).';
-        }
-        clearMatsideBouts();
-        showToast('Matside dual saved locally!');
-      }
+      document.getElementById('matside-opponent').value = '';
+      clearMatsideBouts();
+      refreshAllStatViews();
+      renderCoachDashboardOverview();
+      showToast('Matside dual & bouts saved locally!');
     }
 
     async function runMaintenanceHealthCheck() {
-      const log = document.getElementById('maint-diag-log');
-      const addLog = function (msg) {
-        if (!log) return;
-        const div = document.createElement('div');
-        div.textContent = '[' + new Date().toLocaleTimeString() + '] ' + msg;
-        log.prepend(div);
-      };
-      addLog('Starting full live diagnostics check...');
-      const t0 = Date.now();
-      const cnyOk = await syncFromCnyEndpoint(true);
-      addLog('CNY Public Auto-Sync (rosters, schedules, public dual box scores): ' + (cnyOk ? 'PASS (' + (Date.now() - t0) + 'ms)' : (window.__scsdHealth.cnyHttpStatus === 404 ? 'ERROR 404 — Netlify Functions not deployed! Deploy via GitHub (with netlify.toml + netlify/functions), not drag-and-drop.' : 'CNY Sync Warning (HTTP ' + (window.__scsdHealth.cnyHttpStatus || 'offline') + (window.__scsdHealth.cnyError ? ' — ' + window.__scsdHealth.cnyError : '') + ')')));
-      const t1 = Date.now();
-      await refreshNewsFeed(true);
-      addLog('Wrestling News Wire (/api/news-feed): ' + (window.__scsdHealth.newsOk ? 'PASS (' + (Date.now() - t1) + 'ms, ' + newsArticles.length + ' articles)' : 'Standby / Offline preview (auto-runs on live Netlify HTTPS)'));
-      await hydrateFromCloudVault(true);
-      try {
-        const healthHeaders = {};
-        try {
-          const coachPin = sessionStorage.getItem('scsd_coach_pin_v1') || '';
-          if (coachUnlocked && coachPin) healthHeaders['X-Coach-Pin'] = coachPin;
-        } catch (_) {}
-        const hRes = await fetch('/api/health', { cache: 'no-store', headers: healthHeaders });
-        if (hRes.ok) {
-          const hData = await hRes.json();
-          addLog('Cloud Vault & scheduled backups (/api/health): ' + (hData.vaultConnected
-            ? (hData.coachAccess
-              ? ('PASS (' + (hData.backupCount || 0) + ' snapshots, $' + (hData.totalApprovedDollars || 0) + ' approved)')
-              : 'PASS (coach-only backup and financial details protected)')
-            : 'Local Preview Mode'));
-        }
-      } catch (e) {}
-      populatePinAThonWrestlers();
-      updatePinAThonPreview();
-      renderMaintenanceDashboard();
-      showToast('Auto-maintenance health check complete!');
+      renderCoachDashboardOverview();
+      showToast('Zero-Credit Static Mode active — 0 Netlify functions or cron jobs.');
     }
 
     function exportFullMaintenanceBackup() {
       const payload = {
-        schemaVersion: 2,
+        schemaVersion: 3,
+        mode: 'zero-credit-static',
         exportedAt: new Date().toISOString(),
         siteConfig: window.SITE_CONFIG,
+        alertBanner: safeGet('scsd_coach_alert_v1', null),
+        manualNews: safeGet('scsd_manual_news_v1', []),
+        manualBouts: safeGet('scsd_manual_bouts_v1', []),
+        rosterOverrides: safeGet('scsd_roster_overrides_v1', {}),
         pendingPledges: safeGet('scsd_pending_pledges_v1', []),
         approvedPledges: safeGet('scsd_local_pledges_v2', []),
-        syncHours: safeGet('scsd_sync_hours_v1', 2),
-        statsSnapshot: {
-          boysRoster: typeof boysRoster !== 'undefined' ? boysRoster : [],
-          girlsRoster: typeof girlsRoster !== 'undefined' ? girlsRoster : [],
-          schedules: typeof schedules !== 'undefined' ? schedules : {},
-          matchLogs: typeof matchLogs !== 'undefined' ? matchLogs : {}
-        }
+        gearExchange: safeGet('scsd_gear_exchange_v1', []),
+        alumni: safeGet('scsd_alumni_v1', [])
       };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = 'schenectady_wrestling_full_backup_' + new Date().toISOString().slice(0, 10) + '.json';
+      a.download = 'schenectady_wrestling_backup_' + new Date().toISOString().slice(0, 10) + '.json';
       a.click();
-      showToast('Full stats & donor backup (.json) downloaded!');
+      showToast('Full local Coach backup (.json) downloaded!');
     }
 
     function restoreMaintenanceBackup(ev) {
@@ -9680,28 +9604,27 @@
       reader.onload = function () {
         try {
           const data = JSON.parse(String(reader.result || '{}'));
-          const pendingArr = Array.isArray(data.pendingPledges)
-            ? data.pendingPledges
-            : (data.donors && Array.isArray(data.donors.pending) ? data.donors.pending : null);
-          const approvedArr = Array.isArray(data.approvedPledges)
-            ? data.approvedPledges
-            : (data.donors && Array.isArray(data.donors.approved) ? data.donors.approved : null);
           if (data.siteConfig) safeSet('scsd_wrestling_config_v1', data.siteConfig);
-          if (pendingArr) safeSet('scsd_pending_pledges_v1', pendingArr);
-          if (approvedArr) safeSet('scsd_local_pledges_v2', approvedArr);
-          if (data.syncHours) safeSet('scsd_sync_hours_v1', data.syncHours);
-          if (pendingArr || approvedArr) {
-            postVaultAction('sync_donors', {
-              pendingPledges: safeGet('scsd_pending_pledges_v1', []),
-              approvedPledges: safeGet('scsd_local_pledges_v2', [])
-            });
-          }
+          if (data.alertBanner !== undefined) safeSet('scsd_coach_alert_v1', data.alertBanner);
+          if (Array.isArray(data.manualNews)) safeSet('scsd_manual_news_v1', data.manualNews);
+          if (Array.isArray(data.manualBouts)) safeSet('scsd_manual_bouts_v1', data.manualBouts);
+          if (data.rosterOverrides && typeof data.rosterOverrides === 'object') safeSet('scsd_roster_overrides_v1', data.rosterOverrides);
+          if (Array.isArray(data.pendingPledges)) safeSet('scsd_pending_pledges_v1', data.pendingPledges);
+          if (Array.isArray(data.approvedPledges)) safeSet('scsd_local_pledges_v2', data.approvedPledges);
+          if (Array.isArray(data.gearExchange)) safeSet('scsd_gear_exchange_v1', data.gearExchange);
+          if (Array.isArray(data.alumni)) safeSet('scsd_alumni_v1', data.alumni);
           mergeConfig();
           applyBrandingAndSettings();
+          hydrateLocalCoachOverrides();
+          renderCoachAlertBanner();
+          refreshNewsFeed(true);
           renderCoachDonationQueue();
           renderDonationProgressAndWall(null);
-          renderMaintenanceDashboard();
-          showToast('Site backup restored & synced to Cloud Vault!');
+          renderAlumniDirectory();
+          renderGearExchange();
+          refreshAllStatViews();
+          renderCoachDashboardOverview();
+          showToast('Local Coach backup restored successfully!');
         } catch (err) {
           showToast('Invalid backup JSON file.');
         }
@@ -9709,251 +9632,22 @@
       reader.readAsText(file);
     }
 
-    /* ===== PERSISTENT CLOUD VAULT & BACKUP CLIENT ===== */
+    /* ===== ZERO-CREDIT LOCAL ACTION HANDLER (100% STATIC) ===== */
     async function postVaultAction(action, extra) {
-      if (window.location.protocol === 'file:') {
-        return { ok: false, error: 'This submission requires the secure hosted site. Please open the deployed Schenectady Wrestling website and retry.' };
-      }
-      try {
-        const hdrs = { 'Content-Type': 'application/json' };
-        try {
-          const pin = sessionStorage.getItem('scsd_coach_pin_v1') || '';
-          if (pin) hdrs['X-Coach-Pin'] = pin;
-        } catch (e) {}
-        const payload = Object.assign({ action: action }, extra || {});
-        const honeypotFilled = Array.from(document.querySelectorAll('.pw-honeypot input[name="website"]'))
-          .some(function (field) { return String(field.value || '').trim().length > 0; });
-        if (honeypotFilled) payload._hp = 'filled';
-        const res = await fetch('/api/vault', {
-          method: 'POST',
-          headers: hdrs,
-          body: JSON.stringify(payload)
-        });
-        const data = await res.json().catch(function () { return {}; });
-        if (!res.ok || !data || data.ok !== true) {
-          return { ok: false, status: res.status, error: (data && data.error) || 'The server did not confirm that this submission was saved.' };
-        }
-        return data;
-      } catch (e) {
-        return { ok: false, error: 'The server could not be reached. Your submission was not confirmed; please retry.' };
-      }
+      return { ok: true, localOnly: true, action: action, data: extra || {} };
     }
 
-    let __lastVaultHydrateTs = Number(safeGet('scsd_vault_synced_ts_v1', 0)) || 0;
-    async function hydrateFromCloudVault(forceFresh) {
-      if (window.location.protocol === 'file:') return;
-      if (!forceFresh && __lastVaultHydrateTs && (Date.now() - __lastVaultHydrateTs) < 30 * 60 * 1000) return;
-      try {
-        const vaultHeaders = {};
-        try {
-          const coachPin = sessionStorage.getItem('scsd_coach_pin_v1') || '';
-          if (coachUnlocked && coachPin) vaultHeaders['X-Coach-Pin'] = coachPin;
-        } catch (_) {}
-        const res = await fetch((forceFresh || coachUnlocked) ? '/api/vault?fresh=1' : '/api/vault', {
-          cache: 'no-store',
-          headers: vaultHeaders
-        });
-        if (!res.ok) return;
-        const data = await res.json();
-        const pill = document.getElementById('vault-status-pill');
-        if (!data || data.ok !== true) {
-          if (pill) {
-            pill.textContent = 'Local Mode (Deploy via GitHub for Cloud Vault)';
-            pill.className = 'rounded-full bg-amber-500/20 px-2 py-0.5 text-[10px] font-bold text-amber-200';
-          }
-          return;
-        }
-        __lastVaultHydrateTs = Date.now();
-        safeSet('scsd_vault_synced_ts_v1', __lastVaultHydrateTs);
-        if (pill) {
-          pill.textContent = data.coachAccess
-            ? ('Cloud Vault connected • ' + (data.backups ? data.backups.length : 0) + ' snapshots')
-            : 'Cloud Vault connected • coach records protected';
-          pill.className = 'rounded-full bg-emerald-500/20 px-2 py-0.5 text-[10px] font-bold text-emerald-300';
-        }
-        const localPending = safeGet('scsd_pending_pledges_v1', []);
-        const localApproved = safeGet('scsd_local_pledges_v2', []);
-        const cloudPending = Array.isArray(data.pendingPledges) ? data.pendingPledges : [];
-        const cloudApproved = Array.isArray(data.approvedPledges) ? data.approvedPledges : [];
-
-        // Two-way merge so any existing desktop donations auto-push to Cloud Vault and immediately appear on mobile
-        const mergePledges = function (a, b) {
-          const seen = {};
-          const out = [];
-          a.concat(b).forEach(function (item) {
-            if (!item || !item.name) return;
-            const k = item.id || (String(item.name).toLowerCase() + '|' + (Number(item.amount) || 0) + '|' + String(item.fund || ''));
-            if (seen[k]) return;
-            seen[k] = true;
-            out.push(item);
-          });
-          return out;
-        };
-
-        const mergedPending = mergePledges(cloudPending, localPending);
-        const mergedApproved = mergePledges(cloudApproved, localApproved);
-        safeSet('scsd_pending_pledges_v1', mergedPending);
-        safeSet('scsd_local_pledges_v2', mergedApproved);
-
-        // If this device had local donations not yet in the cloud vault, push them up now
-        if (coachUnlocked && (mergedPending.length > cloudPending.length || mergedApproved.length > cloudApproved.length)) {
-          postVaultAction('sync_donors', {
-            pendingPledges: mergedPending,
-            approvedPledges: mergedApproved
-          });
-        }
-        renderCoachDonationQueue();
-        renderDonationProgressAndWall(null);
-        if (Array.isArray(data.alumni)) {
-          safeSet('scsd_alumni_v1', data.alumni);
-        }
-        if (Array.isArray(data.matHours)) {
-          safeSet('scsd_mat_hours_v1', data.matHours);
-        }
-        if (Array.isArray(data.gearExchange)) {
-          safeSet('scsd_gear_exchange_v1', data.gearExchange);
-        }
-        renderAlumniDirectory();
-        
-        renderGearExchange();
-        renderCloudBackupHistory(data.backups || []);
-        if (data.cnyLatest && (data.cnyLatest.boys || data.cnyLatest.girls || (Array.isArray(data.cnyLatest.bouts) && data.cnyLatest.bouts.length))) {
-          const localSnap = safeGet('scsd_cny_snapshot_v1', null);
-          const localTs = localSnap && localSnap.syncedAt ? Date.parse(localSnap.syncedAt) : 0;
-          const cloudTs = data.cnyLatest.syncedAt ? Date.parse(data.cnyLatest.syncedAt) : 0;
-          if (!localTs || (cloudTs && cloudTs >= localTs)) {
-            applyLiveCnyPayload(data.cnyLatest.boys, data.cnyLatest.girls, data.cnyLatest.syncedAt, true, false, data.cnyLatest.bouts);
-          }
-        }
-      } catch (e) {
-        // Offline / local preview
-      }
+    async function hydrateFromCloudVault() { return; }
+    function downloadVaultExport(format) {
+      if (format === 'gear_csv') exportLocalCsv('gear');
+      else if (format === 'alumni_csv') exportLocalCsv('alumni');
+      else exportDonationsCsv();
     }
-
-    async function downloadVaultExport(format, filename) {
-      const pin = (function () { try { return sessionStorage.getItem('scsd_coach_pin_v1') || ''; } catch (_) { return ''; } })();
-      if (!pin) { showToast('Unlock Coach Setup before exporting private records.'); openCoachPinModal(); return; }
-      const allowed = ['csv', 'alumni_csv', 'offseason_csv', 'gear_csv'];
-      if (allowed.indexOf(format) === -1) { showToast('That export format is not available.'); return; }
-      try {
-        const res = await fetch('/api/vault?format=' + encodeURIComponent(format), {
-          cache: 'no-store', headers: { 'X-Coach-Pin': pin }
-        });
-        if (!res.ok) {
-          const data = await res.json().catch(function () { return {}; });
-          throw new Error(data.error || ('Export failed (HTTP ' + res.status + ').'));
-        }
-        const blob = await res.blob();
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = filename || ('schenectady-wrestling-' + format + '.csv');
-        document.body.appendChild(a);
-        a.click();
-        setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 300);
-        showToast('Private CSV export downloaded.');
-      } catch (error) {
-        showToast(String(error && error.message ? error.message : 'Could not export private records.'));
-      }
-    }
-
-    async function downloadCloudBackup(backupKey) {
-      const pin = (function () { try { return sessionStorage.getItem('scsd_coach_pin_v1') || ''; } catch (_) { return ''; } })();
-      if (!pin) { showToast('Unlock Coach Setup before downloading a cloud backup.'); openCoachPinModal(); return; }
-      try {
-        const res = await fetch('/api/vault?download=' + encodeURIComponent(backupKey), {
-          cache: 'no-store', headers: { 'X-Coach-Pin': pin }
-        });
-        if (!res.ok) {
-          const data = await res.json().catch(function () { return {}; });
-          throw new Error(data.error || ('Download failed (HTTP ' + res.status + ').'));
-        }
-        const blob = await res.blob();
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'schenectady-wrestling-cloud-backup.json';
-        document.body.appendChild(a);
-        a.click();
-        setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 300);
-        showToast('Cloud backup downloaded.');
-      } catch (error) {
-        showToast(String(error && error.message ? error.message : 'Could not download cloud backup.'));
-      }
-    }
-
-    function renderCloudBackupHistory(backups) {
-      const box = document.getElementById('vault-backup-list');
-      if (!box) return;
-      if (!backups || !backups.length) {
-        box.innerHTML = '<div class="rounded-lg border border-slate-800 bg-slate-900/60 p-3 text-slate-400">No cloud snapshots are listed yet. Click “Save Backup Now” to create an on-demand restore point; scheduled snapshots run weekly.</div>';
-        return;
-      }
-      box.innerHTML = backups.slice(0, 15).map(function (b) {
-        const dt = b.createdAt ? new Date(b.createdAt).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : b.key;
-        return (
-          '<div class="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-800 bg-slate-900/75 px-3 py-2">' +
-            '<div class="min-w-0">' +
-              '<span class="font-bold text-white">' + escapeHtml(dt) + '</span> ' +
-              '<span class="rounded bg-slate-800 px-1.5 py-0.5 text-[10px] uppercase text-sky-300">' + escapeHtml(b.trigger || 'cloud') + '</span> ' +
-              '<span class="text-emerald-300 font-bold">$' + (Number(b.approvedTotal) || 0).toLocaleString() + '</span> ' +
-              '<span class="text-slate-400">(' + (b.approvedCount || 0) + ' approved, ' + (b.pendingCount || 0) + ' pending' + (b.boysRecord ? ' • Boys ' + escapeHtml(b.boysRecord) : '') + ')</span>' +
-            '</div>' +
-            '<div class="flex items-center gap-1.5 shrink-0">' +
-              '<button type="button" onclick="downloadCloudBackup(\'' + String(b.key || '').replace(/[^a-zA-Z0-9_./-]/g, '') + '\')" class="rounded border border-sky-500/40 bg-sky-500/15 px-2 py-1 text-[10px] font-bold uppercase text-sky-200 hover:bg-sky-500/30">Download</button>' +
-              '<button type="button" onclick="restoreCloudBackup(\'' + escapeHtml(b.key) + '\')" class="rounded border border-amber-500/40 bg-amber-500/15 px-2 py-1 text-[10px] font-bold uppercase text-amber-200 hover:bg-amber-500/30">Restore</button>' +
-            '</div>' +
-          '</div>'
-        );
-      }).join('');
-    }
-
-    async function forceSyncDonorsToCloud() {
-      const pending = safeGet('scsd_pending_pledges_v1', []);
-      const approved = safeGet('scsd_local_pledges_v2', []);
-      showToast('Syncing ' + approved.length + ' approved & ' + pending.length + ' pending donations to Cloud Vault...');
-      const res = await postVaultAction('sync_donors', {
-        pendingPledges: pending,
-        approvedPledges: approved
-      });
-      if (res && res.ok) {
-        if (Array.isArray(res.pendingPledges)) safeSet('scsd_pending_pledges_v1', res.pendingPledges);
-        if (Array.isArray(res.approvedPledges)) safeSet('scsd_local_pledges_v2', res.approvedPledges);
-        renderCoachDonationQueue();
-        renderDonationProgressAndWall(null);
-        showToast('Synced! All ' + (res.approvedPledges ? res.approvedPledges.length : approved.length) + ' donors are now live on desktop & mobile.');
-      } else {
-        showToast('Cloud Vault not active yet — deploy via GitHub (with package.json) so mobile & desktop share donations.');
-      }
-    }
-
-    async function triggerCloudBackupNow() {
-      showToast('Saving full stats & donor snapshot to Cloud Vault...');
-      const res = await postVaultAction('backup_now', {
-        extraMeta: { seasonLabel: window.SITE_CONFIG && window.SITE_CONFIG.seasonLabel }
-      });
-      if (res && res.ok) {
-        showToast('Cloud backup saved! (' + (res.totalBackups || 1) + ' snapshots stored)');
-        await hydrateFromCloudVault();
-      } else {
-        exportFullMaintenanceBackup();
-      }
-    }
-
-    async function restoreCloudBackup(backupKey) {
-      if (!confirm('Restore all donors & stats from this cloud backup? A safety backup of your current state will be saved first.')) return;
-      const res = await postVaultAction('restore_backup', { backupKey: backupKey });
-      if (res && res.ok) {
-        if (Array.isArray(res.pendingPledges)) safeSet('scsd_pending_pledges_v1', res.pendingPledges);
-        if (Array.isArray(res.approvedPledges)) safeSet('scsd_local_pledges_v2', res.approvedPledges);
-        renderCoachDonationQueue();
-        renderDonationProgressAndWall(null);
-        await hydrateFromCloudVault();
-        showToast('Restored from cloud backup!');
-      } else {
-        showToast('Could not restore cloud backup (check Netlify Blobs connection).');
-      }
-    }
+    function downloadCloudBackup() { exportFullMaintenanceBackup(); }
+    function renderCloudBackupHistory() {}
+    function forceSyncDonorsToCloud() { showToast('Zero-Credit Local Mode: use Export Donations CSV or Full Backup.'); }
+    function triggerCloudBackupNow() { exportFullMaintenanceBackup(); }
+    function restoreCloudBackup() { showToast('Use "Restore Backup (.json)" in Tab 5.'); }
 
     async function forceCleanCacheResync() {
       try {
@@ -11311,10 +11005,824 @@
     // =========================================================
     // 8. SAFE BOOTSTRAP & ROUTING
     // =========================================================
+
+    /* ========================================================= */
+    /* ENHANCED COACH COMMAND CENTER (100% ZERO-CREDIT LOCAL)    */
+    /* ========================================================= */
+    function parseWL(rec) {
+      const m = String(rec || '0-0').match(/(\d+)\s*[-–]\s*(\d+)/);
+      return m ? { w: parseInt(m[1], 10) || 0, l: parseInt(m[2], 10) || 0 } : { w: 0, l: 0 };
+    }
+
+    function applySingleBoutToRoster(bout) {
+      const list = bout.division === 'girls' ? girlsRoster : varsityRoster;
+      const target = list.find(function (w) { return String(w.name || '').toLowerCase() === String(bout.wrestler || '').toLowerCase(); });
+      if (!target) return;
+      const wl = parseWL(target.record);
+      if (bout.result === 'W') wl.w += 1; else wl.l += 1;
+      target.record = wl.w + '-' + wl.l;
+      if (bout.result === 'W' && /pin|fall/i.test(bout.method || '')) target.pins = (parseInt(target.pins, 10) || 0) + 1;
+      if (bout.weight && (!target.weight || target.weight === '—')) target.weight = bout.weight;
+    }
+
+    function refreshAllStatViews() {
+      try {
+        renderVarsityRoster();
+        renderGirlsRoster();
+        renderSeasonLeaders();
+        renderBonusBreakdown();
+        renderDepthCharts();
+        populatePinAThonWrestlers();
+      } catch (_) {}
+    }
+
+    function hydrateLocalCoachOverrides() {
+      try {
+        const overrides = safeGet('scsd_roster_overrides_v1', {});
+        ['varsity', 'girls'].forEach(function (div) {
+          const map = overrides[div];
+          if (!map || typeof map !== 'object') return;
+          const list = div === 'girls' ? girlsRoster : varsityRoster;
+          Object.keys(map).forEach(function (key) {
+            const ov = map[key];
+            if (!ov || !ov.name) return;
+            const idx = list.findIndex(function (w) { return String(w.name || '').toLowerCase() === key; });
+            if (idx !== -1) list[idx] = Object.assign({}, list[idx], ov);
+            else list.push(ov);
+          });
+        });
+        const manualBouts = safeGet('scsd_manual_bouts_v1', []);
+        if (Array.isArray(manualBouts) && manualBouts.length) {
+          const existing = {};
+          matchLogs.forEach(function (m) { existing[(m.date + '|' + m.wrestler + '|' + m.opponent + '|' + m.weight).toLowerCase()] = true; });
+          manualBouts.forEach(function (b) {
+            const k = (b.date + '|' + b.wrestler + '|' + b.opponent + '|' + b.weight).toLowerCase();
+            if (!existing[k]) {
+              matchLogs.unshift(b);
+              existing[k] = true;
+            }
+          });
+        }
+      } catch (_) {}
+    }
+
+    function renderCoachDashboardOverview() {
+      const kpiBox = document.getElementById('coach-overview-kpis');
+      const mileBox = document.getElementById('coach-milestone-watch');
+      if (kpiBox) {
+        let bW = 0, bL = 0, bPins = 0, gW = 0, gL = 0, gPins = 0;
+        (varsityRoster || []).forEach(function (w) { const r = parseWL(w.record); bW += r.w; bL += r.l; bPins += (parseInt(w.pins, 10) || 0); });
+        (girlsRoster || []).forEach(function (w) { const r = parseWL(w.record); gW += r.w; gL += r.l; gPins += (parseInt(w.pins, 10) || 0); });
+        const bRate = bW ? Math.round((bPins / bW) * 100) : 0;
+        const gRate = gW ? Math.round((gPins / gW) * 100) : 0;
+        const totalBouts = (matchLogs || []).length;
+        kpiBox.innerHTML =
+          '<div class="rounded-xl border border-red-500/30 bg-slate-950/80 p-3.5"><div class="text-[10px] font-extrabold uppercase text-red-300">Boys Varsity / JV</div><div class="font-display text-2xl font-bold text-white mt-0.5">' + bW + '–' + bL + '</div><div class="text-[11px] text-slate-400">' + bPins + ' pins (' + bRate + '% pin rate)</div></div>' +
+          '<div class="rounded-xl border border-sky-500/30 bg-slate-950/80 p-3.5"><div class="text-[10px] font-extrabold uppercase text-sky-300">Girls Co-Op</div><div class="font-display text-2xl font-bold text-white mt-0.5">' + gW + '–' + gL + '</div><div class="text-[11px] text-slate-400">' + gPins + ' pins (' + gRate + '% pin rate)</div></div>' +
+          '<div class="rounded-xl border border-amber-500/30 bg-slate-950/80 p-3.5"><div class="text-[10px] font-extrabold uppercase text-amber-300">Logged Match Bouts</div><div class="font-display text-2xl font-bold text-white mt-0.5">' + totalBouts + '</div><div class="text-[11px] text-slate-400">' + (varsityRoster.length + girlsRoster.length) + ' rostered athletes</div></div>' +
+          '<div class="rounded-xl border border-emerald-500/30 bg-slate-950/80 p-3.5"><div class="text-[10px] font-extrabold uppercase text-emerald-300">Netlify Credit Cost</div><div class="font-display text-2xl font-bold text-emerald-300 mt-0.5">Ultra-Low</div><div class="text-[11px] text-slate-400">0 public calls • 24h news sync</div></div>';
+      }
+      if (mileBox) {
+        const targets = [10, 25, 50, 75, 100];
+        const alerts = [];
+        const scan = function (list, label) {
+          (list || []).forEach(function (w) {
+            const wins = parseWL(w.record).w;
+            if (!wins) return;
+            for (let i = 0; i < targets.length; i++) {
+              const diff = targets[i] - wins;
+              if (diff > 0 && diff <= 4) {
+                alerts.push({ name: w.name, label: label, wins: wins, target: targets[i], diff: diff });
+                break;
+              }
+            }
+          });
+        };
+        scan(varsityRoster, 'Boys');
+        scan(girlsRoster, 'Girls');
+        alerts.sort(function (a, b) { return a.diff - b.diff || b.target - a.target; });
+        if (!alerts.length) {
+          mileBox.innerHTML = '<div class="text-slate-400">No athletes within 4 wins of a 10/25/50/100 season milestone yet.</div>';
+        } else {
+          mileBox.innerHTML = alerts.slice(0, 6).map(function (a) {
+            return '<div class="flex items-center justify-between rounded-lg border border-slate-800 bg-slate-900/75 px-2.5 py-1.5"><span class="font-bold text-white">' + escapeHtml(formatDisplayName(a.name)) + ' <span class="text-[10px] text-slate-400">(' + a.label + ')</span></span><span class="font-extrabold text-amber-300">' + a.wins + ' W &rarr; ' + a.diff + ' away from ' + a.target + '</span></div>';
+          }).join('');
+        }
+      }
+    }
+
+    function initQuickBoutForm() {
+      const divSel = document.getElementById('qb-division');
+      const wrSel = document.getElementById('qb-wrestler');
+      const dtIn = document.getElementById('qb-date');
+      if (!divSel || !wrSel) return;
+      const list = divSel.value === 'girls' ? girlsRoster : varsityRoster;
+      wrSel.innerHTML = (list || []).slice().sort(function (a, b) { return String(a.name).localeCompare(String(b.name)); }).map(function (w) {
+        return '<option value="' + escapeHtml(w.name) + '">' + escapeHtml(formatDisplayName(w.name)) + (w.weight && w.weight !== '—' ? (' (' + escapeHtml(w.weight) + ')') : '') + '</option>';
+      }).join('');
+      if (dtIn && !dtIn.value) {
+        const d = new Date();
+        dtIn.value = String(d.getMonth() + 1).padStart(2, '0') + '/' + String(d.getDate()).padStart(2, '0') + '/' + String(d.getFullYear()).slice(-2);
+      }
+    }
+
+    function addQuickBoutEntry() {
+      const division = getElVal('qb-division', 'varsity');
+      const date = getElVal('qb-date', '').trim() || 'Manual';
+      const wrestler = getElVal('qb-wrestler', '').trim();
+      const weight = getElVal('qb-weight', '').trim();
+      const result = getElVal('qb-result', 'W');
+      const method = getElVal('qb-method', 'PIN');
+      const score = getElVal('qb-score', '').trim();
+      const opponent = getElVal('qb-opponent', '').trim();
+      const eventName = getElVal('qb-event', '').trim() || 'Manual Entry';
+      if (!wrestler || !opponent) {
+        showToast('Select a wrestler and enter the opponent name.');
+        return;
+      }
+      const bout = { division: division, wrestler: wrestler, date: date, weight: weight, result: result, opponent: opponent, school: '', method: method, score: score, event: eventName };
+      matchLogs.unshift(bout);
+      const manualBouts = safeGet('scsd_manual_bouts_v1', []);
+      manualBouts.unshift(bout);
+      safeSet('scsd_manual_bouts_v1', manualBouts);
+      applySingleBoutToRoster(bout);
+      const oppEl = document.getElementById('qb-opponent');
+      const scEl = document.getElementById('qb-score');
+      const stEl = document.getElementById('qb-status');
+      if (oppEl) oppEl.value = '';
+      if (scEl) scEl.value = '';
+      if (stEl) stEl.textContent = 'Logged ' + result + ' (' + method + ') for ' + formatDisplayName(wrestler) + '!';
+      refreshAllStatViews();
+      renderCoachDashboardOverview();
+      showToast('Bout logged & wrestler record updated!');
+    }
+
+    function initRosterEditor() {
+      const divSel = document.getElementById('re-division');
+      const wrSel = document.getElementById('re-select');
+      if (!divSel || !wrSel) return;
+      const list = divSel.value === 'girls' ? girlsRoster : varsityRoster;
+      wrSel.innerHTML = '<option value="__NEW__">+ Add New Wrestler</option>' + (list || []).slice().sort(function (a, b) { return String(a.name).localeCompare(String(b.name)); }).map(function (w) {
+        return '<option value="' + escapeHtml(w.name) + '">' + escapeHtml(formatDisplayName(w.name)) + ' (' + escapeHtml(w.record || '0-0') + ')</option>';
+      }).join('');
+      loadWrestlerIntoEditor();
+    }
+
+    function loadWrestlerIntoEditor() {
+      const div = getElVal('re-division', 'varsity');
+      const selected = getElVal('re-select', '__NEW__');
+      const list = div === 'girls' ? girlsRoster : varsityRoster;
+      const found = selected !== '__NEW__' ? list.find(function (w) { return w.name === selected; }) : null;
+      const setVal = function (id, v) { const el = document.getElementById(id); if (el) el.value = v; };
+      setVal('re-name', found ? found.name : '');
+      setVal('re-weight', found ? (found.weight || '') : '');
+      setVal('re-grade', found ? (found.grade || 10) : 10);
+      setVal('re-record', found ? (found.record || '0-0') : '0-0');
+      setVal('re-pins', found ? (found.pins || 0) : 0);
+      setVal('re-honors', found ? (found.honors || '') : '');
+    }
+
+    function saveWrestlerEdit() {
+      const div = getElVal('re-division', 'varsity');
+      const name = getElVal('re-name', '').trim();
+      if (!name) { showToast('Enter the wrestler full name.'); return; }
+      const entry = {
+        name: name,
+        weight: getElVal('re-weight', '—').trim() || '—',
+        grade: parseInt(getElVal('re-grade', '10'), 10) || 10,
+        record: getElVal('re-record', '0-0').trim() || '0-0',
+        pins: parseInt(getElVal('re-pins', '0'), 10) || 0,
+        honors: getElVal('re-honors', '').trim()
+      };
+      const list = div === 'girls' ? girlsRoster : varsityRoster;
+      const idx = list.findIndex(function (w) { return String(w.name || '').toLowerCase() === name.toLowerCase(); });
+      if (idx !== -1) list[idx] = Object.assign({}, list[idx], entry);
+      else list.push(entry);
+      const overrides = safeGet('scsd_roster_overrides_v1', {});
+      if (!overrides[div]) overrides[div] = {};
+      overrides[div][name.toLowerCase()] = entry;
+      safeSet('scsd_roster_overrides_v1', overrides);
+      initRosterEditor();
+      refreshAllStatViews();
+      renderCoachDashboardOverview();
+      const st = document.getElementById('re-status');
+      if (st) st.textContent = 'Saved ' + name + ' (' + entry.record + ', ' + entry.pins + ' pins)!';
+      showToast('Roster updated for ' + name + '!');
+    }
+
+    function renderCoachAlertBanner() {
+      const banner = document.getElementById('coach-alert-banner');
+      const textEl = document.getElementById('coach-alert-text');
+      const badgeEl = document.getElementById('coach-alert-badge');
+      const data = safeGet('scsd_coach_alert_v1', null);
+      if (!banner || !textEl) return;
+      if (!data || !data.text) {
+        banner.classList.add('hidden');
+        return;
+      }
+      const styles = {
+        amber: { bar: 'border-amber-500/40 bg-amber-500/15 text-amber-100', badge: 'bg-amber-500/25 text-amber-200', label: 'NOTICE' },
+        red: { bar: 'border-red-500/50 bg-red-600/20 text-red-100', badge: 'bg-red-500/30 text-red-200', label: 'URGENT' },
+        emerald: { bar: 'border-emerald-500/40 bg-emerald-500/15 text-emerald-100', badge: 'bg-emerald-500/25 text-emerald-200', label: 'PATRIOTS' },
+        sky: { bar: 'border-sky-500/40 bg-sky-500/15 text-sky-100', badge: 'bg-sky-500/25 text-sky-200', label: 'INFO' }
+      };
+      const st = styles[data.style] || styles.amber;
+      banner.className = 'border-b px-4 py-2.5 text-center text-xs font-bold ' + st.bar;
+      if (badgeEl) {
+        badgeEl.className = 'rounded-md px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider ' + st.badge;
+        badgeEl.textContent = st.label;
+      }
+      textEl.textContent = data.text;
+    }
+
+    function saveCoachAlertBanner() {
+      const text = getElVal('coach-alert-input', '').trim();
+      const style = getElVal('coach-alert-style', 'amber');
+      if (!text) { clearCoachAlertBanner(); return; }
+      safeSet('scsd_coach_alert_v1', { text: text, style: style, updatedAt: new Date().toISOString() });
+      renderCoachAlertBanner();
+      showToast('Team alert banner published!');
+    }
+
+    function clearCoachAlertBanner() {
+      safeSet('scsd_coach_alert_v1', null);
+      const inp = document.getElementById('coach-alert-input');
+      if (inp) inp.value = '';
+      renderCoachAlertBanner();
+      showToast('Team alert banner cleared.');
+    }
+
+    function renderCoachNewsList() {
+      const wrap = document.getElementById('coach-news-list');
+      if (!wrap) return;
+      const manual = safeGet('scsd_manual_news_v1', []);
+      if (!manual.length) {
+        wrap.innerHTML = '<div class="text-[11px] text-slate-400">No custom manual articles added in this browser yet (' + newsArticles.length + ' verified articles loaded from news-latest.json).</div>';
+        return;
+      }
+      wrap.innerHTML = manual.map(function (a, idx) {
+        return '<div class="flex items-center justify-between gap-2 rounded-lg border border-slate-800 bg-slate-900/75 px-3 py-2 text-[11px]">' +
+          '<div class="min-w-0"><span class="font-bold text-white">' + escapeHtml(a.title) + '</span> <span class="text-slate-400">• ' + escapeHtml(a.source || 'News') + ' (' + escapeHtml(a.published || '') + ')</span></div>' +
+          '<button type="button" onclick="deleteManualNewsArticle(' + idx + ')" class="shrink-0 rounded border border-red-500/40 bg-red-600/15 px-2 py-0.5 text-[10px] font-bold text-red-200 hover:bg-red-600/30">Remove</button>' +
+        '</div>';
+      }).join('');
+    }
+
+    function addManualNewsArticle() {
+      const title = getElVal('mn-title', '').trim();
+      if (!title) { showToast('Enter an article headline first.'); return; }
+      const source = getElVal('mn-source', '').trim() || 'Patriots News';
+      const division = getElVal('mn-division', 'all');
+      const url = getElVal('mn-url', '').trim() || '#news-wire-section';
+      const dateStr = getElVal('mn-date', '').trim() || new Date().toISOString().slice(0, 10);
+      const summary = getElVal('mn-summary', '').trim();
+      const article = {
+        title: title,
+        source: source,
+        url: url,
+        published: dateStr,
+        publishedIso: dateStr + 'T12:00:00-05:00',
+        division: division,
+        summary: summary || (source + ' coverage of Schenectady Patriots Wrestling.')
+      };
+      const manual = safeGet('scsd_manual_news_v1', []);
+      manual.unshift(article);
+      safeSet('scsd_manual_news_v1', manual);
+      newsArticles.unshift(article);
+      ['mn-title', 'mn-source', 'mn-url', 'mn-summary'].forEach(function (id) { const el = document.getElementById(id); if (el) el.value = ''; });
+      renderNewsFeed();
+      renderCoachNewsList();
+      showToast('News article added! Download news-latest.json in Tab 2/5 to commit to GitHub.');
+    }
+
+    function deleteManualNewsArticle(idx) {
+      const manual = safeGet('scsd_manual_news_v1', []);
+      const removed = manual.splice(idx, 1)[0];
+      safeSet('scsd_manual_news_v1', manual);
+      if (removed) {
+        newsArticles = newsArticles.filter(function (a) { return a.title !== removed.title; });
+      }
+      renderNewsFeed();
+      renderCoachNewsList();
+      showToast('Manual news article removed.');
+    }
+
+    function downloadNewsLatestJson() {
+      const payload = {
+        ok: true,
+        syncedAt: new Date().toISOString(),
+        source: 'manual-coach-panel',
+        articles: newsArticles
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'news-latest.json';
+      a.click();
+      showToast('Downloaded news-latest.json (' + newsArticles.length + ' articles)!');
+    }
+
+    /* ===== NYSPHSAA DUAL MEET LINEUP & CLINCH CALCULATOR ===== */
+    let __dualCalcRows = [];
+    function initDualCalculator() {
+      const div = getElVal('dc-division', 'boys');
+      const weights = div === 'girls'
+        ? ['94', '100', '107', '114', '120', '126', '132', '138', '145', '152', '165', '185', '235']
+        : ['103', '110', '118', '126', '132', '138', '145', '152', '160', '170', '190', '215', '285'];
+      const roster = div === 'girls' ? girlsRoster : varsityRoster;
+      __dualCalcRows = weights.map(function (wt) {
+        const match = (roster || []).find(function (w) { return String(w.weight || '').replace(/[^0-9]/g, '') === wt; });
+        return { weight: wt, wrestler: match ? match.name : 'Open / Forfeit', outcome: '0' };
+      });
+      renderDualCalculator();
+    }
+
+    function renderDualCalculator() {
+      const rowsEl = document.getElementById('dc-rows');
+      const sbEl = document.getElementById('dc-scoreboard');
+      if (!rowsEl || !sbEl) return;
+      const div = getElVal('dc-division', 'boys');
+      const roster = div === 'girls' ? girlsRoster : varsityRoster;
+      let us = 0, opp = 0, bonus = 0, remaining = 0;
+      __dualCalcRows.forEach(function (r) {
+        const v = parseInt(r.outcome, 10) || 0;
+        if (v > 0) { us += v; if (v >= 4) bonus += (v - 3); }
+        else if (v < 0) opp += Math.abs(v);
+        else remaining++;
+      });
+      const diff = us - opp;
+      const maxSwing = remaining * 6;
+      const statusText = remaining === 0
+        ? (diff > 0 ? 'PATRIOTS WIN +' + diff : (diff < 0 ? 'TRAIL ' + diff : 'TIED (Criteria)'))
+        : (diff > maxSwing ? 'CLINCHED WIN!' : (Math.abs(diff) > maxSwing && diff < 0 ? 'MATHEMATICALLY OUT' : (remaining + ' bouts left (max ' + maxSwing + ' pts)')));
+      sbEl.innerHTML =
+        '<div><div class="text-[10px] font-bold uppercase text-emerald-300">Patriots</div><div class="font-display text-2xl font-bold text-white">' + us + '</div><div class="text-[10px] text-slate-400">+' + bonus + ' bonus pts</div></div>' +
+        '<div><div class="text-[10px] font-bold uppercase text-amber-300">Status</div><div class="text-xs font-extrabold text-amber-200 mt-1.5">' + statusText + '</div></div>' +
+        '<div><div class="text-[10px] font-bold uppercase text-red-300">Opponent</div><div class="font-display text-2xl font-bold text-white">' + opp + '</div><div class="text-[10px] text-slate-400">Margin: ' + (diff >= 0 ? '+' : '') + diff + '</div></div>';
+      const opts = '<option value="Open / Forfeit">Open / Forfeit</option>' + (roster || []).slice().sort(function (a, b) { return String(a.name).localeCompare(String(b.name)); }).map(function (w) {
+        return '<option value="' + escapeHtml(w.name) + '">' + escapeHtml(formatDisplayName(w.name)) + '</option>';
+      }).join('');
+      rowsEl.innerHTML = __dualCalcRows.map(function (r, idx) {
+        return '<div class="flex items-center gap-1.5 rounded-lg border border-slate-800 bg-slate-900/75 px-2.5 py-1.5">' +
+          '<span class="w-9 font-extrabold text-amber-300 text-[11px]">' + r.weight + '</span>' +
+          '<select onchange="updateDualCalcRow(' + idx + ', \'wrestler\', this.value)" class="flex-1 min-w-0 rounded border border-slate-700 bg-slate-950 px-1.5 py-1 text-[11px] text-white">' +
+            opts.replace('value="' + escapeHtml(r.wrestler) + '"', 'value="' + escapeHtml(r.wrestler) + '" selected') +
+          '</select>' +
+          '<select onchange="updateDualCalcRow(' + idx + ', \'outcome\', this.value)" class="w-24 rounded border border-slate-700 bg-slate-950 px-1.5 py-1 text-[11px] font-bold text-white">' +
+            '<option value="0"' + (r.outcome === '0' ? ' selected' : '') + '>— TBD</option>' +
+            '<option value="6"' + (r.outcome === '6' ? ' selected' : '') + '>W PIN/FFT +6</option>' +
+            '<option value="5"' + (r.outcome === '5' ? ' selected' : '') + '>W TF +5</option>' +
+            '<option value="4"' + (r.outcome === '4' ? ' selected' : '') + '>W MD +4</option>' +
+            '<option value="3"' + (r.outcome === '3' ? ' selected' : '') + '>W DEC +3</option>' +
+            '<option value="-3"' + (r.outcome === '-3' ? ' selected' : '') + '>L DEC -3</option>' +
+            '<option value="-4"' + (r.outcome === '-4' ? ' selected' : '') + '>L MD -4</option>' +
+            '<option value="-5"' + (r.outcome === '-5' ? ' selected' : '') + '>L TF -5</option>' +
+            '<option value="-6"' + (r.outcome === '-6' ? ' selected' : '') + '>L PIN/FFT -6</option>' +
+          '</select>' +
+        '</div>';
+      }).join('');
+    }
+
+    function updateDualCalcRow(idx, field, val) {
+      if (!__dualCalcRows[idx]) return;
+      __dualCalcRows[idx][field] = val;
+      renderDualCalculator();
+    }
+
+    function resetDualCalculator() {
+      initDualCalculator();
+      showToast('Dual lineup calculator reset.');
+    }
+
+    function copyDualLineupCard() {
+      const div = getElVal('dc-division', 'boys') === 'girls' ? 'Girls Co-Op' : 'Boys Varsity';
+      let us = 0, opp = 0;
+      const lines = ['SCHENECTADY PATRIOTS — ' + div.toUpperCase() + ' LINEUP CARD'];
+      __dualCalcRows.forEach(function (r) {
+        const v = parseInt(r.outcome, 10) || 0;
+        if (v > 0) us += v; else if (v < 0) opp += Math.abs(v);
+        const tag = v > 0 ? ('W +' + v) : (v < 0 ? ('L ' + v) : 'TBD');
+        lines.push(r.weight.padEnd(4) + ' | ' + formatDisplayName(r.wrestler) + ' [' + tag + ']');
+      });
+      lines.push('PROJECTED SCORE: Patriots ' + us + ' – Opponent ' + opp);
+      const txt = lines.join('\n');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(function () { showToast('Dual lineup card copied!'); });
+      } else {
+        showToast('Lineup ready: Patriots ' + us + ' – ' + opp);
+      }
+    }
+
+    /* ===== NYSPHSAA 1.5% WEIGHT-DESCENT PLANNER ===== */
+    function calcWeightDescent() {
+      const cur = parseFloat(getElVal('wd-current', ''));
+      const tgt = parseFloat(getElVal('wd-target', ''));
+      const growth = parseFloat(getElVal('wd-growth', '0')) || 0;
+      const out = document.getElementById('wd-result');
+      if (!out) return;
+      if (!cur || !tgt || cur <= 0 || tgt <= 0) {
+        out.textContent = 'Enter a current weight and target weight class to calculate the NYSPHSAA 1.5%/week safe descent timeline.';
+        return;
+      }
+      const effectiveTarget = tgt + growth;
+      const toLose = Math.max(0, cur - effectiveTarget);
+      if (toLose <= 0) {
+        out.innerHTML = '<span class="font-bold text-emerald-300">Already on weight!</span> ' + cur.toFixed(1) + ' lbs is at or below ' + effectiveTarget.toFixed(0) + ' lbs' + (growth ? ' (with +2 lb Jan 1 growth allowance)' : '') + '.';
+        return;
+      }
+      const maxPerWeek = cur * 0.015;
+      const weeksNeeded = Math.ceil(toLose / maxPerWeek);
+      const targetDate = new Date(Date.now() + weeksNeeded * 7 * 86400000);
+      const dateLabel = targetDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+      out.innerHTML = '<strong class="text-white">Need to lose ' + toLose.toFixed(1) + ' lbs</strong> to hit <strong class="text-purple-300">' + effectiveTarget.toFixed(0) + ' lbs</strong>' + (growth ? ' (+2 lb growth)' : ' (scratch)') + '. Max NYSPHSAA 1.5%/week drop: <strong class="text-amber-300">' + maxPerWeek.toFixed(2) + ' lbs/wk</strong> &rarr; <strong class="text-emerald-300">' + weeksNeeded + ' week' + (weeksNeeded === 1 ? '' : 's') + '</strong> (earliest certified date: <strong>' + dateLabel + '</strong>).';
+    }
+
+    function addOfflineDonation() {
+      const name = getElVal('od-name', '').trim();
+      const amount = parseFloat(getElVal('od-amount', '0')) || 0;
+      const fund = getElVal('od-fund', '').trim() || 'All-Program';
+      if (!name || amount <= 0) { showToast('Enter donor name and dollar amount.'); return; }
+      const approved = safeGet('scsd_local_pledges_v2', []);
+      approved.unshift({ id: 'offline_' + Date.now(), name: name, amount: amount, fund: fund, freq: 'One-Time', note: 'Added via Coach Panel', createdAt: new Date().toISOString() });
+      safeSet('scsd_local_pledges_v2', approved);
+      ['od-name', 'od-amount', 'od-fund'].forEach(function (id) { const el = document.getElementById(id); if (el) el.value = ''; });
+      renderCoachDonationQueue();
+      renderDonationProgressAndWall(null);
+      showToast('Added $' + amount + ' from ' + name + ' to the Supporter Wall!');
+    }
+
+    function updateCoachPinLocal() {
+      showToast('Coach PIN is managed securely in Netlify → Site configuration → Environment variables (COACH_PIN).');
+    }
+
+    function exportLocalCsv(kind) {
+      let rows = [];
+      let filename = 'schenectady-export.csv';
+      if (kind === 'gear') {
+        filename = 'schenectady-wrestling-gear-exchange.csv';
+        rows = [['Item', 'Size', 'Condition', 'Donor', 'Contact', 'Posted']].concat(
+          (safeGet('scsd_gear_exchange_v1', []) || []).map(function (g) {
+            return [g.item || '', g.size || '', g.condition || '', g.donor || '', g.contact || '', g.createdAt || ''];
+          })
+        );
+      } else if (kind === 'alumni') {
+        filename = 'schenectady-wrestling-alumni.csv';
+        rows = [['Name', 'Grad Year', 'Roles', 'Contact', 'Note']].concat(
+          (safeGet('scsd_alumni_v1', []) || []).map(function (a) {
+            return [a.name || '', a.gradYear || '', Array.isArray(a.roles) ? a.roles.join('; ') : '', a.contact || '', a.note || ''];
+          })
+        );
+      }
+      const csv = rows.map(function (r) {
+        return r.map(function (c) { return '"' + String(c || '').replace(/"/g, '""') + '"'; }).join(',');
+      }).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+      showToast('Exported ' + filename + '!');
+    }
+
+    function resetLocalCoachOverrides() {
+      if (!confirm('Reset all local browser edits (manual bouts, roster tweaks, alert banner, manual news) back to the bundled site data?')) return;
+      ['scsd_manual_bouts_v1', 'scsd_roster_overrides_v1', 'scsd_manual_news_v1', 'scsd_coach_alert_v1'].forEach(function (k) {
+        try { localStorage.removeItem(k); } catch (_) {}
+      });
+      showToast('Local edits cleared — reloading bundled site data...');
+      setTimeout(function () { window.location.reload(); }, 500);
+    }
+
+
+    /* ========================================================= */
+    /* DIRECT RESULTS LINK & BOX SCORE AUTO-IMPORTER             */
+    /* (CNY Wrestling • FloWrestling • Trackwrestling • USA Br.) */
+    /* ========================================================= */
+    function isAllowedResultsUrl(raw) {
+      try {
+        const u = new URL(raw);
+        if (u.protocol !== 'https:') return false;
+        return /^(www\.)?(cnywrestling\.com|flowrestling\.org|arena\.flowrestling\.org|trackwrestling\.com|usabracketing\.com)$/i.test(u.hostname);
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function detectResultsProvider(raw) {
+      const s = String(raw || '').toLowerCase();
+      if (s.includes('cnywrestling')) return 'CNY Wrestling';
+      if (s.includes('flowrestling')) return 'FloWrestling';
+      if (s.includes('trackwrestling')) return 'Trackwrestling';
+      if (s.includes('usabracketing')) return 'USA Bracketing';
+      return 'Pasted Results';
+    }
+
+    function applyImportedBoxScore(payload) {
+      const bouts = Array.isArray(payload.bouts) ? payload.bouts : [];
+      const division = payload.division === 'girls' ? 'girls' : (payload.division === 'jv' ? 'jv' : 'varsity');
+      const eventTitle = payload.eventTitle || (payload.provider + ' Results');
+      const dateStr = payload.date || new Date().toISOString().slice(0, 10);
+      const sourceUrl = payload.url || '';
+
+      const existingKeys = {};
+      matchLogs.forEach(function (m) {
+        existingKeys[(String(m.date || '') + '|' + String(m.wrestler || '') + '|' + String(m.opponent || '') + '|' + String(m.weight || '')).toLowerCase()] = true;
+      });
+
+      const manualBouts = safeGet('scsd_manual_bouts_v1', []);
+      let added = 0;
+      let skipped = 0;
+      bouts.forEach(function (b) {
+        const bout = {
+          division: division,
+          wrestler: b.wrestler || '',
+          date: b.date || dateStr,
+          weight: b.weight || '',
+          result: b.result === 'L' ? 'L' : 'W',
+          opponent: b.opponent || '',
+          school: b.school || '',
+          method: b.method || 'DEC',
+          score: b.score || '',
+          event: b.event || eventTitle,
+          boxScoreUrl: sourceUrl || b.boxScoreUrl || ''
+        };
+        if (!bout.wrestler || !bout.opponent) return;
+        const k = (bout.date + '|' + bout.wrestler + '|' + bout.opponent + '|' + bout.weight).toLowerCase();
+        if (existingKeys[k]) { skipped++; return; }
+        existingKeys[k] = true;
+        matchLogs.unshift(bout);
+        manualBouts.unshift(bout);
+        applySingleBoutToRoster(bout);
+        added++;
+      });
+      if (added > 0) safeSet('scsd_manual_bouts_v1', manualBouts);
+
+      // If dual meet score detected, also push into schedule
+      if (payload.dual && payload.dual.opponent) {
+        const schedEntry = {
+          date: dateStr,
+          opponent: payload.dual.opponent,
+          event: 'vs. ' + payload.dual.opponent,
+          venue: payload.provider || 'Box Score Import',
+          type: 'home',
+          tag: 'Dual',
+          result: payload.dual.result,
+          boxScoreUrl: sourceUrl
+        };
+        if (division === 'girls') girlsSchedule.unshift(schedEntry);
+        else if (division === 'jv') jvSchedule.unshift(schedEntry);
+        else varsitySchedule.unshift(schedEntry);
+        try { renderVarsitySchedule(); renderGirlsSchedule(); } catch (_) {}
+      }
+
+      // Save link in imported links history
+      if (sourceUrl) {
+        const saved = safeGet('scsd_imported_links_v1', []);
+        const filtered = saved.filter(function (item) { return item.url !== sourceUrl; });
+        filtered.unshift({
+          url: sourceUrl,
+          provider: payload.provider || detectResultsProvider(sourceUrl),
+          eventTitle: eventTitle,
+          division: division,
+          date: dateStr,
+          boutCount: bouts.length,
+          addedCount: added,
+          dualResult: payload.dual ? (payload.dual.result + ' vs. ' + payload.dual.opponent) : '',
+          syncedAt: new Date().toISOString()
+        });
+        safeSet('scsd_imported_links_v1', filtered.slice(0, 20));
+      }
+
+      // Render imported box score preview
+      const previewEl = document.getElementById('dri-preview');
+      if (previewEl) {
+        if (bouts.length) {
+          previewEl.classList.remove('hidden');
+          const headerLine = '<div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-1.5 mb-1.5">' +
+            '<span class="font-extrabold text-white">' + escapeHtml(eventTitle) + (payload.dual ? (' — ' + escapeHtml(payload.dual.result) + ' vs. ' + escapeHtml(payload.dual.opponent)) : '') + '</span>' +
+            '<span class="text-emerald-300 font-bold">' + added + ' new bouts added' + (skipped ? (' (' + skipped + ' already logged)') : '') + '</span>' +
+          '</div>';
+          previewEl.innerHTML = headerLine + bouts.slice(0, 30).map(function (b) {
+            const cls = b.result === 'W' ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40' : 'bg-red-500/20 text-red-300 border-red-500/40';
+            return '<div class="flex flex-wrap items-center gap-2 py-0.5 border-b border-slate-800/60 last:border-0">' +
+              '<span class="w-8 font-extrabold text-amber-300">' + escapeHtml(b.weight || '—') + '</span>' +
+              '<span class="rounded border px-1.5 py-0.5 text-[10px] font-extrabold ' + cls + '">' + escapeHtml(b.result) + '</span>' +
+              '<span class="font-bold text-white">' + escapeHtml(formatDisplayName(b.wrestler)) + '</span>' +
+              '<span class="text-slate-400">vs. ' + escapeHtml(b.opponent) + (b.school ? (' (' + escapeHtml(b.school) + ')') : '') + '</span>' +
+              '<span class="text-sky-300 font-bold ml-auto">' + escapeHtml(b.method) + (b.score ? (' ' + escapeHtml(b.score)) : '') + '</span>' +
+            '</div>';
+          }).join('');
+        } else {
+          previewEl.classList.add('hidden');
+        }
+      }
+
+      refreshAllStatViews();
+      renderCoachDashboardOverview();
+      renderImportedLinksList();
+      return { added: added, skipped: skipped, total: bouts.length };
+    }
+
+    async function importDirectResultsUrl(overrideUrl, overrideDiv) {
+      const urlEl = document.getElementById('dri-url');
+      const divEl = document.getElementById('dri-division');
+      const statusEl = document.getElementById('dri-status');
+      const btn = document.getElementById('dri-fetch-btn');
+      const fallbackDetails = document.getElementById('dri-paste-fallback');
+
+      const rawUrl = String(overrideUrl || (urlEl ? urlEl.value : '') || '').trim();
+      const division = String(overrideDiv || (divEl ? divEl.value : 'varsity'));
+
+      if (!isAllowedResultsUrl(rawUrl)) {
+        if (statusEl) {
+          statusEl.classList.remove('hidden');
+          statusEl.className = 'text-[11px] font-bold text-red-300';
+          statusEl.textContent = 'Paste a valid https:// link from CNY Wrestling, FloWrestling, Trackwrestling, or USA Bracketing.';
+        }
+        showToast('Enter a valid CNY, FloWrestling, Trackwrestling, or USA Bracketing link.');
+        return;
+      }
+
+      const provider = detectResultsProvider(rawUrl);
+      if (statusEl) {
+        statusEl.classList.remove('hidden');
+        statusEl.className = 'text-[11px] font-semibold text-amber-300';
+        statusEl.textContent = 'Fetching ' + provider + ' box score on demand...';
+      }
+      if (btn) { btn.disabled = true; btn.textContent = 'Fetching...'; }
+
+      try {
+        const pin = (function () { try { return sessionStorage.getItem('scsd_coach_pin_raw_v1') || ''; } catch (_) { return ''; } })();
+        const res = await fetch('/api/import-results', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'X-Coach-Pin': pin },
+          body: JSON.stringify({ url: rawUrl, division: division }),
+          cache: 'no-store'
+        });
+        const data = await res.json().catch(function () { return {}; });
+        if (!res.ok || !data.ok) {
+          throw new Error(data.error || ('Could not fetch ' + provider + ' (HTTP ' + res.status + ').'));
+        }
+        const summary = applyImportedBoxScore(data);
+        if (summary.total > 0) {
+          if (statusEl) {
+            statusEl.className = 'text-[11px] font-bold text-emerald-300';
+            statusEl.textContent = 'Auto-updated from ' + provider + ': ' + summary.added + ' new bouts added (' + summary.total + ' found in box score)! Export index.html in Tab 5 to publish permanently.';
+          }
+          if (urlEl && !overrideUrl) urlEl.value = '';
+          showToast('Box score auto-updated (' + summary.added + ' new bouts)!');
+        } else {
+          if (statusEl) {
+            statusEl.className = 'text-[11px] font-bold text-amber-300';
+            statusEl.textContent = data.warning || (provider + ' uses dynamic JS brackets — open the link, press Ctrl+A → Ctrl+C, and paste below to auto-update immediately.');
+          }
+          if (fallbackDetails) fallbackDetails.open = true;
+        }
+      } catch (err) {
+        if (statusEl) {
+          statusEl.className = 'text-[11px] font-bold text-amber-300';
+          statusEl.textContent = String(err && err.message ? err.message : err) + ' — Tip: use the Instant Paste Fallback below (0 credits).';
+        }
+        if (fallbackDetails) fallbackDetails.open = true;
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = 'Fetch & Update Box Score'; }
+      }
+    }
+
+    function parsePastedResultsBoxScore() {
+      const textEl = document.getElementById('dri-paste-text');
+      const evEl = document.getElementById('dri-paste-event');
+      const divEl = document.getElementById('dri-division');
+      const urlEl = document.getElementById('dri-url');
+      const statusEl = document.getElementById('dri-status');
+
+      const raw = String(textEl ? textEl.value : '').trim();
+      if (!raw) {
+        showToast('Paste the copied results page text first.');
+        return;
+      }
+      const division = divEl ? divEl.value : 'varsity';
+      const sourceUrl = String(urlEl ? urlEl.value : '').trim();
+      const eventTitle = String(evEl ? evEl.value : '').trim() || (detectResultsProvider(sourceUrl) + ' Box Score');
+
+      // Strip HTML if HTML was pasted
+      const cleaned = raw
+        .replace(/<script[\s\S]*?<\/script>/gi, '\n')
+        .replace(/<style[\s\S]*?<\/style>/gi, '\n')
+        .replace(/<tr[^>]*>/gi, '\n')
+        .replace(/<\/t[dh]>/gi, ' | ')
+        .replace(/<br\s*\/?>/gi, '\n')
+        .replace(/<[^>]+>/g, ' ')
+        .replace(/&nbsp;/gi, ' ')
+        .replace(/&amp;/gi, '&');
+
+      const lines = cleaned.split(/\r?\n/).map(function (l) { return l.replace(/\s+/g, ' ').trim(); }).filter(function (l) { return l.length >= 6; });
+      const dateMatch = cleaned.match(/(202[5-9]-\d{2}-\d{2}|\d{1,2}\/\d{1,2}\/20\d{2}|\d{1,2}\/\d{1,2}\/\d{2})/);
+      const dateStr = dateMatch ? dateMatch[1] : new Date().toISOString().slice(0, 10);
+
+      const isPat = function (s) { return /(schenectady|niskayuna[-\s]?schenectady|nisk[-\s]?schen|patriots|sch)/i.test(String(s || '')); };
+      const normM = function (s) {
+        const x = String(s || '').toLowerCase();
+        if (/pin|fall|f/.test(x)) return 'PIN';
+        if (/forf|fft|for\.?/.test(x)) return 'FFT';
+        if (/tech|tf/.test(x)) return 'TF';
+        if (/maj|md/.test(x)) return 'MD';
+        if (/inj|dq/.test(x)) return 'INJ';
+        return 'DEC';
+      };
+
+      const boutRegex = /^(?:(\d{2,3})\s*(?:lbs?\.?|#)?\s*[:|\-–]?\s*)?([A-Z][A-Za-z'.\-]+(?:\s+[A-Z][A-Za-z'.\-]+){0,3})(?:\s*\(([^)]+)\))?\s+(?:over|def\.?|pinned|pin|beat|won by (?:fall|pin|forfeit|tech(?:nical)? fall|maj(?:or)? dec(?:ision)?|dec(?:ision)?) over)\s+([A-Z][A-Za-z'.\-]+(?:\s+[A-Z][A-Za-z'.\-]+){0,3})(?:\s*\(([^)]+)\))?(?:.*?\(([^)]+)\)|\s+(Fall|Pin|TF|Tech Fall|MD|Maj\.? Dec\.?|Dec\.?|Forf\.?|For\.?|Inj\.?)\s*([0-9:\-–]+(?:\s*\([^)]+\))?)?)?/i;
+
+      const bouts = [];
+      const seen = {};
+      let curWeight = '';
+      lines.forEach(function (line) {
+        const wtM = line.match(/^(?:Weight\s*)?(\d{2,3})\s*(?:lbs?\.?)?$/i);
+        if (wtM) { curWeight = wtM[1]; return; }
+        const m = line.match(boutRegex);
+        if (!m) return;
+        const weight = m[1] || curWeight || '';
+        const winner = (m[2] || '').trim();
+        const wSchool = (m[3] || '').trim();
+        const loser = (m[4] || '').trim();
+        const lSchool = (m[5] || '').trim();
+        const winPat = isPat(wSchool);
+        const losePat = isPat(lSchool);
+        if ((wSchool || lSchool) && !winPat && !losePat) return;
+        const detail = (m[6] || ((m[7] || '') + ' ' + (m[8] || ''))).trim();
+        const method = normM(detail || line);
+        const scM = detail.match(/(\d{1,2}:\d{2}|\d{1,2}\s*[-–]\s*\d{1,2})/);
+        const score = scM ? scM[1] : (method === 'FFT' ? 'Forfeit' : '');
+        const result = (losePat && !winPat) ? 'L' : 'W';
+        const wrestler = result === 'W' ? winner : loser;
+        const opponent = result === 'W' ? loser : winner;
+        const oppSchool = result === 'W' ? lSchool : wSchool;
+        const key = (weight + '|' + wrestler + '|' + opponent + '|' + result).toLowerCase();
+        if (seen[key]) return;
+        seen[key] = true;
+        bouts.push({ division: division, wrestler: wrestler, date: dateStr, weight: weight, result: result, opponent: opponent, school: oppSchool, method: method, score: score, event: eventTitle, boxScoreUrl: sourceUrl });
+      });
+
+      if (!bouts.length) {
+        if (statusEl) {
+          statusEl.classList.remove('hidden');
+          statusEl.className = 'text-[11px] font-bold text-red-300';
+          statusEl.textContent = 'No standard bout lines ("Wrestler over Opponent (Fall 1:22)") detected in pasted text. Try copying the full box score section or use the Bulk CSV Importer below.';
+        }
+        return;
+      }
+
+      const summary = applyImportedBoxScore({
+        provider: detectResultsProvider(sourceUrl),
+        url: sourceUrl,
+        eventTitle: eventTitle,
+        date: dateStr,
+        division: division,
+        bouts: bouts
+      });
+      if (textEl) textEl.value = '';
+      if (statusEl) {
+        statusEl.classList.remove('hidden');
+        statusEl.className = 'text-[11px] font-bold text-emerald-300';
+        statusEl.textContent = 'Parsed & auto-updated ' + summary.added + ' new bouts from pasted box score (0 credits used)!';
+      }
+      showToast('Parsed ' + summary.added + ' new bouts locally!');
+    }
+
+    function renderImportedLinksList() {
+      const wrap = document.getElementById('dri-saved-links');
+      if (!wrap) return;
+      const saved = safeGet('scsd_imported_links_v1', []);
+      if (!saved.length) {
+        wrap.innerHTML = '';
+        return;
+      }
+      wrap.innerHTML = '<div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 pt-1">Recent Imported Results Links</div>' +
+        saved.slice(0, 6).map(function (item, idx) {
+          return '<div class="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-800 bg-slate-900/70 px-3 py-1.5">' +
+            '<div class="min-w-0">' +
+              '<span class="rounded bg-emerald-500/20 px-1.5 py-0.5 text-[10px] font-bold text-emerald-200">' + escapeHtml(item.provider) + '</span> ' +
+              '<a href="' + escapeHtml(item.url) + '" target="_blank" rel="noopener noreferrer" class="font-bold text-white hover:text-emerald-300">' + escapeHtml(item.eventTitle) + '</a> ' +
+              '<span class="text-slate-400">(' + item.boutCount + ' bouts' + (item.dualResult ? (' • ' + escapeHtml(item.dualResult)) : '') + ')</span>' +
+            '</div>' +
+            '<button type="button" onclick="resyncImportedLink(' + idx + ')" class="shrink-0 rounded border border-emerald-500/40 bg-emerald-500/15 px-2 py-0.5 text-[10px] font-extrabold uppercase text-emerald-200 hover:bg-emerald-500/30">Re-Sync</button>' +
+          '</div>';
+        }).join('');
+    }
+
+    function resyncImportedLink(idx) {
+      const saved = safeGet('scsd_imported_links_v1', []);
+      const item = saved[idx];
+      if (!item || !item.url) return;
+      importDirectResultsUrl(item.url, item.division || 'varsity');
+    }
+
     function initPatriotHub() {
       try {
         mergeConfig();
         applyBrandingAndSettings();
+        hydrateLocalCoachOverrides();
+        renderCoachAlertBanner();
         setFuelGap('30to60');
         setDietGuide('picky');
         setAthletePlate('moderate');

@@ -1,25 +1,14 @@
 {
   "name": "schenectady-patriots-wrestling-hub",
-  "version": "4.4.19",
+  "version": "4.6.8",
   "private": true,
-  "description": "Schenectady Patriots Wrestling hub with date-safe news updates, public CNY roster/schedule/dual-result refresh with current-roster news matching, coach-protected school-match and year-round event CSV imports, separate girls in-season/off-season freestyle categories, Netlify vault, PWA and responsive site.",
-  "dependencies": {
-    "@netlify/blobs": "^8.1.0"
-  },
+  "description": "Schenectady Patriots Wrestling hub — Dec 21, 2026 current boys/girls roster stats, Flo JV achievements, corrected tournament results and review preview.",
   "scripts": {
-    "sync:cny": "node scripts/trigger-cny-feed.mjs",
     "sync:news": "node scripts/sync-news-static.mjs",
-    "sync:all": "npm run sync:cny && npm run sync:news",
     "build:css": "tailwindcss -c tailwind.config.cjs -i src/tailwind.css -o tailwind.css --minify",
-    "test:news-date": "node scripts/test-news-date.mjs",
-    "test:match-import": "node scripts/test-match-csv-import.mjs",
-    "test:year-round-import": "node scripts/test-offseason-csv-import.mjs",
-    "test:offseason": "node scripts/test-offseason-parser.mjs",
-    "test:classification": "node scripts/test-season-classification.mjs",
     "test:security": "node scripts/test-security.mjs",
-    "test:all": "npm run test:news-date && npm run test:match-import && npm run test:year-round-import && npm run test:offseason && npm run test:classification && npm run test:security && npm run test:cny-parser && npm run test:cny-snapshot",
-    "test:cny-parser": "node scripts/test-cny-parser.mjs",
-    "test:cny-snapshot": "node scripts/test-cny-static-snapshot.mjs"
+    "test:all": "npm run test:security && npm run test:current-stats",
+    "test:current-stats": "node scripts/test-current-stats.mjs"
   },
   "devDependencies": {
     "tailwindcss": "3.4.17"

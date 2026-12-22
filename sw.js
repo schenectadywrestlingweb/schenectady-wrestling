@@ -1,9 +1,9 @@
-/* Schenectady Patriots Wrestling — Service Worker v83
-   Network-first for HTML + data JSON + JS/CSS (fresh deploys & archive), cache-first for static media.
-   Offline fallback returns the app shell ONLY for navigation requests (never for scripts, styles, JSON, or images).
+/* Schenectady Patriots Wrestling — Service Worker v92 (Ultra-Low-Credit Mode)
+   Network-first for HTML + data JSON + JS/CSS, cache-first for static media.
+   Skips /api/ so coach on-demand imports never hit cache.
 */
 const CACHE_PREFIX = 'schenectady-wrestling-';
-const CACHE_NAME = `${CACHE_PREFIX}v83`;
+const CACHE_NAME = `${CACHE_PREFIX}v92`;
 const REQUIRED_ASSETS = ['/index.html', '/assets/css/patriots.css', '/assets/js/site-app.js'];
 const CORE_ASSETS = [
   '/',
@@ -13,6 +13,7 @@ const CORE_ASSETS = [
   '/assets/js/site-app.js',
   '/assets/js/site-shell.js',
   '/data/wrestler-career-history.json',
+  '/data/active-roster-stats-2026-12-21.json',
   '/data/news-latest.json',
   '/manifest.json',
   '/icon-192.png',
@@ -24,8 +25,6 @@ const CORE_ASSETS = [
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
-    // Cache core files independently: one optional image/data file failing must
-    // not prevent the app shell from being available offline.
     const results = await Promise.allSettled(
       CORE_ASSETS.map((asset) => cache.add(asset))
     );
@@ -37,9 +36,6 @@ self.addEventListener('install', (event) => {
       await caches.delete(CACHE_NAME);
       throw new Error(`Service worker install aborted; required assets unavailable: ${missingRequired.join(', ')}`);
     }
-    if (failed.length) {
-      console.warn('[Patriots PWA] Some optional offline assets were not cached:', failed);
-    }
     await self.skipWaiting();
   })());
 });
@@ -48,7 +44,6 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) => Promise.all(
       keys
-        // Never delete another app's caches on a shared origin.
         .filter((key) => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME)
         .map((key) => caches.delete(key))
     )).then(() => self.clients.claim())
@@ -94,9 +89,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Scripts and styles use network-first so a normal deploy updates the app
-  // even when the service-worker version has not changed. Cached copies remain
-  // available when the device is offline.
   if (/\.(?:m?js|css)$/i.test(url.pathname)) {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE_NAME);

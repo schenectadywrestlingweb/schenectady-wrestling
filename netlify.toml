@@ -6,6 +6,11 @@
   directory = "netlify/functions"
   node_bundler = "esbuild"
 
+# Ultra-Low-Credit Mode:
+# - ZERO public page-load functions, ZERO scheduled Netlify functions, ZERO Netlify Blobs
+# - ONLY 1 on-demand Coach-PIN-protected function (/api/import-results) used when a coach pastes a results link
+# - Daily 24h News Sync runs free on GitHub Actions and only deploys when new articles are found
+
 # Don't publish source/config files that live in the same folder as the site
 [[redirects]]
   from = "/README.txt"
@@ -44,27 +49,28 @@
   force = true
 
 [[redirects]]
-  from = "/api/news-feed"
-  to = "/.netlify/functions/news-feed"
-  status = 200
-
+  from = "/IMPORT_NOTES_2026-12-21.txt"
+  to = "/404.html"
+  status = 404
+  force = true
 [[redirects]]
-  from = "/api/cny-feed"
-  to = "/.netlify/functions/cny-feed"
-  status = 200
-
+  from = "/IMPORT_NOTES*.txt"
+  to = "/404.html"
+  status = 404
+  force = true
 [[redirects]]
-  from = "/api/vault"
-  to = "/.netlify/functions/vault"
-  status = 200
+  from = "/data/active-roster-stats-*.json"
+  to = "/404.html"
+  status = 404
+  force = true
 
+# Single on-demand Coach Box Score Importer endpoint (never called by public visitors)
 [[redirects]]
-  from = "/api/health"
-  to = "/.netlify/functions/health"
+  from = "/api/import-results"
+  to = "/.netlify/functions/import-results"
   status = 200
 
-# Security & anti-stale mobile headers
-# Note: X-Frame-Options omitted so Netlify Dashboard previews & school embeds load cleanly
+# Security headers
 [[headers]]
   for = "/*"
   [headers.values]
@@ -84,13 +90,12 @@
   [headers.values]
     Cache-Control = "no-cache, must-revalidate"
 
-# Tailwind stylesheet (not fingerprinted, so always revalidate)
+# Long-lived caching for CSS, JS, images & JSON (cuts Netlify static bandwidth)
 [[headers]]
   for = "/tailwind.css"
   [headers.values]
-    Cache-Control = "public, max-age=0, must-revalidate"
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
 
-# Long-lived caching for static images & icons (cuts Netlify bandwidth & speeds up mobile)
 [[headers]]
   for = "/*.png"
   [headers.values]
@@ -111,20 +116,18 @@
   [headers.values]
     Cache-Control = "public, max-age=2592000, immutable"
 
-# Keep GitHub Actions static sync JSON fresh across mobile & desktop CDNs
 [[headers]]
   for = "/data/*.json"
   [headers.values]
-    Cache-Control = "public, max-age=300, must-revalidate"
+    Cache-Control = "public, max-age=3600, stale-while-revalidate=86400"
     Access-Control-Allow-Origin = "*"
 
-# Keep rebuilt app assets easy to refresh after a deploy; the service worker handles offline caching.
 [[headers]]
   for = "/assets/css/*"
   [headers.values]
-    Cache-Control = "public, max-age=0, must-revalidate"
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
 
 [[headers]]
   for = "/assets/js/*"
   [headers.values]
-    Cache-Control = "public, max-age=0, must-revalidate"
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"

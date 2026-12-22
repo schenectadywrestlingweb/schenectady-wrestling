@@ -666,7 +666,7 @@
   </style>
   <link rel="stylesheet" href="/assets/css/patriots.css" />
 </head>
-<body class="arena-bg min-h-screen flex flex-col selection:bg-red-600 selection:text-white">
+<body class="arena-bg min-h-screen flex flex-col selection:bg-red-600 selection:text-white overflow-x-hidden">
 
   <!-- Screen-reader live region for dynamic announcements (tab changes, status) -->
   <div id="a11y-live-region" class="sr-only" aria-live="polite" aria-atomic="true"></div>
@@ -753,6 +753,12 @@
   <!-- MAIN CONTENT                                              -->
   <!-- ========================================================= -->
   <main id="main-content" class="flex-1" role="main">
+    <div id="coach-alert-banner" class="hidden border-b border-amber-500/40 bg-amber-500/15 px-4 py-2.5 text-center text-xs font-bold text-amber-100">
+      <div class="mx-auto flex max-w-6xl items-center justify-center gap-2">
+        <span id="coach-alert-badge" class="rounded-md bg-amber-500/25 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-amber-200">ALERT</span>
+        <span id="coach-alert-text"></span>
+      </div>
+    </div>
 
     <!-- ========================================================= -->
     <!-- TAB 1: REDESIGNED HOME COMMAND CENTER                     -->
@@ -767,24 +773,24 @@
           <div class="ticker-wrap relative flex-1 overflow-hidden">
             <div class="ticker-track items-center gap-6 whitespace-nowrap">
               <div class="flex items-center gap-6 pr-6">
-                <button type="button" onclick="switchTab('scoreboard')" class="js-ticker-boys font-bold text-emerald-300 hover:underline">BOYS (6–2, 3–0 Lg): 8TH @ Thomas Chickanis (78 pts, 5 Placers) • JV 3RD @ Niskayuna (123.5 pts • Champs: Nesmith 144 &amp; Deere 157)</button>
+                <button type="button" onclick="switchTab('scoreboard')" class="js-ticker-boys font-bold text-emerald-300 hover:underline">BOYS (6–2, 3–0 Lg): 4TH @ Thomas Chickanis (123.5 pts) • JV 4TH @ Niskayuna (145 pts)</button>
                 <span class="text-slate-400">&#9670;</span>
                 <button type="button" onclick="switchTab('scoreboard')" class="font-bold text-sky-300 hover:underline">GIRLS (1–1): 2ND @ Amsterdam Tourney (337 pts • Champs: Amy Erikson 9–0 &amp; Davia Brown 8–1) • 1ST @ Holiday Headlocks (227.5 pts)</button>
                 <span class="text-slate-400">&#9670;</span>
                 <button type="button" onclick="switchTab('girls')" class="font-bold text-amber-300 hover:underline">NEXT EVENT: Tue, Dec 22 • Girls Co-Op @ Averill Park (6:00 PM)</button>
                 <span class="text-slate-400">&#9670;</span>
-                <button type="button" onclick="switchTab('scoreboard')" class="js-ticker-leaders font-bold text-slate-200 hover:underline">LEADERS: Bladge Letlough (10–2) • Abdullah Monassar (9–2) • Yazeed Eltayeb (9–3) • Eliezer Ventura (9–3) • Malek Fittahey (7–1)</button>
+                <button type="button" onclick="switchTab('scoreboard')" class="js-ticker-leaders font-bold text-slate-200 hover:underline">LEADERS: Malek Fittahey (11–1) • Bladge Letlough (10–2) • Abdullah Monassar (9–2) • Yazeed Eltayeb (9–3) • Eliezer Ventura (9–3)</button>
                 <span class="text-slate-400">&#9670;</span>
                 <button type="button" onclick="switchTab('girls')" class="font-bold text-sky-200 hover:underline">UPCOMING: Tue, Dec 22 Girls @ Averill Park (6:00 PM) • Tue, Dec 29 Joe Bena County Duals (Home)</button>
               </div>
               <div class="flex items-center gap-6 pr-6" aria-hidden="true">
-                <button type="button" tabindex="-1" onclick="switchTab('scoreboard')" class="js-ticker-boys font-bold text-emerald-300 hover:underline">BOYS (6–2, 3–0 Lg): 8TH @ Thomas Chickanis (78 pts, 5 Placers) • JV 3RD @ Niskayuna (123.5 pts • Champs: Nesmith 144 &amp; Deere 157)</button>
+                <button type="button" tabindex="-1" onclick="switchTab('scoreboard')" class="js-ticker-boys font-bold text-emerald-300 hover:underline">BOYS (6–2, 3–0 Lg): 4TH @ Thomas Chickanis (123.5 pts) • JV 4TH @ Niskayuna (145 pts)</button>
                 <span class="text-slate-400">&#9670;</span>
                 <button type="button" tabindex="-1" onclick="switchTab('scoreboard')" class="font-bold text-sky-300 hover:underline">GIRLS (1–1): 2ND @ Amsterdam Tourney (337 pts • Champs: Amy Erikson 9–0 &amp; Davia Brown 8–1) • 1ST @ Holiday Headlocks (227.5 pts)</button>
                 <span class="text-slate-400">&#9670;</span>
                 <button type="button" tabindex="-1" onclick="switchTab('girls')" class="font-bold text-amber-300 hover:underline">NEXT EVENT: Tue, Dec 22 • Girls Co-Op @ Averill Park (6:00 PM)</button>
                 <span class="text-slate-400">&#9670;</span>
-                <button type="button" tabindex="-1" onclick="switchTab('scoreboard')" class="js-ticker-leaders font-bold text-slate-200 hover:underline">LEADERS: Bladge Letlough (10–2) • Abdullah Monassar (9–2) • Yazeed Eltayeb (9–3) • Eliezer Ventura (9–3) • Malek Fittahey (7–1)</button>
+                <button type="button" tabindex="-1" onclick="switchTab('scoreboard')" class="js-ticker-leaders font-bold text-slate-200 hover:underline">LEADERS: Malek Fittahey (11–1) • Bladge Letlough (10–2) • Abdullah Monassar (9–2) • Yazeed Eltayeb (9–3) • Eliezer Ventura (9–3)</button>
                 <span class="text-slate-400">&#9670;</span>
                 <button type="button" tabindex="-1" onclick="switchTab('girls')" class="font-bold text-sky-200 hover:underline">UPCOMING: Tue, Dec 22 Girls @ Averill Park (6:00 PM) • Tue, Dec 29 Joe Bena County Duals (Home)</button>
               </div>
@@ -806,9 +812,9 @@
             <h1 id="home-hero-title">Electric City <em>Grit.</em><br/>Patriot <span>Legacy.</span></h1>
             <p class="pw-hero-intro">One wrestling community. Every age and every pathway. Follow Schenectady Boys Varsity &amp; JV, the Niskayuna–Schenectady Girls Co-Op, and our <strong>100% free youth program for grades 1–6</strong> — all connected through the Electric City wrestling tradition.</p>
             <div class="pw-hero-actions">
-              <button type="button" onclick="switchTab('scoreboard')" class="pw-button pw-button-primary">View Live Scoreboard <span aria-hidden="true">→</span></button>
-              <button type="button" onclick="switchTab('youth')" class="pw-button pw-button-outline">Free Youth Registration <span aria-hidden="true">→</span></button>
-              <button type="button" onclick="switchTab('varsity')" class="pw-button pw-button-quiet">Explore the Teams</button>
+              <button type="button" onclick="switchTab('scoreboard')" class="pw-button pw-button-primary">Live Scoreboard <span aria-hidden="true">→</span></button>
+              <button type="button" onclick="switchTab('youth')" class="pw-button pw-button-outline">Free Youth (1–6) <span aria-hidden="true">→</span></button>
+              <button type="button" onclick="switchTab('varsity')" class="pw-button pw-button-quiet">Explore Teams</button>
             </div>
             <div class="pw-stat-grid" aria-label="Program at a glance">
               <button type="button" onclick="switchTab('varsity')" class="pw-stat-card pw-stat-red"><span class="pw-stat-value" id="home-stat-varsity">51</span><span class="pw-stat-label">Boys roster</span></button>
@@ -889,7 +895,7 @@
               <div class="space-y-2">
                 <div class="flex items-center justify-between">
                   <span class="font-display text-2xl font-bold text-sky-400/80">03</span>
-                  <span id="home-girls-rec-badge" class="rounded bg-sky-500/20 px-2 py-0.5 text-[10px] font-extrabold uppercase text-sky-300">1-1 League</span>
+                  <span id="home-girls-rec-badge" class="rounded bg-sky-500/20 px-2 py-0.5 text-[10px] font-extrabold uppercase text-sky-300">1-1 Dual Meets</span>
                 </div>
                 <h3 class="font-display text-2xl font-bold uppercase text-white leading-tight">Girls Co-Op</h3>
                 <p class="text-xs text-slate-400 leading-relaxed">Niskayuna–Schenectady United. 1st @ Holiday Headlocks (227.5 pts), 2nd @ Amsterdam (337 pts) &amp; 33 athletes.</p>
@@ -976,14 +982,14 @@
           </div>
         </div>
 
-        <!-- Live Auto-Searching News Feed (Schenectady Boys & Niskayuna-Schenectady Girls) -->
+        <!-- Verified Active Roster News Wire (Manual Zero-Credit Static Mode) -->
         <div id="news-wire-section" class="glass-card rounded-2xl p-5 sm:p-6 space-y-4 border-t-4 border-t-blue-500">
           <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
             <div class="min-w-0">
-              <span class="block text-[10px] font-extrabold uppercase tracking-widest text-blue-400">Active Roster News Wire • Scheduled Feed Refresh</span>
+              <span class="block text-[10px] font-extrabold uppercase tracking-widest text-blue-400">Active Roster News Wire • Auto-Updated Every 24h</span>
               <h2 class="font-display text-2xl sm:text-3xl font-bold uppercase text-white leading-tight mt-0.5">Active Roster In The News</h2>
             </div>
-            <span id="news-feed-freshness" class="self-start sm:self-auto shrink-0 rounded-xl border border-blue-500/30 bg-blue-950/50 px-3 py-1.5 text-[11px] font-bold uppercase text-blue-200">Checking feed freshness</span>
+            <span id="news-feed-freshness" class="self-start sm:self-auto shrink-0 rounded-xl border border-blue-500/30 bg-blue-950/50 px-3 py-1.5 text-[11px] font-bold uppercase text-blue-200">Updated Dec 21, 2026</span>
           </div>
 
           <div class="flex flex-col lg:flex-row lg:items-center gap-3">
@@ -1002,10 +1008,6 @@
           <div class="flex flex-wrap gap-2">
             <a href="https://www.cnywrestling.com/ii/teams/?id=0258" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-red-500/40 bg-red-600/15 px-2.5 py-1.5 text-[10px] font-bold uppercase text-red-200 hover:bg-red-600/30 transition">CNY Boys #0258</a>
             <a href="https://www.cnywrestling.com/ii/teams/?id=0931" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-sky-400/40 bg-sky-500/15 px-2.5 py-1.5 text-[10px] font-bold uppercase text-sky-200 hover:bg-sky-500/30 transition">CNY Girls #0931</a>
-            <a href="https://www.flowrestling.org/search?q=Schenectady%20wrestling" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-[10px] font-bold uppercase text-slate-300 hover:border-blue-400 hover:text-white transition">FloWrestling</a>
-            <a href="https://www.trackwrestling.com/" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-[10px] font-bold uppercase text-slate-300 hover:border-blue-400 hover:text-white transition">TrackWrestling</a>
-            <a href="https://www.usabracketing.com/" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-[10px] font-bold uppercase text-slate-300 hover:border-blue-400 hover:text-white transition">USA Bracketed</a>
-            <a href="https://www.themat.com/" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-[10px] font-bold uppercase text-slate-300 hover:border-blue-400 hover:text-white transition">USA Wrestling</a>
             <a href="https://news.google.com/search?q=%22Schenectady%22%20OR%20%22Niskayuna-Schenectady%22%20wrestling%20when%3A1y&hl=en-US&gl=US&ceid=US%3Aen" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-[10px] font-bold uppercase text-slate-300 hover:border-blue-400 hover:text-white transition">NY / Google News (1 yr)</a>
           </div>
 
@@ -1121,7 +1123,7 @@
         <div id="sb-leaders-wrap" class="glass-card rounded-2xl p-5 sm:p-6 space-y-4 border-t-4 border-t-amber-500">
           <div class="flex flex-wrap items-end justify-between gap-2">
             <div>
-              <span class="text-[10px] font-extrabold uppercase tracking-widest text-amber-400">Live 2026–27 Leaderboard • Auto-Updated</span>
+              <span class="text-[10px] font-extrabold uppercase tracking-widest text-amber-400">2026–27 Season Leaderboard • Verified Stats</span>
               <h2 class="font-display text-2xl sm:text-3xl font-bold uppercase text-white">Season Stat Leaders &amp; Pin Board</h2>
             </div>
             <span class="text-[11px] text-slate-400">Tap any athlete for full match log</span>
@@ -1287,7 +1289,7 @@
               <span id="varsity-header-rec-pill" class="rounded-full border border-emerald-500/40 bg-emerald-500/15 px-3 py-0.5 text-[11px] font-extrabold uppercase text-emerald-300">6-2 Overall (3-0 League) • W 46–23 vs. Saratoga Springs</span>
             </div>
             <h1 class="font-display text-4xl sm:text-5xl font-bold uppercase text-white">Varsity &amp; JV Hub</h1>
-            <p class="text-xs sm:text-sm text-slate-400">Click any wrestler to open their individual <span class="season-label">2026–27</span> stats, bonus-point breakdown, and bout-by-bout match log.</p>
+            <p class="text-xs sm:text-sm text-slate-400">Click any wrestler for their <span class="season-label">2026–27</span> season W–L, career totals, bonus-point breakdown, and imported bout log.</p>
           </div>
           <div class="flex flex-wrap gap-2">
             <a href="https://www.cnywrestling.com/ii/teams/?id=0258" target="_blank" rel="noopener noreferrer" class="rounded-xl bg-red-600 px-4 py-2.5 text-xs font-extrabold uppercase text-white hover:bg-red-500 transition">CNY Wrestling #0258 &nearr;</a>
@@ -1312,7 +1314,7 @@
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
             <div>
               <h2 class="font-display text-2xl sm:text-3xl font-bold uppercase text-white">Combined Varsity &amp; JV Roster (<span id="varsity-count">51</span>)</h2>
-              <p class="text-xs text-slate-400">Click column headers to sort or tap any athlete row for individual match stats.</p>
+              <p class="text-xs text-slate-400">Current-season W–L is shown beneath career totals. Click column headers to sort or tap an athlete for full stats.</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <input id="varsity-search" type="text" oninput="renderVarsityRoster()" placeholder="Search wrestler or weight..." class="rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2 text-xs text-white placeholder-slate-400 focus:border-red-500 focus:outline-none" aria-label="Search wrestler or weight..." />
@@ -1357,9 +1359,9 @@
                   <th class="px-4 py-3"><button type="button" onclick="sortVarsity('name')" class="font-bold uppercase hover:text-white transition">Wrestler &varr;</button></th>
                   <th class="px-4 py-3"><button type="button" onclick="sortVarsity('weight')" class="font-bold uppercase hover:text-white transition">Weight &varr;</button></th>
                   <th class="px-4 py-3"><button type="button" onclick="sortVarsity('grade')" class="font-bold uppercase hover:text-white transition">Grade &varr;</button></th>
-                  <th class="px-4 py-3"><button type="button" onclick="sortVarsity('matches')" class="font-bold uppercase hover:text-white transition">Matches &varr;</button></th>
-                  <th class="px-4 py-3"><button type="button" onclick="sortVarsity('wins')" class="font-bold uppercase hover:text-white transition">W &varr;</button></th>
-                  <th class="px-4 py-3"><button type="button" onclick="sortVarsity('losses')" class="font-bold uppercase hover:text-white transition">L &varr;</button></th>
+                  <th class="px-4 py-3"><button type="button" onclick="sortVarsity('matches')" class="font-bold uppercase hover:text-white transition">Career Matches &varr;</button></th>
+                  <th class="px-4 py-3"><button type="button" onclick="sortVarsity('wins')" class="font-bold uppercase hover:text-white transition">Career W &varr;</button></th>
+                  <th class="px-4 py-3"><button type="button" onclick="sortVarsity('losses')" class="font-bold uppercase hover:text-white transition">Career L &varr;</button></th>
                   <th class="px-4 py-3 hidden md:table-cell">Bonus</th>
                   <th class="px-4 py-3 text-right">Profile</th>
                 </tr>
@@ -1912,7 +1914,7 @@
           <div class="space-y-2">
             <div class="flex flex-wrap items-center gap-2">
               <span class="rounded-full border border-sky-400/50 bg-sky-500/20 px-3 py-0.5 text-[11px] font-extrabold uppercase tracking-widest text-sky-300">Section II Girls Co-Op • Grades 7–12</span>
-              <span id="girls-header-rec-pill" class="rounded-full border border-sky-500/40 bg-sky-500/15 px-3 py-0.5 text-[11px] font-extrabold uppercase text-sky-300">1-1 League • W 44–15 @ Bethlehem • L 15–57 vs. Shaker</span>
+              <span id="girls-header-rec-pill" class="rounded-full border border-sky-500/40 bg-sky-500/15 px-3 py-0.5 text-[11px] font-extrabold uppercase text-sky-300">1-1 Dual Meets • W 44–15 @ Bethlehem • L 15–57 vs. Shaker • 1st at Holiday Headlocks • 2nd at Amsterdam</span>
               <span class="rounded-full border border-amber-500/40 bg-amber-500/15 px-3 py-0.5 text-[11px] font-bold uppercase text-amber-300">Back-to-Back Section II Champs (2025 &amp; 2026)</span>
             </div>
             <h1 class="font-display text-4xl sm:text-5xl font-bold uppercase text-white">Niskayuna–Schenectady Girls Co-Op</h1>
@@ -1941,7 +1943,7 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <h2 class="font-display text-2xl sm:text-3xl font-bold uppercase text-white"><span class="season-label">2026–27</span> Girls Co-Op Roster (<span id="girls-count">33</span>)</h2>
-              <p class="text-xs text-slate-400">Tap any athlete card to open her individual stats &amp; live CNY Wrestling link.</p>
+              <p class="text-xs text-slate-400">Current-season W–L appears beneath career totals. Tap any athlete row for her individual stats &amp; CNY Wrestling link.</p>
             </div>
             <div class="flex flex-wrap gap-2">
               <input id="girls-search" type="text" oninput="renderGirlsRoster()" placeholder="Search wrestler or weight..." class="rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2 text-xs text-white placeholder-slate-400 focus:border-sky-400 focus:outline-none" aria-label="Search wrestler or weight..." />
@@ -1963,9 +1965,9 @@
                   <th class="px-4 py-3"><button type="button" onclick="sortGirls('name')" class="font-bold uppercase hover:text-white transition">Wrestler &varr;</button></th>
                   <th class="px-4 py-3"><button type="button" onclick="sortGirls('weight')" class="font-bold uppercase hover:text-white transition">Weight &varr;</button></th>
                   <th class="px-4 py-3"><button type="button" onclick="sortGirls('grade')" class="font-bold uppercase hover:text-white transition">Grade &varr;</button></th>
-                  <th class="px-4 py-3"><button type="button" onclick="sortGirls('matches')" class="font-bold uppercase hover:text-white transition">Matches &varr;</button></th>
-                  <th class="px-4 py-3"><button type="button" onclick="sortGirls('wins')" class="font-bold uppercase hover:text-white transition">W &varr;</button></th>
-                  <th class="px-4 py-3"><button type="button" onclick="sortGirls('losses')" class="font-bold uppercase hover:text-white transition">L &varr;</button></th>
+                  <th class="px-4 py-3"><button type="button" onclick="sortGirls('matches')" class="font-bold uppercase hover:text-white transition">Career Matches &varr;</button></th>
+                  <th class="px-4 py-3"><button type="button" onclick="sortGirls('wins')" class="font-bold uppercase hover:text-white transition">Career W &varr;</button></th>
+                  <th class="px-4 py-3"><button type="button" onclick="sortGirls('losses')" class="font-bold uppercase hover:text-white transition">Career L &varr;</button></th>
                   <th class="px-4 py-3 text-right">Profile</th>
                 </tr>
               </thead>
@@ -3770,8 +3772,8 @@
     <div class="glass-card w-full max-w-sm rounded-2xl border border-slate-700 p-6 space-y-4">
       <div class="flex items-center justify-between border-b border-slate-800 pb-3">
         <div>
-          <span class="text-[10px] font-extrabold uppercase tracking-widest text-amber-400">Restricted Access</span>
-          <h2 id="coach-pin-modal-title" class="font-display text-2xl font-bold uppercase text-white">Coach Setup PIN</h2>
+          <span class="text-[10px] font-extrabold uppercase tracking-widest text-amber-400">Restricted Access • Zero-Credit Local Mode</span>
+          <h2 id="coach-pin-modal-title" class="font-display text-2xl font-bold uppercase text-white">Coach Command PIN</h2>
         </div>
         <button type="button" onclick="closeCoachPinModal()" aria-label="Close Coach Setup PIN dialog" class="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 text-xs font-bold text-slate-300 hover:text-white">&times;</button>
       </div>
@@ -3779,251 +3781,126 @@
         <div>
           <label for="coach-pin-input" class="block font-bold uppercase text-slate-300 mb-1">Enter Coach PIN</label>
           <input id="coach-pin-input" type="password" autocomplete="off" required placeholder="Enter PIN..." class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2.5 text-white focus:border-amber-400 focus:outline-none" />
+          <p class="mt-1.5 text-[11px] text-slate-400">Verified securely against your Netlify <code class="text-emerald-300">COACH_PIN</code> environment variable (no PIN stored in site files).</p>
         </div>
         <div id="coach-pin-error" class="hidden text-xs font-bold text-red-400">Incorrect Coach PIN. Please try again.</div>
-        <button type="submit" class="w-full rounded-xl bg-amber-500 py-2.5 text-xs font-extrabold uppercase text-slate-950 hover:bg-amber-400 transition">Unlock Coach Setup</button>
+        <button type="submit" class="w-full rounded-xl bg-amber-500 py-2.5 text-xs font-extrabold uppercase text-slate-950 hover:bg-amber-400 transition">Unlock Coach Panel</button>
       </form>
     </div>
   </div>
 
   <!-- ========================================================= -->
-  <!-- COACH AUTO-UPDATE & SETUP CENTER MODAL                    -->
+  <!-- ENHANCED PATRIOTS COACH COMMAND CENTER MODAL              -->
   <!-- ========================================================= -->
   <div id="coach-setup-modal" role="dialog" aria-modal="true" aria-labelledby="coach-setup-modal-title" onclick="if(event.target===this) closeCoachSetup()" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 backdrop-blur-sm p-4">
-    <div class="glass-card w-full max-w-4xl max-h-[90dvh] overflow-y-auto rounded-2xl border border-slate-700 p-5 sm:p-6 space-y-5">
-      <div class="flex items-center justify-between gap-3 border-b border-slate-800 pb-4">
+    <div class="glass-card w-full max-w-5xl max-h-[92dvh] overflow-y-auto rounded-2xl border border-slate-700 p-5 sm:p-6 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
         <div>
-          <span class="text-[10px] font-extrabold uppercase tracking-widest text-amber-400">Zero-Code Coach Control Panel</span>
-          <h2 id="coach-setup-modal-title" class="font-display text-3xl font-bold uppercase text-white">Auto-Update &amp; Launch Setup Center</h2>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-[10px] font-extrabold uppercase tracking-widest text-amber-400">Private Coach Control Panel</span>
+            <span class="rounded-full border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-0.5 text-[10px] font-extrabold uppercase text-emerald-300">Ultra-Low-Credit Mode</span>
+          </div>
+          <h2 id="coach-setup-modal-title" class="font-display text-2xl sm:text-3xl font-bold uppercase text-white mt-0.5">Patriots Coach Command Center</h2>
         </div>
-                  <div class="flex items-center gap-2"><button type="button" onclick="lockCoachSetup()" class="rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-1.5 text-xs font-bold text-amber-200 hover:bg-amber-500/20">Lock</button><button type="button" onclick="closeCoachSetup()" class="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-bold text-slate-300 hover:text-white">× Close</button></div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="lockCoachSetup()" class="rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-1.5 text-xs font-bold text-amber-200 hover:bg-amber-500/20">Lock</button>
+          <button type="button" onclick="closeCoachSetup()" class="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-bold text-slate-300 hover:text-white">&times; Close</button>
+        </div>
       </div>
 
-      <!-- Modal Tabs -->
+      <!-- Coach Command Center Tabs -->
       <div class="flex flex-wrap gap-2">
-        <button type="button" data-ctab="0" onclick="switchCoachTab(0)" class="ctab-btn rounded-lg bg-red-600 px-3 py-2 text-xs font-bold uppercase text-white">0. How to Use (Guide)</button>
-        <button type="button" data-ctab="1" onclick="switchCoachTab(1)" class="ctab-btn rounded-lg bg-slate-800 px-3 py-2 text-xs font-bold uppercase text-slate-300">1. CSV Templates</button>
-        <button type="button" data-ctab="2" onclick="switchCoachTab(2)" class="ctab-btn rounded-lg bg-slate-800 px-3 py-2 text-xs font-bold uppercase text-slate-300">2. Live Feeds &amp; Settings</button>
-        <button type="button" data-ctab="3" onclick="switchCoachTab(3)" class="ctab-btn rounded-lg bg-slate-800 px-3 py-2 text-xs font-bold uppercase text-slate-300">3. Save &amp; Export</button>
-        <button type="button" data-ctab="4" onclick="switchCoachTab(4)" class="ctab-btn rounded-lg bg-slate-800 px-3 py-2 text-xs font-bold uppercase text-amber-300">4. Donations <span id="coach-pending-badge" class="ml-1 rounded-full bg-amber-500/25 px-1.5 py-0.5 text-[10px]">0</span></button>
-        <button type="button" data-ctab="5" onclick="switchCoachTab(5)" class="ctab-btn rounded-lg bg-slate-800 px-3 py-2 text-xs font-bold uppercase text-emerald-300">5. Auto-Maintenance</button>
+        <button type="button" data-ctab="0" onclick="switchCoachTab(0)" class="ctab-btn rounded-lg bg-red-600 px-3 py-2 text-xs font-bold uppercase text-white">0. Overview</button>
+        <button type="button" data-ctab="1" onclick="switchCoachTab(1)" class="ctab-btn rounded-lg bg-slate-800 px-3 py-2 text-xs font-bold uppercase text-slate-300">1. Stats &amp; Roster</button>
+        <button type="button" data-ctab="2" onclick="switchCoachTab(2)" class="ctab-btn rounded-lg bg-slate-800 px-3 py-2 text-xs font-bold uppercase text-slate-300">2. News &amp; Alerts</button>
+        <button type="button" data-ctab="3" onclick="switchCoachTab(3)" class="ctab-btn rounded-lg bg-slate-800 px-3 py-2 text-xs font-bold uppercase text-sky-300">3. Coach Tools</button>
+        <button type="button" data-ctab="4" onclick="switchCoachTab(4)" class="ctab-btn rounded-lg bg-slate-800 px-3 py-2 text-xs font-bold uppercase text-amber-300">4. Donations &amp; Settings <span id="coach-pending-badge" class="ml-1 rounded-full bg-amber-500/25 px-1.5 py-0.5 text-[10px]">0</span></button>
+        <button type="button" data-ctab="5" onclick="switchCoachTab(5)" class="ctab-btn rounded-lg bg-slate-800 px-3 py-2 text-xs font-bold uppercase text-emerald-300">5. Export &amp; Backup</button>
       </div>
 
-      <!-- Coach Tab 0: Step-by-Step Coach Instructions -->
+      <!-- TAB 0: COACH OVERVIEW & LIVE PROGRAM SNAPSHOT -->
       <div id="coach-tab-0" class="space-y-4 text-xs">
-        <div class="rounded-xl border border-amber-400/40 bg-amber-500/10 p-4 space-y-1">
-          <div class="font-extrabold uppercase text-amber-300">Welcome to the Private Coach Control Panel</div>
-          <p class="text-slate-200 leading-relaxed">The site combines scheduled CNY Wrestling data snapshots, a scheduled wrestling news feed, and Netlify-powered tools for donations, history, backups, and coach administration. Use the steps below to manage approved changes, check data freshness, and run a health check.</p>
+        <div class="rounded-xl border border-emerald-500/35 bg-emerald-500/10 p-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="space-y-1">
+            <div class="font-extrabold uppercase text-emerald-300">Ultra-Low-Credit Mode • 24h Auto News + On-Demand Box Score Importer</div>
+            <p class="text-slate-200 leading-relaxed">Zero public page-load functions, zero scheduled Netlify crons, and zero Netlify Blobs. Active-roster & team news auto-updates once every 24 hours on GitHub Actions (only deploying when new articles appear), and the Coach Box Score Importer runs strictly on demand when you paste a results link.</p>
+          </div>
+          <button type="button" onclick="switchCoachTab(1)" class="shrink-0 rounded-xl bg-red-600 px-4 py-2 text-[11px] font-extrabold uppercase text-white hover:bg-red-500 transition">+ Log Match / Dual</button>
         </div>
+
+        <!-- Live Computed KPI Cards -->
+        <div id="coach-overview-kpis" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
+
+        <!-- Milestone Watch & Quick Actions -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-          <div class="rounded-xl border border-slate-800 bg-slate-950/75 p-4 space-y-1.5">
-            <div class="font-extrabold uppercase text-red-400">Step 1 • How to Open Coach Setup Anytime</div>
-            <p class="text-slate-300 leading-relaxed">Visit <code>schenectadywrestling.com/#coach</code> or <strong>triple-click “Schenectady Wrestling”</strong> in the bottom footer, then enter the Coach PIN. Public visitors never see any admin buttons.</p>
+          <div class="rounded-xl border border-slate-800 bg-slate-950/75 p-4 space-y-2">
+            <div class="font-extrabold uppercase text-amber-300">Milestone Watch (Approaching 10 / 25 / 50 / 100 Wins)</div>
+            <div id="coach-milestone-watch" class="space-y-1.5 text-[11px] text-slate-300"></div>
           </div>
-          <div class="rounded-xl border border-slate-800 bg-slate-950/75 p-4 space-y-1.5">
-            <div class="font-extrabold uppercase text-amber-300">Step 2 • Approve Donations &amp; Pin-a-Thon Pledges (Tab 4)</div>
-            <p class="text-slate-300 leading-relaxed">Open <strong>Tab 4 (Donations)</strong> to review every new Booster donation and Pin-a-Thon per-pin pledge. Click <strong>Approve</strong> to publish it to the Supporter Wall, <strong>Decline</strong> to remove spam, or <strong>Export Donations CSV</strong> for end-of-season Pin-a-Thon tallies.</p>
+          <div class="rounded-xl border border-slate-800 bg-slate-950/75 p-4 space-y-2">
+            <div class="font-extrabold uppercase text-sky-300">3-Step Manual Update Workflow</div>
+            <ol class="list-decimal list-inside space-y-1.5 text-[11px] text-slate-300 leading-relaxed">
+              <li><strong class="text-white">Enter Updates:</strong> Log duals, tournament bouts, roster edits (Tab 1), or news &amp; snow-day alerts (Tab 2).</li>
+              <li><strong class="text-white">Use Coach Tools:</strong> Build dual meet lineups, check NYSPHSAA 1.5% weight descent, or generate a 1-click Weekly Mat Report (Tab 3).</li>
+              <li><strong class="text-white">Publish Manually:</strong> Open <strong>Tab 5 (Export &amp; Backup)</strong> to download your updated <code>index.html</code> or <code>news-latest.json</code> and upload when ready.</li>
+            </ol>
           </div>
-          <div class="rounded-xl border border-slate-800 bg-slate-950/75 p-4 space-y-1.5">
-            <div class="font-extrabold uppercase text-sky-300">Step 3 • Optional Google Sheets &amp; Contact Info (Tabs 1 &amp; 2)</div>
-            <p class="text-slate-300 leading-relaxed">If you ever want to override rosters, post custom team announcements, or add payment links (Zeffy/Venmo/GoFundMe), download a starter CSV in <strong>Tab 1</strong>, upload to Google Sheets (Share: <em>Anyone with link = Viewer</em>), paste the link in <strong>Tab 2</strong>, and click <strong>Save Settings &amp; Sync Now</strong>.</p>
-          </div>
-          <div class="rounded-xl border border-slate-800 bg-slate-950/75 p-4 space-y-1.5">
-            <div class="font-extrabold uppercase text-emerald-300">Step 4 • Automatic Maintenance &amp; Backups (Tab 5)</div>
-            <p class="text-slate-300 leading-relaxed">Open <strong>Tab 5 (Auto-Maintenance)</strong> to check CNY Wrestling and news-feed health, trigger a manual refresh, manage backups, or import an updated snapshot. The site-level CNY and news schedules are controlled by the GitHub Actions workflows.</p>
-          </div>
-        </div>
-        <div class="rounded-xl border border-slate-800 bg-slate-900/70 p-3.5 flex flex-wrap items-center justify-between gap-2">
-          <span class="text-slate-300"><strong>Step 5 • Permanent Changes Across All Devices:</strong> After changing settings or site content, commit the complete site bundle to the connected GitHub repository. Netlify will build and deploy the site and its serverless functions together.</span>
-          <button type="button" onclick="switchCoachTab(5)" class="shrink-0 rounded-lg bg-emerald-600 px-3.5 py-2 text-[11px] font-extrabold uppercase text-white hover:bg-emerald-500 transition">Open Auto-Maintenance &rarr;</button>
         </div>
       </div>
 
-      <!-- Coach Tab 1: Starter CSVs -->
-      <div id="coach-tab-1" class="hidden space-y-4">
-        <p class="text-xs text-slate-300">Download a pre-filled spreadsheet below, import it into <strong>Google Sheets</strong>, and publish or share it as a read-only CSV before pasting its link in Tab 2. These optional feeds are fetched when the site sync is run; their refresh timing is separate from the scheduled CNY and news workflows.</p>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
-          <button type="button" onclick="downloadCsvTemplate('varsity')" class="rounded-xl border border-slate-700 bg-slate-900 p-4 text-left hover:border-red-500 transition">
-            <div class="font-bold text-white">Varsity_Roster.csv</div>
-            <div class="text-[11px] text-slate-400 mt-1">51 athletes + records, pins &amp; CNY links</div>
-          </button>
-          <button type="button" onclick="downloadCsvTemplate('girls')" class="rounded-xl border border-slate-700 bg-slate-900 p-4 text-left hover:border-sky-400 transition">
-            <div class="font-bold text-white">Girls_Roster.csv</div>
-            <div class="text-[11px] text-slate-400 mt-1">33 Co-Op athletes + honors &amp; stats</div>
-          </button>
-          <button type="button" onclick="downloadCsvTemplate('matches')" class="rounded-xl border border-slate-700 bg-slate-900 p-4 text-left hover:border-red-400 transition">
-            <div class="font-bold text-white">Match_Log.csv</div>
-            <div class="text-[11px] text-slate-400 mt-1">Individual bout results &amp; pin times</div>
-          </button>
-          <button type="button" onclick="downloadCsvTemplate('schedules')" class="rounded-xl border border-slate-700 bg-slate-900 p-4 text-left hover:border-blue-400 transition">
-            <div class="font-bold text-white">Schedules.csv</div>
-            <div class="text-[11px] text-slate-400 mt-1">Varsity Boys &amp; Girls Co-Op dates</div>
-          </button>
-          <button type="button" onclick="downloadCsvTemplate('announcements')" class="rounded-xl border border-slate-700 bg-slate-900 p-4 text-left hover:border-emerald-400 transition">
-            <div class="font-bold text-white">Announcements.csv</div>
-            <div class="text-[11px] text-slate-400 mt-1">Home page live news &amp; mat updates</div>
-          </button>
-          <button type="button" onclick="downloadCsvTemplate('supporters')" class="rounded-xl border border-slate-700 bg-slate-900 p-4 text-left hover:border-amber-400 transition">
-            <div class="font-bold text-white">Supporters.csv</div>
-            <div class="text-[11px] text-slate-400 mt-1">Booster donations &amp; supporter wall</div>
-          </button>
-          <button type="button" onclick="downloadCsvTemplate('champions')" class="rounded-xl border border-slate-700 bg-slate-900 p-4 text-left hover:border-amber-400 transition">
-            <div class="font-bold text-white">Champions.csv</div>
-            <div class="text-[11px] text-slate-400 mt-1">Hall of Champions roll call</div>
-          </button>
-        </div>
-      </div>
-
-      <!-- Coach Tab 2: Live Feeds & Program Settings -->
-      <div id="coach-tab-2" class="hidden space-y-5 text-xs">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <!-- Live CNY Wrestling Auto-Sync + Google Sheets -->
-          <div class="space-y-2.5 rounded-xl border border-slate-800 bg-slate-950/70 p-4">
-            <div class="hidden font-bold uppercase text-emerald-300">CNY Wrestling Auto-Sync Disabled</div>
-            <input id="adm-cnySyncUrl" type="url" placeholder="" class="hidden w-full rounded-xl border border-emerald-500/40 bg-slate-900 px-3 py-2 text-xs text-white" aria-label="Coach setting: cny Sync  URL" />
-            <div class="font-bold uppercase text-amber-300 pt-2">Optional Google Sheets Auto-Sync URLs</div>
-            <input id="adm-varsityRosterCsv" type="url" placeholder="Varsity Roster Google Sheet / CSV URL" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white" aria-label="Coach setting: varsity roster  CSV" />
-            <input id="adm-girlsRosterCsv" type="url" placeholder="Girls Roster Google Sheet / CSV URL" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white" aria-label="Coach setting: girls roster  CSV" />
-            <input id="adm-matchesCsv" type="url" placeholder="Individual Match Log Google Sheet / CSV URL" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white" aria-label="Coach setting: matches  CSV" />
-            <input id="adm-schedulesCsv" type="url" placeholder="Schedules Google Sheet / CSV URL" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white" aria-label="Coach setting: schedules  CSV" />
-            <input id="adm-announcementsCsv" type="url" placeholder="Announcements Google Sheet / CSV URL" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white" aria-label="Coach setting: announcements  CSV" />
-            <input id="adm-supportersCsv" type="url" placeholder="Supporters &amp; Donations Google Sheet / CSV URL" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white" aria-label="Coach setting: supporters  CSV" />
-            <input id="adm-championsCsv" type="url" placeholder="Hall of Champions Google Sheet / CSV URL" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white" aria-label="Coach setting: champions  CSV" />
-          </div>
-
-          <!-- Coach & Logo & Payments -->
-          <div class="space-y-2.5 rounded-xl border border-slate-800 bg-slate-950/70 p-4">
-            <div class="font-bold uppercase text-red-300">Program Info, Official Logo &amp; Payments</div>
-            <div class="grid grid-cols-2 gap-2">
-              <input id="adm-seasonLabel" type="text" placeholder="Season (e.g., 2026–27)" class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white" aria-label="Coach setting: season Label" />
-              <input id="adm-coachName" type="text" placeholder="Head Coach Name" class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white" aria-label="Coach setting: coach Name" />
-            </div>
-            <div class="grid grid-cols-2 gap-2">
-              <input id="adm-coachEmail" type="email" placeholder="Coach Email" class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white" aria-label="Coach setting: coach email" />
-              <input id="adm-coachPhone" type="text" placeholder="Coach Phone" class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white" aria-label="Coach setting: coach phone" />
-            </div>
-            <input id="adm-youthSchedule" type="text" placeholder="Youth Practice Times" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white" aria-label="Coach setting: youth Schedule" />
-            <div class="flex gap-2">
-              <input id="adm-logoUrl" type="url" placeholder="Official Logo Image URL (optional)" class="flex-1 rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white" aria-label="Coach setting: logo  URL" />
-              <label class="cursor-pointer rounded-xl bg-slate-800 border border-slate-600 px-3 py-2 font-bold text-slate-200 hover:bg-slate-700">
-                Upload File
-                <input id="adm-logoFile" type="file" accept="image/*" class="hidden" onchange="handleLogoFileUpload(event)" />
-              </label>
-            </div>
-            <input id="adm-donationEmbedUrl" type="url" placeholder="Zeffy / Givebutter Live Donation Embed URL" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white" aria-label="Coach setting: donation Embed  URL" />
-            <input id="adm-formspreeUrl" type="url" placeholder="Formspree Youth Registration Endpoint URL" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white" aria-label="Coach setting: formspree  URL" />
-            <input id="adm-googleFormUrl" type="url" placeholder="Google Form Youth Registration URL (optional)" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white" aria-label="Coach setting: google Form  URL" />
-            <div class="grid grid-cols-2 gap-2">
-              <input id="adm-venmoUrl" type="url" placeholder="Venmo Link" class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white" aria-label="Coach setting: venmo  URL" />
-              <input id="adm-cashAppUrl" type="url" placeholder="Cash App Link" class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white" aria-label="Coach setting: cash App  URL" />
-              <input id="adm-paypalUrl" type="url" placeholder="PayPal Link" class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white" aria-label="Coach setting: paypal  URL" />
-              <input id="adm-stripeUrl" type="url" placeholder="Stripe / GoFundMe Link" class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white" aria-label="Coach setting: stripe  URL" />
-            </div>
-          </div>
-        </div>
-
-
-        <div class="flex flex-wrap items-center gap-2.5">
-          <button type="button" onclick="saveCoachConfig()" class="rounded-xl bg-emerald-600 px-5 py-2.5 font-extrabold uppercase text-white hover:bg-emerald-500">Save Settings &amp; Sync Now</button>
-          <button type="button" onclick="testLiveFeeds()" class="rounded-xl border border-blue-500/40 bg-blue-600/20 px-4 py-2.5 font-bold uppercase text-blue-200 hover:bg-blue-600/30">Test Live Connections</button>
-          <span id="test-feeds-output" class="text-slate-300"></span>
-        </div>
-      </div>
-
-      <!-- Coach Tab 3: Launch & Export -->
-      <div id="coach-tab-3" class="hidden space-y-4 text-xs">
-        <div id="launch-checklist" class="space-y-2"></div>
-        <div class="flex flex-wrap gap-3 pt-2">
-          <button type="button" onclick="exportStandaloneHtml()" class="rounded-xl bg-gradient-to-r from-red-600 to-amber-500 px-6 py-3 font-extrabold uppercase text-white shadow-lg hover:from-red-500 hover:to-amber-400">Download Ready-to-Upload index.html</button>
-          <button type="button" onclick="backupSettingsJson()" class="rounded-xl border border-slate-700 bg-slate-900 px-4 py-3 font-bold uppercase text-slate-200 hover:border-white">Backup Coach Settings (.json)</button>
-        </div>
-      </div>
-      <!-- Coach Tab 4: Donation Approval Queue -->
-      <div id="coach-tab-4" class="hidden space-y-5 text-xs">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <div class="font-bold uppercase text-amber-300">Pending Donation Approvals</div>
-            <p class="text-[11px] text-slate-400">New donation pledges stay hidden from the public Patriots Supporter Wall until you approve them here.</p>
-          </div>
-          <button type="button" onclick="exportDonationsCsv()" class="rounded-lg border border-emerald-500/40 bg-emerald-600/20 px-3 py-1.5 text-[11px] font-extrabold uppercase text-emerald-300 hover:bg-emerald-600/35 transition">Export Donations CSV</button>
-        </div>
-        <div id="coach-pending-list" class="space-y-2.5"></div>
-        <div class="border-t border-slate-800 pt-4 space-y-2.5">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-                <div class="font-bold uppercase text-emerald-300">Approved &amp; Published on Supporter Wall</div>
-                <button type="button" onclick="forceSyncDonorsToCloud()" class="rounded-lg bg-sky-600 px-3 py-1.5 text-[10px] font-extrabold uppercase text-white hover:bg-sky-500 transition">&#9729; Sync Donations to Mobile / Cloud</button>
-              </div>
-          <div id="coach-approved-list" class="space-y-2"></div>
-        </div>
-      </div>
-
-      <!-- Coach Tab 5: Automatic Website Maintenance & Self-Health Monitor -->
-      <div id="coach-tab-5" class="hidden space-y-4 text-xs">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <div class="font-extrabold uppercase text-emerald-300">Automatic Website Maintenance &amp; Live Health Monitor</div>
-            <p class="text-[11px] text-slate-400">Checks your Netlify CNY/news endpoints, published snapshot health, cloud storage and one-click backups so you can spot stale data or a deployment issue.</p>
-          </div>
-          <button type="button" onclick="runMaintenanceHealthCheck()" class="rounded-xl bg-emerald-600 px-4 py-2 text-[11px] font-extrabold uppercase text-white hover:bg-emerald-500 transition shadow">&#9889; Run Live Health Check</button>
-        </div>
-
-        <div id="maint-health-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
-
-        <!-- Quick CNY Match / Tournament Link Importer (Direct URL + HTML Backup) -->
-        <div class="rounded-xl border border-amber-500/35 bg-slate-950/80 p-4 space-y-3.5">
+      <!-- TAB 1: MANUAL STATS, DUALS & ROSTER EDITOR -->
+      <div id="coach-tab-1" class="hidden space-y-4 text-xs">
+        <!-- Direct Tournament & Dual Results Link Importer (CNY • Flo • Trackwrestling • USA Bracketing) -->
+        <div class="rounded-xl border border-emerald-500/40 bg-slate-950/90 p-4 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <div class="font-bold uppercase text-amber-300">Quick CNY Match &amp; Tournament Importer</div>
-              <p class="text-[11px] text-slate-400">The public CNY refresh checks team rosters and schedules automatically, and imports linked public dual-meet box scores when available. If a result is not public or the source blocks automated access, paste the direct <strong class="text-slate-200">cnywrestling.com</strong> match, tournament, or team link below to import it manually.</p>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-extrabold uppercase text-emerald-300">Direct Results Link &amp; Box Score Auto-Importer</span>
+                <span class="rounded-full border border-emerald-500/35 bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-200">CNY • FloWrestling • Trackwrestling • USA Bracketing</span>
+              </div>
+              <p class="text-[11px] text-slate-400 mt-0.5">Paste any direct tournament or dual results link below. Fetches the box score on demand and auto-updates match logs, team scores, and athlete W–L &amp; pin totals.</p>
             </div>
             <div class="flex flex-wrap gap-1.5">
-              <a href="https://www.cnywrestling.com/ii/teams/?id=0258" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-red-500/40 bg-red-600/15 px-2.5 py-1.5 text-[10px] font-extrabold uppercase text-red-200 hover:bg-red-600/30 transition">Boys CNY (#0258) &nearr;</a>
-              <a href="https://www.cnywrestling.com/ii/teams/?id=0931" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-sky-500/40 bg-sky-500/15 px-2.5 py-1.5 text-[10px] font-extrabold uppercase text-sky-200 hover:bg-sky-500/30 transition">Girls CNY (#0931) &nearr;</a>
-              <a href="https://www.cnywrestling.com/ii/results/" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-amber-500/40 bg-amber-500/15 px-2.5 py-1.5 text-[10px] font-extrabold uppercase text-amber-200 hover:bg-amber-500/30 transition">Section II Results Hub &nearr;</a>
+              <a href="https://www.cnywrestling.com/ii/teams/?id=0258" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-red-500/40 bg-red-600/15 px-2 py-1 text-[10px] font-bold uppercase text-red-200 hover:bg-red-600/30">CNY Boys &nearr;</a>
+              <a href="https://www.cnywrestling.com/ii/teams/?id=0931" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-sky-400/40 bg-sky-500/15 px-2 py-1 text-[10px] font-bold uppercase text-sky-200 hover:bg-sky-500/30">CNY Girls &nearr;</a>
+              <a href="https://www.flowrestling.org/" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-slate-700 bg-slate-900 px-2 py-1 text-[10px] font-bold uppercase text-slate-300 hover:text-white">Flo &nearr;</a>
+              <a href="https://www.trackwrestling.com/" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-slate-700 bg-slate-900 px-2 py-1 text-[10px] font-bold uppercase text-slate-300 hover:text-white">Track &nearr;</a>
+              <a href="https://www.usabracketing.com/" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-slate-700 bg-slate-900 px-2 py-1 text-[10px] font-bold uppercase text-slate-300 hover:text-white">USA Bracketing &nearr;</a>
             </div>
           </div>
 
-          <!-- Option 1: Direct CNY Match / Tournament / Team URL -->
-          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center">
-            <select id="cny-import-division" class="sm:col-span-3 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-bold text-white" aria-label="Select team division for CNY import">
-              <option value="boys">Boys Varsity / JV (#0258)</option>
-              <option value="girls">Girls Co-Op (#0931)</option>
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+            <select id="dri-division" class="sm:col-span-3 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-bold text-white" aria-label="Select division for direct link import">
+              <option value="varsity">Boys Varsity</option>
+              <option value="jv">Boys JV</option>
+              <option value="girls">Girls Co-Op</option>
             </select>
-            <input id="cny-import-url" type="url" placeholder="Paste direct CNY match, tournament, or team URL (https://www.cnywrestling.com/...)..." class="sm:col-span-6 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none" aria-label="Paste direct CNY match, tournament, or team URL (https://www.cnywrestling.com/...)...">
-            <button type="button" onclick="importCnyDirectUrl()" class="sm:col-span-3 rounded-xl bg-amber-500 px-4 py-2 text-xs font-extrabold uppercase text-slate-950 hover:bg-amber-400 transition shadow">Fetch &amp; Import Link</button>
+            <input id="dri-url" type="url" placeholder="Paste CNY Wrestling, FloWrestling, Trackwrestling, or USA Bracketing results URL..." class="sm:col-span-6 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white placeholder-slate-500 focus:border-emerald-400 focus:outline-none" aria-label="Direct tournament or dual results URL" />
+            <button type="button" id="dri-fetch-btn" onclick="importDirectResultsUrl()" class="sm:col-span-3 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-extrabold uppercase text-white hover:bg-emerald-500 transition shadow">Fetch &amp; Update Box Score</button>
           </div>
 
-          <!-- Option 2: Guaranteed HTML Paste Backup (if CNY blocks cloud server IP) -->
-          <details class="rounded-lg border border-slate-800 bg-slate-900/50 p-2.5">
-            <summary class="cursor-pointer text-[11px] font-bold text-slate-300 hover:text-white">Firewall Fallback: Paste CNY Page Text (Select All &rarr; Copy) or HTML</summary>
-            <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 items-center mt-2.5">
-              <textarea id="cny-import-html" rows="2" placeholder="Paste copied CNY team page text (Select All -&gt; Copy) or HTML here..." class="sm:col-span-3 rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none" aria-label="Paste copied CNY team page text or HTML here"></textarea>
-              <button type="button" onclick="importCnyHtmlSnapshot()" class="rounded-xl border border-amber-400/60 bg-amber-500/20 px-4 py-2.5 text-xs font-extrabold uppercase text-amber-200 hover:bg-amber-500/35 transition">Import Pasted Data</button>
+          <div id="dri-status" class="hidden text-[11px] font-semibold"></div>
+          <div id="dri-preview" class="hidden space-y-1.5 rounded-lg border border-slate-800 bg-slate-900/75 p-3 max-h-48 overflow-y-auto text-[11px]"></div>
+
+          <!-- Instant Local Paste Fallback (for JS-rendered brackets / login-walled pages — 0 credits) -->
+          <details id="dri-paste-fallback" class="rounded-lg border border-slate-800 bg-slate-900/60 p-2.5">
+            <summary class="cursor-pointer text-[11px] font-bold text-amber-200 hover:text-white">JS / Firewall Fallback: Paste Box Score Page Text (Ctrl+A &rarr; Copy &rarr; Paste) — 0 Credits</summary>
+            <div class="mt-2 space-y-2">
+              <input id="dri-paste-event" type="text" placeholder="Event / Dual Name (optional, e.g. Holiday Duals vs. Colonie)" class="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-xs text-white placeholder-slate-500" />
+              <textarea id="dri-paste-text" rows="3" placeholder="Open the CNY, FloWrestling, Trackwrestling, or USA Bracketing results page, press Ctrl+A then Ctrl+C, and paste here..." class="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none"></textarea>
+              <button type="button" onclick="parsePastedResultsBoxScore()" class="rounded-xl border border-amber-400/60 bg-amber-500/20 px-4 py-1.5 text-xs font-extrabold uppercase text-amber-200 hover:bg-amber-500/35 transition">Parse &amp; Auto-Update Box Score</button>
             </div>
           </details>
 
-          <details class="rounded-lg border border-slate-800 bg-slate-900/50 p-2.5">
-            <summary class="cursor-pointer text-[11px] font-bold text-slate-300 hover:text-white">Bulk match import (authorized Flo / Trackwrestling / USA Wrestling exports)</summary>
-            <p class="mt-2 text-[10px] leading-relaxed text-slate-400">Paste school-season folkstyle CSV or tab-separated match rows from a public report or authorized export. Required columns: date, division (boys varsity, boys JV, or girls), wrestler, opponent, result, weight. Optional: method, score, event, sourceUrl, opponentSchool. Duplicate matches are skipped. Girls freestyle entries stay in the separate Girls In-Season / Pre-Season Freestyle ledger; this importer does not reclassify them.</p>
-            <textarea id="match-import-data" rows="4" placeholder="date,division,wrestler,opponent,result,weight,method,score,event,sourceUrl
-2026-12-14,boys,Example Wrestler,Opponent Name,W,144,PIN,1:22,Example Tournament,https://..." class="mt-2 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-xs font-mono text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none" aria-label="Paste match result CSV or tab-separated rows"></textarea>
-            <div class="mt-2 flex flex-wrap items-center gap-2">
-              <button type="button" onclick="importWrestlingMatchRows()" class="rounded-xl border border-sky-400/60 bg-sky-500/20 px-4 py-2 text-xs font-extrabold uppercase text-sky-200 hover:bg-sky-500/35 transition">Import Match Rows</button>
-              <span id="match-import-status" role="status" class="text-[11px] text-slate-400">Coach PIN required. Imports update the existing school-season match ledger; girls freestyle period categories remain separate.</span>
-            </div>
-          </details>
-
-
-<div id="cny-import-status" class="text-[11px] text-slate-400 hidden"></div>
+          <div id="dri-saved-links" class="space-y-1.5 text-[11px]"></div>
         </div>
 
-
-        <!-- Matside 30-Second Dual & Box Score Quick-Entry Form -->
-        <div class="rounded-xl border border-red-500/35 bg-slate-950/85 p-4 space-y-3.5">
+        <!-- Matside 30-Second Dual & Box Score Quick-Entry -->
+        <div class="rounded-xl border border-red-500/35 bg-slate-950/85 p-4 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <div class="font-bold uppercase text-red-300">&#128221; Matside 30-Second Box Score Quick-Entry</div>
-              <p class="text-[11px] text-slate-400">Post final dual scores and individual bouts straight from your phone right after the last whistle—before CNY Wrestling even updates.</p>
+              <div class="font-bold uppercase text-red-300">Matside 30-Second Dual &amp; Box Score Entry</div>
+              <p class="text-[11px] text-slate-400">Record a dual meet score and individual bouts right after the last whistle. Auto-calculates running team score.</p>
             </div>
             <span id="matside-live-score-pill" class="rounded-full border border-emerald-500/40 bg-emerald-500/15 px-3 py-1 text-[11px] font-extrabold uppercase text-emerald-300">Running Score: 0 – 0</span>
           </div>
@@ -4033,8 +3910,8 @@
               <option value="boys">Boys Varsity</option>
               <option value="girls">Girls Co-Op</option>
             </select>
-            <input id="matside-opponent" type="text" placeholder="Opponent School (e.g. Shaker High School)" class="sm:col-span-4 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white placeholder-slate-500" aria-label="Opponent School (e.g. Shaker High School)">
-            <input id="matside-date" type="text" placeholder="Date (MM/DD/YY)" class="sm:col-span-2 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white placeholder-slate-500" aria-label="Date (MM/DD/YY)">
+            <input id="matside-opponent" type="text" placeholder="Opponent School (e.g. Colonie)" class="sm:col-span-4 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white placeholder-slate-500" aria-label="Opponent School">
+            <input id="matside-date" type="text" placeholder="Date (MM/DD/YY)" class="sm:col-span-2 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white placeholder-slate-500" aria-label="Date">
             <div class="sm:col-span-3 flex items-center gap-1.5">
               <input id="matside-team-score" type="number" min="0" max="99" placeholder="Us" class="w-1/2 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-2 text-xs font-bold text-emerald-300 text-center" aria-label="Us">
               <span class="text-slate-400 font-bold">–</span>
@@ -4042,7 +3919,6 @@
             </div>
           </div>
 
-          <!-- Quick-Add Bout Row -->
           <div class="rounded-lg border border-slate-800 bg-slate-900/70 p-3 space-y-2.5">
             <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Add Individual Bout (Auto-Totals Team Score)</div>
             <div class="grid grid-cols-2 sm:grid-cols-12 gap-2">
@@ -4066,46 +3942,186 @@
               <button type="button" onclick="addMatsideBout()" class="rounded-lg border border-amber-400/50 bg-amber-500/15 px-3 py-1.5 text-[11px] font-extrabold uppercase text-amber-200 hover:bg-amber-500/30 transition">+ Add Bout</button>
               <div class="flex flex-wrap gap-2">
                 <button type="button" onclick="clearMatsideBouts()" class="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-[11px] font-bold uppercase text-slate-300 hover:text-white transition">Clear</button>
-                <button type="button" onclick="publishMatsideDual()" class="rounded-xl bg-red-600 px-4 py-1.5 text-xs font-extrabold uppercase text-white hover:bg-red-500 transition shadow">Publish Dual &amp; Bouts Live</button>
+                <button type="button" onclick="publishMatsideDual()" class="rounded-xl bg-red-600 px-4 py-1.5 text-xs font-extrabold uppercase text-white hover:bg-red-500 transition shadow">Save Dual &amp; Bouts</button>
               </div>
             </div>
           </div>
-
           <div id="matside-bouts-preview" class="space-y-1 text-xs"></div>
           <div id="matside-status" class="text-[11px] text-slate-400 hidden"></div>
         </div>
 
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-          <div class="rounded-xl border border-slate-800 bg-slate-950/75 p-4 space-y-2.5">
-            <div class="font-bold uppercase text-amber-300">Coach Check Reminder Interval</div>
-            <p class="text-[11px] text-slate-400">A reminder preference for the coach dashboard only. It does not schedule browser polling, trigger an automatic fetch, or change the GitHub Actions data workflows.</p>
-            <select id="maint-sync-hours" onchange="saveMaintenanceInterval()" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 font-bold text-white focus:border-emerald-400 focus:outline-none" aria-label="Set coach check reminder interval">
-              <option value="24">Remind me to check after 24 hours</option>
-              <option value="12">Remind me to check after 12 hours</option>
-              <option value="6">Remind me to check after 6 hours</option>
-            </select>
+        <!-- Quick Single Bout / Tournament Logger + Quick Roster Editor -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <!-- Single Bout Logger -->
+          <div class="rounded-xl border border-sky-500/35 bg-slate-950/85 p-4 space-y-3">
+            <div>
+              <div class="font-bold uppercase text-sky-300">Quick Single-Bout / Tournament Logger</div>
+              <p class="text-[11px] text-slate-400">Log a single Varsity, JV, or Girls bout and auto-update that wrestler's W–L &amp; pin total.</p>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <select id="qb-division" onchange="initQuickBoutForm()" class="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-2 text-xs font-bold text-white">
+                <option value="varsity">Boys Varsity</option>
+                <option value="jv">Boys JV</option>
+                <option value="girls">Girls Co-Op</option>
+              </select>
+              <input id="qb-date" type="text" placeholder="Date (e.g. 12/27/26)" class="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-2 text-xs text-white" />
+              <select id="qb-wrestler" class="col-span-2 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-2 text-xs text-white"></select>
+              <input id="qb-weight" type="text" placeholder="Weight (e.g. 144)" class="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-2 text-xs text-white" />
+              <select id="qb-result" class="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-2 text-xs font-extrabold text-emerald-300">
+                <option value="W">Win (W)</option>
+                <option value="L">Loss (L)</option>
+              </select>
+              <select id="qb-method" class="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-2 text-xs font-bold text-amber-300">
+                <option value="PIN">PIN</option>
+                <option value="TF">TF</option>
+                <option value="MD">MD</option>
+                <option value="DEC">DEC</option>
+                <option value="FFT">FFT</option>
+              </select>
+              <input id="qb-score" type="text" placeholder="Time / Score (e.g. 1:42)" class="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-2 text-xs text-white" />
+              <input id="qb-opponent" type="text" placeholder="Opponent Name (School)" class="col-span-2 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-2 text-xs text-white" />
+              <input id="qb-event" type="text" placeholder="Tournament / Event Name" class="col-span-2 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-2 text-xs text-white" />
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <button type="button" onclick="addQuickBoutEntry()" class="rounded-xl bg-sky-600 px-4 py-2 text-xs font-extrabold uppercase text-white hover:bg-sky-500 transition">+ Log Bout</button>
+              <span id="qb-status" class="text-[11px] text-emerald-300 font-semibold"></span>
+            </div>
           </div>
 
-          <div class="rounded-xl border border-slate-800 bg-slate-950/75 p-4 space-y-2.5">
-            <div class="font-bold uppercase text-sky-300">One-Click Backup, Restore &amp; Cache Reset</div>
-            <div class="flex flex-wrap gap-2">
-              <button type="button" onclick="exportFullMaintenanceBackup()" class="rounded-lg bg-sky-600 px-3 py-2 text-[11px] font-extrabold uppercase text-white hover:bg-sky-500 transition">Export Full Backup (.json)</button>
-              <label class="cursor-pointer rounded-lg border border-slate-600 bg-slate-800 px-3 py-2 text-[11px] font-bold uppercase text-slate-200 hover:bg-slate-700">
-                Restore Backup
-                <input type="file" accept=".json,application/json" class="hidden" onchange="restoreMaintenanceBackup(event)" />
-              </label>
-              <button type="button" onclick="forceCleanCacheResync()" class="rounded-lg border border-amber-500/40 bg-amber-500/15 px-3 py-2 text-[11px] font-extrabold uppercase text-amber-200 hover:bg-amber-500/25 transition">Clear Cache &amp; Force Resync</button>
+          <!-- Quick Wrestler Roster Editor -->
+          <div class="rounded-xl border border-amber-500/35 bg-slate-950/85 p-4 space-y-3">
+            <div>
+              <div class="font-bold uppercase text-amber-300">Quick Wrestler Roster Editor</div>
+              <p class="text-[11px] text-slate-400">Edit any athlete's weight, grade, record, pins, or honors — or add a new wrestler to the roster.</p>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <select id="re-division" onchange="initRosterEditor()" class="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-2 text-xs font-bold text-white">
+                <option value="varsity">Boys Varsity / JV</option>
+                <option value="girls">Girls Co-Op</option>
+              </select>
+              <select id="re-select" onchange="loadWrestlerIntoEditor()" class="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-2 text-xs text-white"></select>
+              <input id="re-name" type="text" placeholder="Full Name" class="col-span-2 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-2 text-xs text-white" />
+              <input id="re-weight" type="text" placeholder="Weight (e.g. 138)" class="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-2 text-xs text-white" />
+              <input id="re-grade" type="number" min="7" max="12" placeholder="Grade (7–12)" class="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-2 text-xs text-white" />
+              <input id="re-record" type="text" placeholder="Record (e.g. 12-3)" class="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-2 text-xs text-white" />
+              <input id="re-pins" type="number" min="0" placeholder="Pins" class="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-2 text-xs text-white" />
+              <input id="re-honors" type="text" placeholder="Honors / Notes (e.g. #3 NYS, Captain)" class="col-span-2 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-2 text-xs text-white" />
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <button type="button" onclick="saveWrestlerEdit()" class="rounded-xl bg-amber-500 px-4 py-2 text-xs font-extrabold uppercase text-slate-950 hover:bg-amber-400 transition">Save Wrestler</button>
+              <span id="re-status" class="text-[11px] text-emerald-300 font-semibold"></span>
             </div>
           </div>
         </div>
 
-        <!-- 1-Click Weekly "Mat Report" Generator (Social & Parent Email) -->
+        <!-- Client-Side Bulk CSV Match Importer -->
+        <details class="rounded-xl border border-slate-800 bg-slate-950/75 p-4">
+          <summary class="cursor-pointer font-bold uppercase text-slate-200 hover:text-white">Bulk Match CSV / TSV Importer (100% Local — Zero Credits)</summary>
+          <p class="mt-2 text-[11px] text-slate-400">Paste FloWrestling, Trackwrestling, or spreadsheet rows below. Columns: <code>date,division,wrestler,opponent,result,weight,method,score,event</code>. Imports directly into the browser without calling any server.</p>
+          <textarea id="match-import-data" rows="4" placeholder="date,division,wrestler,opponent,result,weight,method,score,event
+2026-12-27,varsity,Example Wrestler,Opponent Name,W,144,PIN,1:22,Holiday Invitational" class="mt-2 w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-mono text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none"></textarea>
+          <div class="mt-2 flex flex-wrap items-center gap-2">
+            <button type="button" onclick="importWrestlingMatchRows()" class="rounded-xl border border-sky-400/60 bg-sky-500/20 px-4 py-2 text-xs font-extrabold uppercase text-sky-200 hover:bg-sky-500/35 transition">Import Match Rows</button>
+            <span id="match-import-status" role="status" class="text-[11px] text-slate-400">Ready for local CSV/TSV import.</span>
+          </div>
+        </details>
+      </div>
+
+      <!-- TAB 2: MANUAL NEWS & TEAM ALERTS -->
+      <div id="coach-tab-2" class="hidden space-y-4 text-xs">
+        <!-- Site-Wide Team Alert Banner -->
+        <div class="rounded-xl border border-amber-500/35 bg-slate-950/85 p-4 space-y-3">
+          <div>
+            <div class="font-bold uppercase text-amber-300">Site-Wide Team Alert Banner</div>
+            <p class="text-[11px] text-slate-400">Post a snow-day practice update, weigh-in time change, or Home Dual Senior Night notice across the top of the site.</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+            <select id="coach-alert-style" class="sm:col-span-3 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-bold text-white">
+              <option value="amber">Notice (Gold)</option>
+              <option value="red">Urgent / Weather (Red)</option>
+              <option value="emerald">Win / Celebrate (Green)</option>
+              <option value="sky">Info / Schedule (Blue)</option>
+            </select>
+            <input id="coach-alert-input" type="text" placeholder="e.g., Snow Day: Practice moved to 3:30 PM in the Aux Gym" class="sm:col-span-9 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white placeholder-slate-500" />
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="saveCoachAlertBanner()" class="rounded-xl bg-amber-500 px-4 py-2 text-xs font-extrabold uppercase text-slate-950 hover:bg-amber-400 transition">Publish Alert Banner</button>
+            <button type="button" onclick="clearCoachAlertBanner()" class="rounded-xl border border-slate-700 bg-slate-900 px-4 py-2 text-xs font-bold uppercase text-slate-300 hover:text-white transition">Clear Banner</button>
+          </div>
+        </div>
+
+        <!-- Manual News Article Publisher -->
+        <div class="rounded-xl border border-blue-500/35 bg-slate-950/85 p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="font-bold uppercase text-blue-300">Manual News Wire Publisher</div>
+              <p class="text-[11px] text-slate-400">Add local newspaper, FloWrestling, or Grappler Gold coverage manually. Export <code>news-latest.json</code> anytime to commit to GitHub.</p>
+            </div>
+            <button type="button" onclick="downloadNewsLatestJson()" class="rounded-lg border border-emerald-500/40 bg-emerald-600/20 px-3 py-1.5 text-[11px] font-extrabold uppercase text-emerald-300 hover:bg-emerald-600/35 transition">Download news-latest.json</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+            <input id="mn-title" type="text" placeholder="Article Headline *" class="sm:col-span-6 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white" />
+            <input id="mn-source" type="text" placeholder="Outlet (e.g., Daily Gazette, Post-Star)" class="sm:col-span-3 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white" />
+            <select id="mn-division" class="sm:col-span-3 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-bold text-white">
+              <option value="all">Both / Program</option>
+              <option value="boys">Patriot Boys</option>
+              <option value="girls">Nisk–Schen Girls</option>
+            </select>
+            <input id="mn-url" type="url" placeholder="Article URL (https://...)" class="sm:col-span-7 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white" />
+            <input id="mn-date" type="date" class="sm:col-span-3 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white" />
+            <button type="button" onclick="addManualNewsArticle()" class="sm:col-span-2 rounded-xl bg-blue-600 px-3 py-2 text-xs font-extrabold uppercase text-white hover:bg-blue-500 transition">+ Add News</button>
+            <input id="mn-summary" type="text" placeholder="Short 1-sentence summary (optional)" class="sm:col-span-12 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white" />
+          </div>
+          <div id="coach-news-list" class="space-y-1.5 max-h-56 overflow-y-auto pt-1"></div>
+        </div>
+      </div>
+
+      <!-- TAB 3: WRESTLING COACH TOOLKIT -->
+      <div id="coach-tab-3" class="hidden space-y-4 text-xs">
+        <!-- Dual Meet Lineup & Clinch Calculator -->
+        <div class="rounded-xl border border-sky-500/35 bg-slate-950/85 p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="font-extrabold uppercase text-sky-300">NYSPHSAA Dual Meet Lineup &amp; Clinch Calculator</div>
+              <p class="text-[11px] text-slate-400">Plan your 13-weight lineup from the real roster and simulate dual score swings (PIN 6 • TF 5 • MD 4 • DEC 3 • FFT 6).</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="dc-division" onchange="initDualCalculator()" class="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs font-bold text-white">
+                <option value="boys">Boys NYSPHSAA (103–285)</option>
+                <option value="girls">Girls NYSPHSAA (94–235)</option>
+              </select>
+              <button type="button" onclick="copyDualLineupCard()" class="rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-3 py-1.5 text-[11px] font-extrabold uppercase text-emerald-200 hover:bg-emerald-500/30">Copy Lineup</button>
+              <button type="button" onclick="resetDualCalculator()" class="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-[11px] font-bold uppercase text-slate-300 hover:text-white">Reset</button>
+            </div>
+          </div>
+          <div id="dc-scoreboard" class="grid grid-cols-3 gap-2 rounded-xl border border-slate-800 bg-slate-900/80 p-3 text-center"></div>
+          <div id="dc-rows" class="grid grid-cols-1 md:grid-cols-2 gap-2 max-h-72 overflow-y-auto pr-1"></div>
+        </div>
+
+        <!-- NYSPHSAA 1.5% Weight-Descent Planner -->
+        <div class="rounded-xl border border-purple-500/35 bg-slate-950/85 p-4 space-y-3">
+          <div>
+            <div class="font-extrabold uppercase text-purple-300">NYSPHSAA 1.5% Weight-Descent &amp; Growth Allowance Planner</div>
+            <p class="text-[11px] text-slate-400">Check safe weekly descent under the NYSPHSAA 1.5% body-weight rule and see the Jan 1 (+2 lb) growth allowance impact.</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
+            <input id="wd-current" type="number" step="0.1" min="80" max="320" placeholder="Current Weight (lbs)" oninput="calcWeightDescent()" class="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white" />
+            <input id="wd-target" type="number" step="1" min="94" max="285" placeholder="Target Class (e.g. 138)" oninput="calcWeightDescent()" class="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white" />
+            <select id="wd-growth" onchange="calcWeightDescent()" class="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-bold text-white">
+              <option value="0">Scratch Weight (Before Jan 1)</option>
+              <option value="2">+2 lb Growth Allowance (Jan 1+)</option>
+            </select>
+            <button type="button" onclick="calcWeightDescent()" class="rounded-xl bg-purple-600 px-3 py-2 text-xs font-extrabold uppercase text-white hover:bg-purple-500 transition">Calculate</button>
+          </div>
+          <div id="wd-result" class="rounded-lg border border-slate-800 bg-slate-900/70 p-3 text-[11px] text-slate-300">Enter a current weight and target weight class to calculate the NYSPHSAA 1.5%/week safe descent timeline.</div>
+        </div>
+
+        <!-- 1-Click Weekly "Mat Report" Generator -->
         <div class="rounded-xl border border-amber-500/40 bg-slate-950/85 p-4 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <div class="font-extrabold uppercase text-amber-300">&#128227; 1-Click Weekly "Mat Report" Generator</div>
-              <p class="text-[11px] text-slate-400 mt-0.5">Builds a ready-to-paste Facebook/Instagram post or Parent Email recap straight from live CNY records, pin leaders, Milestone Watch, upcoming meets, and Supporter Wall totals.</p>
+              <div class="font-extrabold uppercase text-amber-300">1-Click Weekly "Mat Report" Generator</div>
+              <p class="text-[11px] text-slate-400 mt-0.5">Compiles a ready-to-paste Facebook/Instagram post, Parent Email, or AD Recap straight from current stats &amp; upcoming meets.</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <select id="mat-report-format" class="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-[11px] font-bold text-white" aria-label="Choose weekly report format">
@@ -4116,50 +4132,151 @@
               <button type="button" onclick="copyWeeklyMatReport()" class="rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-3 py-1.5 text-[11px] font-extrabold uppercase text-emerald-200 hover:bg-emerald-500/25 transition">Copy Text</button>
             </div>
           </div>
-          <textarea id="mat-report-output" rows="7" placeholder="Click 'Generate Report' to compile this week's live Schenectady Patriots Wrestling recap..." class="w-full rounded-xl border border-slate-800 bg-slate-900/90 p-3 font-mono text-[11px] text-slate-200 leading-relaxed focus:border-amber-400 focus:outline-none" aria-label="Click 'Generate Report' to compile this week's live Schenectady Patriots Wrestling recap..."></textarea>
+          <textarea id="mat-report-output" rows="6" placeholder="Click 'Generate Report' to compile this week's Schenectady Patriots Wrestling recap..." class="w-full rounded-xl border border-slate-800 bg-slate-900/90 p-3 font-mono text-[11px] text-slate-200 leading-relaxed focus:border-amber-400 focus:outline-none"></textarea>
         </div>
+      </div>
 
-        <!-- Pass-It-Down Gear Exchange Manager (Coach Only) -->
-        <div class="rounded-xl border border-emerald-500/35 bg-slate-950/85 p-4 space-y-3">
+      <!-- TAB 4: DONATIONS, GEAR EXCHANGE & PROGRAM SETTINGS -->
+      <div id="coach-tab-4" class="hidden space-y-4 text-xs">
+        <!-- Offline / Cash / Check Donation Quick-Add + Queue -->
+        <div class="rounded-xl border border-amber-500/35 bg-slate-950/85 p-4 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <div class="font-extrabold uppercase text-emerald-300">&#128095; Pass-It-Down Gear Exchange Manager</div>
-              <p class="text-[11px] text-slate-400 mt-0.5">Remove shoes or headgear once claimed by a Patriot family, or export the private CSV (includes donor family names &amp; contact info).</p>
+              <div class="font-bold uppercase text-amber-300">Donations &amp; Pin-a-Thon Manager</div>
+              <p class="text-[11px] text-slate-400">Approve pledges, add offline cash/check boosters directly, or export a spreadsheet for end-of-season tallies.</p>
             </div>
-            <div class="flex flex-wrap items-center gap-2">
-              <button type="button" onclick="downloadVaultExport('gear_csv', 'schenectady-wrestling-gear-exchange.csv')" class="rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-3 py-1.5 text-[11px] font-extrabold uppercase text-emerald-200 hover:bg-emerald-500/25 transition">Export Donor Contacts (.csv)</button>
-            </div>
+            <button type="button" onclick="exportDonationsCsv()" class="rounded-lg border border-emerald-500/40 bg-emerald-600/20 px-3 py-1.5 text-[11px] font-extrabold uppercase text-emerald-300 hover:bg-emerald-600/35 transition">Export Donations CSV</button>
           </div>
-          <div id="coach-gear-list" class="space-y-1.5 max-h-52 overflow-y-auto text-[11px] text-slate-300">
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 rounded-lg border border-slate-800 bg-slate-900/60 p-2.5">
+            <input id="od-name" type="text" placeholder="Donor / Business Name" class="sm:col-span-4 rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs text-white" />
+            <input id="od-amount" type="number" min="1" placeholder="Amount ($)" class="sm:col-span-2 rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs text-white" />
+            <input id="od-fund" type="text" placeholder="Fund (e.g. All-Program)" class="sm:col-span-3 rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs text-white" />
+            <button type="button" onclick="addOfflineDonation()" class="sm:col-span-3 rounded-lg bg-amber-500 px-3 py-1.5 text-[11px] font-extrabold uppercase text-slate-950 hover:bg-amber-400 transition">+ Add Approved Donor</button>
+          </div>
+          <div id="coach-pending-list" class="space-y-2"></div>
+          <div class="border-t border-slate-800 pt-3 space-y-2">
+            <div class="font-bold uppercase text-emerald-300">Approved &amp; Published on Supporter Wall</div>
+            <div id="coach-approved-list" class="space-y-1.5 max-h-40 overflow-y-auto"></div>
+          </div>
+        </div>
+
+        <!-- Pass-It-Down Gear Exchange Manager -->
+        <div class="rounded-xl border border-emerald-500/35 bg-slate-950/85 p-4 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="font-extrabold uppercase text-emerald-300">Pass-It-Down Gear Exchange Manager</div>
+              <p class="text-[11px] text-slate-400">Remove shoes or headgear once claimed by a Patriot family, or export local CSV.</p>
+            </div>
+            <button type="button" onclick="exportLocalCsv('gear')" class="rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-3 py-1.5 text-[11px] font-extrabold uppercase text-emerald-200 hover:bg-emerald-500/25 transition">Export Gear CSV</button>
+          </div>
+          <div id="coach-gear-list" class="space-y-1.5 max-h-40 overflow-y-auto text-[11px] text-slate-300">
             <div class="text-slate-400">No items currently listed on the Pass-It-Down Exchange.</div>
           </div>
         </div>
 
-                <!-- Scheduled and on-demand Cloud Backup Vault (Netlify Blobs) -->
-        <div class="rounded-xl border border-emerald-500/35 bg-slate-950/85 p-4 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <div class="font-extrabold uppercase text-emerald-300 flex items-center gap-2">
-                <span>&#128274; Cloud Backup Vault (Stats &amp; Donors)</span>
-                <span id="vault-status-pill" class="rounded-full bg-slate-800 px-2 py-0.5 text-[10px] font-bold text-slate-300">Checking Vault...</span>
-              </div>
-              <p class="text-[11px] text-slate-400 mt-0.5">Netlify runs a scheduled cloud snapshot each Monday at 11:00 UTC. Coaches can also save an on-demand backup at any time. Restore history depends on the connected Netlify Blobs store.</p>
+        <!-- Program Info, Logo, Payment Links & Coach PIN -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="space-y-2.5 rounded-xl border border-slate-800 bg-slate-950/75 p-4">
+            <div class="font-bold uppercase text-red-300">Program Info &amp; Official Logo</div>
+            <div class="grid grid-cols-2 gap-2">
+              <input id="adm-seasonLabel" type="text" placeholder="Season (e.g., 2026–27)" class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white" />
+              <input id="adm-coachName" type="text" placeholder="Head Coach Name" class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white" />
             </div>
-            <div class="flex flex-wrap gap-2">
-              <button type="button" onclick="triggerCloudBackupNow()" class="rounded-lg bg-emerald-600 px-3 py-1.5 text-[11px] font-extrabold uppercase text-white hover:bg-emerald-500 transition">&#128190; Save Backup Now</button>
-              <button type="button" onclick="downloadCloudBackup('latest')" class="rounded-lg bg-sky-600 px-3 py-1.5 text-[11px] font-extrabold uppercase text-white hover:bg-sky-500 transition">Download Latest (.json)</button>
-              <button type="button" onclick="downloadVaultExport('csv', 'schenectady-wrestling-donors.csv')" class="rounded-lg border border-amber-500/40 bg-amber-500/15 px-3 py-1.5 text-[11px] font-extrabold uppercase text-amber-200 hover:bg-amber-500/25 transition">Export Cloud Donors (.csv)</button>
-              <button type="button" onclick="downloadVaultExport('alumni_csv', 'electric-city-mat-club-alumni.csv')" class="rounded-lg border border-purple-500/40 bg-purple-500/15 px-3 py-1.5 text-[11px] font-extrabold uppercase text-purple-200 hover:bg-purple-500/25 transition">Export Alumni (.csv)</button>
+            <div class="grid grid-cols-2 gap-2">
+              <input id="adm-coachEmail" type="email" placeholder="Coach Email" class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white" />
+              <input id="adm-coachPhone" type="text" placeholder="Coach Phone" class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white" />
+            </div>
+            <input id="adm-youthSchedule" type="text" placeholder="Youth Practice Times" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white" />
+            <div class="flex gap-2">
+              <input id="adm-logoUrl" type="url" placeholder="Official Logo Image URL (optional)" class="flex-1 rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white" />
+              <label class="cursor-pointer rounded-xl bg-slate-800 border border-slate-600 px-3 py-2 font-bold text-slate-200 hover:bg-slate-700">
+                Upload
+                <input id="adm-logoFile" type="file" accept="image/*" class="hidden" onchange="handleLogoFileUpload(event)" />
+              </label>
             </div>
           </div>
-          <div id="vault-backup-list" class="space-y-1.5 max-h-48 overflow-y-auto text-[11px] text-slate-300">
-            <div class="text-slate-400">Loading cloud backup snapshots...</div>
+
+          <div class="space-y-2.5 rounded-xl border border-slate-800 bg-slate-950/75 p-4">
+            <div class="font-bold uppercase text-amber-300">Payment Links &amp; Local Coach PIN</div>
+            <input id="adm-donationEmbedUrl" type="url" placeholder="Zeffy / Givebutter Embed URL" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white" />
+            <input id="adm-formspreeUrl" type="url" placeholder="Formspree / Registration URL" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white" />
+            <input id="adm-googleFormUrl" type="url" placeholder="Google Form Youth Registration URL" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white" />
+            <div class="grid grid-cols-2 gap-2">
+              <input id="adm-venmoUrl" type="url" placeholder="Venmo Link" class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white" />
+              <input id="adm-cashAppUrl" type="url" placeholder="Cash App Link" class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white" />
+              <input id="adm-paypalUrl" type="url" placeholder="PayPal Link" class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white" />
+              <input id="adm-stripeUrl" type="url" placeholder="Stripe / GoFundMe Link" class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white" />
+            </div>
+            <div class="rounded-xl border border-emerald-500/30 bg-emerald-950/20 px-3 py-2.5 text-[11px] text-emerald-200 leading-relaxed">
+              <strong class="uppercase tracking-wider text-emerald-300">Coach PIN (Netlify-Only):</strong> Managed securely via the <code>COACH_PIN</code> environment variable in Netlify (Site configuration &rarr; Environment variables). No PIN or hash is stored in site files.
+            </div>
           </div>
         </div>
 
-        <div id="maint-diag-log" class="rounded-xl border border-slate-800 bg-slate-950/90 p-3.5 font-mono text-[11px] text-slate-300 space-y-1 max-h-40 overflow-y-auto">
-          <div>[Ready] Click “Run Live Health Check” to verify Live News (/api/news-feed) and Cloud Vault storage health.</div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button type="button" onclick="saveCoachConfig()" class="rounded-xl bg-emerald-600 px-5 py-2.5 font-extrabold uppercase text-white hover:bg-emerald-500">Save Program Settings</button>
+          <span id="test-feeds-output" class="text-slate-300"></span>
         </div>
+      </div>
+
+      <!-- TAB 5: MANUAL EXPORT, BACKUP & CSV TEMPLATES -->
+      <div id="coach-tab-5" class="hidden space-y-4 text-xs">
+        <div class="rounded-xl border border-emerald-500/35 bg-slate-950/85 p-4 space-y-3">
+          <div>
+            <div class="font-extrabold uppercase text-emerald-300">Manual Publish &amp; Full Local Backup</div>
+            <p class="text-[11px] text-slate-400">Everything runs 100% locally in your browser with zero Netlify Functions or cloud costs. Export your updated files whenever you are ready to push a manual update.</p>
+          </div>
+          <div class="flex flex-wrap gap-2.5">
+            <button type="button" onclick="exportStandaloneHtml()" class="rounded-xl bg-gradient-to-r from-red-600 to-amber-500 px-5 py-2.5 font-extrabold uppercase text-white shadow-lg hover:from-red-500 hover:to-amber-400">Download Updated index.html</button>
+            <button type="button" onclick="downloadNewsLatestJson()" class="rounded-xl bg-blue-600 px-4 py-2.5 font-extrabold uppercase text-white hover:bg-blue-500">Download news-latest.json</button>
+            <button type="button" onclick="exportFullMaintenanceBackup()" class="rounded-xl bg-sky-600 px-4 py-2.5 font-extrabold uppercase text-white hover:bg-sky-500">Export Full Backup (.json)</button>
+            <label class="cursor-pointer rounded-xl border border-slate-600 bg-slate-800 px-4 py-2.5 font-bold uppercase text-slate-200 hover:bg-slate-700">
+              Restore Backup (.json)
+              <input type="file" accept=".json,application/json" class="hidden" onchange="restoreMaintenanceBackup(event)" />
+            </label>
+            <button type="button" onclick="resetLocalCoachOverrides()" class="rounded-xl border border-red-500/40 bg-red-600/15 px-4 py-2.5 font-bold uppercase text-red-200 hover:bg-red-600/30">Reset Local Edits</button>
+          </div>
+        </div>
+
+        <div class="rounded-xl border border-slate-800 bg-slate-950/75 p-4 space-y-3">
+          <div class="font-bold uppercase text-amber-300">Download Current Data Spreadsheets (.csv)</div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5">
+            <button type="button" onclick="downloadCsvTemplate('varsity')" class="rounded-xl border border-slate-700 bg-slate-900 p-3 text-left hover:border-red-500 transition">
+              <div class="font-bold text-white">Varsity_Roster.csv</div>
+              <div class="text-[10px] text-slate-400 mt-0.5">Boys athletes &amp; stats</div>
+            </button>
+            <button type="button" onclick="downloadCsvTemplate('girls')" class="rounded-xl border border-slate-700 bg-slate-900 p-3 text-left hover:border-sky-400 transition">
+              <div class="font-bold text-white">Girls_Roster.csv</div>
+              <div class="text-[10px] text-slate-400 mt-0.5">Girls Co-Op athletes</div>
+            </button>
+            <button type="button" onclick="downloadCsvTemplate('matches')" class="rounded-xl border border-slate-700 bg-slate-900 p-3 text-left hover:border-red-400 transition">
+              <div class="font-bold text-white">Match_Log.csv</div>
+              <div class="text-[10px] text-slate-400 mt-0.5">Individual bouts &amp; pins</div>
+            </button>
+            <button type="button" onclick="downloadCsvTemplate('schedules')" class="rounded-xl border border-slate-700 bg-slate-900 p-3 text-left hover:border-blue-400 transition">
+              <div class="font-bold text-white">Schedules.csv</div>
+              <div class="text-[10px] text-slate-400 mt-0.5">Boys &amp; Girls dates</div>
+            </button>
+            <button type="button" onclick="downloadCsvTemplate('supporters')" class="rounded-xl border border-slate-700 bg-slate-900 p-3 text-left hover:border-amber-400 transition">
+              <div class="font-bold text-white">Supporters.csv</div>
+              <div class="text-[10px] text-slate-400 mt-0.5">Boosters &amp; pledges</div>
+            </button>
+            <button type="button" onclick="downloadCsvTemplate('champions')" class="rounded-xl border border-slate-700 bg-slate-900 p-3 text-left hover:border-amber-400 transition">
+              <div class="font-bold text-white">Champions.csv</div>
+              <div class="text-[10px] text-slate-400 mt-0.5">Hall of Champions</div>
+            </button>
+            <button type="button" onclick="exportLocalCsv('alumni')" class="rounded-xl border border-slate-700 bg-slate-900 p-3 text-left hover:border-purple-400 transition">
+              <div class="font-bold text-white">Alumni_Directory.csv</div>
+              <div class="text-[10px] text-slate-400 mt-0.5">Mat Club alumni</div>
+            </button>
+            <button type="button" onclick="backupSettingsJson()" class="rounded-xl border border-slate-700 bg-slate-900 p-3 text-left hover:border-emerald-400 transition">
+              <div class="font-bold text-white">Coach_Settings.json</div>
+              <div class="text-[10px] text-slate-400 mt-0.5">Branding &amp; links</div>
+            </button>
+          </div>
+        </div>
+
+        <div id="launch-checklist" class="space-y-2"></div>
       </div>
 
     </div>
@@ -4217,7 +4334,7 @@
   <div id="toast-box" class="fixed bottom-20 lg:bottom-5 right-4 left-4 sm:left-auto z-50 hidden rounded-xl border border-emerald-500/50 bg-slate-950/95 px-4 py-3 text-xs font-bold text-white shadow-2xl"></div>
 
   <!-- ========================================================= -->
-  <!-- APPLICATION LOGIC & AUTO-UPDATE ENGINE                    -->
+  <!-- APPLICATION LOGIC (PURE STATIC ZERO-CREDIT ENGINE)       -->
   <!-- ========================================================= -->
 <script src="/assets/js/site-app.js"></script>
   <button id="back-to-top-btn" type="button" aria-label="Back to top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" class="fixed bottom-6 right-4 z-30 hidden items-center justify-center h-11 w-11 rounded-full border border-slate-700 bg-slate-900/95 text-white shadow-xl backdrop-blur-md hover:border-red-500 hover:bg-red-600 transition">&uarr;</button>

@@ -1,10 +1,82 @@
-SCHENECTADY PATRIOTS WRESTLING — WEBSITE BUNDLE v4.4.2
+SCHENECTADY PATRIOTS WRESTLING — WEBSITE BUNDLE v4.6.5
 ======================================================
 
 This release focuses on reliable dates, public-source results refresh, and a safe
 coach-assisted import route. It preserves the existing site layout and the separate
 girls freestyle competition-period categories.
 
+
+PREVIOUS UPDATE — v4.6.2 (DECEMBER 21, 2026)
+-------------------------------------------
+• Corrected the Ballston Spa JV Round Robin team result to 5th place, 217 points, and
+  removed the stale 39–23 / four-unbeaten announcement claim. The stored 68-row ledger
+  remains flagged for reconciliation against an older 62-row summary.
+• Updated the Niskayuna JV Tournament result to 4th place, 145 points, and retained
+  14 individually verified W/L bouts. Additional verified Flo participant/pin statistics
+  are noted separately and are not converted into guessed match results.
+• Audited the Amsterdam girls and Holiday Headlocks tournament rows; retained 65 bouts
+  for each. Holiday Headlocks bout links now point to the FloWrestling event URL supplied
+  for this update. Official CNY Wrestling result pages were used for spot-checks.
+• Added a dated import audit file at IMPORT_NOTES_2026-12-21.txt.
+• Bumped the service-worker cache to v88 so deployed browsers fetch the updated app.
+
+LATEST UPDATE — v4.6.5 (DECEMBER 21, 2026)
+-------------------------------------------
+• Corrected the homepage broadcast ticker to show Thomas Chickanis 4th (123.5 pts)
+  and Niskayuna JV 4th (145 pts), replacing the stale 8th/78-point and 3rd/123.5-point
+  claims. Corrected the boys leader ticker to reflect Malek Fittahey's current 11–1 record.
+• Added an automated current-stats regression test covering the 51 boys / 33 girls
+  rosters, sample current-season records, tournament match counts, current team records,
+  and the existing girls freestyle classification rule.
+• Bumped the service-worker cache to v90 to force browsers to load the corrected ticker
+  and test-validated build assets.
+
+LATEST UPDATE — v4.6.8 (DECEMBER 21, 2026)
+-------------------------------------------
+• Corrected the CNY freshness badge to use the date-only verified snapshot label
+  when no exact source-sync timestamp is retained. It no longer shows Dec. 20 due
+  to converting a UTC timestamp that was not a real local sync time.
+
+LATEST UPDATE — v4.6.7 (DECEMBER 21, 2026)
+-------------------------------------------
+• Clarified homepage spotlight labels: pin counts are labeled as logged pins, and
+  a note explains the combined boys W-L calculation (CNY roster record plus imported
+  JV bouts) and that logged pin counts may not represent every season bout.
+• Updated static CNY/news freshness copy to Dec. 21, 2026 to match the verified snapshot.
+
+LATEST UPDATE — v4.6.6 (DECEMBER 21, 2026)
+-------------------------------------------
+• Extended the Niskayuna JV event summary with Flo's Statistics tab: Calvin Dillard
+  (4 falls, fastest 0:12), Navier Sutherland (3, 0:33), Ahmari Tanner (3, 0:53),
+  Daniel Gonzalez (3, 1:20), Raheem Brown (2, 1:57), Adavius Mills (2, 3:21), and
+  Jonathan Horn (1, 0:40). The event statistics are separate from win-loss bouts.
+• Added a structured Niskayuna JV event-statistics block to the dated active stats
+  snapshot, including team place/points, podium counts, source URLs and partial-bout
+  coverage status. Added regression assertions for the new Flo data.
+• Bumped the service-worker cache to v91 so browsers retrieve the updated event summary.
+
+LATEST UPDATE — v4.6.4 (DECEMBER 21, 2026)
+-------------------------------------------
+• Refreshed all 51 boys roster records/weights and all 33 girls co-op roster
+  records/weights from the current CNY Wrestling active team pages (team IDs 0258
+  and 0931). Corrected Mia Chisholm's listed weight to 145.
+• Fixed current-season wrestler W-L calculation so the published CNY roster record
+  is the baseline. For the combined boys roster, verified imported JV W-L is added
+  separately rather than allowing an incomplete varsity bout ledger to replace the
+  official season record. Girls' CNY co-op records are not double-counted from the
+  match ledger.
+• Replaced the incomplete 7-row Thomas Chickanis log with 22 individual bracket
+  results for eight Patriots, checked against the public CNY event bracket.
+• Preserved 14 verified Niskayuna JV bouts, 65 Amsterdam girls bouts, 65 Holiday
+  Headlocks girls bouts, and 68 Ballston Spa JV bouts. Team placements are updated
+  from the supplied FloWrestling pages.
+• Added data/active-roster-stats-2026-12-21.json with dated source references.
+• Detailed pin/tech fall/major/decision totals remain based on bout rows actually
+  present in the match ledger; they are not represented as complete where the source
+  pages did not expose every individual bracket.
+• The historic career cache remains dated Dec. 13, 2026; no false refresh date was
+  assigned to the 35 cached profiles / 1,079 career bout rows.
+• Bumped the service-worker cache to v89 to load the updated files.
 
 WHAT CHANGED IN v4.4.2
 ----------------------

@@ -1,7 +1,7 @@
 {
   "name": "Schenectady Patriots Wrestling",
   "short_name": "Patriots Wrestling",
-  "description": "Official Schenectady Patriots Wrestling Hub — Live CNY stats, schedules, Free Youth (1-6), Girls Co-Op, Fuel & Strength, Hall of Champions.",
+  "description": "Official Schenectady Patriots Wrestling Hub — 2026-27 Varsity, JV & Girls Co-Op stats, schedules, Free Youth (1-6), Fuel & Strength, Hall of Champions.",
   "start_url": "/?utm_source=pwa",
   "scope": "/",
   "display": "standalone",
@@ -34,5 +34,5 @@
       "purpose": "maskable"
     }
   ],
-  "version": "4.4.19"
+  "version": "4.6.0"
 }

@@ -1,11 +1,8 @@
 {
   "ok": true,
-  "source": "github-actions-10h-news",
+  "source": "verified-news-sync-2026-12-20-with-2026-12-21-team-result-corrections",
   "wrestlingOnly": true,
-  "rosterOnly": true,
-  "postGradWindowMonths": 12,
-  "eligibleWrestlerCount": 85,
-  "syncedAt": "2026-12-22T00:27:05.478Z",
+  "syncedAt": "2026-12-20T20:32:00-05:00",
   "ttlSeconds": 36000,
   "achievementsByWrestler": {
     "amy-erikson": [
@@ -29,30 +26,86 @@
       }
     ]
   },
-  "offseasonByWrestler": {},
-  "sourcesMonitored": [
-    "CNY Wrestling public athlete history",
-    "FloWrestling public articles and public event pages",
-    "Trackwrestling public viewer reports / FloWrestling event hubs",
-    "USA Bracketing public event pages when indexed",
-    "New York USA Wrestling",
-    "USA Wrestling / TheMat",
-    "Grappler Gold",
-    "New York Wrestling News",
-    "The Daily Gazette",
-    "Times Union",
-    "NHSCA, Fargo, Super 32, Journeymen, USA Wrestling Nationals and regional event coverage when publicly indexed"
-  ],
   "articles": [
     {
+      "team": "girls",
+      "matchedWrestler": "Amy Erikson",
+      "achievement": {
+        "label": "2nd Place (337 pts)",
+        "category": "Tournament Placers"
+      },
+      "title": "Niskayuna–Schenectady Girls Finish 2nd at Amsterdam Varsity Girls Tourney (337 pts)",
+      "source": "FloWrestling Tournament Results",
+      "date": "Dec 20, 2026",
+      "url": "https://www.flowrestling.org/events/16459040-amsterdam-varsity-girls-tourney/results?tab=team&group=14DPvsdj1MopNgVJet"
+    },
+    {
       "team": "boys",
-      "matchedWrestler": "",
-      "achievement": null,
-      "title": "PHOTOS: Shaker at Niskayuna/Schenectady girls' wrestling",
-      "source": "The Daily Gazette",
+      "matchedWrestler": "Jahnai Folds",
+      "achievement": {
+        "label": "215 lb Finalist (The Post-Star)",
+        "category": "Local Press"
+      },
+      "title": "The Post-Star: Jahnai Folds Featured in 215-Pound Final Coverage at Thomas Chickanis Memorial Tournament",
+      "source": "The Post-Star",
+      "date": "Dec 20, 2026",
+      "url": "https://poststar.com/sports/high-school/article_ef29a526-5a6f-4cc2-87e6-03b68bfa9d0e.html"
+    },
+    {
+      "team": "boys",
+      "matchedWrestler": "Ja'son Deere",
+      "achievement": {
+        "label": "4th Place (145 pts)",
+        "category": "JV Tournament"
+      },
+      "title": "Schenectady JV Finishes 4th at Niskayuna JV Tournament (145 pts)",
+      "source": "FloWrestling Tournament Team Scores",
+      "date": "Dec 19, 2026",
+      "url": "https://www.flowrestling.org/events/16623616-niskayuna-jv-tournament/results?tab=team&group=14D939Ecwj2hYtnTFE"
+    },
+    {
+      "team": "boys",
+      "matchedWrestler": "Jahnai Folds",
+      "achievement": {
+        "label": "4th Place (123.5 pts)",
+        "category": "Tournament Placers"
+      },
+      "title": "Schenectady Finishes 4th at the Thomas Chickanis Tournament (123.5 pts)",
+      "source": "CNY Wrestling Tournament Results",
+      "date": "Dec 19, 2026",
+      "url": "https://www.cnywrestling.com/ii/results/tournament.php?s=2026&sid=531"
+    },
+    {
+      "team": "girls",
+      "matchedWrestler": "Amy Erikson",
+      "achievement": {
+        "label": "1st Place Team (227.5 pts)",
+        "category": "Tournament Title"
+      },
+      "title": "Niskayuna–Schenectady Girls Dominate Holiday Headlocks (1st of 15 Teams, 227.5 pts) with 4 Individual Champions",
+      "source": "CNY Wrestling Tournament Results",
+      "date": "Dec 18, 2026",
+      "url": "https://www.flowrestling.org/events/16421774-holiday-headlocks/results?tab=team&group=14DF40QgvN9Oy32Ykn"
+    },
+    {
+      "team": "girls",
+      "matchedWrestler": "Amy Erikson",
+      "achievement": {
+        "label": "NYS #3 Ranked (Dec. 17)",
+        "category": "State Rankings"
+      },
+      "title": "Amy Erikson Holds #3 New York State Girls Ranking in Grappler Gold Dec. 17 Individual Rankings",
+      "source": "Grappler Gold (NY Wrestling News)",
       "date": "Dec 17, 2026",
-      "timestamp": 1797520500000,
-      "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQQ0JWMUJfQ3NXSGdoRkV0ZG1TOVJzWHFoNE1fYmQ1ZGdrdWZISVZad0Z1ZFJGWlBiVUNsZ0M4TzZNbnNxSGo1S2NMRjZLaHktekwzbTBVeHRNcGVMRFl3ajdmY0JCVVF5N3g1WjduTmZCSk1PM1NfWGFrTjFWeWlLMUhGbjJncEpJSmFLNlJSc3dJM2FrR1pKRTRfVzZEa0cwX3ZEbl8yNS1PdjdMNmdkTFU5ZVNqb2ZvQUNWdURKb05UZ283YkktLXFYc1pkeE5VcVNQaHdHYVl4em9CV25z?oc=5"
+      "url": "https://grapplergold.com/featured/individual-rankings-12-17/"
+    },
+    {
+      "team": "girls",
+      "matchedWrestler": "Aaliyah Pigeon",
+      "title": "Aaliyah Pigeon, Amy Erikson Pin & Davia Brown Tech Fall Highlight Girls Co-Op Dual vs. NYS #10 Shaker",
+      "source": "CNY Wrestling #0931",
+      "date": "Dec 16, 2026",
+      "url": "https://www.cnywrestling.com/iv/results/dualmeet.php?sid=284&s=2026"
     },
     {
       "team": "boys",
@@ -63,6 +116,14 @@
       },
       "title": "Schenectady Patriots Ranked #16 in New York State Division I Dual Team Rankings (Dec. 15)",
       "source": "Grappler Gold (NY Wrestling News)",
+      "date": "Dec 15, 2026",
+      "url": "https://grapplergold.com/featured/dual-team-rankings-12-15/"
+    },
+    {
+      "team": "girls",
+      "matchedWrestler": "Amy Erikson",
+      "title": "Niskayuna–Schenectady Girls Co-Op Hosts NYS #10 Shaker Wednesday Night (Dec. 16, 6:00 PM)",
+      "source": "Grappler Gold / ScheduleGalaxy",
       "date": "Dec 15, 2026",
       "url": "https://grapplergold.com/featured/dual-team-rankings-12-15/"
     },
@@ -163,54 +224,61 @@
       "url": "https://grapplergold.com/featured/girls-class-of-2027-big-board-2/"
     },
     {
+      "team": "girls",
+      "matchedWrestler": "Amy Erikson",
+      "achievement": {
+        "label": "Preseason NYS #2 (132 lbs)",
+        "category": "State Place"
+      },
+      "title": "Amy Erikson Ranked #2 in NYS at 132 lbs in 2026–27 Way Too Early Girls Rankings",
+      "source": "Grappler Gold (NY Wrestling News)",
+      "date": "Aug 20, 2026",
+      "url": "https://grapplergold.com/featured/2026-27-way-too-early-girls-rankings/"
+    },
+    {
+      "team": "girls",
+      "matchedWrestler": "Aaliyah Pigeon",
+      "achievement": {
+        "label": "USA Wrestling Northeast Regional Champion",
+        "category": "Regional Title"
+      },
+      "title": "Aaliyah Pigeon Captures 125-lb Freestyle Crown at 2026 USA Wrestling Phil Portuese Northeast Regional",
+      "source": "USA Wrestling (TheMat.com)",
+      "date": "May 10, 2026",
+      "url": "https://www.themat.com/news/2026/may/10/age-group-world-medalists-coles-bouzakis-fernandez-headline-double-champions-at-usa-wrestling-phil-portuese-northeast-regional-championships"
+    },
+    {
+      "team": "girls",
+      "matchedWrestler": "Amy Erikson",
+      "achievement": {
+        "label": "NY Wrestling News Girls Dream Team",
+        "category": "State Place"
+      },
+      "title": "Amy Erikson Named to 2026 New York Wrestling News Girls Dream Team Following State 4th-Place Finish",
+      "source": "Grappler Gold",
+      "date": "Apr 9, 2026",
+      "url": "https://grapplergold.com/featured/2026-new-york-wrestling-news-girls-dream-team/"
+    },
+    {
       "team": "boys",
       "matchedWrestler": "Bladge Letlough",
-      "achievement": null,
-      "title": "145 lbs Round Of 16 - Bladge Letlough, Journeymen vs Dylan Wright, Milford High School",
-      "source": "FloWrestling",
-      "date": "Oct 3, 2026",
-      "timestamp": 1791010800000,
-      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQc1dLLUJ4dUxneFNMVUtPaWN1by1sUTJxSkh3YUxXZTZHcEtzT2NFaWdEMXlEd0llVTU1UWFKT3FJUS1DOXluQ0ktSDYzbU5LVVdPUnlmdkFYZHdaNm5MeFJLMU5tVTNxaE1TUmdJZnpBb2ZnWkJXY29RMTE0X0hSWFdVYW5QeDNJdlY0SC0tVjYxbG96LUV3MTZIc2wwcHpyUndLZWdsUmV2OU15MlliMUNOblRmcHRiWUZOQnVrTVZnQnZ3?oc=5"
-    },
-    {
-      "team": "girls",
-      "matchedWrestler": "Annabella Pigeon",
-      "achievement": null,
-      "title": "120-125 lbs Champ. Round 3 - Annabella Pigeon, Hammer Wrestling Club vs Grayson Richburg, Outsiders Wrestling Club",
-      "source": "FloWrestling",
-      "date": "May 8, 2026",
-      "timestamp": 1778223600000,
-      "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxPWnlWQWo3V004VkR1akRPQ2h5c0pCSlRnS2pRbnhuclhtN0dGZkRLZzY5bm9EWVctUk5wZ1JjT2tycHlwOXhtakd2cktUeGtQTDdtYzR5V1Zqc21TaUhoY3pMMi00RUxGMUNiamFHZV9fMUFwMEU2SHp4WlVhZFZLRmJjcVh0Y0tsWWxnRjVwUnc4clk2V1A0UGZVbG4zS1VrN1lTRDJ3RXJ2Z29XbFdtVkdIdjd3VUUzUWxUT3BfdmN5V1dBRy1RZnIwR2tqcElTcGNVZlNzUFdVcVFfZU5vZGF0ZWdHZHNj?oc=5"
-    },
-    {
-      "team": "boys",
-      "matchedWrestler": "Joseph Moore",
-      "achievement": null,
-      "title": "175 lbs 5th Place Match - Joseph Moore, Freedom High School Wrestling vs Landon Brown, Wisconsin",
-      "source": "FloWrestling",
-      "date": "May 3, 2026",
-      "timestamp": 1777791600000,
-      "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxObTFETDJ0YVJYQmx3OEtjMTZUY2hLVXpwUU4wcVJWLVg2eXhiSDlualJjVWxlM3B6elp5c3pUV1pLTU40U3A2cHFQY2k3V1RLYTZLcllHWWxSZUQxYmxxb3FPRjlZenk4UzFXODVpdmNacVNaVWpQcHBOLUhvdmQ4V0Y5dFp1MlNWMzJSeHlfTEN4VXd1N3JNTndVZmVOeXdWeHRDV1BPQVVwY0Yta2prWGN2QkgzY0VLLVd4Umh4LW9TZjdUNmVpMEI5WEE0blF1VUE?oc=5"
-    },
-    {
-      "team": "girls",
-      "matchedWrestler": "Annabella Pigeon",
-      "achievement": null,
-      "title": "116 lbs 1st Place Match - Ashlyn Rich, Mohawk Valley WC vs Annabella Pigeon, Shaker Youth Wrestling",
-      "source": "FloWrestling",
-      "date": "Mar 15, 2026",
-      "timestamp": 1773558000000,
-      "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNczhGTW85NVpiRWc3V1JpYndtRTJMMkJqTUVJWXliTjZDUDFRemJYc2M0NC1GT2c2X2lwOHBGbENDYU43VV9aSHNFOUVBR3FpNjhkVk9yd19kWHVJUVE2dk5nU3pnSlFENURQUzJBc3NQSVExSjlWcENJZmxEckFBekZPRjZkN2o0eXJLTlJTdmpjQ3ZTRGhtN2Z4N1c2QU5GazNib2NjVHM3X21FM0E1MXlsaVNsNG9oVU03ai1Tc1NfT2ZNRC1wbEkxQlFMMUNuMnV5cG1R?oc=5"
-    },
-    {
-      "team": "girls",
-      "matchedWrestler": "Annabella Pigeon",
-      "achievement": null,
-      "title": "106 lbs Cons. Semi - Annabella Pigeon, Niskayuna Youth Wrestling vs Brooklynn Fitzgerald, Divas Of Destruction Wrestling Club",
-      "source": "FloWrestling",
-      "date": "Mar 9, 2025",
-      "timestamp": 1741507200000,
-      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9tM0kwNTBIaFV0ei1pTnFZYUxaUURQWTF3Q1NFWWVWN3FNNng4LWtXNHpHUkN3UlBjMWc3dy1FeWxqZTZlSlJteWYzTHlXTjNNLWlFX0pB?oc=5"
+      "title": "Bladge Letlough (126) & Eliezer Ventura (215) Capture 2026 Schenectady Invitational Titles",
+      "source": "CNY Wrestling Tournament Results",
+      "date": "Jan 17, 2026",
+      "url": "https://www.cnywrestling.com/vii/results/tournament.php?sid=316&s=2025"
     }
+  ],
+  "offseasonByWrestler": {},
+  "sourcesMonitored": [
+    "CNY Wrestling public athlete career pages",
+    "FloWrestling public news / event pages",
+    "Trackwrestling public viewer reports and FloWrestling event hubs",
+    "USA Bracketing public indexed event pages",
+    "New York USA Wrestling",
+    "USA Wrestling / TheMat",
+    "Grappler Gold",
+    "New York Wrestling News",
+    "The Daily Gazette",
+    "Times Union"
   ]
 }

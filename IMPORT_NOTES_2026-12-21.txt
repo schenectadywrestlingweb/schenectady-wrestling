@@ -1,0 +1,63 @@
+SCHENECTADY PATRIOTS — CURRENT STATS & MATCH IMPORT AUDIT
+Verified date: December 21, 2026
+Build: 4.6.8
+
+ACTIVE TEAM RECORDS
+- Boys varsity: 6-2 overall, 3-0 Suburban Council; 51 active roster profiles refreshed.
+- Girls Niskayuna-Schenectady co-op: 1-1 dual-meet record; 33 active roster profiles refreshed.
+- Active roster individual W-L and listed weights are from the CNY Wrestling team pages.
+- Boys combined roster displays the CNY varsity record plus verified imported JV W-L bouts.
+  Girls use the CNY co-op active roster record without adding the same bout rows twice.
+
+TOURNAMENT RESULTS
+1) Thomas Chickanis Tournament — Dec. 19, 2026
+   Schenectady 4th, 123.5 points. Replaced the incomplete 7-row event log with 22
+   public CNY bracket bouts for Kelvin Chattergoon (2-1), Ja'son Deere (3-0), Malek
+   Fittahey (3-0), Jahnai Folds (2-1), Oliver Verret (0-2), Immanuel Tolliver (1-2),
+   Javion Briscoe (1-2), and Sean Jenkins (0-2).
+2) Niskayuna JV Tournament — Dec. 19, 2026
+   Schenectady 4th, 145 points. 14 verified W/L bouts logged (Persaud 2-1, Brown
+   3-1, Mills 2-2, Sutherland 3-0). A DFF is excluded from W-L. Other bracket rows
+   were not available in readable public results, so this individual-bout import is partial.
+3) Amsterdam Varsity Girls Tourney — Dec. 20, 2026
+   Co-op 2nd, 337 points. Retained the 65 existing individual bout records and the
+   corrected Flo event URL. Spot-checked public CNY results.
+4) Holiday Headlocks — Dec. 18, 2026
+   Co-op 1st, 227.5 points. Retained 65 existing individual bout records and corrected
+   the Flo event URL.
+5) Ballston Spa JV Round Robin — Dec. 12, 2026
+   Schenectady 5th, 217 points. Retained 68 existing individual bout records. The
+   older summary (62 bouts, 39-23) conflicts with the 68-row ledger (43-25); flagged
+   for reconciliation instead of silently changing bouts.
+
+HOMEPAGE / PRESENTATION FIXES
+- Corrected the homepage ticker from old Thomas Chickanis 8th / 78 pts and Niskayuna JV 3rd / 123.5 pts to the verified 4th / 123.5 pts and 4th / 145 pts results.
+- Updated the current boys leader ticker to show Malek Fittahey 11-1.
+
+SCOPE AND LIMITS
+- Current active roster W-L/weight is refreshed from current CNY team pages.
+- Individual method totals (pins, techs, majors, decisions, forfeits) remain based on
+  available imported bout rows only; they are not claimed complete where brackets are
+  inaccessible or dynamic.
+- Career history cache is unchanged and last synced Dec. 13, 2026 (35 cached profiles,
+  1,079 bout rows). This build does not claim that historic profile cache is current.
+- The uploaded site source has been modified and tested locally; it has not been pushed
+  to GitHub or deployed to Netlify.
+
+NISKAYUNA JV — ADDITIONAL FLO STATISTICS FROM USER-SUPPLIED EVENT LINK
+Flo Statistics tab reports the following Schenectady fall totals (not W-L records):
+- Calvin Dillard: 4 falls, 2:46 cumulative fall time; fastest 0:12.
+- Navier Sutherland: 3 falls, 3:30; fastest 0:33.
+- Ahmari Tanner: 3 falls, 5:04; fastest 0:53.
+- Daniel Gonzalez: 3 falls, 6:25; fastest 1:20.
+- Raheem Brown: 2 falls, 4:16; fastest 1:57.
+- Adavius Mills: 2 falls, 7:13; fastest 3:21.
+- Jonathan Horn: 1 fall, 0:40; fastest 0:40.
+Source: https://www.flowrestling.org/events/16623616-niskayuna-jv-tournament/statistics
+Team score detail: Schenectady 4th, 145 pts; 3 firsts, 0 seconds, 4 thirds, 0 fourths.
+Source: https://www.flowrestling.org/events/16623616-niskayuna-jv-tournament/team-scores
+These additional statistics are recorded as event achievements only; they are not added
+to individual W-L records without bout-level proof.
+
+Homepage display note: boys records combine CNY current roster W-L with recorded JV bouts; pin badges are explicitly labeled logged pins because detailed pin totals are only as complete as the imported bout ledger.
+Freshness badge: date-only CNY check displays Dec. 21, 2026; the UI does not invent a precise sync time where none was stored.

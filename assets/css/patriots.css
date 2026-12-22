@@ -558,3 +558,378 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
   }
   .tab-pane table th { background: #f1f5f9 !important; }
 }
+
+/* === v77 Mobile Declutter & Compact Header / Support Button (<= 6.3" phones) === */
+@media (max-width: 640px) {
+  .pw-support-full { display: none !important; }
+  .pw-support-short { display: inline !important; }
+  .pw-topline { padding: 4px 0 !important; font-size: 10px !important; }
+  .pw-top-links { display: none !important; }
+  .pw-top-separator { display: none !important; }
+  .pw-season-line { width: 100%; justify-content: space-between; gap: 6px; font-size: 10px !important; }
+  .pw-freshness { font-size: 9px !important; padding: 2px 7px !important; }
+  .pw-brand-row { min-height: 52px !important; gap: 6px !important; }
+  .pw-brand { gap: 7px !important; }
+  .pw-brand-mark { width: 32px !important; height: 32px !important; flex: 0 0 32px !important; border-radius: 9px !important; }
+  .pw-brand-mark svg { width: 22px !important; height: 22px !important; }
+  .pw-brand-title { font-size: clamp(15px, 4.2vw, 19px) !important; }
+  .pw-brand-subtitle { display: none !important; }
+  .pw-header-actions { gap: 5px !important; }
+  .pw-search-trigger {
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    min-height: 32px !important;
+    padding: 0 !important;
+    justify-content: center !important;
+    border-radius: 8px !important;
+    font-size: 13px !important;
+  }
+  .pw-support-action {
+    height: 32px !important;
+    min-height: 32px !important;
+    padding: 0 9px !important;
+    gap: 3px !important;
+    border-radius: 8px !important;
+    font-size: 9px !important;
+    letter-spacing: 0.04em !important;
+    box-shadow: 0 3px 10px rgba(168,24,36,.18) !important;
+  }
+  #mobile-menu-toggle,
+  .pw-menu-toggle {
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    min-height: 32px !important;
+    border-radius: 8px !important;
+  }
+  .pw-mobile-quick {
+    padding: 5px 0 6px !important;
+    gap: 5px !important;
+    max-height: 40px !important;
+  }
+  .pw-mobile-quick .mqtab-btn {
+    height: 26px !important;
+    min-height: 26px !important;
+    padding: 0 10px !important;
+    font-size: 9.5px !important;
+  }
+  .pw-mobile-quick .mqtab-btn[data-qtab="donate"] { display: none !important; }
+  /* Declutter Hero on small screens */
+  .pw-hero { padding: 14px 0 18px !important; }
+  .pw-hero-layout { gap: 14px !important; }
+  .pw-hero-badges { gap: 6px !important; }
+  .pw-kicker, .pw-record-pill { font-size: 9px !important; padding: 3px 8px !important; }
+  .pw-overline { display: none !important; }
+  .pw-hero h1 { font-size: clamp(32px, 9.5vw, 44px) !important; margin-top: 6px !important; }
+  .pw-hero-intro { font-size: 13px !important; line-height: 1.55 !important; }
+  .pw-hero-actions { gap: 8px !important; }
+  .pw-button { min-height: 38px !important; padding: 8px 12px !important; font-size: 10px !important; }
+  .pw-stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important; }
+  .pw-stat-card { padding: 10px 10px !important; }
+  .pw-stat-value { font-size: 24px !important; }
+  .pw-hero-search > p, .pw-search-field kbd { display: none !important; }
+  .pw-match-panel { padding: 14px !important; gap: 10px !important; }
+  /* Extra breathing room above bottom nav */
+  body { padding-bottom: 64px; }
+}
+
+@media (max-width: 430px) {
+  .pw-support-action {
+    height: 30px !important;
+    min-height: 30px !important;
+    padding: 0 8px !important;
+    font-size: 8.5px !important;
+  }
+  .pw-support-action > span[aria-hidden="true"] { display: none !important; }
+  .pw-search-trigger,
+  #mobile-menu-toggle,
+  .pw-menu-toggle {
+    width: 30px !important;
+    height: 30px !important;
+    min-width: 30px !important;
+    min-height: 30px !important;
+  }
+  .pw-brand-mark { width: 28px !important; height: 28px !important; flex: 0 0 28px !important; }
+  .pw-brand-mark svg { width: 19px !important; height: 19px !important; }
+  .pw-brand-title { font-size: 15px !important; }
+}
+
+/* === v84 Streamlined Buttons & Balanced Desktop/Mobile Navigation === */
+/* Balanced Desktop Header Actions & Primary Nav */
+.pw-brand-row {
+  min-height: 68px;
+  gap: 16px;
+}
+.pw-header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.pw-search-trigger,
+.pw-support-action {
+  height: 36px;
+  min-height: 36px;
+  border-radius: 9px;
+  box-sizing: border-box;
+  line-height: 1;
+}
+.pw-search-trigger {
+  padding: 0 11px;
+  gap: 7px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.pw-support-action {
+  padding: 0 14px;
+  gap: 6px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  box-shadow: 0 4px 14px rgba(168, 24, 36, 0.22);
+}
+.pw-support-short { display: none; }
+.pw-support-full { display: inline; }
+
+/* Evenly balanced full-width desktop nav bar with clean pill active state */
+.pw-primary-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  padding: 5px 0;
+  gap: 4px;
+  border-top: 1px solid rgba(173, 190, 215, 0.1);
+}
+.pw-primary-nav .nav-btn {
+  flex: 1 1 auto;
+  height: 34px;
+  min-height: 34px;
+  padding: 0 10px !important;
+  border-radius: 8px !important;
+  font-size: 11px;
+  font-weight: 800 !important;
+  letter-spacing: 0.055em;
+  color: #b8c5d6;
+  background: transparent;
+  transition: color 0.16s ease, background-color 0.16s ease;
+}
+.pw-primary-nav .nav-btn::after {
+  display: none !important;
+}
+.pw-primary-nav .nav-btn:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.06);
+}
+.pw-primary-nav .nav-btn[aria-current="page"],
+.pw-primary-nav .nav-btn.active {
+  color: #ffffff;
+  background: rgba(227, 41, 50, 0.22);
+  box-shadow: inset 0 0 0 1px rgba(240, 68, 76, 0.48) !important;
+}
+
+/* Streamlined single-row Desktop Hero CTA buttons */
+.pw-hero-actions {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 22px;
+}
+.pw-button {
+  height: 42px;
+  min-height: 42px;
+  padding: 0 16px;
+  gap: 8px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Compact tablet / small desktop (768px - 1080px) */
+@media (max-width: 1080px) and (min-width: 768px) {
+  .pw-primary-nav .nav-btn {
+    padding: 0 7px !important;
+    font-size: 10px !important;
+    letter-spacing: 0.03em;
+  }
+  .pw-hero-actions {
+    flex-wrap: wrap;
+  }
+}
+
+/* Unified Mobile & Small-Phone Button System (<= 767.98px) */
+@media (max-width: 767.98px) {
+  .pw-support-full { display: none !important; }
+  .pw-support-short { display: inline !important; }
+  .pw-brand-row {
+    min-height: 54px !important;
+    gap: 8px !important;
+  }
+  .pw-brand {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    gap: 8px !important;
+  }
+  .pw-brand-mark {
+    width: 34px !important;
+    height: 34px !important;
+    flex: 0 0 34px !important;
+    border-radius: 9px !important;
+  }
+  .pw-brand-mark svg {
+    width: 22px !important;
+    height: 22px !important;
+  }
+  .pw-brand-title {
+    font-size: clamp(16px, 4.4vw, 20px) !important;
+    line-height: 1 !important;
+  }
+  .pw-brand-subtitle { display: none !important; }
+  .pw-header-actions {
+    gap: 6px !important;
+    flex-shrink: 0 !important;
+  }
+  .pw-search-trigger,
+  #mobile-menu-toggle,
+  .pw-menu-toggle {
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+    min-height: 34px !important;
+    padding: 0 !important;
+    border-radius: 9px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+  }
+  .pw-search-trigger .pw-search-label,
+  .pw-search-trigger kbd { display: none !important; }
+  .pw-support-action {
+    height: 34px !important;
+    min-height: 34px !important;
+    padding: 0 10px !important;
+    gap: 4px !important;
+    border-radius: 9px !important;
+    font-size: 10px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.04em !important;
+    box-sizing: border-box !important;
+  }
+  /* Centered hamburger lines & accurate X transform inside 34px/32px toggle */
+  .pw-menu-toggle {
+    gap: 4px !important;
+  }
+  .pw-menu-toggle span {
+    width: 15px !important;
+    height: 2px !important;
+  }
+  .pw-menu-toggle[aria-expanded="true"] span:nth-child(1) {
+    transform: translateY(6px) rotate(45deg) !important;
+  }
+  .pw-menu-toggle[aria-expanded="true"] span:nth-child(3) {
+    transform: translateY(-6px) rotate(-45deg) !important;
+  }
+
+  /* Clean, consistent mobile quick-tab strip */
+  .pw-mobile-quick {
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    padding: 6px 0 8px !important;
+    max-height: 44px !important;
+    border-top: 1px solid rgba(173, 190, 215, 0.08) !important;
+  }
+  .pw-mobile-quick .mqtab-btn {
+    height: 30px !important;
+    min-height: 30px !important;
+    padding: 0 11px !important;
+    font-size: 10.5px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.04em !important;
+    border-radius: 999px !important;
+  }
+
+  /* Streamlined Hero buttons: full-width primary CTA + 2 equal secondary buttons */
+  .pw-hero-actions {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    margin-top: 16px !important;
+  }
+  .pw-hero-actions .pw-button-primary {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+  }
+  .pw-hero-actions .pw-button-quiet {
+    grid-column: auto !important;
+  }
+  .pw-button {
+    height: 40px !important;
+    min-height: 40px !important;
+    padding: 0 12px !important;
+    font-size: 10.5px !important;
+    gap: 6px !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+
+  /* Mobile drawer menu buttons */
+  .pw-mobile-menu-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 7px !important;
+  }
+  .pw-mobile-menu-grid button {
+    min-height: 42px !important;
+    padding: 9px 10px !important;
+    font-size: 11px !important;
+    border-radius: 10px !important;
+  }
+
+  /* Prevent interior filter/action button bars from overflowing small screens */
+  .tab-pane .flex.flex-wrap {
+    gap: 6px;
+  }
+  body {
+    padding-bottom: 24px !important;
+  }
+}
+
+/* Extra-small phones (<= 390px, e.g. iPhone SE / mini / compact 6.1"-6.3") */
+@media (max-width: 390px) {
+  .pw-brand-title {
+    font-size: 15px !important;
+  }
+  .pw-brand-mark {
+    width: 30px !important;
+    height: 30px !important;
+    flex: 0 0 30px !important;
+  }
+  .pw-brand-mark svg {
+    width: 19px !important;
+    height: 19px !important;
+  }
+  .pw-search-trigger,
+  #mobile-menu-toggle,
+  .pw-menu-toggle {
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    min-height: 32px !important;
+  }
+  .pw-support-action {
+    height: 32px !important;
+    min-height: 32px !important;
+    padding: 0 9px !important;
+    font-size: 9.5px !important;
+  }
+  .pw-support-action > span[aria-hidden="true"] {
+    display: none !important;
+  }
+}

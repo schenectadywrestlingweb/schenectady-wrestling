@@ -1,0 +1,565 @@
+{
+  "ok": true,
+  "season": "2026-27",
+  "sources": {
+    "boys": "https://www.cnywrestling.com/ii/teams/?id=0258",
+    "girls": "https://www.cnywrestling.com/ii/teams/?id=0931",
+    "niskayunaJV": "https://www.flowrestling.org/events/16623616-niskayuna-jv-tournament/team-scores",
+    "ballstonSpaJV": "https://www.flowrestling.org/events/16346957-ballston-spa-jv-round-robin-26/team-scores",
+    "thomasChickanis": "https://www.cnywrestling.com/ii/results/tournament.php?s=2026&sid=531",
+    "amsterdamGirls": "https://www.cnywrestling.com/ii/results/tournament.php?s=2026&sid=632",
+    "holidayHeadlocks": "https://www.cnywrestling.com/ii/results/tournament.php?s=2026&sid=261"
+  },
+  "teamRecords": {
+    "boysOverall": "6-2",
+    "boysSuburbanCouncil": "3-0",
+    "girlsDual": "1-1"
+  },
+  "boysRoster": [
+    {
+      "name": "Baker, Jayvion",
+      "record": "0-0",
+      "weight": "—"
+    },
+    {
+      "name": "Briscoe, Javion",
+      "record": "4-6",
+      "weight": "285"
+    },
+    {
+      "name": "Brown, Kazier",
+      "record": "0-0",
+      "weight": "—"
+    },
+    {
+      "name": "Brown, Raheem",
+      "record": "1-1",
+      "weight": "138"
+    },
+    {
+      "name": "Chattergoon, Kelvin",
+      "record": "8-3",
+      "weight": "118"
+    },
+    {
+      "name": "Christmas, Kaimar",
+      "record": "0-0",
+      "weight": "—"
+    },
+    {
+      "name": "Clay, Cassius",
+      "record": "1-0",
+      "weight": "157"
+    },
+    {
+      "name": "Davi, Mohammad",
+      "record": "0-0",
+      "weight": "103"
+    },
+    {
+      "name": "Dearaujo, Syquel",
+      "record": "0-0",
+      "weight": "157"
+    },
+    {
+      "name": "Deere, Ja'son",
+      "record": "7-4",
+      "weight": "165"
+    },
+    {
+      "name": "Dillard, Calvin",
+      "record": "0-0",
+      "weight": "285"
+    },
+    {
+      "name": "Downs, Dakota",
+      "record": "0-0",
+      "weight": "—"
+    },
+    {
+      "name": "Drepaul, Javier",
+      "record": "0-0",
+      "weight": "144"
+    },
+    {
+      "name": "Eltayeb, Yazeed",
+      "record": "9-3",
+      "weight": "126"
+    },
+    {
+      "name": "Epperson, Joseph",
+      "record": "0-0",
+      "weight": "132"
+    },
+    {
+      "name": "Fittahey, Malek",
+      "record": "11-1",
+      "weight": "175"
+    },
+    {
+      "name": "Folds, Jahnai",
+      "record": "3-1",
+      "weight": "215"
+    },
+    {
+      "name": "Gonzalez, Daniel",
+      "record": "0-0",
+      "weight": "175"
+    },
+    {
+      "name": "Gonzalez, Randy",
+      "record": "0-0",
+      "weight": "150"
+    },
+    {
+      "name": "Horn, Jonathan",
+      "record": "0-0",
+      "weight": "144"
+    },
+    {
+      "name": "Jenkins, Sean",
+      "record": "3-3",
+      "weight": "285"
+    },
+    {
+      "name": "Jones, Cheyshawn",
+      "record": "0-0",
+      "weight": "—"
+    },
+    {
+      "name": "Jones, Xzavion",
+      "record": "0-0",
+      "weight": "—"
+    },
+    {
+      "name": "Kinne, Michael",
+      "record": "0-0",
+      "weight": "190"
+    },
+    {
+      "name": "Lalman, Ritesh",
+      "record": "1-2",
+      "weight": "103"
+    },
+    {
+      "name": "Legreaux, Jhorwan",
+      "record": "0-0",
+      "weight": "—"
+    },
+    {
+      "name": "Letlough, Bladge",
+      "record": "10-2",
+      "weight": "144"
+    },
+    {
+      "name": "Mercier, Michael",
+      "record": "1-1",
+      "weight": "157"
+    },
+    {
+      "name": "Mills, Davi",
+      "record": "0-0",
+      "weight": "150"
+    },
+    {
+      "name": "Monassar, Abdullah",
+      "record": "9-2",
+      "weight": "144"
+    },
+    {
+      "name": "Moore, Joseph",
+      "record": "0-0",
+      "weight": "285"
+    },
+    {
+      "name": "Myers, Kevin",
+      "record": "0-0",
+      "weight": "157"
+    },
+    {
+      "name": "Omarao, Sachin",
+      "record": "0-0",
+      "weight": "—"
+    },
+    {
+      "name": "Ortega, Josue",
+      "record": "0-0",
+      "weight": "—"
+    },
+    {
+      "name": "Persaud, Steven",
+      "record": "0-1",
+      "weight": "118"
+    },
+    {
+      "name": "Rahman, Modasir",
+      "record": "0-0",
+      "weight": "132"
+    },
+    {
+      "name": "Ramkissoon, Vivek",
+      "record": "0-0",
+      "weight": "118"
+    },
+    {
+      "name": "Ramos, Leandro",
+      "record": "0-0",
+      "weight": "—"
+    },
+    {
+      "name": "Rowe, Keyshawn",
+      "record": "3-2",
+      "weight": "132"
+    },
+    {
+      "name": "Ruise, Ahzamel",
+      "record": "0-0",
+      "weight": "215"
+    },
+    {
+      "name": "Secharan, Joshua",
+      "record": "0-0",
+      "weight": "—"
+    },
+    {
+      "name": "Sharhan, Gamal",
+      "record": "0-0",
+      "weight": "118"
+    },
+    {
+      "name": "Sookraj, Ethan",
+      "record": "0-0",
+      "weight": "118"
+    },
+    {
+      "name": "Sutherland, Navier",
+      "record": "0-0",
+      "weight": "285"
+    },
+    {
+      "name": "Tanner, Ahmari",
+      "record": "0-0",
+      "weight": "285"
+    },
+    {
+      "name": "Thompson, Aaron",
+      "record": "1-0",
+      "weight": "110"
+    },
+    {
+      "name": "Tolliver, Immanuel",
+      "record": "6-5",
+      "weight": "175"
+    },
+    {
+      "name": "Ventura, Eliezer",
+      "record": "9-3",
+      "weight": "215"
+    },
+    {
+      "name": "Verret, Oliver",
+      "record": "7-6",
+      "weight": "132"
+    },
+    {
+      "name": "Ward, Jamelle",
+      "record": "0-1",
+      "weight": "165"
+    },
+    {
+      "name": "White, Darious",
+      "record": "0-0",
+      "weight": "157"
+    }
+  ],
+  "girlsRoster": [
+    {
+      "name": "Baez, Leilani",
+      "record": "0-0",
+      "weight": "170"
+    },
+    {
+      "name": "Blair, Charlotte",
+      "record": "4-1",
+      "weight": "110"
+    },
+    {
+      "name": "Brown, Davia",
+      "record": "8-1",
+      "weight": "140"
+    },
+    {
+      "name": "Chisholm, Mia",
+      "record": "0-0",
+      "weight": "145"
+    },
+    {
+      "name": "Cross, Iliana",
+      "record": "0-0",
+      "weight": "125"
+    },
+    {
+      "name": "Cuevas, Emillie",
+      "record": "0-0",
+      "weight": "155"
+    },
+    {
+      "name": "Dalberiste, Khloe",
+      "record": "6-3",
+      "weight": "135"
+    },
+    {
+      "name": "Davila, Josmary",
+      "record": "0-0",
+      "weight": "—"
+    },
+    {
+      "name": "Eggert, Hannah",
+      "record": "6-4",
+      "weight": "105"
+    },
+    {
+      "name": "Erikson, Amy",
+      "record": "9-0",
+      "weight": "135"
+    },
+    {
+      "name": "Figueroa, Anaya",
+      "record": "1-7",
+      "weight": "130"
+    },
+    {
+      "name": "Guzewski, Alexa",
+      "record": "2-6",
+      "weight": "140"
+    },
+    {
+      "name": "Guzman, Lydia",
+      "record": "0-0",
+      "weight": "235"
+    },
+    {
+      "name": "Hanton, Jade",
+      "record": "6-3",
+      "weight": "190"
+    },
+    {
+      "name": "Kumar, Akshara",
+      "record": "0-0",
+      "weight": "115"
+    },
+    {
+      "name": "Meshkov, Eva",
+      "record": "0-0",
+      "weight": "135"
+    },
+    {
+      "name": "Montimore, Anaiece",
+      "record": "0-2",
+      "weight": "190"
+    },
+    {
+      "name": "Neil, Natalie",
+      "record": "4-2",
+      "weight": "145"
+    },
+    {
+      "name": "Ngoto Waldo, Blessie",
+      "record": "1-5",
+      "weight": "145"
+    },
+    {
+      "name": "Oppong, Caitlin",
+      "record": "1-3",
+      "weight": "170"
+    },
+    {
+      "name": "Pandey, Bhavya",
+      "record": "5-6",
+      "weight": "120"
+    },
+    {
+      "name": "Patrick, Santika",
+      "record": "3-0",
+      "weight": "235"
+    },
+    {
+      "name": "Pigeon, Aaliyah",
+      "record": "7-2",
+      "weight": "130"
+    },
+    {
+      "name": "Pigeon, Annabella",
+      "record": "7-3",
+      "weight": "115"
+    },
+    {
+      "name": "Polk, Alexcya",
+      "record": "5-4",
+      "weight": "120"
+    },
+    {
+      "name": "Rawlins, Cheamoni",
+      "record": "1-2",
+      "weight": "235"
+    },
+    {
+      "name": "Riar, Mandeep",
+      "record": "4-5",
+      "weight": "170"
+    },
+    {
+      "name": "Salvi, Maddie",
+      "record": "0-7",
+      "weight": "100"
+    },
+    {
+      "name": "Santiago, Natalie",
+      "record": "0-1",
+      "weight": "170"
+    },
+    {
+      "name": "Sturdivant, Va'jahnay",
+      "record": "0-0",
+      "weight": "235"
+    },
+    {
+      "name": "Villalongo, Karalyn",
+      "record": "5-4",
+      "weight": "115"
+    },
+    {
+      "name": "West, Aniyah",
+      "record": "0-0",
+      "weight": "—"
+    },
+    {
+      "name": "Woods, Ni'yelli",
+      "record": "0-0",
+      "weight": "135"
+    }
+  ],
+  "tournamentScores": [
+    {
+      "event": "Niskayuna JV Tournament",
+      "date": "2026-12-19",
+      "division": "boys JV",
+      "place": 4,
+      "points": 145,
+      "firsts": 3,
+      "seconds": 0,
+      "thirds": 4,
+      "fourths": 0,
+      "source": "FloWrestling"
+    },
+    {
+      "event": "Ballston Spa JV Round Robin 26",
+      "date": "2026-12-12",
+      "division": "boys JV",
+      "place": 5,
+      "points": 217,
+      "firsts": 4,
+      "seconds": 6,
+      "thirds": 2,
+      "fourths": 2,
+      "fifths": 1,
+      "sixths": 1,
+      "source": "FloWrestling"
+    },
+    {
+      "event": "Thomas Chickanis Memorial",
+      "date": "2026-12-19",
+      "division": "boys varsity",
+      "place": 4,
+      "points": 123.5,
+      "source": "CNY Wrestling"
+    },
+    {
+      "event": "Holiday Headlocks",
+      "date": "2026-12-18",
+      "division": "girls co-op",
+      "place": 1,
+      "points": 227.5,
+      "source": "CNY Wrestling"
+    },
+    {
+      "event": "Amsterdam Varsity Girls Tournament",
+      "date": "2026-12-20",
+      "division": "girls co-op",
+      "place": 2,
+      "points": 337.0,
+      "source": "CNY Wrestling"
+    }
+  ],
+  "dataLimitations": [
+    "The Niskayuna JV individual bout ledger has 14 verified records; the full Flo result view is client-rendered and was not available as a complete text export.",
+    "The Ballston Spa JV ledger has a 68-row, 43-25 logged total; this differs from an older 62-row, 39-23 summary and remains flagged for reconciliation.",
+    "Current roster W-L is authoritative for active athletes. Bonus-method totals represent imported bout records only and may be incomplete where a provider has not exposed every bout.",
+    "The long-term 35-profile historical career cache was last fully synced Dec. 13, 2026; it was not falsely marked as refreshed."
+  ],
+  "verifiedOn": "2026-12-21",
+  "eventStatistics": {
+    "niskayunaJV": {
+      "event": "Niskayuna JV Tournament",
+      "eventDate": "2026-12-19",
+      "team": "Schenectady",
+      "teamPlace": 4,
+      "teamPoints": 145,
+      "teamPlacements": {
+        "first": 3,
+        "second": 0,
+        "third": 4,
+        "fourth": 0
+      },
+      "source": "https://www.flowrestling.org/events/16623616-niskayuna-jv-tournament/statistics",
+      "teamScoreSource": "https://www.flowrestling.org/events/16623616-niskayuna-jv-tournament/team-scores",
+      "fallLeaders": [
+        {
+          "name": "Calvin Dillard",
+          "falls": 4,
+          "fallTime": "2:46",
+          "fastestFall": "0:12"
+        },
+        {
+          "name": "Navier Sutherland",
+          "falls": 3,
+          "fallTime": "3:30",
+          "fastestFall": "0:33"
+        },
+        {
+          "name": "Ahmari Tanner",
+          "falls": 3,
+          "fallTime": "5:04",
+          "fastestFall": "0:53"
+        },
+        {
+          "name": "Daniel Gonzalez",
+          "falls": 3,
+          "fallTime": "6:25",
+          "fastestFall": "1:20"
+        },
+        {
+          "name": "Raheem Brown",
+          "falls": 2,
+          "fallTime": "4:16",
+          "fastestFall": "1:57"
+        },
+        {
+          "name": "Adavius Mills",
+          "falls": 2,
+          "fallTime": "7:13",
+          "fastestFall": "3:21"
+        },
+        {
+          "name": "Jonathan Horn",
+          "falls": 1,
+          "fallTime": "0:40",
+          "fastestFall": "0:40"
+        }
+      ],
+      "boutImportStatus": "partial",
+      "verifiedBoutRows": 14,
+      "note": "Fall statistics do not establish the full match record; only verified bout rows are included in W-L totals."
+    }
+  }
+}
