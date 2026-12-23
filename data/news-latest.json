@@ -2,7 +2,7 @@
   "ok": true,
   "source": "github-actions-24h-news-sync",
   "wrestlingOnly": true,
-  "syncedAt": "2026-12-22T11:48:50.433Z",
+  "syncedAt": "2026-12-23T11:47:44.056Z",
   "ttlSeconds": 86400,
   "achievementsByWrestler": {
     "amy-erikson": [
@@ -192,6 +192,22 @@
       "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPX1RUX2FhLW1HWXQyUmg2S2FNZUpESzFhaVFIV3J4RzJBOC1hQnNHTjhNT3l6Y3NIWG9ZQkR5VWZaMGVGUS12MUxNaGJwbmNkQlJYQk1YRmRUR0JUbkhpWEl2S3MwQm8tUTdaMm1DUldKc3M0cmxGRHc1MXZMYmdSazBsSlVDNkxYb2FqTHVOcTNaRXZGRk1FVnlhcW1rSk00WU9CbElPMlNJM1A5Q1ZRcGVmcm5tUXZTekZpMjloYUdWbkRoejZzZA?oc=5"
     },
     {
+      "team": "boys",
+      "matchedWrestler": "Bladge Letlough",
+      "title": "150 lbs Round 2 (8 Team) - Colin Matone, Minisink Valley vs Bladge Letlough, Schenectady",
+      "source": "FloWrestling",
+      "date": "Dec 5, 2026",
+      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNRWthQmdzYUN5b0JIZWE5TWJ3SGlrQXpwekcwa25mMm52ckw0RGtyRVhrREUzQkw0a2stWUU2QTE0N0FuMDBWNW1Cd2NPUHZTLVI5b2JqZHZwQUhuV0lZRVpPay1mejNWcVJXaGtiX200eFIwcVpaRjVsaEMxZnMwNWVnY0xPbWJFM0xTSHRpY0dJR2lFU2RPVlE2VzhXbHByUzB2MkotU3IyTy1Tc2FsWFotekdXLUNrOWZpM3ViRUZ4TC1w?oc=5"
+    },
+    {
+      "team": "boys",
+      "matchedWrestler": "Eliezer Ventura",
+      "title": "215 lbs Round 1 (8 Team) - JAMES CAPASSO, Ballston Spa Sr HS vs Eliezer Ventura, Schenectady",
+      "source": "FloWrestling",
+      "date": "Dec 5, 2026",
+      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPUVAxYVVqbFJMbmVBNDI4QW56QUVFWGNsUjBmRGhFN0VNSG5oYzJYM0Z1cEhSNHpBV09VM3VmTUJZSFRid1pSaHdzSXlWVU5scHFHQTF4UmtTRFZrU2JGZnBlVzFqQm5lLVZhTkxQRFVWM3BobUhOY2NYY3NiTnlab2U0UXlOLTk5OHQ5MVFqZTIyaXRWaElNbVBkX085QTBIeVlPVjBGbzdBemxEZTAyRzU1WnVuVGNtS3VPMVNSQ2EzSkVha1J1aG9B?oc=5"
+    },
+    {
       "team": "girls",
       "matchedWrestler": "Amy Erikson",
       "achievement": {
@@ -254,6 +270,14 @@
       "source": "FloWrestling",
       "date": "Nov 12, 2026",
       "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1tM1lyWTlSYXJCc3JMWVRBT0E4c2hQUW85TmFEcnl3SGVIbmVvbnpKSzZpMF9sY0hUVi1obTJTV3pmOU5PQldMdmRfcDVvdzZuUE9WNkpCT1JESlRQWlFNNlFXN2Rmbm1ZMmRkTUIzakxsZXA5ay0w?oc=5"
+    },
+    {
+      "team": "boys",
+      "matchedWrestler": "Steven Persaud",
+      "title": "Steven Persaud",
+      "source": "FloWrestling",
+      "date": "Nov 8, 2026",
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1tbmJzYmoyX01Oa3VBZHZzRU9UcE0tbHJKcGJzWXdiOEhFLXhQdFhVd2Q4OTdGdG0yQlBSd1B6VHRiZm5Qd1F2M19LUzVIb2tidmdyYzBmNG1SY2JlSUthdDYyZFQ4YkVtQ1NEMU1BSldWUmtwVWsw?oc=5"
     },
     {
       "team": "boys",
@@ -378,22 +402,6 @@
       "source": "Times Union",
       "date": "Feb 11, 2026",
       "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOczZfT2hwSE93R2k2S1B4ZXJWNEZtNkZPVGh2RXJqdmpfVVJHLWMzOUdLYzNkOFlTTElLbThadEtnWktTUWIxWjN0WnIyeXdnaGFaRGlmVmhrTjNDOTR2emVYeWF6bmE5blZBcUJfajVtSk01aERWY3lsVXAtTVV4dlZmODBCVlg4Q0ticVZFdGwtNDVGUjFIOFFpdURaa040MVVTV0hFUQ?oc=5"
-    },
-    {
-      "team": "boys",
-      "matchedWrestler": "Bladge Letlough",
-      "title": "Bladge Letlough (126) & Eliezer Ventura (215) Capture 2026 Schenectady Invitational Titles",
-      "source": "CNY Wrestling Tournament Results",
-      "date": "Jan 17, 2026",
-      "url": "https://www.cnywrestling.com/vii/results/tournament.php?sid=316&s=2025"
-    },
-    {
-      "team": "girls",
-      "matchedWrestler": "Amy Erikson",
-      "title": "126 lbs 3rd Place - Delaney Frost, Noble vs Amy Erikson, Niskayuna-schenectady",
-      "source": "FloWrestling",
-      "date": "Jan 11, 2026",
-      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPUGRLSEhjQ1RoNFpSM2NBRkV2eGFCN1h6c2liQ1dOWFlLc1l6YUFfa1g0d3ZlTVByUFR1bWJyMEhxNXRqeGViSEJWRVptUWh1YzRBdFM0VGs5bzNiWWI5LU9MQmJUcjVURFhtOUY5eHExM0hZbGFfMkNzbTlJZmpOWFRpUXJpSEZHT3NNZ2c5RC1HLUdJUEtXU0NubTBpc3lOUXVISW9vZDV2cEE3dm5FRGNXSU9XbnFNRnc?oc=5"
     }
   ],
   "offseasonByWrestler": {},
