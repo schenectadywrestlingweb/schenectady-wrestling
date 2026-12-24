@@ -2,7 +2,7 @@
   "ok": true,
   "source": "github-actions-24h-news-sync",
   "wrestlingOnly": true,
-  "syncedAt": "2026-12-23T11:47:44.056Z",
+  "syncedAt": "2026-12-24T11:50:02.709Z",
   "ttlSeconds": 86400,
   "achievementsByWrestler": {
     "amy-erikson": [
@@ -288,6 +288,14 @@
       "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE45NGt1YVA1YkxySXd5b01qQWNXSjFhOG12MV9fUkoxVXNrVFpSWGctN3dFV1BpODI3TkJfQnZub0k4c0lxcVpadV82NVN4dnlUVHhrdGFjRVhpTV9PcFBYVjRROWRydnljRFpDZzB6NUJMLWpW?oc=5"
     },
     {
+      "team": "boys",
+      "matchedWrestler": "Bladge Letlough",
+      "title": "Bladge Letlough",
+      "source": "FloWrestling",
+      "date": "Nov 4, 2026",
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1pMUZMMmhDamM2N1dVZ2V1anN6am9HZ0FHSjhrdTcwVlh5RTY3azFjVFNBQkk3WERuYWdMUk1RWHhGS3JqZ0ZGQ1RKQ29iQVhvOE9FTUNvMVc1MWNuOWNiTE5aS3ZiQ1k2VmNraXE2TW5JSEtxQ25pUA?oc=5"
+    },
+    {
       "team": "girls",
       "matchedWrestler": "",
       "title": "Brackets: 2026 Section 2 girls' tennis individual, team tournaments full results",
@@ -394,14 +402,6 @@
       "source": "Times Union",
       "date": "Feb 23, 2026",
       "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQOTdxb1NfRFZpSVJub0JOLUJ3Q29USmZadnVnaXNGakx5UG9xbjhyMjNEYWJvSXh1aDJJcjU2Ul9Ba09xa05FQ1RWOFZabzJsbUplVUh0YnhiQUhOcVBfTEc4eGFhMEUwNTR5R0lKaUZnS3dIcDNxTGg4bGdodkpJa05EODdabEplWHM5OU9pbHhLaTJfamVGNVNia0JDeUVlc0l4ZE80TFhwbjg?oc=5"
-    },
-    {
-      "team": "girls",
-      "matchedWrestler": "",
-      "title": "Seeds announced for Section 2 girls' wrestling state qualifier at Guilderland",
-      "source": "Times Union",
-      "date": "Feb 11, 2026",
-      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOczZfT2hwSE93R2k2S1B4ZXJWNEZtNkZPVGh2RXJqdmpfVVJHLWMzOUdLYzNkOFlTTElLbThadEtnWktTUWIxWjN0WnIyeXdnaGFaRGlmVmhrTjNDOTR2emVYeWF6bmE5blZBcUJfajVtSk01aERWY3lsVXAtTVV4dlZmODBCVlg4Q0ticVZFdGwtNDVGUjFIOFFpdURaa040MVVTV0hFUQ?oc=5"
     }
   ],
   "offseasonByWrestler": {},
