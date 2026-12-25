@@ -2,7 +2,7 @@
   "ok": true,
   "source": "github-actions-24h-news-sync",
   "wrestlingOnly": true,
-  "syncedAt": "2026-12-24T11:50:02.709Z",
+  "syncedAt": "2026-12-25T11:44:07.750Z",
   "ttlSeconds": 86400,
   "achievementsByWrestler": {
     "amy-erikson": [
@@ -265,11 +265,27 @@
     },
     {
       "team": "boys",
+      "matchedWrestler": "Eliezer Ventura",
+      "title": "Eliezer Ventura",
+      "source": "FloWrestling",
+      "date": "Nov 15, 2026",
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE56enFtM1RDdGFtdkF5VUNkUkFRM25RdFZmU1V5cVJWNjctakxuc1hVY1FEWUZXWGtZc0NWbkNFNUJIOVBQN09Ddmo2b0lfdUxJYzd5Ykd5RE16UV8yV3JRdjZWRU1ncUxxSjFnSTlnNVNBanNqY3A1Ug?oc=5"
+    },
+    {
+      "team": "boys",
       "matchedWrestler": "Malek Fittahey",
       "title": "Malek Fittahey",
       "source": "FloWrestling",
       "date": "Nov 12, 2026",
       "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1tM1lyWTlSYXJCc3JMWVRBT0E4c2hQUW85TmFEcnl3SGVIbmVvbnpKSzZpMF9sY0hUVi1obTJTV3pmOU5PQldMdmRfcDVvdzZuUE9WNkpCT1JESlRQWlFNNlFXN2Rmbm1ZMmRkTUIzakxsZXA5ay0w?oc=5"
+    },
+    {
+      "team": "girls",
+      "matchedWrestler": "Charlotte Blair",
+      "title": "Charlotte Blair",
+      "source": "FloWrestling",
+      "date": "Nov 12, 2026",
+      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOcDNkamZyaTJtbGd4TWE1Y1JBUVdiVjd0dGdQcFBZVlF0d0RGQzJPUU5peTJUbV9tRFVJSWJ5UVlNRVIybGxfbV81cGkxSXNseDM3UEdQYXRqcFNCcUFVTzBSc3VKUFJCcFNreXoxS1RCVlo3bmNpaHU3UGRmTGJNclFVVmNwOW5zMWc?oc=5"
     },
     {
       "team": "boys",
@@ -294,6 +310,14 @@
       "source": "FloWrestling",
       "date": "Nov 4, 2026",
       "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1pMUZMMmhDamM2N1dVZ2V1anN6am9HZ0FHSjhrdTcwVlh5RTY3azFjVFNBQkk3WERuYWdMUk1RWHhGS3JqZ0ZGQ1RKQ29iQVhvOE9FTUNvMVc1MWNuOWNiTE5aS3ZiQ1k2VmNraXE2TW5JSEtxQ25pUA?oc=5"
+    },
+    {
+      "team": "girls",
+      "matchedWrestler": "Aaliyah Pigeon",
+      "title": "Aaliyah Pigeon",
+      "source": "FloWrestling",
+      "date": "Nov 3, 2026",
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9TRHlDX3JqUzhYaUNmcmdmc1VLcHFmUk9RTVl3WURKa1NoMGdMR2x3NjRDNnlyYUFmWk1sV2VmX256SmJlWEpPaFdJUkZEZzBjQzdWQnc3Zjk5RVNwSm9neV8ya204bVZva2w4OTY4SjVsaE9nMEhF?oc=5"
     },
     {
       "team": "girls",
@@ -378,30 +402,6 @@
       "source": "Grappler Gold",
       "date": "Apr 9, 2026",
       "url": "https://grapplergold.com/featured/2026-new-york-wrestling-news-girls-dream-team/"
-    },
-    {
-      "team": "girls",
-      "matchedWrestler": "",
-      "title": "Shenendehowa shines at NYSPHSAA girls' wrestling championships",
-      "source": "Times Union",
-      "date": "Feb 27, 2026",
-      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNNFN2enpJX1ItdmZRZWJoT1dxQUc0Yy1Wd0pqUlFFYWF6T3lHOXRaNGVTcm9uZnpHZlh6ekJma1F4TUVXX3ppSFVpenZ5MTB0MVYtS1ZuQzRYYURidTgwVEtTTVN4VU1JUm5MTVpuYWp5bXJURDRZS2tSSjVfWDNSQ3JmSWtoZTNERzV5dHJ0N2pRZl9MVVA3Q0lKT29Ka1A4YnNlLWRQYUw?oc=5"
-    },
-    {
-      "team": "girls",
-      "matchedWrestler": "",
-      "title": "Bella Satalino enters NYSPHSAA girls' wrestling championships with everything on the line",
-      "source": "Times Union",
-      "date": "Feb 26, 2026",
-      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQOTVwR05FSmhZdU43UWNucGlyM1JWT3JubFM5SFpBb0xVTnpUbEFwZTBjZHpkRktKX0gyQm1hSVREbTFxdEdadE94VGRJLWRJZlBFQmliQ3hSSExYbmpmcGVLX0F5dko5YVBHNndrVEU1eVBtZ0NsUmd3THljV01YdmV2UlY5QzE3dHRtNU9tVDk4MWVJblJ1bTRRWFlUdEZyQnZpekNkdw?oc=5"
-    },
-    {
-      "team": "girls",
-      "matchedWrestler": "",
-      "title": "Section 2 girls' wrestlers carry momentum into NYSPHSAA championships",
-      "source": "Times Union",
-      "date": "Feb 23, 2026",
-      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQOTdxb1NfRFZpSVJub0JOLUJ3Q29USmZadnVnaXNGakx5UG9xbjhyMjNEYWJvSXh1aDJJcjU2Ul9Ba09xa05FQ1RWOFZabzJsbUplVUh0YnhiQUhOcVBfTEc4eGFhMEUwNTR5R0lKaUZnS3dIcDNxTGg4bGdodkpJa05EODdabEplWHM5OU9pbHhLaTJfamVGNVNia0JDeUVlc0l4ZE80TFhwbjg?oc=5"
     }
   ],
   "offseasonByWrestler": {},
