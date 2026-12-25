@@ -3366,6 +3366,7 @@
         p.removeAttribute('tabindex');
       });
       const activePane = document.getElementById('tab-' + tabId);
+      if (tabId === 'offseason' && typeof renderOffseasonLedger === 'function') setTimeout(renderOffseasonLedger, 0);
       if (activePane) {
         activePane.classList.remove('hidden');
         activePane.setAttribute('aria-hidden', 'false');
@@ -5892,7 +5893,7 @@
       try {
         return d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
       } catch (e) {
-        return 'Just now';
+        return 'Time unavailable';
       }
     }
 
@@ -5917,31 +5918,31 @@
       const ts = hasSourceStamp ? parsedTs : 0;
       const hasStamp = hasSourceStamp;
       const ageLabel = hasStamp ? formatRelativeFeedAge(ts) : '';
-      const snapshotDateLabel = hasStamp ? new Date(ts).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'America/New_York' }) : 'Dec 24';
-      let label = 'CNY Verified • ' + snapshotDateLabel;
-      let state = 'is-live';
+      const snapshotDateLabel = hasStamp ? new Date(ts).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'America/New_York' }) : 'date unavailable';
+      let label = hasStamp ? ('CNY source checked • ' + snapshotDateLabel) : 'CNY data date unavailable';
+      let state = hasStamp ? 'is-live' : 'is-stale';
       if (health.cnyChecked && health.cnyDegraded) {
-        label = 'CNY Verified • ' + snapshotDateLabel;
-        state = 'is-live';
+        label = hasStamp ? ('CNY source checked • ' + snapshotDateLabel) : 'CNY data date unavailable';
+        state = hasStamp ? 'is-live' : 'is-stale';
       } else if (health.cnyChecked && health.cnyOk && parsedTs) {
         const ageHours = (Date.now() - parsedTs) / 3600000;
         if (health.cnyStorageWarning) {
-          label = 'CNY Verified • ' + ageLabel;
+          label = 'CNY source checked • ' + ageLabel;
           state = 'is-live';
         } else if (ageHours <= 6) {
           label = 'CNY updated ' + ageLabel;
           state = 'is-live';
         } else {
-          label = 'CNY Verified • ' + snapshotDateLabel;
+          label = 'CNY source checked • ' + snapshotDateLabel;
           state = 'is-live';
         }
       } else if (health.cnyChecked && !health.cnyOk) {
-        label = 'CNY Verified • ' + snapshotDateLabel;
-        state = 'is-live';
+        label = hasStamp ? ('CNY source checked • ' + snapshotDateLabel) : 'CNY data date unavailable';
+        state = hasStamp ? 'is-live' : 'is-stale';
       }
       el.textContent = label;
       el.className = 'pw-freshness ' + state;
-      el.title = hasStamp ? ('Last successful CNY data refresh: ' + new Date(ts).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'America/New_York' })) : 'CNY roster records were checked on Dec. 21, 2026; an exact refresh time was not retained.';
+      el.title = hasStamp ? ('Last successful CNY data refresh: ' + new Date(ts).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'America/New_York' })) : 'No verified source timestamp is available. Use the published data date shown in the data status panel.';
       el.setAttribute('aria-label', label);
     }
     window.__renderCnyFreshness = renderCnyFreshnessBadge;
@@ -8026,12 +8027,12 @@
           body: JSON.stringify(Object.assign({}, data, { website: getElVal('yr-website', '') }))
         });
         const result = await response.json().catch(function () { return {}; });
-        if (!response.ok) throw new Error(result.error || 'Registration service is not configured yet.');
+        if (!response.ok) throw new Error(result.error || 'Registration service is not configured.');
         if (outBox && outBox.querySelector('div')) outBox.querySelector('div').textContent = '✓ Registration received — pending coach review';
-        showToast(result.message || 'Youth registration saved to Coach!');
+        showToast(result.message || 'Youth registration received — pending coach review.');
         return;
       } catch (err) {
-        showToast('Registration summary generated! Copy or click Open Email to send to Coach.');
+        showToast('Online registration is not connected yet. You can still email the summary to the coach.');
       }
     }
 
@@ -9738,10 +9739,11 @@
 
     /* ===== ZERO-CREDIT LOCAL ACTION HANDLER (100% STATIC) ===== */
     async function postVaultAction(action, extra) {
-      return { ok: true, localOnly: true, action: action, data: extra || {} };
+      // Coach records are browser-local until exported and committed. Never report cloud sync.
+      return { ok: true, localOnly: true, persistence: 'browser-local', action: action, data: extra || {} };
     }
 
-    async function hydrateFromCloudVault() { return; }
+    async function hydrateFromCloudVault() { return { ok: false, localOnly: true, message: 'No cloud vault is configured. Restore from a Coach Backup file.' }; }
     function downloadVaultExport(format) {
       if (format === 'gear_csv') exportLocalCsv('gear');
       else if (format === 'alumni_csv') exportLocalCsv('alumni');
@@ -9762,7 +9764,7 @@
       } catch (e) {}
       await syncAllLiveData(false, true);
       renderMaintenanceDashboard();
-      showToast('Browser caches cleared & fresh CNY + News sync triggered!');
+      showToast('Browser cache cleared. This does not fetch new CNY or news data; import verified updates in Coach Center.');
     }
 
     /* ===== ALUMNI DIRECTORY & ELECTRIC CITY MAT CLUB ===== */
@@ -11692,6 +11694,15 @@
         if (!res.ok || !data.ok) {
           throw new Error(data.error || ('Could not fetch ' + provider + ' (HTTP ' + res.status + ').'));
         }
+        if (!data.date) {
+          var verifiedDate = window.prompt('The source did not publish an event date. Enter the verified event date (YYYY-MM-DD) before importing:', '');
+          if (!verifiedDate || !/^20\d{2}-\d{2}-\d{2}$/.test(verifiedDate) || Number.isNaN(Date.parse(verifiedDate + 'T12:00:00Z'))) {
+            throw new Error('Import paused: a verified event date is required. No results were added.');
+          }
+          data.date = verifiedDate;
+          (data.bouts || []).forEach(function (bout) { bout.date = verifiedDate; });
+          data.dateManuallyVerified = true;
+        }
         const summary = applyImportedBoxScore(data);
         if (summary.total > 0) {
           showRecapForPayload(data);
@@ -11751,7 +11762,11 @@
       }).filter(function (l) { return l.length >= 2; });
 
       const dateMatch = cleaned.match(/\b(202[5-9]-\d{2}-\d{2}|\d{1,2}\/\d{1,2}\/20\d{2}|\d{1,2}\/\d{1,2}\/\d{2}|(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+\d{1,2},?\s+20\d{2})\b/i);
-      const dateStr = dateMatch ? dateMatch[1] : new Date().toISOString().slice(0, 10);
+      const dateStr = dateMatch ? dateMatch[1] : '';
+      if (!dateStr) {
+        showToast('No event date was found. Add the verified event date to the pasted text before importing; no date will be guessed.');
+        return;
+      }
 
       // Extract dual meet score if present (e.g. "NISKAYUNA-SCHENECTADY 43 AVERILL PARK 20")
       let dual = null;
@@ -12379,6 +12394,316 @@ window.downloadCloudBackup = downloadCloudBackup;
 window.downloadVaultExport = downloadVaultExport;
 
 // Explicit global exports & delegated tab-click listener (ensures tabs work even in strict/sandboxed hosts)
+
+
+    // =========================================================
+
+    // v101: explicit metadata-only year-round performance ledger. No style/season inference.
+    async function renderOffseasonLedger() {
+      var host = document.getElementById('offseason-ledger');
+      if (!host) return;
+      var period = (document.getElementById('offseason-period') || {}).value || 'all';
+      var style = (document.getElementById('offseason-style') || {}).value || 'all';
+      var division = (document.getElementById('offseason-division') || {}).value || 'all';
+      var rows = [];
+      try {
+        var response = await fetch('/data/season-updates.json', { cache: 'no-cache' });
+        if (response.ok) { var payload = await response.json(); rows = Array.isArray(payload.bouts) ? payload.bouts : []; }
+      } catch (_) {}
+      var eligible = rows.filter(function (b) {
+        var p = String(b.competitionPeriod || b.period || '').toLowerCase();
+        var st = String(b.style || b.competitionStyle || '').toLowerCase();
+        var d = String(b.division || '').toLowerCase();
+        if (!p || !st) return false;
+        if (period === 'offseason' && !p.includes('off')) return false;
+        if (period === 'inseason' && !p.includes('in')) return false;
+        if (style !== 'all' && st !== style.toLowerCase()) return false;
+        if (division !== 'all' && d !== division) return false;
+        return true;
+      });
+      if (!eligible.length) {
+        host.innerHTML = '<div class="rounded-xl border border-dashed border-slate-700 p-5 text-sm text-slate-400">No published results currently contain verified competition-period and style metadata for these filters. Existing records have not been guessed or reclassified. Add these fields during coach review to populate the ledger.</div>';
+        return;
+      }
+      host.innerHTML = eligible.map(function (b) {
+        var date = b.date ? escapeHtml(b.date) : 'Date pending';
+        var name = escapeHtml(b.wrestler || 'Unknown athlete');
+        var event = escapeHtml(b.event || 'Event not named');
+        var opponent = escapeHtml(b.opponent || 'Opponent not recorded');
+        return '<article class="flex flex-wrap items-center gap-2 rounded-lg border border-slate-800 bg-slate-950/60 p-3"><div class="min-w-0 flex-1"><p class="text-sm font-bold text-white">' + name + ' <span class="font-normal text-slate-400">vs. ' + opponent + '</span></p><p class="text-xs text-slate-400">' + event + ' • ' + date + '</p></div><span class="text-[10px] font-bold uppercase text-sky-300">' + escapeHtml(b.style || b.competitionStyle) + '</span><span class="text-[10px] font-bold uppercase text-amber-200">' + escapeHtml(b.competitionPeriod || b.period) + '</span></article>';
+      }).join('');
+    }
+    window.renderOffseasonLedger = renderOffseasonLedger;
+
+    // v100 SITE IMPROVEMENTS — Calendar, Media, Notifications,
+    // Youth form fields, profile deep-links polish
+    // =========================================================
+
+    function filterSeasonCalendar(mode) {
+      window.__calFilter = mode || 'all';
+      document.querySelectorAll('.cal-filter-btn').forEach(function (btn) {
+        var active = (btn.id === 'cal-filter-' + mode) || (mode === 'all' && btn.id === 'cal-filter-all');
+        btn.className = active
+          ? 'cal-filter-btn rounded-full bg-amber-500/20 border border-amber-400 px-3 py-1.5 text-[11px] font-extrabold uppercase text-amber-200'
+          : 'cal-filter-btn rounded-full bg-slate-900 border border-slate-700 px-3 py-1.5 text-[11px] font-bold uppercase text-slate-300';
+      });
+      renderSeasonCalendar();
+    }
+
+    function buildCalendarEvents() {
+      var events = [];
+      if (typeof varsitySchedule !== 'undefined' && Array.isArray(varsitySchedule)) {
+        varsitySchedule.forEach(function (e) {
+          events.push({
+            team: 'boys',
+            date: e.date || '',
+            time: e.time || '',
+            title: e.opponent || e.event || 'Boys Event',
+            venue: e.venue || '',
+            type: e.tag || e.type || 'Dual',
+            status: (e.status === 'completed' || (e.result && /^[WL]/.test(String(e.result)))) ? 'completed' : 'upcoming',
+            result: e.result || '',
+            url: e.boxScoreUrl || ''
+          });
+        });
+      }
+      if (typeof girlsSchedule !== 'undefined' && Array.isArray(girlsSchedule)) {
+        girlsSchedule.forEach(function (e) {
+          events.push({
+            team: 'girls',
+            date: e.date || '',
+            time: e.time || '',
+            title: e.event || e.opponent || 'Girls Event',
+            venue: e.venue || '',
+            type: e.type || 'Dual',
+            status: (e.status === 'completed' || (e.result && /^[WL]/.test(String(e.result)))) ? 'completed' : 'upcoming',
+            result: e.result || '',
+            url: e.boxScoreUrl || ''
+          });
+        });
+      }
+      return events;
+    }
+
+    function renderSeasonCalendar() {
+      var list = document.getElementById('season-calendar-list');
+      if (!list) return;
+      var mode = window.__calFilter || 'all';
+      var events = buildCalendarEvents();
+      if (mode === 'boys') events = events.filter(function (e) { return e.team === 'boys'; });
+      if (mode === 'girls') events = events.filter(function (e) { return e.team === 'girls'; });
+      if (mode === 'upcoming') events = events.filter(function (e) { return e.status === 'upcoming'; });
+
+      if (!events.length) {
+        list.innerHTML = '<p class="text-sm text-slate-400 py-6 text-center">No events match this filter.</p>';
+        return;
+      }
+
+      list.innerHTML = events.map(function (e) {
+        var badge = e.team === 'girls'
+          ? '<span class="rounded bg-sky-500/20 border border-sky-400/40 px-2 py-0.5 text-[10px] font-extrabold uppercase text-sky-300">Girls</span>'
+          : '<span class="rounded bg-red-600/20 border border-red-500/40 px-2 py-0.5 text-[10px] font-extrabold uppercase text-red-300">Boys</span>';
+        var statusBadge = e.status === 'completed'
+          ? '<span class="rounded bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.5 text-[10px] font-bold uppercase text-emerald-300">' + (e.result || 'Final') + '</span>'
+          : '<span class="rounded bg-amber-500/15 border border-amber-400/30 px-2 py-0.5 text-[10px] font-bold uppercase text-amber-200">Upcoming</span>';
+        var link = e.url
+          ? '<a href="' + e.url + '" target="_blank" rel="noopener noreferrer" class="text-[10px] font-bold uppercase text-sky-300 hover:underline">Box score ↗</a>'
+          : '';
+        return '<div class="rounded-xl border border-slate-800 bg-slate-950/70 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2" role="listitem">' +
+          '<div class="space-y-1 min-w-0">' +
+            '<div class="flex flex-wrap items-center gap-2">' + badge + statusBadge +
+              '<span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">' + (e.type || '') + '</span></div>' +
+            '<div class="font-display text-base font-bold uppercase text-white truncate">' + e.title + '</div>' +
+            '<div class="text-[11px] text-slate-400">' + e.date + (e.time ? ' • ' + e.time : '') + (e.venue ? ' • ' + e.venue : '') + '</div>' +
+          '</div>' +
+          '<div class="shrink-0">' + link + '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    function downloadSeasonIcal() {
+      var events = buildCalendarEvents().filter(function (e) { return e.status === 'upcoming'; });
+      var lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Schenectady Patriots Wrestling//EN', 'CALSCALE:GREGORIAN'];
+      events.forEach(function (e, i) {
+        var uid = 'pat-' + i + '@schenectadywrestling.com';
+        lines.push('BEGIN:VEVENT');
+        lines.push('UID:' + uid);
+        lines.push('SUMMARY:' + (e.team === 'girls' ? '[Girls] ' : '[Boys] ') + e.title);
+        lines.push('DESCRIPTION:' + (e.venue || '') + (e.type ? ' | ' + e.type : ''));
+        lines.push('LOCATION:' + (e.venue || 'TBD'));
+        lines.push('END:VEVENT');
+      });
+      lines.push('END:VCALENDAR');
+      var blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'schenectady-patriots-2026-27.ics';
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    function filterMediaGallery(cat) {
+      document.querySelectorAll('.media-filter-btn').forEach(function (btn) {
+        var active = btn.getAttribute('data-media-filter') === cat;
+        btn.className = active
+          ? 'media-filter-btn rounded-full bg-violet-500/20 border border-violet-400 px-4 py-1.5 text-xs font-extrabold uppercase text-violet-200'
+          : 'media-filter-btn rounded-full bg-slate-900 border border-slate-700 px-4 py-1.5 text-xs font-bold uppercase text-slate-300';
+      });
+      document.querySelectorAll('.media-card').forEach(function (card) {
+        var show = cat === 'all' || card.getAttribute('data-media-cat') === cat;
+        card.classList.toggle('hidden', !show);
+      });
+    }
+
+    async function handleNotifySignup(ev) {
+      ev.preventDefault();
+      var email = (document.getElementById('notify-email') || {}).value || '';
+      var youth = !!(document.getElementById('notify-youth') || {}).checked;
+      var consent = !!(document.getElementById('notify-consent') || {}).checked;
+      var status = document.getElementById('notify-status');
+      if (!youth) { if(status){status.textContent='Email subscriptions are currently being activated for Youth Wrestling only. Select Youth 1–6 to subscribe.';status.className='text-[11px] text-amber-300';} return; }
+      if (!consent) return;
+      try {
+        var response = await fetch('/.netlify/functions/notification-signup', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email,consent:consent})});
+        var result = await response.json().catch(function(){return {};});
+        if (!response.ok) throw new Error(result.error || 'Subscription service is not configured.');
+        if(status){status.textContent=result.message || 'Youth email preference saved.';status.className='text-[11px] text-emerald-300';}
+      } catch(err) {
+        if(status){status.textContent='Online subscriptions are not connected yet. Your email was not saved; please check back later.';status.className='text-[11px] text-amber-300';}
+      }
+    }
+
+    function requestBrowserNotifications() {
+      var status = document.getElementById('notify-status');
+      if (!('Notification' in window)) {
+        if (status) { status.textContent = 'This browser does not support notifications.'; status.className = 'text-[11px] text-amber-300'; }
+        return;
+      }
+      Notification.requestPermission().then(function (perm) {
+        if (status) {
+          if (perm === 'granted') {
+            status.textContent = 'Browser notifications enabled. You can still refine email preferences above.';
+            status.className = 'text-[11px] text-emerald-300';
+            try {
+              new Notification('Schenectady Patriots Wrestling', {
+                body: 'You will receive result and event alerts when the program enables push payloads.',
+                icon: '/icon-192.png'
+              });
+            } catch (_) {}
+          } else {
+            status.textContent = 'Notification permission: ' + perm + '. You can still save email preferences.';
+            status.className = 'text-[11px] text-amber-300';
+          }
+        }
+      });
+    }
+
+    // Enhance existing youth registration handler fields if present
+    var _origHandleYouth = typeof handleYouthRegistration === 'function' ? handleYouthRegistration : null;
+    window.handleYouthRegistration = function (event) {
+      if (event && event.preventDefault) event.preventDefault();
+      var athlete = (document.getElementById('yr-athlete') || {}).value || '';
+      var grade = (document.getElementById('yr-grade') || {}).value || '';
+      var school = (document.getElementById('yr-school') || {}).value || '';
+      var exp = (document.getElementById('yr-exp') || {}).value || '';
+      var parent = (document.getElementById('yr-parent') || {}).value || '';
+      var contact = (document.getElementById('yr-contact') || {}).value || '';
+      var notes = (document.getElementById('yr-notes') || {}).value || '';
+      var emergency = (document.getElementById('yr-emergency') || {}).value || '';
+      var dob = (document.getElementById('yr-dob') || {}).value || '';
+      var waiver = (document.getElementById('yr-waiver') || {}).checked;
+      if (!waiver) {
+        alert('Please acknowledge the participation statement before submitting.');
+        return;
+      }
+      var summary =
+        'SCHENECTADY FREE YOUTH WRESTLING REGISTRATION\n' +
+        '=============================================\n' +
+        'Athlete: ' + athlete + '\n' +
+        'Grade: ' + grade + '\n' +
+        'School: ' + school + '\n' +
+        'Weight / Experience: ' + exp + '\n' +
+        'DOB: ' + (dob || 'n/a') + '\n' +
+        'Parent/Guardian: ' + parent + '\n' +
+        'Parent Contact: ' + contact + '\n' +
+        'Emergency Contact: ' + emergency + '\n' +
+        'Medical / Notes: ' + (notes || 'None') + '\n' +
+        'Waiver acknowledged: Yes\n' +
+        'Submitted: ' + new Date().toLocaleString();
+      var out = document.getElementById('youth-reg-output');
+      var pre = document.getElementById('youth-reg-text');
+      if (pre) pre.textContent = summary;
+      if (out) out.classList.remove('hidden');
+      var mail = document.getElementById('youth-mailto-link');
+      if (mail) {
+        mail.href = 'mailto:languishc@schenectadyschools.org?subject=' +
+          encodeURIComponent('Free Youth Registration — ' + athlete) +
+          '&body=' + encodeURIComponent(summary);
+      }
+      try { out.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (_) {}
+    };
+
+    window.copyYouthRegSummary = function () {
+      var pre = document.getElementById('youth-reg-text');
+      if (!pre) return;
+      navigator.clipboard.writeText(pre.textContent || '').then(function () {
+        alert('Registration summary copied.');
+      }).catch(function () {
+        alert('Copy failed — select the text manually.');
+      });
+    };
+
+    // Hook calendar render into existing scoreboard render if possible
+    var _origRenderScoreboard = typeof renderScoreboard === 'function' ? renderScoreboard : null;
+    if (_origRenderScoreboard) {
+      window.renderScoreboard = function () {
+        _origRenderScoreboard.apply(this, arguments);
+        try { renderSeasonCalendar(); } catch (_) {}
+      };
+    }
+
+    // Deep-link helper: #wrestler/slug or #calendar
+    (function enhanceHashRouting() {
+      function applyHash() {
+        var h = (location.hash || '').replace(/^#/, '');
+        if (!h) return;
+        if (h === 'calendar' || h === 'schedule') {
+          if (typeof switchTab === 'function') switchTab('scoreboard');
+          setTimeout(function () {
+            document.getElementById('season-calendar-panel')?.scrollIntoView({ behavior: 'smooth' });
+          }, 250);
+        } else if (h === 'media') {
+          if (typeof switchTab === 'function') switchTab('media');
+        } else if (h === 'notify' || h === 'alerts') {
+          if (typeof switchTab === 'function') switchTab('home');
+          setTimeout(function () {
+            document.getElementById('stay-updated-panel')?.scrollIntoView({ behavior: 'smooth' });
+          }, 250);
+        } else if (h.indexOf('wrestler/') === 0) {
+          // Existing wrestler routing may already handle; leave as soft enhancement
+        }
+      }
+      window.addEventListener('hashchange', applyHash);
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', applyHash);
+      } else {
+        setTimeout(applyHash, 600);
+      }
+    })();
+
+    // Restore notify prefs
+    try {
+      var saved = JSON.parse(localStorage.getItem('pat-notify-prefs') || 'null');
+      if (saved && saved.email) {
+        var em = document.getElementById('notify-email');
+        if (em) em.value = saved.email;
+        if (document.getElementById('notify-boys')) document.getElementById('notify-boys').checked = !!saved.boys;
+        if (document.getElementById('notify-girls')) document.getElementById('notify-girls').checked = !!saved.girls;
+        if (document.getElementById('notify-youth')) document.getElementById('notify-youth').checked = !!saved.youth;
+      }
+    } catch (_) {}
+
+
 (function () {
   var globals = {
     switchTab: typeof switchTab === 'function' ? switchTab : null,
@@ -12412,3 +12737,12 @@ window.downloadVaultExport = downloadVaultExport;
     if (typeof switchTab === 'function') switchTab(target);
   });
 })();
+
+
+    // v100 init calendar if scoreboard already active
+    setTimeout(function () {
+      try {
+        if (typeof renderSeasonCalendar === 'function') renderSeasonCalendar();
+        if (typeof filterSeasonCalendar === 'function' && !window.__calFilter) filterSeasonCalendar('upcoming');
+      } catch (_) {}
+    }, 1200);

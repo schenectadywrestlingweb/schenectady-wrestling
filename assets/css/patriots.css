@@ -933,3 +933,20 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
     display: none !important;
   }
 }
+
+
+/* v100 — mobile sticky action bar clearance */
+@media (max-width: 767px) {
+  #main-content, main {
+    padding-bottom: 5.5rem;
+  }
+  #mobile-sticky-actions {
+    /* already fixed */
+  }
+}
+
+/* Season calendar scrollbar */
+#season-calendar-list {
+  scrollbar-width: thin;
+  scrollbar-color: #475569 transparent;
+}

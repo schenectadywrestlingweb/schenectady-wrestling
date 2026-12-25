@@ -44,6 +44,12 @@ with sync_playwright() as p:
     boys_text = page.locator('body').inner_text()
     boys_rows = page.locator('#varsity-roster-body tr').count()
 
+    page.evaluate("() => { if (typeof switchTab === 'function') switchTab('offseason'); }")
+    page.wait_for_timeout(400)
+    offseason_visible = page.locator('#tab-offseason').is_visible()
+    offseason_text = page.locator('#tab-offseason').inner_text()
+    page.screenshot(path='/mnt/data/schenectady_v101_offseason.png', full_page=False)
+
     page.evaluate("() => { if (typeof switchTab === 'function') switchTab('girls'); }")
     page.wait_for_timeout(900)
     page.screenshot(path='/mnt/data/schenectady_v90_girls_roster_top.png', full_page=False)
@@ -66,11 +72,14 @@ with sync_playwright() as p:
       'consoleErrors': console_errors[:12],
       'boysRosterRows': boys_rows,
       'girlsRosterRows': girls_rows,
+      'offseasonPanelVisible': offseason_visible,
+      'offseasonPanelHasTitle': 'Off-Season Performance Center' in offseason_text,
       'displayChecks': checks,
       'screenshots': [
         '/mnt/data/schenectady_v90_homepage_top.png',
         '/mnt/data/schenectady_v90_boys_roster_top.png',
-        '/mnt/data/schenectady_v90_girls_roster_top.png'
+        '/mnt/data/schenectady_v90_girls_roster_top.png',
+        '/mnt/data/schenectady_v101_offseason.png'
       ]
     }, indent=2))
     browser.close()

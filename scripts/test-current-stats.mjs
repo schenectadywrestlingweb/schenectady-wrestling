@@ -66,8 +66,8 @@ assert.match(html, /4TH @ Thomas Chickanis \(123\.5 pts\).*JV 4TH @ Niskayuna \(
 assert.doesNotMatch(html, /8TH @ Thomas Chickanis \(78 pts|JV 3RD @ Niskayuna \(123\.5 pts/);
 assert.match(html, /Malek Fittahey \(11–1\)/);
 assert.match(serviceWorker, /CACHE_PREFIX}v103/);
-assert.match(app, /snapshotDateLabel = hasStamp .* : 'Dec 24'/);
-assert.match(app, /exact refresh time was not retained/);
+assert.match(app, /snapshotDateLabel = hasStamp .* : 'date unavailable'/);
+assert.match(app, /No verified source timestamp is available/);
 
 console.log('Current stats integrity checks passed.');
 console.log(`Boys roster: ${boys.length}; girls roster: ${girls.length}`);
