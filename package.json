@@ -1,14 +1,14 @@
 {
   "name": "schenectady-patriots-wrestling-hub",
-  "version": "4.6.8",
+  "version": "5.0.0",
   "private": true,
-  "description": "Schenectady Patriots Wrestling hub — Dec 21, 2026 current boys/girls roster stats, Flo JV achievements, corrected tournament results and review preview.",
+  "description": "Schenectady Patriots Wrestling hub \u2014 v102 Supabase database, youth registration, and family photo submission foundation.",
   "scripts": {
-    "sync:news": "node scripts/sync-news-static.mjs",
     "build:css": "tailwindcss -c tailwind.config.cjs -i src/tailwind.css -o tailwind.css --minify",
     "test:security": "node scripts/test-security.mjs",
-    "test:all": "npm run test:security && npm run test:current-stats",
-    "test:current-stats": "node scripts/test-current-stats.mjs"
+    "test:all": "npm run test:security && npm run test:current-stats && npm run check:backend",
+    "test:current-stats": "node scripts/test-current-stats.mjs",
+    "check:backend": "node --check netlify/functions/youth-registration.mjs && node --check netlify/functions/notification-signup.mjs && node --check netlify/functions/notification-confirm.mjs && node --check netlify/functions/notification-unsubscribe.mjs && node --check scripts/import-legacy-to-supabase.mjs"
   },
   "devDependencies": {
     "tailwindcss": "3.4.17"
