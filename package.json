@@ -1,8 +1,8 @@
 {
   "name": "schenectady-patriots-wrestling-hub",
-  "version": "5.0.2",
+  "version": "5.1.0",
   "private": true,
-  "description": "Schenectady Patriots Wrestling hub — v103 Supabase database, youth registration, family photo gallery, and Pin-a-Thon fundraiser.",
+  "description": "Schenectady Patriots Wrestling hub \u2014 v102 Supabase database, youth registration, and family photo submission foundation.",
   "scripts": {
     "build:css": "tailwindcss -c tailwind.config.cjs -i src/tailwind.css -o tailwind.css --minify",
     "test:security": "node scripts/test-security.mjs",

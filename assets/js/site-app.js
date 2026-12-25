@@ -483,28 +483,28 @@
 
     let announcements = [
       {
-        tag: "GIRLS CO-OP • 2–1",
-        date: "Dec 22, 2026",
-        title: "Girls Co-Op Rolls Past Averill Park 43–20 on the Road",
-        body: "Niskayuna–Schenectady earned six pins (Mandeep Riar 0:13, Jade Hanton 0:27, Davia Brown 0:41, Charlotte Blair 0:46, Annabella Pigeon 1:14, Hannah Eggert 1:52), two 10–0 tech falls (Alexcya Polk, Aaliyah Pigeon), and a forfeit win (Natalie Neil) to move to 2–1. Next up: Wed, Dec 30 @ Northern Peaks Holiday Tournament."
-      },
-      {
-        tag: "GIRLS CO-OP • 1ST & 2ND",
+        tag: "GIRLS CO-OP • 2ND PLACE",
         date: "Dec 20, 2026",
-        title: "Girls Win Holiday Headlocks (227.5 pts) & Take 2nd at Amsterdam (337 pts)",
-        body: "The Girls Co-Op captured 1st of 15 teams at Holiday Headlocks (4 champions: Charlotte Blair, Alexcya Polk, Amy Erikson, Santika Patrick) before finishing 2nd at Amsterdam behind unbeaten champions Amy Erikson (5–0, 5 pins) and Davia Brown (4–0, 4 pins)."
+        title: "Girls Co-Op Takes 2nd at the Amsterdam Varsity Girls Tournament",
+        body: "Niskayuna-Schenectady scored 337.0 points to finish second behind Middletown. CNY Wrestling's active roster records are refreshed through Dec. 21, including the latest Amsterdam results."
       },
       {
-        tag: "BOYS VARSITY & JV • 4TH PLACE",
+        tag: "BOYS VARSITY • 4TH PLACE",
         date: "Dec 19, 2026",
-        title: "Boys Varsity 4th at Thomas Chickanis (123.5 pts) & JV 4th at Niskayuna (145 pts)",
-        body: "Malek Fittahey (11–1), Ja'son Deere (7–4), Kelvin Chattergoon (8–3), and Jahnai Folds led Schenectady Varsity to 4th place at Hudson Falls, while Boys JV placed 4th at Niskayuna (Navier Sutherland 3–0, Calvin Dillard 4 falls). Next up: Tue, Dec 29 Joe Bena Schenectady County Duals at Pat Riley Sports Center!"
+        title: "Patriots Finish 4th at the Thomas Chickanis Memorial",
+        body: "Schenectady scored 123.5 team points at Hudson Falls. The public CNY bracket has been added to the individual match log for all eight Patriots with published bracket bouts."
       },
       {
-        tag: "NYS & NATIONAL RANKINGS",
-        date: "Dec 15, 2026",
-        title: "Patriots Boys Ranked #16 in NYS Div. I; Amy Erikson #3 in NYS (135 lbs)",
-        body: "Schenectady Boys (6–2, 3–0 Suburban Council) earned the #16 spot in New York State Division I dual rankings, while senior Amy Erikson holds #3 in NYS at 135 lbs and earned Sports Illustrated National Rankings honors."
+        tag: "BOYS VARSITY • 6–2 (3–0)",
+        date: "Dec 12, 2026",
+        title: "Patriots Roll to 3–0 in Suburban Council & 11–5 at Wrangle on the Plains",
+        body: "Schenectady defeated CBA (46–36) and Saratoga Springs (46–23) before going 11–5 at Wrangle on the Plains (Bladge Letlough 10–2, Abdullah Monassar 9–2, Yazeed Eltayeb 9–3, Eliezer Ventura 9–3). Boys JV finished 5th at the Ballston Spa JV Round Robin with 217 team points (4 firsts, 6 seconds, 2 thirds, 2 fourths, 1 fifth, 1 sixth). The stored 68-bout ledger is 43–25 and remains flagged for reconciliation against an older 62-bout summary. Next up: Dec 19 (Thomas Chickanis Varsity & Niskayuna JV)."
+      },
+      {
+        tag: "GIRLS CO-OP • NATIONAL & NYS",
+        date: "Dec 11, 2026",
+        title: "Amy Erikson Ranked #3 in NYS (135 lbs) & Featured in SI National Rankings",
+        body: "Senior Amy Erikson climbed to #3 in New York State at 135 lbs (Grappler Gold Dec. 11) and earned recognition in Sports Illustrated's 2026–27 National Rankings (Dec. 3 &amp; Dec. 12), while Erikson (#16) and senior Jade Hanton (HM) both made the NY Girls Class of 2027 Big Board."
       },
       {
         tag: "YOUTH FREE SIGN-UP",
@@ -3273,7 +3273,7 @@
       {"eventId": "jv-bhbl-1205", "date": "Sat, Dec 5", "time": "9:00 AM", "opponent": "2026 BH-BL JV Tournament", "venue": "Burnt Hills-Ballston Lake High School", "type": "tournament", "tag": "JV Tournament", "status": "completed", "result": "37–26 • 4 Bracket Champs", "summaryNotes": ["17 Patriots competed across 63 recorded bouts (37 wins, 26 losses, 25 pins)", "1st Place Champions: Jonathan Horn (138C, 4–0, 3 pins + TF), Jamelle Ward (150B, 3–0), Jahnai Folds (215A, 3–0), Navier Sutherland (285A, 3–0)", "2nd Place Finishers: Raheem Brown (138A, 4–1), Daniel Gonzalez (175B, 4–1, 4 pins), Davi Mills (144B, 2–1), Cassius Clay (150A, 2–1), Ahzamel Ruise (215A, 1–2), Ahmari Tanner (285B, 1–1)", "3rd Place Finishers: Gamal Sharhan (118B, 3–2, 3 pins), Aaron Thompson (118A, 2–2), Mohammad Davi (103B, 1–2), Randy Gonzalez (144A, 1–2)"], "boxScoreUrl": "https://www.flowrestling.org/events/16459005/results?tab=team&group=14DLLI3UZ84x1EqgiZ"},
       {"eventId":"jv-cba-1208","date":"Tue, Dec 8","time":"6:00 PM","opponent":"@ Christian Brothers Academy","venue":"Ned McGraw Gymnasium (CBA)","type":"away","tag":"JV League Dual","status":"completed","result":"Completed","boxScoreUrl":"https://www.schedulegalaxy.com/schools/440/teams/164919"},
       {"eventId":"jv-saratoga-1210","date":"Thu, Dec 10","time":"6:00 PM","opponent":"Saratoga Springs High School","venue":"Pat Riley Sports Center — Main Gym","type":"home","tag":"JV Home Dual","status":"completed","result":"Completed","boxScoreUrl":"https://www.schedulegalaxy.com/schools/440/teams/164919"},
-      {"eventId":"jv-bspa-rr-1212","date":"Sat, Dec 12","time":"9:00 AM","opponent":"Ballston Spa JV Round Robin '26","venue":"Ballston Spa High School Gym","type":"tournament","tag":"JV Tournament","status":"completed","result":"5th Place (217 pts)","summaryNotes":["Official FloWrestling team score: 5th place with 217 points (4 firsts, 6 seconds, 2 thirds, 2 fourths, 1 fifth, 1 sixth).","Schenectady JV logged 43 wins and 25 losses across 68 verified bouts at Ballston Spa."],"boxScoreUrl":"https://www.flowrestling.org/events/16346957-ballston-spa-jv-round-robin-26/results?tab=team&group=14Dd3ykOLdBhy6dpur"},
+      {"eventId":"jv-bspa-rr-1212","date":"Sat, Dec 12","time":"9:00 AM","opponent":"Ballston Spa JV Round Robin '26","venue":"Ballston Spa High School Gym","type":"tournament","tag":"JV Tournament","status":"completed","result":"5th Place (217 pts)","summaryNotes":["Official FloWrestling team score: 5th place with 217 points (4 firsts, 6 seconds, 2 thirds, 2 fourths, 1 fifth, 1 sixth).","The current site bout ledger contains 68 entries (43 W, 25 L), while the prior summary reported 62 bouts (39–23). This mismatch is flagged for reconciliation; individual bout rows were not altered in this update."],"boxScoreUrl":"https://www.flowrestling.org/events/16346957-ballston-spa-jv-round-robin-26/results?tab=team&group=14Dd3ykOLdBhy6dpur"},
       {"eventId":"jv-nisky-1219","date":"Sat, Dec 19","time":"9:00 AM","opponent":"Niskayuna JV Tournament","venue":"Niskayuna High School","type":"tournament","tag":"JV Tournament","status":"completed","result":"4th Place (145 pts)","matchKey":"12/19/26","boxScoreUrl":"https://www.flowrestling.org/events/16623616-niskayuna-jv-tournament/results?tab=team&group=14D939Ecwj2hYtnTFE","summaryNotes":["Schenectady finished 4th with 145 team points: 3 first-place finishes, no second-place finishes, and 4 third-place finishes on FloWrestling's team-score table.","14 verified W/L bout records currently logged for Steven Persaud (2–1), Raheem Brown (3–1), Adavius Mills (2–2), and Navier Sutherland (3–0). Flo's placement table lists Raheem Brown and Adavius Mills in 3rd; the Mills–Carmen Perrotti double forfeit is excluded from W-L totals and both are listed 3rd.","Flo's Statistics tab lists Schenectady fall leaders: Calvin Dillard 4 falls in 2:46 (fastest 0:12); Navier Sutherland 3 in 3:30 (fastest 0:33); Ahmari Tanner 3 in 5:04 (fastest 0:53); Daniel Gonzalez 3 in 6:25 (fastest 1:20); Raheem Brown 2 in 4:16 (fastest 1:57); Adavius Mills 2 in 7:13 (fastest 3:21); and Jonathan Horn 1 in 0:40. These tournament stats are achievement data only, not additional W-L bouts. Individual bout results for the remaining Schenectady entrants are still incomplete."]},
       {"eventId":"jv-shaker-0106","date":"Wed, Jan 6","time":"6:00 PM","opponent":"@ Shaker High School","venue":"Shaker HS — H Gym","type":"away","tag":"JV League Dual","boxScoreUrl":"https://www.schedulegalaxy.com/schools/440/teams/164919"},
       {"eventId":"jv-colonie-0113","date":"Wed, Jan 13","time":"6:00 PM","opponent":"Colonie High School","venue":"Pat Riley Sports Center — Main Gym","type":"home","tag":"JV Home Dual","boxScoreUrl":"https://www.schedulegalaxy.com/schools/440/teams/164919"},
@@ -3359,6 +3359,11 @@
     }
 
     function switchTab(tabId, skipHashUpdate) {
+      let scrollToMediaAfter = false;
+      if (tabId === 'media') {
+        tabId = 'coaches';
+        scrollToMediaAfter = true;
+      }
       // Hide all panes and mark inactive for a11y
       document.querySelectorAll('.tab-pane').forEach(function (p) {
         p.classList.add('hidden');
@@ -3387,37 +3392,24 @@
       document.querySelectorAll('.nav-btn').forEach(function (btn) {
         const isCurrent = btn.dataset.tab === navHighlight;
         btn.setAttribute('aria-current', isCurrent ? 'page' : 'false');
-        if (btn.dataset.tab === 'donate') {
-          btn.className = isCurrent
-            ? 'nav-btn whitespace-nowrap rounded-lg bg-gradient-to-r from-amber-500 to-red-600 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-white ring-2 ring-amber-300 transition'
-            : 'nav-btn whitespace-nowrap rounded-lg bg-gradient-to-r from-red-600 to-amber-500 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-white shadow hover:from-red-500 hover:to-amber-400 transition';
-        } else if (isCurrent) {
-          btn.className = 'nav-btn whitespace-nowrap rounded-lg px-2 xl:px-2.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-white bg-red-600 transition';
-        } else {
-          btn.className = 'nav-btn whitespace-nowrap rounded-lg px-2 xl:px-2.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-300 hover:bg-slate-800/80 hover:text-white transition';
-        }
+        btn.classList.toggle('active', isCurrent);
       });
 
       document.querySelectorAll('.mnav-btn').forEach(function (mb) {
         const active = mb.dataset.mtab === navHighlight;
         mb.setAttribute('aria-current', active ? 'page' : 'false');
+        mb.classList.toggle('active', active);
         mb.className = active
-          ? 'mnav-btn flex flex-col items-center justify-center py-2 gap-0.5 text-red-400'
+          ? 'mnav-btn active flex flex-col items-center justify-center py-2 gap-0.5 text-red-400'
           : 'mnav-btn flex flex-col items-center justify-center py-2 gap-0.5 text-slate-400 hover:text-white';
       });
 
       document.querySelectorAll('.mqtab-btn').forEach(function (qb) {
         const active = qb.dataset.qtab === navHighlight;
         qb.setAttribute('aria-current', active ? 'page' : 'false');
+        qb.classList.toggle('active', active);
         if (active) {
-          qb.className = 'mqtab-btn shrink-0 rounded-full px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-wider bg-red-600 text-white shadow transition';
           try { qb.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); } catch (_) {}
-        } else if (qb.dataset.qtab === 'supporters') {
-          qb.className = 'mqtab-btn shrink-0 rounded-full px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-wider bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 transition';
-        } else if (qb.dataset.qtab === 'donate') {
-          qb.className = 'mqtab-btn shrink-0 rounded-full px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-wider bg-amber-500/20 border border-amber-400/50 text-amber-200 transition';
-        } else {
-          qb.className = 'mqtab-btn shrink-0 rounded-full px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider bg-slate-900 border border-slate-800 text-slate-300 transition';
         }
       });
 
@@ -3426,12 +3418,19 @@
       if (!skipHashUpdate && tabId !== 'wrestler' && tabId !== 'school' && window.location && window.location.protocol !== 'about:' && window.location.origin !== 'null') {
         try { window.history.replaceState(null, '', '#' + tabId); } catch (e) {}
       }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (scrollToMediaAfter) {
+        setTimeout(function () {
+          const mediaEl = document.getElementById('coaches-media-section');
+          if (mediaEl) mediaEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 80);
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
 
       // Announce tab change for screen readers
       var live = document.getElementById('a11y-live-region');
       if (live) {
-        var labels = { home: 'Home', scoreboard: 'Scoreboard', varsity: 'Varsity and JV', youth: 'Youth Grades 1 to 6', girls: 'Girls Co-Op', nutrition: 'Fuel and Nutrition', strength: 'Strength and Conditioning', history: 'Hall of Champions', supporters: 'Supporters Wall', donate: 'Support the Program', coaches: 'Coaches and Staff', wrestler: 'Wrestler Profile', school: 'School Heritage' };
+        var labels = { home: 'Home', scoreboard: 'Scoreboard', varsity: 'Varsity and JV', youth: 'Youth Grades 1 to 6', girls: 'Girls Co-Op', news: 'News and Alerts', offseason: 'Off-Season', nutrition: 'Fuel and Nutrition', strength: 'Strength and Conditioning', history: 'Hall of Champions', heritage: 'School Heritage', links: 'Official Links', supporters: 'Supporters Wall', donate: 'Support the Program', coaches: 'Coaches and Staff', wrestler: 'Wrestler Profile', school: 'School Heritage' };
         live.textContent = 'Viewing ' + (labels[tabId] || tabId);
       }
     }
@@ -6271,259 +6270,147 @@
       });
     }
     let newsArticles = [
-          {
-                "team": "girls",
-                "matchedWrestler": "Davia Brown",
-                "achievement": {
-                      "label": "W 43–20 @ Averill Park (2–1 Duals)",
-                      "category": "Dual Win"
-                },
-                "title": "Niskayuna–Schenectady Girls Roll Past Averill Park 43–20 Behind Six Pins and Two Tech Falls",
-                "source": "CNY Wrestling #0931",
-                "date": "Dec 22, 2026",
-                "url": "https://www.cnywrestling.com/ii/results/dualmeet.php?sid=219"
-          },
-          {
-                "team": "girls",
-                "matchedWrestler": "Amy Erikson",
-                "achievement": {
-                      "label": "2nd Place (337 pts)",
-                      "category": "Tournament Placers"
-                },
-                "title": "Niskayuna–Schenectady Girls Finish 2nd at Amsterdam Varsity Girls Tourney (337 pts)",
-                "source": "FloWrestling Tournament Results",
-                "date": "Dec 20, 2026",
-                "url": "https://www.flowrestling.org/events/16459040-amsterdam-varsity-girls-tourney/results?tab=team&group=14DPvsdj1MopNgVJet"
-          },
-          {
-                "team": "boys",
-                "matchedWrestler": "Jahnai Folds",
-                "achievement": {
-                      "label": "215 lb Finalist (The Post-Star)",
-                      "category": "Local Press"
-                },
-                "title": "The Post-Star: Jahnai Folds Featured in 215-Pound Final Coverage at Thomas Chickanis Memorial Tournament",
-                "source": "The Post-Star",
-                "date": "Dec 20, 2026",
-                "url": "https://poststar.com/sports/high-school/article_ef29a526-5a6f-4cc2-87e6-03b68bfa9d0e.html"
-          },
-          {
-                "team": "boys",
-                "matchedWrestler": "Ja'son Deere",
-                "achievement": {
-                      "label": "4th Place (145 pts)",
-                      "category": "JV Tournament"
-                },
-                "title": "Schenectady JV Finishes 4th at Niskayuna JV Tournament (145 pts)",
-                "source": "FloWrestling Tournament Team Scores",
-                "date": "Dec 19, 2026",
-                "url": "https://www.flowrestling.org/events/16623616-niskayuna-jv-tournament/results?tab=team&group=14D939Ecwj2hYtnTFE"
-          },
-          {
-                "team": "boys",
-                "matchedWrestler": "Jahnai Folds",
-                "achievement": {
-                      "label": "4th Place (123.5 pts)",
-                      "category": "Tournament Placers"
-                },
-                "title": "Schenectady Finishes 4th at the Thomas Chickanis Tournament (123.5 pts)",
-                "source": "CNY Wrestling Tournament Results",
-                "date": "Dec 19, 2026",
-                "url": "https://www.cnywrestling.com/ii/results/tournament.php?s=2026&sid=531"
-          },
-          {
-                "team": "girls",
-                "matchedWrestler": "Amy Erikson",
-                "achievement": {
-                      "label": "1st Place Team (227.5 pts)",
-                      "category": "Tournament Title"
-                },
-                "title": "Niskayuna–Schenectady Girls Dominate Holiday Headlocks (1st of 15 Teams, 227.5 pts) with 4 Individual Champions",
-                "source": "CNY Wrestling Tournament Results",
-                "date": "Dec 18, 2026",
-                "url": "https://www.flowrestling.org/events/16421774-holiday-headlocks/results?tab=team&group=14DF40QgvN9Oy32Ykn"
-          },
-          {
-                "team": "girls",
-                "matchedWrestler": "Amy Erikson",
-                "achievement": {
-                      "label": "NYS #3 Ranked (Dec. 17)",
-                      "category": "State Rankings"
-                },
-                "title": "Amy Erikson Holds #3 New York State Girls Ranking in Grappler Gold Dec. 17 Individual Rankings",
-                "source": "Grappler Gold (NY Wrestling News)",
-                "date": "Dec 17, 2026",
-                "url": "https://grapplergold.com/featured/individual-rankings-12-17/"
-          },
-          {
-                "team": "girls",
-                "matchedWrestler": "Aaliyah Pigeon",
-                "title": "Aaliyah Pigeon, Amy Erikson Pin & Davia Brown Tech Fall Highlight Girls Co-Op Dual vs. NYS #10 Shaker",
-                "source": "CNY Wrestling #0931",
-                "date": "Dec 16, 2026",
-                "url": "https://www.cnywrestling.com/iv/results/dualmeet.php?sid=284&s=2026"
-          },
-          {
-                "team": "boys",
-                "matchedWrestler": "Bladge Letlough",
-                "achievement": {
-                      "label": "NYS D1 #16 Dual Team (Dec 15)",
-                      "category": "State Place"
-                },
-                "title": "Schenectady Patriots Ranked #16 in New York State Division I Dual Team Rankings (Dec. 15)",
-                "source": "Grappler Gold (NY Wrestling News)",
-                "date": "Dec 15, 2026",
-                "url": "https://grapplergold.com/featured/dual-team-rankings-12-15/"
-          },
-          {
-                "team": "girls",
-                "matchedWrestler": "Amy Erikson",
-                "title": "Niskayuna–Schenectady Girls Co-Op Hosts NYS #10 Shaker Wednesday Night (Dec. 16, 6:00 PM)",
-                "source": "Grappler Gold / ScheduleGalaxy",
-                "date": "Dec 15, 2026",
-                "url": "https://grapplergold.com/featured/dual-team-rankings-12-15/"
-          },
-          {
-                "team": "boys",
-                "matchedWrestler": "Bladge Letlough",
-                "title": "Patriots Go 11–5 at 2026–27 Wrangle on the Plains; Bladge Letlough Improves to 10–2",
-                "source": "CNY Wrestling Tournament Results",
-                "date": "Dec 12, 2026",
-                "url": "https://www.cnywrestling.com/iii/results/tournament.php?sid=491"
-          },
-          {
-                "team": "girls",
-                "matchedWrestler": "Amy Erikson",
-                "achievement": {
-                      "label": "SI National Rankings (Dec 12)",
-                      "category": "National Place"
-                },
-                "title": "Amy Erikson Featured in Sports Illustrated Dec. 12 Girls High School Wrestling National Rankings",
-                "source": "Sports Illustrated (High School On SI)",
-                "date": "Dec 12, 2026",
-                "url": "https://www.si.com/high-school/wrestling/2026-27-girls-high-school-wrestling-national-rankings-dec-12-2026-01m9n57kbkpt"
-          },
-          {
-                "team": "girls",
-                "matchedWrestler": "Amy Erikson",
-                "achievement": {
-                      "label": "NYS #3 Ranked (135 lbs)",
-                      "category": "State Place"
-                },
-                "title": "Amy Erikson Ranked #3 in New York State at 135 lbs in Dec. 11 Girls Individual Rankings",
-                "source": "Grappler Gold (NY Wrestling News)",
-                "date": "Dec 11, 2026",
-                "url": "https://grapplergold.com/new-york-wrestling-news/girls-individual-rankings-12-11/"
-          },
-          {
-                "team": "boys",
-                "matchedWrestler": "Bladge Letlough",
-                "title": "Schenectady Rolls Past Saratoga Springs 46–23 at Home to Move to 6–2 (3–0 Suburban Council)",
-                "source": "CNY Wrestling #0258",
-                "date": "Dec 10, 2026",
-                "url": "https://www.cnywrestling.com/ii/results/dualmeet.php?sid=128"
-          },
-          {
-                "team": "boys",
-                "matchedWrestler": "Abdullah Monassar",
-                "title": "Patriots Top Christian Brothers Academy 46–36 on the Road with Six Pins & Major Decision",
-                "source": "CNY Wrestling #0258",
-                "date": "Dec 8, 2026",
-                "url": "https://www.cnywrestling.com/ii/results/dualmeet.php?sid=84"
-          },
-          {
-                "team": "boys",
-                "matchedWrestler": "Abdullah Monassar",
-                "title": "Schenectady Patriots Place 5th (3–2) at Ballston Spa Duals; Abdullah Monassar Opens 5–0",
-                "source": "CNY Wrestling #0258",
-                "date": "Dec 5, 2026",
-                "url": "https://www.cnywrestling.com/ii/results/tournament.php?sid=500&s=2026"
-          },
-          {
-                "team": "girls",
-                "matchedWrestler": "Amy Erikson",
-                "achievement": {
-                      "label": "SI National Rankings",
-                      "category": "National Place"
-                },
-                "title": "Amy Erikson Featured in Sports Illustrated 2026–27 Girls High School Wrestling National Rankings",
-                "source": "Sports Illustrated (High School On SI)",
-                "date": "Dec 3, 2026",
-                "url": "https://www.si.com/high-school/wrestling/2026-27-girls-high-school-wrestling-national-rankings-dec-3-2026-01m8y8pddbm7"
-          },
-          {
-                "team": "boys",
-                "matchedWrestler": "Malek Fittahey",
-                "title": "Patriots Open Suburban Council 1–0 with 51–19 Win at Albany (Malek Fittahey 0:22 Pin)",
-                "source": "CNY Wrestling #0258",
-                "date": "Dec 2, 2026",
-                "url": "https://www.cnywrestling.com/ii/results/dualmeet.php?sid=59"
-          },
-          {
-                "team": "girls",
-                "matchedWrestler": "Davia Brown",
-                "title": "Davia Brown Pin Highlights Niskayuna–Schenectady Girls 44–15 Dual Victory at Bethlehem",
-                "source": "CNY Wrestling #0931",
-                "date": "Dec 2, 2026",
-                "url": "https://www.cnywrestling.com/ii/results/dualmeet.php?sid=237&s=2026"
-          },
-          {
-                "team": "girls",
-                "matchedWrestler": "Jade Hanton",
-                "achievement": {
-                      "label": "NY Class of 2027 Big Board",
-                      "category": "State Place"
-                },
-                "title": "Amy Erikson (#16) & Jade Hanton (HM) Named to New York Girls Class of 2027 Big Board",
-                "source": "Grappler Gold (NY Wrestling News)",
-                "date": "Nov 17, 2026",
-                "url": "https://grapplergold.com/featured/girls-class-of-2027-big-board-2/"
-          },
-          {
-                "team": "girls",
-                "matchedWrestler": "Amy Erikson",
-                "achievement": {
-                      "label": "Preseason NYS #2 (132 lbs)",
-                      "category": "State Place"
-                },
-                "title": "Amy Erikson Ranked #2 in NYS at 132 lbs in 2026–27 Way Too Early Girls Rankings",
-                "source": "Grappler Gold (NY Wrestling News)",
-                "date": "Aug 20, 2026",
-                "url": "https://grapplergold.com/featured/2026-27-way-too-early-girls-rankings/"
-          },
-          {
-                "team": "girls",
-                "matchedWrestler": "Aaliyah Pigeon",
-                "achievement": {
-                      "label": "USA Wrestling Northeast Regional Champion",
-                      "category": "Regional Title"
-                },
-                "title": "Aaliyah Pigeon Captures 125-lb Freestyle Crown at 2026 USA Wrestling Phil Portuese Northeast Regional",
-                "source": "USA Wrestling (TheMat.com)",
-                "date": "May 10, 2026",
-                "url": "https://www.themat.com/news/2026/may/10/age-group-world-medalists-coles-bouzakis-fernandez-headline-double-champions-at-usa-wrestling-phil-portuese-northeast-regional-championships"
-          },
-          {
-                "team": "girls",
-                "matchedWrestler": "Amy Erikson",
-                "achievement": {
-                      "label": "NY Wrestling News Girls Dream Team",
-                      "category": "State Place"
-                },
-                "title": "Amy Erikson Named to 2026 New York Wrestling News Girls Dream Team Following State 4th-Place Finish",
-                "source": "Grappler Gold",
-                "date": "Apr 9, 2026",
-                "url": "https://grapplergold.com/featured/2026-new-york-wrestling-news-girls-dream-team/"
-          },
-          {
-                "team": "boys",
-                "matchedWrestler": "Bladge Letlough",
-                "title": "Bladge Letlough (126) & Eliezer Ventura (215) Capture 2026 Schenectady Invitational Titles",
-                "source": "CNY Wrestling Tournament Results",
-                "date": "Jan 17, 2026",
-                "url": "https://www.cnywrestling.com/vii/results/tournament.php?sid=316&s=2025"
-          }
-    ];
+      {
+            "team": "boys",
+            "matchedWrestler": "Bladge Letlough",
+            "title": "Patriots Go 11–5 at 2026–27 Wrangle on the Plains; Bladge Letlough Improves to 10–2",
+            "source": "CNY Wrestling Tournament Results",
+            "date": "Dec 12, 2026",
+            "url": "https://www.cnywrestling.com/iii/results/tournament.php?sid=491"
+      },
+      {
+            "team": "girls",
+            "matchedWrestler": "Amy Erikson",
+            "achievement": {
+                  "label": "SI National Rankings (Dec 12)",
+                  "category": "National Place"
+            },
+            "title": "Amy Erikson Featured in Sports Illustrated Dec. 12 Girls High School Wrestling National Rankings",
+            "source": "Sports Illustrated (High School On SI)",
+            "date": "Dec 12, 2026",
+            "url": "https://www.si.com/high-school/wrestling/2026-27-girls-high-school-wrestling-national-rankings-dec-12-2026-01m9n57kbkpt"
+      },
+      {
+            "team": "girls",
+            "matchedWrestler": "Amy Erikson",
+            "achievement": {
+                  "label": "NYS #3 Ranked (135 lbs)",
+                  "category": "State Place"
+            },
+            "title": "Amy Erikson Ranked #3 in New York State at 135 lbs in Dec. 11 Girls Individual Rankings",
+            "source": "Grappler Gold (NY Wrestling News)",
+            "date": "Dec 11, 2026",
+            "url": "https://grapplergold.com/new-york-wrestling-news/girls-individual-rankings-12-11/"
+      },
+      {
+            "team": "boys",
+            "matchedWrestler": "Bladge Letlough",
+            "title": "Schenectady Rolls Past Saratoga Springs 46–23 at Home to Move to 6–2 (3–0 Suburban Council)",
+            "source": "CNY Wrestling #0258",
+            "date": "Dec 10, 2026",
+            "url": "https://www.cnywrestling.com/ii/results/dualmeet.php?sid=128"
+      },
+      {
+            "team": "boys",
+            "matchedWrestler": "Abdullah Monassar",
+            "title": "Patriots Top Christian Brothers Academy 46–36 on the Road with Six Pins & Major Decision",
+            "source": "CNY Wrestling #0258",
+            "date": "Dec 8, 2026",
+            "url": "https://www.cnywrestling.com/ii/results/dualmeet.php?sid=84"
+      },
+      {
+            "team": "boys",
+            "matchedWrestler": "Abdullah Monassar",
+            "title": "Schenectady Patriots Place 5th (3–2) at Ballston Spa Duals; Abdullah Monassar Opens 5–0",
+            "source": "CNY Wrestling #0258",
+            "date": "Dec 5, 2026",
+            "url": "https://www.cnywrestling.com/ii/results/tournament.php?sid=500&s=2026"
+      },
+      {
+            "team": "girls",
+            "matchedWrestler": "Amy Erikson",
+            "achievement": {
+                  "label": "SI National Rankings",
+                  "category": "National Place"
+            },
+            "title": "Amy Erikson Featured in Sports Illustrated 2026–27 Girls High School Wrestling National Rankings",
+            "source": "Sports Illustrated (High School On SI)",
+            "date": "Dec 3, 2026",
+            "url": "https://www.si.com/high-school/wrestling/2026-27-girls-high-school-wrestling-national-rankings-dec-3-2026-01m8y8pddbm7"
+      },
+      {
+            "team": "boys",
+            "matchedWrestler": "Malek Fittahey",
+            "title": "Patriots Open Suburban Council 1–0 with 51–19 Win at Albany (Malek Fittahey 0:22 Pin)",
+            "source": "CNY Wrestling #0258",
+            "date": "Dec 2, 2026",
+            "url": "https://www.cnywrestling.com/ii/results/dualmeet.php?sid=59"
+      },
+      {
+            "team": "girls",
+            "matchedWrestler": "Davia Brown",
+            "title": "Davia Brown Pin Highlights Niskayuna–Schenectady Girls 44–15 Dual Victory at Bethlehem",
+            "source": "CNY Wrestling #0931",
+            "date": "Dec 2, 2026",
+            "url": "https://www.cnywrestling.com/ii/results/dualmeet.php?sid=237&s=2026"
+      },
+      {
+            "team": "girls",
+            "matchedWrestler": "Jade Hanton",
+            "achievement": {
+                  "label": "NY Class of 2027 Big Board",
+                  "category": "State Place"
+            },
+            "title": "Amy Erikson (#16) & Jade Hanton (HM) Named to New York Girls Class of 2027 Big Board",
+            "source": "Grappler Gold (NY Wrestling News)",
+            "date": "Nov 17, 2026",
+            "url": "https://grapplergold.com/featured/girls-class-of-2027-big-board-2/"
+      },
+      {
+            "team": "girls",
+            "matchedWrestler": "Amy Erikson",
+            "achievement": {
+                  "label": "Preseason NYS #2 (132 lbs)",
+                  "category": "State Place"
+            },
+            "title": "Amy Erikson Ranked #2 in NYS at 132 lbs in 2026–27 Way Too Early Girls Rankings",
+            "source": "Grappler Gold (NY Wrestling News)",
+            "date": "Aug 20, 2026",
+            "url": "https://grapplergold.com/featured/2026-27-way-too-early-girls-rankings/"
+      },
+      {
+            "team": "girls",
+            "matchedWrestler": "Aaliyah Pigeon",
+            "achievement": {
+                  "label": "USA Wrestling Northeast Regional Champion",
+                  "category": "Regional Title"
+            },
+            "title": "Aaliyah Pigeon Captures 125-lb Freestyle Crown at 2026 USA Wrestling Phil Portuese Northeast Regional",
+            "source": "USA Wrestling (TheMat.com)",
+            "date": "May 10, 2026",
+            "url": "https://www.themat.com/news/2026/may/10/age-group-world-medalists-coles-bouzakis-fernandez-headline-double-champions-at-usa-wrestling-phil-portuese-northeast-regional-championships"
+      },
+      {
+            "team": "girls",
+            "matchedWrestler": "Amy Erikson",
+            "achievement": {
+                  "label": "NY Wrestling News Girls Dream Team",
+                  "category": "State Place"
+            },
+            "title": "Amy Erikson Named to 2026 New York Wrestling News Girls Dream Team Following State 4th-Place Finish",
+            "source": "Grappler Gold",
+            "date": "Apr 9, 2026",
+            "url": "https://grapplergold.com/featured/2026-new-york-wrestling-news-girls-dream-team/"
+      },
+      {
+            "team": "boys",
+            "matchedWrestler": "Bladge Letlough",
+            "title": "Bladge Letlough (126) & Eliezer Ventura (215) Capture 2026 Schenectady Invitational Titles",
+            "source": "CNY Wrestling Tournament Results",
+            "date": "Jan 17, 2026",
+            "url": "https://www.cnywrestling.com/vii/results/tournament.php?sid=316&s=2025"
+      }
+];
 
     function setNewsFilter(team) {
       newsFilter = team;
@@ -8022,14 +7909,13 @@
 
       try {
         const response = await fetch('/.netlify/functions/youth-registration', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(Object.assign({}, data, { website: getElVal('yr-website', '') }))
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ...data, website: getElVal('yr-website', '') })
         });
-        const result = await response.json().catch(function () { return {}; });
+        const result = await response.json().catch(() => ({}));
         if (!response.ok) throw new Error(result.error || 'Registration service is not configured.');
-        if (outBox && outBox.querySelector('div')) outBox.querySelector('div').textContent = '✓ Registration received — pending coach review';
-        showToast(result.message || 'Youth registration received — pending coach review.');
+        if (outBox) outBox.querySelector('div').textContent = '✓ Registration received — pending coach review';
+        showToast(result.message || 'Youth registration received.');
         return;
       } catch (err) {
         showToast('Online registration is not connected yet. You can still email the summary to the coach.');
@@ -12261,6 +12147,9 @@
 
     function buildCommandPaletteIndex() {
       const list = [
+        { type: 'Tab', title: 'News, Milestones & Email Alerts', sub: 'Active roster news wire, milestone watch & youth alerts', run: function () { switchTab('news'); } },
+        { type: 'Tab', title: 'School Heritage & Program Pipeline', sub: 'Mont Pleasant, Linton, Nott Terrace, Schenectady HS & pathway', run: function () { switchTab('heritage'); } },
+        { type: 'Tab', title: 'Official Links & Family Photos', sub: 'CNY Wrestling, ScheduleGalaxy, SCSD Athletics & Photo Gallery', run: function () { switchTab('links'); } },
         { type: 'Tab', title: 'Off-Season Performance Center', sub: 'Freestyle, Greco, Folkstyle leaderboards & published reports', run: function () { switchTab('offseason'); } },
         { type: 'Tab', title: 'Live Scoreboard & Stat Leaders', sub: 'Dual scores, 14-bout box scores, Tale of the Tape', run: function () { switchTab('scoreboard'); } },
         { type: 'Tab', title: 'Boys Varsity Hub (6–2, 3–0 League)', sub: '51 athletes, schedule, 20-year archive', run: function () { switchTab('varsity'); } },
@@ -12598,60 +12487,7 @@ window.downloadVaultExport = downloadVaultExport;
       });
     }
 
-    // Enhance existing youth registration handler fields if present
-    var _origHandleYouth = typeof handleYouthRegistration === 'function' ? handleYouthRegistration : null;
-    window.handleYouthRegistration = function (event) {
-      if (event && event.preventDefault) event.preventDefault();
-      var athlete = (document.getElementById('yr-athlete') || {}).value || '';
-      var grade = (document.getElementById('yr-grade') || {}).value || '';
-      var school = (document.getElementById('yr-school') || {}).value || '';
-      var exp = (document.getElementById('yr-exp') || {}).value || '';
-      var parent = (document.getElementById('yr-parent') || {}).value || '';
-      var contact = (document.getElementById('yr-contact') || {}).value || '';
-      var notes = (document.getElementById('yr-notes') || {}).value || '';
-      var emergency = (document.getElementById('yr-emergency') || {}).value || '';
-      var dob = (document.getElementById('yr-dob') || {}).value || '';
-      var waiver = (document.getElementById('yr-waiver') || {}).checked;
-      if (!waiver) {
-        alert('Please acknowledge the participation statement before submitting.');
-        return;
-      }
-      var summary =
-        'SCHENECTADY FREE YOUTH WRESTLING REGISTRATION\n' +
-        '=============================================\n' +
-        'Athlete: ' + athlete + '\n' +
-        'Grade: ' + grade + '\n' +
-        'School: ' + school + '\n' +
-        'Weight / Experience: ' + exp + '\n' +
-        'DOB: ' + (dob || 'n/a') + '\n' +
-        'Parent/Guardian: ' + parent + '\n' +
-        'Parent Contact: ' + contact + '\n' +
-        'Emergency Contact: ' + emergency + '\n' +
-        'Medical / Notes: ' + (notes || 'None') + '\n' +
-        'Waiver acknowledged: Yes\n' +
-        'Submitted: ' + new Date().toLocaleString();
-      var out = document.getElementById('youth-reg-output');
-      var pre = document.getElementById('youth-reg-text');
-      if (pre) pre.textContent = summary;
-      if (out) out.classList.remove('hidden');
-      var mail = document.getElementById('youth-mailto-link');
-      if (mail) {
-        mail.href = 'mailto:languishc@schenectadyschools.org?subject=' +
-          encodeURIComponent('Free Youth Registration — ' + athlete) +
-          '&body=' + encodeURIComponent(summary);
-      }
-      try { out.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (_) {}
-    };
-
-    window.copyYouthRegSummary = function () {
-      var pre = document.getElementById('youth-reg-text');
-      if (!pre) return;
-      navigator.clipboard.writeText(pre.textContent || '').then(function () {
-        alert('Registration summary copied.');
-      }).catch(function () {
-        alert('Copy failed — select the text manually.');
-      });
-    };
+    // (v103: Preserving primary Supabase handleYouthRegistration & copyYouthRegSummary)
 
     // Hook calendar render into existing scoreboard render if possible
     var _origRenderScoreboard = typeof renderScoreboard === 'function' ? renderScoreboard : null;
