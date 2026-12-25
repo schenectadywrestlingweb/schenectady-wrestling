@@ -674,93 +674,97 @@
   <!-- Skip link for keyboard / screen-reader users -->
   <a href="#main-content" class="sr-only skip-link">Skip to main content</a>
 
-  <!-- PATRIOTS SITE SHELL: season status, primary navigation and mobile menu -->
-  <div class="pw-topline">
-    <div class="pw-shell pw-topline-inner">
-      <div class="pw-season-line"><span class="pw-live-dot" aria-hidden="true"></span><span class="season-label">2026–27</span> Season <span class="pw-top-separator">/</span> Section II <span class="pw-top-separator">/</span> Suburban Council <span id="live-sync-status" class="pw-freshness is-pending" role="status" aria-live="polite">CNY feed checking…</span><a href="mailto:languishc@schenectadyschools.org?subject=Schenectady%20Wrestling%20Data%20Correction" class="ml-2 text-[10px] font-semibold uppercase tracking-wider text-red-300/90 hover:text-red-200 underline-offset-2 hover:underline">Report correction</a></div>
-      <div class="pw-top-links" aria-label="Official external feeds">
-        <a href="https://www.cnywrestling.com/ii/teams/?id=0258" target="_blank" rel="noopener noreferrer" title="Boys CNY Wrestling #0258">Boys CNY <span aria-hidden="true">↗</span></a>
-        <a href="https://www.cnywrestling.com/ii/teams/?id=0931" target="_blank" rel="noopener noreferrer" title="Girls CNY Wrestling #0931">Girls CNY <span aria-hidden="true">↗</span></a>
-        <a href="https://www.schedulegalaxy.com/schools/440/teams/164918" target="_blank" rel="noopener noreferrer" title="Boys ScheduleGalaxy">Boys Sched <span aria-hidden="true">↗</span></a>
-        <a href="https://www.schedulegalaxy.com/schools/488/teams/3700497" target="_blank" rel="noopener noreferrer" title="Girls ScheduleGalaxy">Girls Sched <span aria-hidden="true">↗</span></a>
-        <a href="https://www.schenectadyschools.org/page/athletics/" target="_blank" rel="noopener noreferrer" title="Schenectady Athletics &amp; FamilyID">Athletics <span aria-hidden="true">↗</span></a>
-      </div>
-    </div>
-  </div>
-  <header class="pw-header">
+  <!-- PATRIOTS STREAMLINED SITE HEADER (Single-Row Desktop + Clean Grouped Dropdowns) -->
+  <header class="pw-header pw-header-v104">
     <div class="pw-shell">
       <div class="pw-brand-row">
         <button type="button" onclick="switchTab('home')" class="pw-brand" aria-label="Schenectady Patriots Wrestling home">
           <span id="nav-logo-box" class="pw-brand-mark" aria-hidden="true">
             <svg viewBox="0 0 64 64" role="img" aria-label="Schenectady S emblem"><circle cx="32" cy="32" r="28" fill="none" stroke="#ef4444" stroke-width="2.5"/><circle cx="32" cy="32" r="22" fill="none" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="4 3"/><text x="32" y="42" text-anchor="middle" fill="#fff" font-family="Impact, sans-serif" font-size="34" font-weight="700">S</text></svg>
           </span>
-          <span class="pw-brand-copy"><span class="pw-brand-title">SCHENECTADY <b>WRESTLING</b></span><span class="pw-brand-subtitle">PATRIOTS · YOUTH · VARSITY · GIRLS CO-OP</span></span>
+          <span class="pw-brand-copy"><span class="pw-brand-title">SCHENECTADY <b>WRESTLING</b></span></span>
         </button>
+
+        <nav class="pw-primary-nav pw-nav-inline" aria-label="Primary navigation">
+          <button type="button" data-tab="home" onclick="switchTab('home')" class="nav-btn" aria-current="page">Home</button>
+          <button type="button" data-tab="scoreboard" onclick="switchTab('scoreboard')" class="nav-btn">Scores</button>
+
+          <div class="pw-nav-group">
+            <button type="button" class="pw-dropdown-trigger" aria-haspopup="true">Teams <span class="pw-caret" aria-hidden="true">▾</span></button>
+            <div class="pw-dropdown-menu" role="menu">
+              <button type="button" data-tab="varsity" onclick="switchTab('varsity')" class="nav-btn pw-dd-item">Boys Varsity &amp; JV</button>
+              <button type="button" data-tab="girls" onclick="switchTab('girls')" class="nav-btn pw-dd-item">Girls Co-Op</button>
+              <button type="button" data-tab="youth" onclick="switchTab('youth')" class="nav-btn pw-dd-item">Youth 1–6 (Free)</button>
+              <button type="button" data-tab="offseason" onclick="switchTab('offseason')" class="nav-btn pw-dd-item">Off-Season</button>
+              <button type="button" data-tab="coaches" onclick="switchTab('coaches')" class="nav-btn pw-dd-item">Coaches &amp; Staff</button>
+            </div>
+          </div>
+
+          <div class="pw-nav-group">
+            <button type="button" class="pw-dropdown-trigger" aria-haspopup="true">Training <span class="pw-caret" aria-hidden="true">▾</span></button>
+            <div class="pw-dropdown-menu" role="menu">
+              <button type="button" data-tab="nutrition" onclick="switchTab('nutrition')" class="nav-btn pw-dd-item">Fuel &amp; Hydration</button>
+              <button type="button" data-tab="strength" onclick="switchTab('strength')" class="nav-btn pw-dd-item">Strength &amp; Cardio</button>
+            </div>
+          </div>
+
+          <div class="pw-nav-group">
+            <button type="button" class="pw-dropdown-trigger" aria-haspopup="true">Program <span class="pw-caret" aria-hidden="true">▾</span></button>
+            <div class="pw-dropdown-menu" role="menu">
+              <button type="button" data-tab="news" onclick="switchTab('news')" class="nav-btn pw-dd-item">News &amp; Alerts</button>
+              <button type="button" data-tab="history" onclick="switchTab('history')" class="nav-btn pw-dd-item">Hall of Champions</button>
+              <button type="button" data-tab="heritage" onclick="switchTab('heritage')" class="nav-btn pw-dd-item">School Heritage</button>
+              <button type="button" data-tab="supporters" onclick="openSupportersPage()" class="nav-btn pw-dd-item">Supporters Wall</button>
+              <button type="button" data-tab="links" onclick="switchTab('links')" class="nav-btn pw-dd-item">Official Links &amp; Photos</button>
+            </div>
+          </div>
+        </nav>
+
         <div class="pw-header-actions">
           <button type="button" onclick="openCommandPalette()" class="pw-search-trigger" aria-label="Quick search wrestlers, legends, or tabs (Ctrl+K or /)" title="Quick search (Ctrl+K or /)"><span aria-hidden="true">⌕</span><span class="pw-search-label">Search</span><kbd aria-hidden="true">/</kbd></button>
-          <button type="button" onclick="openDonate('boys')" class="pw-support-action"><span class="pw-support-full">Support the Program</span><span class="pw-support-short">Support</span> <span aria-hidden="true">↗</span></button>
+          <button type="button" onclick="openDonate('boys')" class="pw-support-action"><span class="pw-support-full">Support</span><span class="pw-support-short">Give</span></button>
           <button id="mobile-menu-toggle" type="button" onclick="toggleMobileMenu()" class="pw-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span></button>
         </div>
       </div>
-      <nav class="pw-primary-nav" aria-label="Primary navigation">
-        <button type="button" data-tab="home" onclick="switchTab('home')" class="nav-btn" aria-current="page">Home</button>
-        <button type="button" data-tab="scoreboard" onclick="switchTab('scoreboard')" class="nav-btn">Scores</button>
-        <button type="button" data-tab="varsity" onclick="switchTab('varsity')" class="nav-btn">Boys</button>
-        <button type="button" data-tab="girls" onclick="switchTab('girls')" class="nav-btn">Girls</button>
-        <button type="button" data-tab="youth" onclick="switchTab('youth')" class="nav-btn">Youth 1–6</button>
-        <button type="button" data-tab="news" onclick="switchTab('news')" class="nav-btn">News &amp; Alerts</button>
-        <button type="button" data-tab="offseason" onclick="switchTab('offseason')" class="nav-btn">Off-Season</button>
-        <button type="button" data-tab="nutrition" onclick="switchTab('nutrition')" class="nav-btn">Fuel</button>
-        <button type="button" data-tab="strength" onclick="switchTab('strength')" class="nav-btn">Strength</button>
-        <button type="button" data-tab="history" onclick="switchTab('history')" class="nav-btn">Champions</button>
-        <button type="button" data-tab="heritage" onclick="switchTab('heritage')" class="nav-btn">Heritage</button>
-        <button type="button" data-tab="links" onclick="switchTab('links')" class="nav-btn">Links</button>
-        <button type="button" data-tab="supporters" onclick="openSupportersPage()" class="nav-btn">Supporters</button>
-        <button type="button" data-tab="coaches" onclick="switchTab('coaches')" class="nav-btn">Coaches</button>
-      </nav>
+
       <div id="mobile-quick-tabs" class="pw-mobile-quick" aria-label="Quick navigation">
         <button type="button" data-qtab="home" onclick="switchTab('home')" class="mqtab-btn">Home</button>
         <button type="button" data-qtab="scoreboard" onclick="switchTab('scoreboard')" class="mqtab-btn">Scores</button>
         <button type="button" data-qtab="varsity" onclick="switchTab('varsity')" class="mqtab-btn">Boys</button>
         <button type="button" data-qtab="girls" onclick="switchTab('girls')" class="mqtab-btn">Girls</button>
         <button type="button" data-qtab="youth" onclick="switchTab('youth')" class="mqtab-btn">Youth</button>
-        <button type="button" data-qtab="news" onclick="switchTab('news')" class="mqtab-btn">News</button>
-        <button type="button" data-qtab="offseason" onclick="switchTab('offseason')" class="mqtab-btn">Off-Season</button>
-        <button type="button" data-qtab="nutrition" onclick="switchTab('nutrition')" class="mqtab-btn">Fuel</button>
-        <button type="button" data-qtab="strength" onclick="switchTab('strength')" class="mqtab-btn">Strength</button>
-        <button type="button" data-qtab="history" onclick="switchTab('history')" class="mqtab-btn">Champions</button>
-        <button type="button" data-qtab="heritage" onclick="switchTab('heritage')" class="mqtab-btn">Heritage</button>
-        <button type="button" data-qtab="links" onclick="switchTab('links')" class="mqtab-btn">Links</button>
-        <button type="button" data-qtab="supporters" onclick="openSupportersPage()" class="mqtab-btn">Supporters</button>
-        <button type="button" data-qtab="coaches" onclick="switchTab('coaches')" class="mqtab-btn">Coaches</button>
         <button type="button" data-qtab="donate" onclick="openDonate('boys')" class="mqtab-btn">Give</button>
       </div>
+
       <div id="mobile-menu" class="mobile-drawer" aria-label="All site sections">
         <div class="mobile-drawer-inner">
           <div class="pw-mobile-drawer-content">
-            <div class="pw-mobile-drawer-heading">Explore Schenectady Wrestling</div>
+            <div class="pw-mobile-drawer-heading">Teams &amp; Competition</div>
             <div class="pw-mobile-menu-grid">
-              <button type="button" onclick="switchTab('home')">Home Hub <span>↗</span></button>
+              <button type="button" onclick="switchTab('home')">Home <span>↗</span></button>
               <button type="button" onclick="switchTab('scoreboard')">Scores &amp; Schedule <span>↗</span></button>
               <button type="button" onclick="switchTab('varsity')">Boys Varsity &amp; JV <span>↗</span></button>
               <button type="button" onclick="switchTab('girls')">Girls Co-Op <span>↗</span></button>
               <button type="button" onclick="switchTab('youth')">Youth 1–6 (Free) <span>↗</span></button>
-              <button type="button" onclick="switchTab('news')">News, Milestones &amp; Alerts <span>↗</span></button>
               <button type="button" onclick="switchTab('offseason')">Off-Season <span>↗</span></button>
-              <button type="button" onclick="switchTab('nutrition')">Fuel &amp; Hydration <span>↗</span></button>
-              <button type="button" onclick="switchTab('strength')">Strength &amp; Conditioning <span>↗</span></button>
-              <button type="button" onclick="switchTab('history')">Champions <span>↗</span></button>
-              <button type="button" onclick="switchTab('heritage')">School Heritage &amp; Pipeline <span>↗</span></button>
-              <button type="button" onclick="switchTab('links')">Official Links &amp; Photos <span>↗</span></button>
-              <button type="button" onclick="openSupportersPage()">Supporters Wall <span>↗</span></button>
-              <button type="button" onclick="switchTab('coaches')">Coaches &amp; Staff <span>↗</span></button>
-              <button type="button" onclick="openDonate('boys')">Donations &amp; Pin-a-Thon <span>↗</span></button>
             </div>
-            <div class="pw-mobile-menu-footer"><button type="button" onclick="promptInstallApp(); toggleMobileMenu(false)">Install the Patriots App</button><span>Electric City Grit. Patriot Legacy.</span></div>
+            <div class="pw-mobile-drawer-heading" style="margin-top:14px">Training &amp; Program</div>
+            <div class="pw-mobile-menu-grid">
+              <button type="button" onclick="switchTab('nutrition')">Fuel &amp; Hydration <span>↗</span></button>
+              <button type="button" onclick="switchTab('strength')">Strength &amp; Cardio <span>↗</span></button>
+              <button type="button" onclick="switchTab('news')">News &amp; Alerts <span>↗</span></button>
+              <button type="button" onclick="switchTab('history')">Hall of Champions <span>↗</span></button>
+              <button type="button" onclick="switchTab('heritage')">School Heritage <span>↗</span></button>
+              <button type="button" onclick="switchTab('coaches')">Coaches &amp; Staff <span>↗</span></button>
+              <button type="button" onclick="switchTab('links')">Links &amp; Photos <span>↗</span></button>
+              <button type="button" onclick="openSupportersPage()">Supporters Wall <span>↗</span></button>
+              <button type="button" onclick="openDonate('boys')">Support &amp; Pin-a-Thon <span>↗</span></button>
+            </div>
+            <div class="pw-mobile-menu-footer"><button type="button" onclick="promptInstallApp(); toggleMobileMenu(false)">Install App</button><span>Section II · Suburban Council</span></div>
           </div>
         </div>
       </div>
-</div>
+    </div>
   </header>
 
   <!-- ========================================================= -->
@@ -775,188 +779,147 @@
     </div>
 
     <!-- ========================================================= -->
-    <!-- TAB 1: REDESIGNED HOME COMMAND CENTER                     -->
+    <!-- TAB 1: STREAMLINED HOME                                   -->
     <!-- ========================================================= -->
     <section id="tab-home" class="tab-pane" role="tabpanel" aria-hidden="false" data-tab-panel="home">
-      <!-- Live Scrolling Broadcast Scoreboard Ticker -->
-      <div class="border-b border-red-900/50 bg-gradient-to-r from-red-950/95 via-slate-950 to-blue-950/95">
-        <div class="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8 py-2 flex items-center gap-3 text-[11px]">
-          <button type="button" onclick="switchTab('scoreboard')" class="shrink-0 inline-flex items-center gap-1.5 rounded bg-red-600 px-2.5 py-1 text-[10px] font-black uppercase tracking-widest text-white shadow">
-            <span class="ticker-live-dot" aria-hidden="true"></span>MAT PULSE
+      <!-- Quiet Broadcast Ticker Strip -->
+      <div class="pw-ticker-bar">
+        <div class="pw-shell pw-ticker-inner">
+          <button type="button" onclick="switchTab('scoreboard')" class="pw-ticker-tag">
+            <span class="ticker-live-dot" aria-hidden="true"></span>UPDATES
           </button>
           <div class="ticker-wrap relative flex-1 overflow-hidden">
-            <div class="ticker-track items-center gap-6 whitespace-nowrap">
-              <div class="flex items-center gap-6 pr-6">
-                <button type="button" onclick="switchTab('scoreboard')" class="js-ticker-boys font-bold text-emerald-300 hover:underline">BOYS (6–2, 3–0 Lg): 4TH @ Thomas Chickanis (123.5 pts) • JV 4TH @ Niskayuna (145 pts)</button>
-                <span class="text-slate-400">&#9670;</span>
-                <button type="button" onclick="switchTab('scoreboard')" class="font-bold text-sky-300 hover:underline">GIRLS (2–1): W 43–20 @ Averill Park (6 Pins, 2 TFs • Davia Brown 9–1, Amy Erikson 9–1) • 2ND @ Amsterdam (337 pts) • 1ST @ Holiday Headlocks (227.5 pts)</button>
-                <span class="text-slate-400">&#9670;</span>
-                <button type="button" onclick="switchTab('girls')" class="font-bold text-amber-300 hover:underline">NEXT EVENT: Tue, Dec 29 • Joe Bena Schenectady County Duals (Home, 9:00 AM)</button>
-                <span class="text-slate-400">&#9670;</span>
-                <button type="button" onclick="switchTab('scoreboard')" class="js-ticker-leaders font-bold text-slate-200 hover:underline">LEADERS: Malek Fittahey (11–1) • Bladge Letlough (10–2) • Abdullah Monassar (9–2) • Yazeed Eltayeb (9–3) • Eliezer Ventura (9–3)</button>
-                <span class="text-slate-400">&#9670;</span>
-                <button type="button" onclick="switchTab('girls')" class="font-bold text-sky-200 hover:underline">UPCOMING: Tue, Dec 29 Joe Bena County Duals (Home) • Wed, Dec 30 Girls @ Northern Peaks Holiday Tourney (9:00 AM)</button>
+            <div class="ticker-track items-center gap-8 whitespace-nowrap">
+              <div class="flex items-center gap-8 pr-8">
+                <button type="button" onclick="switchTab('scoreboard')" class="js-ticker-boys">BOYS (6–2, 3–0 Lg): 4TH @ Thomas Chickanis (123.5 pts) • JV 4TH @ Niskayuna (145 pts)</button>
+                <span class="pw-ticker-sep">·</span>
+                <button type="button" onclick="switchTab('scoreboard')">GIRLS (2–1): W 43–20 @ Averill Park (6 Pins, 2 TFs • Davia Brown 9–1, Amy Erikson 9–1)</button>
+                <span class="pw-ticker-sep">·</span>
+                <button type="button" onclick="switchTab('scoreboard')">NEXT: Tue, Dec 29 • Joe Bena County Duals (Home, 9:00 AM)</button>
+                <span class="pw-ticker-sep">·</span>
+                <button type="button" onclick="switchTab('scoreboard')" class="js-ticker-leaders">LEADERS: Malek Fittahey (11–1) • Bladge Letlough (10–2) • Abdullah Monassar (9–2)</button>
               </div>
-              <div class="flex items-center gap-6 pr-6" aria-hidden="true">
-                <button type="button" tabindex="-1" onclick="switchTab('scoreboard')" class="js-ticker-boys font-bold text-emerald-300 hover:underline">BOYS (6–2, 3–0 Lg): 4TH @ Thomas Chickanis (123.5 pts) • JV 4TH @ Niskayuna (145 pts)</button>
-                <span class="text-slate-400">&#9670;</span>
-                <button type="button" tabindex="-1" onclick="switchTab('scoreboard')" class="font-bold text-sky-300 hover:underline">GIRLS (2–1): W 43–20 @ Averill Park (6 Pins, 2 TFs • Davia Brown 9–1, Amy Erikson 9–1) • 2ND @ Amsterdam (337 pts) • 1ST @ Holiday Headlocks (227.5 pts)</button>
-                <span class="text-slate-400">&#9670;</span>
-                <button type="button" tabindex="-1" onclick="switchTab('girls')" class="font-bold text-amber-300 hover:underline">NEXT EVENT: Tue, Dec 29 • Joe Bena Schenectady County Duals (Home, 9:00 AM)</button>
-                <span class="text-slate-400">&#9670;</span>
-                <button type="button" tabindex="-1" onclick="switchTab('scoreboard')" class="js-ticker-leaders font-bold text-slate-200 hover:underline">LEADERS: Malek Fittahey (11–1) • Bladge Letlough (10–2) • Abdullah Monassar (9–2) • Yazeed Eltayeb (9–3) • Eliezer Ventura (9–3)</button>
-                <span class="text-slate-400">&#9670;</span>
-                <button type="button" tabindex="-1" onclick="switchTab('girls')" class="font-bold text-sky-200 hover:underline">UPCOMING: Tue, Dec 29 Joe Bena County Duals (Home) • Wed, Dec 30 Girls @ Northern Peaks Holiday Tourney (9:00 AM)</button>
+              <div class="flex items-center gap-8 pr-8" aria-hidden="true">
+                <button type="button" tabindex="-1" onclick="switchTab('scoreboard')" class="js-ticker-boys">BOYS (6–2, 3–0 Lg): 4TH @ Thomas Chickanis (123.5 pts) • JV 4TH @ Niskayuna (145 pts)</button>
+                <span class="pw-ticker-sep">·</span>
+                <button type="button" tabindex="-1" onclick="switchTab('scoreboard')">GIRLS (2–1): W 43–20 @ Averill Park (6 Pins, 2 TFs • Davia Brown 9–1, Amy Erikson 9–1)</button>
+                <span class="pw-ticker-sep">·</span>
+                <button type="button" tabindex="-1" onclick="switchTab('scoreboard')">NEXT: Tue, Dec 29 • Joe Bena County Duals (Home, 9:00 AM)</button>
+                <span class="pw-ticker-sep">·</span>
+                <button type="button" tabindex="-1" onclick="switchTab('scoreboard')" class="js-ticker-leaders">LEADERS: Malek Fittahey (11–1) • Bladge Letlough (10–2) • Abdullah Monassar (9–2)</button>
               </div>
             </div>
           </div>
-          <button type="button" onclick="switchTab('history')" class="hidden sm:inline-flex shrink-0 font-extrabold uppercase tracking-wider text-amber-400 hover:text-amber-300 transition">Legends &rarr;</button>
         </div>
       </div>
 
-      <!-- Redesigned Asymmetric Championship Hero -->
-      <section class="pw-hero mat-hero-rings" aria-labelledby="home-hero-title">
+      <!-- Streamlined Editorial Hero -->
+      <section class="pw-hero pw-hero-clean" aria-labelledby="home-hero-title">
         <div class="pw-shell pw-hero-layout">
           <div class="pw-hero-copy">
-            <div class="pw-hero-badges">
-              <span class="pw-kicker"><i aria-hidden="true"></i> SECTION II · CLASS A · SUBURBAN COUNCIL</span>
-              <span id="home-record-pill" class="pw-record-pill">2026–27 Varsity: season record</span>
+            <div class="pw-hero-eyebrow">
+              <span>SECTION II · CLASS A · SUBURBAN COUNCIL</span>
+              <span class="pw-eyebrow-dot" aria-hidden="true">·</span>
+              <span id="home-record-pill" class="pw-eyebrow-record">2026–27 Season</span>
             </div>
-            <p class="pw-overline">THE OFFICIAL HOME OF PATRIOTS WRESTLING</p>
-            <h1 id="home-hero-title">Electric City <em>Grit.</em><br/>Patriot <span>Legacy.</span></h1>
-            <p class="pw-hero-intro">One wrestling community. Every age and every pathway. Follow Schenectady Boys Varsity &amp; JV, the Niskayuna–Schenectady Girls Co-Op, and our <strong>100% free youth program for grades 1–6</strong> — all connected through the Electric City wrestling tradition.</p>
+            <h1 id="home-hero-title">Electric City <em>Grit.</em><br/>Patriot Legacy.</h1>
+            <p class="pw-hero-intro">Schenectady Boys Varsity &amp; JV, the Niskayuna–Schenectady Girls Co-Op, and <strong>100% free youth wrestling for grades 1–6</strong> — all in one place.</p>
             <div class="pw-hero-actions">
-              <button type="button" onclick="switchTab('scoreboard')" class="pw-button pw-button-primary">Live Scoreboard <span aria-hidden="true">→</span></button>
-              <button type="button" onclick="switchTab('youth')" class="pw-button pw-button-outline">Free Youth (1–6) <span aria-hidden="true">→</span></button>
-              <button type="button" onclick="switchTab('varsity')" class="pw-button pw-button-quiet">Explore Teams</button>
+              <button type="button" onclick="switchTab('scoreboard')" class="pw-button pw-button-primary">Scores &amp; Schedule <span aria-hidden="true">→</span></button>
+              <button type="button" onclick="switchTab('youth')" class="pw-button pw-button-quiet">Free Youth (1–6)</button>
             </div>
-            <div class="pw-stat-grid" aria-label="Program at a glance">
-              <button type="button" onclick="switchTab('varsity')" class="pw-stat-card pw-stat-red"><span class="pw-stat-value" id="home-stat-varsity">51</span><span class="pw-stat-label">Boys roster</span></button>
-              <button type="button" onclick="switchTab('girls')" class="pw-stat-card pw-stat-blue"><span class="pw-stat-value" id="home-stat-girls">33</span><span class="pw-stat-label">Girls Co-Op roster</span></button>
-              <button type="button" onclick="switchTab('history')" class="pw-stat-card pw-stat-gold"><span class="pw-stat-value">18</span><span class="pw-stat-label">100-win club</span></button>
-              <button type="button" onclick="switchTab('youth')" class="pw-stat-card pw-stat-green"><span class="pw-stat-value">$0</span><span class="pw-stat-label">Youth program cost</span></button>
+            <div class="pw-stat-strip" aria-label="Program at a glance">
+              <button type="button" onclick="switchTab('varsity')" class="pw-stat-item"><span class="pw-stat-value" id="home-stat-varsity">51</span><span class="pw-stat-label">Boys Roster</span></button>
+              <button type="button" onclick="switchTab('girls')" class="pw-stat-item"><span class="pw-stat-value" id="home-stat-girls">33</span><span class="pw-stat-label">Girls Co-Op</span></button>
+              <button type="button" onclick="switchTab('history')" class="pw-stat-item"><span class="pw-stat-value">18</span><span class="pw-stat-label">100-Win Club</span></button>
+              <button type="button" onclick="switchTab('youth')" class="pw-stat-item"><span class="pw-stat-value">$0</span><span class="pw-stat-label">Youth Cost</span></button>
             </div>
           </div>
           <div class="pw-hero-aside">
             <div class="pw-match-panel">
-              <div class="pw-panel-heading"><span class="pw-panel-live"><i></i> MAT PULSE</span><span class="pw-panel-season season-label">2026–27</span></div>
+              <div class="pw-panel-heading"><span class="pw-panel-live"><i></i> MATCHDAY</span><span class="pw-panel-season season-label">2026–27</span></div>
               <div class="pw-panel-result">
                 <div class="pw-panel-label">LATEST RESULT</div>
                 <div id="hero-last-title" class="pw-panel-opponent">Dec 10 • Saratoga Springs</div>
                 <div id="hero-last-result" class="pw-panel-score">W 46–23</div>
                 <div id="hero-last-overall" class="pw-panel-record">6–2 Overall • 3–0 Suburban Council</div>
-                <a id="hero-boxscore-link" href="#scoreboard" onclick="switchTab('scoreboard'); return false;" class="pw-panel-link">View match details <span aria-hidden="true">↗</span></a>
+                <a id="hero-boxscore-link" href="#scoreboard" onclick="switchTab('scoreboard'); return false;" class="pw-panel-link">Full box score <span aria-hidden="true">→</span></a>
               </div>
               <div class="pw-panel-next">
                 <div class="pw-next-top"><span id="hero-next-label" class="pw-panel-label">UP NEXT</span><span id="hero-next-countdown" class="pw-countdown">Schedule</span></div>
                 <div id="hero-next-date" class="pw-next-date">Upcoming event</div>
                 <div id="hero-next-sub" class="pw-next-sub">Check the schedule for venue and start time.</div>
               </div>
-              <div class="pw-panel-spotlight"><div class="pw-panel-label">PATRIOT SPOTLIGHT</div><div id="home-spotlight-athletes" class="pw-spotlight-list"><span>Featured athletes load with the season data.</span></div></div>
-            </div>
-            <div class="pw-hero-search">
-              <label for="global-profile-search">Find a wrestler, alum or school record</label>
-              <div class="pw-search-field"><span aria-hidden="true">⌕</span><input id="global-profile-search" type="search" oninput="renderGlobalSearchResults()" autocomplete="off" placeholder="Search names, profiles, and champions…"/><kbd>/</kbd></div>
-              <div id="global-search-results" class="hidden pw-search-results"></div>
-              <p>Tip: press <kbd>Ctrl K</kbd> anywhere to jump to a page or profile.</p>
+              <div class="pw-panel-spotlight"><div class="pw-panel-label">SPOTLIGHT</div><div id="home-spotlight-athletes" class="pw-spotlight-list"><span>Featured athletes load with the season data.</span></div></div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Condensed Home Body: Core Programs + Announcements + Quick Tab Jumps + Support -->
-      <div class="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8 py-5 lg:py-8 space-y-6 lg:space-y-8">
+      <!-- Streamlined Home Body -->
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 lg:py-14 space-y-12 lg:space-y-16">
 
         <!-- Core Program Pathway -->
-        <div class="space-y-4">
+        <div class="space-y-6">
           <div class="flex flex-wrap items-end justify-between gap-3">
             <div>
-              <span class="text-xs font-bold uppercase tracking-widest text-red-400">One City • Youth through Varsity &amp; Girls</span>
-              <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase text-white">Schenectady Wrestling Program</h2>
-            </div>
-            <div class="flex flex-wrap gap-2">
-              <button type="button" onclick="switchTab('news')" class="rounded-lg border border-blue-500/40 bg-blue-500/15 px-3 py-1.5 text-[11px] font-bold uppercase text-blue-200 hover:bg-blue-500/25 transition">News &amp; Milestones &rarr;</button>
-              <button type="button" onclick="switchTab('heritage')" class="rounded-lg border border-amber-500/40 bg-amber-500/15 px-3 py-1.5 text-[11px] font-bold uppercase text-amber-200 hover:bg-amber-500/25 transition">School Heritage &rarr;</button>
-              <button type="button" onclick="switchTab('links')" class="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-[11px] font-bold uppercase text-slate-200 hover:border-slate-500 transition">Official Links &rarr;</button>
+              <span class="pw-section-kicker">Programs</span>
+              <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase text-white mt-1">One City. Every Level.</h2>
             </div>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3.5">
-            <!-- 01 Youth -->
-            <div class="glass-card glass-card-hover rounded-2xl p-4 flex flex-col justify-between border-t-4 border-t-emerald-400">
-              <div class="space-y-1.5">
-                <div class="flex items-center justify-between">
-                  <span class="font-display text-2xl font-bold text-emerald-400/70">01</span>
-                  <span class="rounded bg-emerald-500/20 px-2 py-0.5 text-[10px] font-extrabold uppercase text-emerald-300">100% Free</span>
-                </div>
-                <h3 class="font-display text-2xl font-bold uppercase text-white leading-tight">Youth (1–6)</h3>
-                <p class="text-xs text-slate-400 leading-relaxed">Zero-cost SCSD foundation. Balance, teamwork &amp; fundamentals.</p>
-              </div>
-              <button type="button" onclick="switchTab('youth')" class="mt-3 w-full rounded-xl bg-emerald-600/25 border border-emerald-500/40 py-2 text-xs font-bold uppercase text-emerald-200 hover:bg-emerald-600 hover:text-white transition">Register Free &rarr;</button>
-            </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <button type="button" onclick="switchTab('youth')" class="pw-program-tile">
+              <div class="pw-tile-top"><span class="pw-tile-tag pw-tag-green">100% Free</span></div>
+              <h3 class="pw-tile-title">Youth (Grades 1–6)</h3>
+              <p class="pw-tile-copy">Zero-cost SCSD foundation focused on balance, effort, and fundamentals.</p>
+              <span class="pw-tile-cta">Register Free &rarr;</span>
+            </button>
 
-            <!-- 02 Varsity & JV Hub -->
-            <div class="glass-card glass-card-hover rounded-2xl p-4 flex flex-col justify-between border-t-4 border-t-red-600">
-              <div class="space-y-1.5">
-                <div class="flex items-center justify-between">
-                  <span class="font-display text-2xl font-bold text-red-500/80">02</span>
-                  <span id="home-varsity-rec-badge" class="rounded bg-emerald-500/20 px-2 py-0.5 text-[10px] font-extrabold uppercase text-emerald-300">6-2 Overall</span>
-                </div>
-                <h3 class="font-display text-2xl font-bold uppercase text-white leading-tight">Varsity &amp; JV Hub</h3>
-                <p class="text-xs text-slate-400 leading-relaxed">51 Varsity &amp; JV boys, live duals, stats &amp; 20-year archive.</p>
-              </div>
-              <button type="button" onclick="switchTab('varsity')" class="mt-3 w-full rounded-xl bg-red-600 py-2 text-xs font-extrabold uppercase text-white hover:bg-red-500 transition">Varsity &amp; JV Hub &rarr;</button>
-            </div>
+            <button type="button" onclick="switchTab('varsity')" class="pw-program-tile">
+              <div class="pw-tile-top"><span id="home-varsity-rec-badge" class="pw-tile-tag pw-tag-red">6–2 Overall</span></div>
+              <h3 class="pw-tile-title">Boys Varsity &amp; JV</h3>
+              <p class="pw-tile-copy">51 wrestlers, live duals, individual stats, and a 20-year archive.</p>
+              <span class="pw-tile-cta">View Roster &rarr;</span>
+            </button>
 
-            <!-- 03 Girls Co-Op -->
-            <div class="glass-card glass-card-hover rounded-2xl p-4 flex flex-col justify-between border-t-4 border-t-sky-400">
-              <div class="space-y-1.5">
-                <div class="flex items-center justify-between">
-                  <span class="font-display text-2xl font-bold text-sky-400/80">03</span>
-                  <span id="home-girls-rec-badge" class="rounded bg-sky-500/20 px-2 py-0.5 text-[10px] font-extrabold uppercase text-sky-300">2-1 Dual Meets</span>
-                </div>
-                <h3 class="font-display text-2xl font-bold uppercase text-white leading-tight">Girls Co-Op</h3>
-                <p class="text-xs text-slate-400 leading-relaxed">Niskayuna–Schenectady United. 33 athletes &amp; Section II contenders.</p>
-              </div>
-              <button type="button" onclick="switchTab('girls')" class="mt-3 w-full rounded-xl bg-sky-600/30 border border-sky-400/50 py-2 text-xs font-bold uppercase text-sky-200 hover:bg-sky-600 hover:text-white transition">Girls Hub &rarr;</button>
-            </div>
+            <button type="button" onclick="switchTab('girls')" class="pw-program-tile">
+              <div class="pw-tile-top"><span id="home-girls-rec-badge" class="pw-tile-tag pw-tag-blue">2–1 Duals</span></div>
+              <h3 class="pw-tile-title">Girls Co-Op</h3>
+              <p class="pw-tile-copy">Niskayuna–Schenectady United. 33 athletes and Section II contenders.</p>
+              <span class="pw-tile-cta">Girls Hub &rarr;</span>
+            </button>
 
-            <!-- 04 Hall of Champions -->
-            <div class="glass-card glass-card-hover rounded-2xl p-4 flex flex-col justify-between border-t-4 border-t-amber-400">
-              <div class="space-y-1.5">
-                <div class="flex items-center justify-between">
-                  <span class="font-display text-2xl font-bold text-amber-400/80">04</span>
-                  <span class="rounded bg-amber-500/20 px-2 py-0.5 text-[10px] font-extrabold uppercase text-amber-300">1959–2026</span>
-                </div>
-                <h3 class="font-display text-2xl font-bold uppercase text-white leading-tight">Hall of Champions</h3>
-                <p class="text-xs text-slate-400 leading-relaxed">9 Program Legends, 18 100-Win Club &amp; Electric City history.</p>
-              </div>
-              <button type="button" onclick="switchTab('history')" class="mt-3 w-full rounded-xl bg-amber-500/20 border border-amber-400/40 py-2 text-xs font-bold uppercase text-amber-200 hover:bg-amber-500 hover:text-slate-950 transition">Explore Legends &rarr;</button>
-            </div>
+            <button type="button" onclick="switchTab('history')" class="pw-program-tile">
+              <div class="pw-tile-top"><span class="pw-tile-tag pw-tag-gold">1959–2026</span></div>
+              <h3 class="pw-tile-title">Hall of Champions</h3>
+              <p class="pw-tile-copy">State champions, 100-win club members, and Electric City history.</p>
+              <span class="pw-tile-cta">Explore Legends &rarr;</span>
+            </button>
           </div>
         </div>
 
         <!-- Live Coach Announcements -->
-        <div class="space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="space-y-5">
+          <div class="flex flex-wrap items-end justify-between gap-3">
             <div>
-              <span class="text-xs font-bold uppercase tracking-widest text-red-400">Patriot Mat Wire</span>
-              <h2 class="font-display text-2xl sm:text-3xl font-bold uppercase text-white">Latest Program Announcements</h2>
+              <span class="pw-section-kicker">Updates</span>
+              <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase text-white mt-1">Latest Announcements</h2>
             </div>
-            <button type="button" onclick="switchTab('news')" class="rounded-lg border border-blue-500/40 bg-blue-500/15 px-3 py-1.5 text-[11px] font-extrabold uppercase text-blue-200 hover:bg-blue-500/25 transition">Full News Wire &amp; Alerts &rarr;</button>
+            <button type="button" onclick="switchTab('news')" class="pw-text-link">All news &amp; alerts &rarr;</button>
           </div>
-          <div id="announcements-grid" class="grid grid-cols-1 md:grid-cols-3 gap-3.5"></div>
+          <div id="announcements-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
         </div>
 
-        <!-- Compact Support Callout -->
-        <div class="flex rounded-2xl border border-amber-500/30 bg-gradient-to-r from-red-950/80 via-slate-900 to-amber-950/60 p-5 sm:p-6 flex-col md:flex-row items-start md:items-center justify-between gap-4">
-          <div class="space-y-1.5 max-w-2xl">
-            <span class="rounded-full bg-amber-500/20 border border-amber-400/40 px-3 py-0.5 text-[10px] font-extrabold uppercase tracking-widest text-amber-300">Honor the Grind • Fund the Finish</span>
-            <h2 class="font-display text-2xl sm:text-3xl font-bold uppercase text-white">From the Last Whistle to the Podium</h2>
-            <p class="text-xs text-slate-300">Your support powers the End-of-Season Banquet, Senior Night &amp; 100-Win tributes, Sectionals &amp; States travel, postseason meals, and summer camps.</p>
+        <!-- Refined Support Callout -->
+        <div class="pw-support-banner">
+          <div class="space-y-2 max-w-2xl">
+            <span class="pw-section-kicker">Booster Club &amp; Pin-a-Thon</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase text-white">Back Schenectady Wrestling</h2>
+            <p class="text-sm text-slate-300 leading-relaxed">100% of your gift supports Free Youth Wrestling, Senior Night, Sectionals &amp; States travel, postseason meals, and summer mat time.</p>
           </div>
-          <button type="button" onclick="openDonate('boys')" class="shrink-0 rounded-xl bg-gradient-to-r from-red-600 to-amber-500 px-5 py-3 text-xs font-extrabold uppercase tracking-wider text-white shadow-xl hover:from-red-500 hover:to-amber-400 transition">
-            Support Patriots Wrestling &rarr;
+          <button type="button" onclick="openDonate('boys')" class="pw-button pw-button-primary shrink-0">
+            Support the Program <span aria-hidden="true">→</span>
           </button>
         </div>
       </div>
@@ -3952,11 +3915,15 @@
   <!-- ========================================================= -->
   <!-- FOOTER                                                    -->
   <!-- ========================================================= -->
-  <footer class="border-t border-slate-800/90 bg-slate-950/95 mt-12 pb-24 lg:pb-0">
+  <footer class="border-t border-slate-800/80 bg-slate-950/95 mt-16 pb-24 lg:pb-0">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 grid grid-cols-1 md:grid-cols-3 gap-8 text-xs">
-      <div class="space-y-2">
+      <div class="space-y-2.5">
         <div onclick="handleCoachSecretTap()" class="font-display text-2xl font-bold uppercase text-white cursor-default select-none">Schenectady <span class="text-red-500">Wrestling</span></div>
         <p class="text-slate-400 leading-relaxed">Pat Riley Sports Center • 1445 The Plaza, Schenectady, NY 12308.<br />Section II • Class A • Suburban Council.</p>
+        <div class="flex flex-wrap items-center gap-2.5 pt-1">
+          <span id="live-sync-status" class="pw-freshness is-pending" role="status" aria-live="polite">CNY feed verified</span>
+          <a href="mailto:languishc@schenectadyschools.org?subject=Schenectady%20Wrestling%20Data%20Correction" class="text-[11px] font-medium text-slate-400 hover:text-white underline-offset-2 hover:underline">Report data correction</a>
+        </div>
       </div>
       <div class="space-y-2">
         <div class="font-bold uppercase tracking-wider text-slate-200">Program Hub</div>

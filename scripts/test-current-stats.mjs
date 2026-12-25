@@ -65,7 +65,7 @@ assert.doesNotMatch(app, /14922162|8223880-thomas-chickanis|2Oydn7VC6PcaQeDI/);
 assert.match(html, /4TH @ Thomas Chickanis \(123\.5 pts\).*JV 4TH @ Niskayuna \(145 pts\)/);
 assert.doesNotMatch(html, /8TH @ Thomas Chickanis \(78 pts|JV 3RD @ Niskayuna \(123\.5 pts/);
 assert.match(html, /Malek Fittahey \(11–1\)/);
-assert.match(serviceWorker, /CACHE_PREFIX}v103/);
+assert.match(serviceWorker, /CACHE_PREFIX}v104/);
 assert.match(app, /snapshotDateLabel = hasStamp .* : 'date unavailable'/);
 assert.match(app, /No verified source timestamp is available/);
 
