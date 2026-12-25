@@ -59,7 +59,7 @@ function normalizeMethod(raw) {
   if (/tech|tf/.test(s)) return 'TF';
   if (/maj|md/.test(s)) return 'MD';
   if (/inj|def|dq/.test(s)) return 'INJ';
-  return 'DEC';
+  return 'UNK';
 }
 
 function isPatriotTeam(str) {
@@ -87,19 +87,19 @@ function extractDate(text) {
   if (mdy) return mdy[1];
   const mon = text.match(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+\d{1,2},?\s+20\d{2}\b/i);
   if (mon) return mon[0];
-  return new Date().toISOString().slice(0, 10);
+  return null;
 }
 
 function extractDualScore(text) {
-  // Match patterns like "Schenectady 48, Colonie 24" or "Schenectady 48 - Colonie 24"
-  const pat1 = /\b(Schenectady(?:\s+Patriots)?|Niskayuna[-\s]Schenectady)\s+(\d{1,2})\s*[,–\-]\s*([A-Z][A-Za-z0-9 .'\-]{2,35}?)\s+(\d{1,2})\b/i;
+  // Match patterns like "NISKAYUNA-SCHENECTADY 43 AVERILL PARK 20" or "Schenectady 48, Colonie 24"
+  const pat1 = /\b(Schenectady(?:\s+Patriots)?|Niskayuna[-\s]Schenectady)\s+(\d{1,2})\s*(?:[,–\-]\s*|\s+)([A-Za-z][A-Za-z0-9 .'\-]{2,35}?)\s+(\d{1,2})\b/i;
   const m1 = text.match(pat1);
   if (m1) {
     const us = parseInt(m1[2], 10);
     const opp = parseInt(m1[4], 10);
     return { opponent: m1[3].trim(), teamScore: us, oppScore: opp, result: `${us >= opp ? 'W' : 'L'} ${us}–${opp}` };
   }
-  const pat2 = /\b([A-Z][A-Za-z0-9 .'\-]{2,35}?)\s+(\d{1,2})\s*[,–\-]\s*(Schenectady(?:\s+Patriots)?|Niskayuna[-\s]Schenectady)\s+(\d{1,2})\b/i;
+  const pat2 = /\b([A-Za-z][A-Za-z0-9 .'\-]{2,35}?)\s+(\d{1,2})\s*(?:[,–\-]\s*|\s+)(Schenectady(?:\s+Patriots)?|Niskayuna[-\s]Schenectady)\s+(\d{1,2})\b/i;
   const m2 = text.match(pat2);
   if (m2) {
     const opp = parseInt(m2[2], 10);
@@ -114,37 +114,80 @@ function parseUniversalBoxScoreLines(lines, division, eventTitle, dateStr, sourc
   const seen = new Set();
   let currentWeight = '';
 
-  const boutRegex = /^(?:(\d{2,3})\s*(?:lbs?\.?|#)?\s*[:|\-–]?\s*)?([A-Z][A-Za-z'.\-]+(?:\s+[A-Z][A-Za-z'.\-]+){0,3})(?:\s*\(([^)]+)\))?\s+(?:over|def\.?|pinned|pin|beat|won by (?:fall|pin|forfeit|tech(?:nical)? fall|maj(?:or)? dec(?:ision)?|dec(?:ision)?) over)\s+([A-Z][A-Za-z'.\-]+(?:\s+[A-Z][A-Za-z'.\-]+){0,3})(?:\s*\(([^)]+)\))?(?:.*?\(([^)]+)\)|\s+(Fall|Pin|TF|Tech Fall|MD|Maj\.? Dec\.?|Dec\.?|Forf\.?|For\.?|Inj\.?)\s*([0-9:\-–]+(?:\s*\([^)]+\))?)?)?/i;
+  // Supports CNY Wrestling ("110 Hannah Eggert (Niskayuna-Schenectady) pin Gabriella Cavaretta (Averill Park) 1:52",
+  // "120 Alexcya Polk (Niskayuna-Schenectady) tf Abby Reynolds (Averill Park) 10-0",
+  // "145 Natalie Neil (Niskayuna-Schenectady) fft"), FloWrestling, Trackwrestling, and USA Bracketing lines.
+  const verbPattern = '(?:won by (?:fall|pin|forfeit|tech(?:nical)? fall|maj(?:or)? dec(?:ision)?|dec(?:ision)?) over|tech(?:nical)?\\s*fall|maj(?:or)?\\.?\\s*dec\\.?|inj(?:ury)?\\.?\\s*def\\.?|pinned|pin|fall|tf|md|maj\\.?|dec\\.?|def\\.?|over|beat|dq)';
+  const boutRegex = new RegExp(
+    '^(?:(\\d{2,3})\\s*(?:lbs?\\.?|#)?\\s*[:|\\-–\\t]?\\s*)?' +
+    '([A-Za-z][A-Za-z\'.\\-]+(?:\\s+[A-Za-z][A-Za-z\'.\\-]+){0,3})(?:\\s*\\(([^)]+)\\))?' +
+    '\\s+(' + verbPattern + ')\\s+' +
+    '([A-Za-z][A-Za-z\'.\\-]+(?:\\s+[A-Za-z][A-Za-z\'.\\-]+){0,3})(?:\\s*\\(([^)]+)\\))?' +
+    '(?:\\s*(.*))?$',
+    'i'
+  );
+  const forfeitRegex = /^(?:(\d{2,3})\s*(?:lbs?\.?|#)?\s*[:|\-–\t]?\s*)?([A-Za-z][A-Za-z'.\-]+(?:\s+[A-Za-z][A-Za-z'.\-]+){0,3})(?:\s*\(([^)]+)\))?\s+(?:won\s+by\s+)?(forfeit|forf\.?|fft|for\.?)\b/i;
 
-  for (const line of lines) {
+  for (const rawLine of lines) {
+    const line = String(rawLine || '').replace(/^[•*\s|]+/, '').replace(/\s*\|\s*/g, ' ').replace(/\s+/g, ' ').trim();
+    if (!line || /\bno match\b/i.test(line)) continue;
+
     const wtHeading = line.match(/^(?:Weight\s*)?(\d{2,3})\s*(?:lbs?\.?)?$/i);
     if (wtHeading) {
       currentWeight = wtHeading[1];
       continue;
     }
 
+    // 1. Check forfeit line first (e.g. "145 Natalie Neil (Niskayuna-Schenectady) fft")
+    const fm = line.match(forfeitRegex);
+    if (fm && !/\b(?:over|def|pin|tf|dec|md|maj)\b/i.test(line)) {
+      const fWeight = fm[1] || currentWeight || '';
+      const fWinner = (fm[2] || '').trim();
+      const fSchool = (fm[3] || '').trim();
+      if (fSchool && !isPatriotTeam(fSchool)) continue;
+      if (fWinner.length >= 3) {
+        const fKey = `${fWeight}|${fWinner.toLowerCase()}|forfeit|w`;
+        if (!seen.has(fKey)) {
+          seen.add(fKey);
+          bouts.push({
+            division: division === 'girls' ? 'girls' : (division === 'jv' ? 'jv' : 'varsity'),
+            wrestler: fWinner,
+            date: dateStr,
+            weight: fWeight,
+            result: 'W',
+            opponent: 'Forfeit',
+            school: '',
+            method: 'FFT',
+            score: 'Forfeit',
+            event: eventTitle,
+            boxScoreUrl: sourceUrl
+          });
+        }
+      }
+      continue;
+    }
+
+    // 2. Standard bout line
     const m = line.match(boutRegex);
     if (!m) continue;
 
     const weight = m[1] || currentWeight || '';
     const winner = (m[2] || '').trim();
     const winnerSchool = (m[3] || '').trim();
-    const loser = (m[4] || '').trim();
-    const loserSchool = (m[5] || '').trim();
-    const parenDetail = (m[6] || '').trim();
-    const inlineMethod = (m[7] || '').trim();
-    const inlineScore = (m[8] || '').trim();
+    const verb = (m[4] || '').trim();
+    const loser = (m[5] || '').trim();
+    const loserSchool = (m[6] || '').trim();
+    const tail = (m[7] || '').trim();
 
-    // Keep bout if either school matches Schenectady/Niskayuna-Schenectady, or if no schools are listed (dual meet box score)
     const winIsPatriot = isPatriotTeam(winnerSchool);
     const loseIsPatriot = isPatriotTeam(loserSchool);
     const hasSchools = Boolean(winnerSchool || loserSchool);
     if (hasSchools && !winIsPatriot && !loseIsPatriot) continue;
 
-    const detail = parenDetail || `${inlineMethod} ${inlineScore}`.trim();
-    const method = normalizeMethod(detail || line);
-    const scoreMatch = detail.match(/(\d{1,2}:\d{2}|\d{1,2}\s*[-–]\s*\d{1,2})/);
-    const score = scoreMatch ? scoreMatch[1] : (method === 'FFT' ? 'Forfeit' : '');
+    const method = normalizeMethod(`${verb} ${tail}`);
+    const scoreMatch = tail.match(/(\d{0,2}:\d{2}|\d{1,2}\s*[-–]\s*\d{1,2})/);
+    let score = scoreMatch ? scoreMatch[1] : (method === 'FFT' ? 'Forfeit' : '');
+    if (score.startsWith(':')) score = '0' + score;
 
     const result = loseIsPatriot && !winIsPatriot ? 'L' : 'W';
     const wrestler = result === 'W' ? winner : loser;
@@ -269,9 +312,11 @@ export default async function handler(req) {
   const division = String(body.division || 'varsity').toLowerCase();
   let parsedUrl;
   try {
-    parsedUrl = new URL(rawUrl);
+    const normalizedInput = /^https?:\/\//i.test(rawUrl) ? rawUrl : ('https://' + rawUrl);
+    parsedUrl = new URL(normalizedInput);
+    if (parsedUrl.protocol === 'http:') parsedUrl.protocol = 'https:';
   } catch (_) {
-    return new Response(JSON.stringify({ ok: false, error: 'Enter a valid https:// results URL.' }), { status: 400, headers });
+    return new Response(JSON.stringify({ ok: false, error: 'Enter a valid results URL from CNY Wrestling, FloWrestling, Trackwrestling, or USA Bracketing.' }), { status: 400, headers });
   }
 
   if (parsedUrl.protocol !== 'https:' || !ALLOWED_HOSTS.has(parsedUrl.hostname.toLowerCase())) {
@@ -325,9 +370,11 @@ export default async function handler(req) {
       dual,
       boutCount: bouts.length,
       bouts,
-      warning: bouts.length === 0
-        ? `${provider} loaded, but the bracket/box score is rendered dynamically via JavaScript. Open the link, press Ctrl+A → Ctrl+C, and paste into the fallback box below to parse all bouts instantly.`
-        : ''
+      warning: !dateStr
+        ? 'Event date was not found in the source. The imported rows are undated and must be assigned a verified event date before publishing.'
+        : (bouts.length === 0
+          ? `${provider} loaded, but the bracket/box score is rendered dynamically via JavaScript. Open the link, press Ctrl+A → Ctrl+C, and paste into the fallback box below to parse all bouts instantly.`
+          : '')
     }), { status: 200, headers });
   } catch (err) {
     return new Response(JSON.stringify({

@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "season": "2026-27",
+  "generatedAt": "2026-12-25",
+  "policy": {
+    "noLiveFeeds": true,
+    "unknownDate": "block-publish-until-verified",
+    "unknownMethod": "retain-as-unknown",
+    "freestyleClassification": "explicit-season-and-style-required",
+    "girlsFreestyle": {
+      "inSeason": "girls-in-season-freestyle",
+      "offSeason": "girls-offseason-freestyle"
+    }
+  },
+  "datasets": [
+    {
+      "id": "boys-roster",
+      "label": "Boys roster and records",
+      "path": "/data/active-roster-stats-2026-12-21.json",
+      "verifiedAt": "2026-12-21",
+      "verification": "source snapshot; coach review required",
+      "source": "https://www.cnywrestling.com/ii/teams/?id=0258"
+    },
+    {
+      "id": "girls-roster",
+      "label": "Girls co-op roster and records",
+      "path": "/data/active-roster-stats-2026-12-21.json",
+      "verifiedAt": "2026-12-21",
+      "verification": "source snapshot; coach review required",
+      "source": "https://www.cnywrestling.com/ii/teams/?id=0931"
+    },
+    {
+      "id": "career-archive",
+      "label": "Career history archive",
+      "path": "/data/wrestler-career-history.json",
+      "verifiedAt": "2026-12-13",
+      "verification": "cached profiles; incomplete archive"
+    },
+    {
+      "id": "news",
+      "label": "News articles",
+      "path": "/data/news-latest.json",
+      "verifiedAt": "unknown",
+      "verification": "publication dates are article-level; no verified feed refresh"
+    },
+    {
+      "id": "season-updates",
+      "label": "Season match ledger",
+      "path": "/data/season-updates.json",
+      "verifiedAt": "manual",
+      "verification": "coach-imported; reconcile against original event results"
+    }
+  ]
+}

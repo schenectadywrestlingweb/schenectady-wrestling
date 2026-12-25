@@ -29,8 +29,8 @@ const findRecord = (rows, name) => rows.find(r => r.name === name);
 assert.equal(findRecord(boys, 'Chattergoon, Kelvin')?.record, '8-3');
 assert.equal(findRecord(boys, "Deere, Ja'son")?.record, '7-4');
 assert.equal(findRecord(boys, 'Fittahey, Malek')?.record, '11-1');
-assert.equal(findRecord(girls, 'Erikson, Amy')?.record, '9-0');
-assert.equal(findRecord(girls, 'Brown, Davia')?.record, '8-1');
+assert.equal(findRecord(girls, 'Erikson, Amy')?.record, '9-1');
+assert.equal(findRecord(girls, 'Brown, Davia')?.record, '9-1');
 assert.equal(findRecord(girls, 'Chisholm, Mia')?.weight, '145');
 
 function eventBoutCount(id) {
@@ -41,8 +41,9 @@ assert.equal(eventBoutCount('jv-nisky-1219'), 14, 'Niskayuna JV should contain 1
 assert.equal(eventBoutCount('girls-amsterdam-1220'), 65, 'Amsterdam girls should retain 65 bout rows');
 assert.equal(eventBoutCount('girls-holiday-headlocks-1218'), 65, 'Holiday Headlocks should retain 65 bout rows');
 assert.equal(eventBoutCount('jv-bspa-rr-1212'), 68, 'Ballston Spa JV should retain 68 bout rows');
+assert.equal(eventBoutCount('girls-averillpark-1222'), 12, 'Averill Park girls dual should contain 12 verified bout rows');
 
-assert.equal(snapshot.verifiedOn, '2026-12-21');
+assert.equal(snapshot.verifiedOn, '2026-12-24');
 assert.equal(snapshot.boysRoster.length, 51);
 assert.equal(snapshot.girlsRoster.length, 33);
 assert.equal(snapshot.eventStatistics.niskayunaJV.teamPlace, 4);
@@ -53,7 +54,7 @@ assert.equal(snapshot.eventStatistics.niskayunaJV.fallLeaders.find(x => x.name =
 assert.deepEqual(snapshot.teamRecords, {
   boysOverall: '6-2',
   boysSuburbanCouncil: '3-0',
-  girlsDual: '1-1'
+  girlsDual: '2-1'
 });
 assert.match(app, /Current CNY roster W-L is the source of truth/);
 assert.match(app, /loggedJvWins/);
@@ -64,8 +65,8 @@ assert.doesNotMatch(app, /14922162|8223880-thomas-chickanis|2Oydn7VC6PcaQeDI/);
 assert.match(html, /4TH @ Thomas Chickanis \(123\.5 pts\).*JV 4TH @ Niskayuna \(145 pts\)/);
 assert.doesNotMatch(html, /8TH @ Thomas Chickanis \(78 pts|JV 3RD @ Niskayuna \(123\.5 pts/);
 assert.match(html, /Malek Fittahey \(11–1\)/);
-assert.match(serviceWorker, /CACHE_PREFIX}v92/);
-assert.match(app, /snapshotDateLabel = hasStamp .* : 'Dec 21'/);
+assert.match(serviceWorker, /CACHE_PREFIX}v103/);
+assert.match(app, /snapshotDateLabel = hasStamp .* : 'Dec 24'/);
 assert.match(app, /exact refresh time was not retained/);
 
 console.log('Current stats integrity checks passed.');

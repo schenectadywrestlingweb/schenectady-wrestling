@@ -13,7 +13,7 @@
   "teamRecords": {
     "boysOverall": "6-2",
     "boysSuburbanCouncil": "3-0",
-    "girlsDual": "1-1"
+    "girlsDual": "2-1"
   },
   "boysRoster": [
     {
@@ -280,12 +280,12 @@
     },
     {
       "name": "Blair, Charlotte",
-      "record": "4-1",
+      "record": "5-1",
       "weight": "110"
     },
     {
       "name": "Brown, Davia",
-      "record": "8-1",
+      "record": "9-1",
       "weight": "140"
     },
     {
@@ -315,12 +315,12 @@
     },
     {
       "name": "Eggert, Hannah",
-      "record": "6-4",
+      "record": "7-4",
       "weight": "105"
     },
     {
       "name": "Erikson, Amy",
-      "record": "9-0",
+      "record": "9-1",
       "weight": "135"
     },
     {
@@ -340,7 +340,7 @@
     },
     {
       "name": "Hanton, Jade",
-      "record": "6-3",
+      "record": "7-3",
       "weight": "190"
     },
     {
@@ -350,7 +350,7 @@
     },
     {
       "name": "Meshkov, Eva",
-      "record": "0-0",
+      "record": "0-1",
       "weight": "135"
     },
     {
@@ -360,7 +360,7 @@
     },
     {
       "name": "Neil, Natalie",
-      "record": "4-2",
+      "record": "5-2",
       "weight": "145"
     },
     {
@@ -370,7 +370,7 @@
     },
     {
       "name": "Oppong, Caitlin",
-      "record": "1-3",
+      "record": "1-4",
       "weight": "170"
     },
     {
@@ -385,17 +385,17 @@
     },
     {
       "name": "Pigeon, Aaliyah",
-      "record": "7-2",
+      "record": "8-2",
       "weight": "130"
     },
     {
       "name": "Pigeon, Annabella",
-      "record": "7-3",
+      "record": "8-3",
       "weight": "115"
     },
     {
       "name": "Polk, Alexcya",
-      "record": "5-4",
+      "record": "6-4",
       "weight": "120"
     },
     {
@@ -405,7 +405,7 @@
     },
     {
       "name": "Riar, Mandeep",
-      "record": "4-5",
+      "record": "5-5",
       "weight": "170"
     },
     {
@@ -497,7 +497,7 @@
     "Current roster W-L is authoritative for active athletes. Bonus-method totals represent imported bout records only and may be incomplete where a provider has not exposed every bout.",
     "The long-term 35-profile historical career cache was last fully synced Dec. 13, 2026; it was not falsely marked as refreshed."
   ],
-  "verifiedOn": "2026-12-21",
+  "verifiedOn": "2026-12-24",
   "eventStatistics": {
     "niskayunaJV": {
       "event": "Niskayuna JV Tournament",

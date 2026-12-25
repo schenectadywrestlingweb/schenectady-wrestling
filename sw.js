@@ -1,9 +1,9 @@
-/* Schenectady Patriots Wrestling — Service Worker v102 (Ultra-Low-Credit Mode)
+/* Schenectady Patriots Wrestling — Service Worker v92 (Ultra-Low-Credit Mode)
    Network-first for HTML + data JSON + JS/CSS, cache-first for static media.
    Skips /api/ so coach on-demand imports never hit cache.
 */
 const CACHE_PREFIX = 'schenectady-wrestling-';
-const CACHE_NAME = `${CACHE_PREFIX}v102`;
+const CACHE_NAME = `${CACHE_PREFIX}v103`;
 const REQUIRED_ASSETS = ['/index.html', '/assets/css/patriots.css', '/assets/js/site-app.js'];
 const CORE_ASSETS = [
   '/',
@@ -12,12 +12,8 @@ const CORE_ASSETS = [
   '/assets/css/patriots.css',
   '/assets/js/site-app.js',
   '/assets/js/site-shell.js',
-  '/assets/js/patriots-gallery.js',
-  '/backend-config.js',
-  '/family-photos.html',
   '/data/wrestler-career-history.json',
   '/data/active-roster-stats-2026-12-21.json',
-  '/data/data-provenance.json',
   '/data/news-latest.json',
   '/manifest.json',
   '/icon-192.png',
