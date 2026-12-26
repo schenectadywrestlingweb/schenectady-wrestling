@@ -456,11 +456,15 @@
     function mergeConfig() {
       const saved = safeGet('scsd_wrestling_cfg_v2', null);
       if (saved && typeof saved === 'object') {
+        const bundledDataUpdated = window.SITE_CONFIG.dataUpdated || '';
         window.SITE_CONFIG = Object.assign({}, window.SITE_CONFIG, saved, {
           sheets: Object.assign({}, window.SITE_CONFIG.sheets, saved.sheets || {}),
           embeds: Object.assign({}, window.SITE_CONFIG.embeds, saved.embeds || {}),
           payments: Object.assign({}, window.SITE_CONFIG.payments, saved.payments || {})
         });
+        if (bundledDataUpdated && (!window.SITE_CONFIG.dataUpdated || String(window.SITE_CONFIG.dataUpdated) < String(bundledDataUpdated))) {
+          window.SITE_CONFIG.dataUpdated = bundledDataUpdated;
+        }
       }
     }
 
@@ -469,8 +473,8 @@
     // =========================================================
     const currentRosterStatsMeta = {
       season: "2026–27",
-      verifiedOn: "2026-12-24",
-      lastUpdatedLabel: "Dec 24, 2026",
+      verifiedOn: "2026-12-26",
+      lastUpdatedLabel: "Dec 26, 2026",
       source: "CNY Wrestling active team roster pages",
       boysUrl: "https://www.cnywrestling.com/ii/teams/?id=0258",
       girlsUrl: "https://www.cnywrestling.com/ii/teams/?id=0931",
