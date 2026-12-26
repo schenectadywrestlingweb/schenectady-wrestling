@@ -12472,6 +12472,7 @@ window.downloadVaultExport = downloadVaultExport;
         window.__calYear = parseInt(m[1], 10);
         window.__calMonth = parseInt(m[2], 10) - 1;
       }
+      window.__calUserTapped = Boolean(fromTap);
       window.__calSelectedDay = dateKey;
       renderSeasonCalendar();
       if (fromTap && window.innerWidth < 1024) {
@@ -12595,10 +12596,11 @@ window.downloadVaultExport = downloadVaultExport;
 
       // Pick default selected day inside current month (next upcoming date, else first event in month)
       var monthKeys = Object.keys(byDate).filter(function (k) { return k.indexOf(monthPrefix + '-') === 0; }).sort();
-      if (!window.__calSelectedDay || window.__calSelectedDay.indexOf(monthPrefix + '-') !== 0) {
+      if (!window.__calSelectedDay || window.__calSelectedDay.indexOf(monthPrefix + '-') !== 0 || (!window.__calUserTapped && !byDate[window.__calSelectedDay] && monthKeys.length)) {
         var nextKey = monthKeys.find(function (k) { return k >= todayKey; }) || monthKeys[0] || '';
         window.__calSelectedDay = nextKey;
       }
+      window.__calUserTapped = false;
       var selectedKey = window.__calSelectedDay;
 
       var firstDow = new Date(year, month, 1).getDay();
@@ -12606,7 +12608,7 @@ window.downloadVaultExport = downloadVaultExport;
       var cells = [];
 
       for (var blank = 0; blank < firstDow; blank++) {
-        cells.push('<div class="h-14 sm:h-16 rounded-lg bg-slate-950/30 border border-slate-900/60" aria-hidden="true"></div>');
+        cells.push('<div class="cal-day-empty" aria-hidden="true"></div>');
       }
 
       for (var d = 1; d <= daysInMonth; d++) {
@@ -12619,42 +12621,35 @@ window.downloadVaultExport = downloadVaultExport;
         var hasJv = dayEvs.some(function (e) { return e.team === 'jv'; });
         var hasGirls = dayEvs.some(function (e) { return e.team === 'girls'; });
 
-        var cellCls = 'cal-day-btn cursor-pointer h-14 sm:h-16 rounded-lg p-1.5 text-left transition flex flex-col justify-between border ';
-        if (isSel) cellCls += 'border-amber-400 bg-amber-500/15 ring-1 ring-amber-400/60';
-        else if (hasHome) cellCls += 'border-emerald-500/50 bg-emerald-950/25 hover:border-emerald-400';
-        else if (dayEvs.length) cellCls += 'border-slate-700 bg-slate-900/85 hover:border-amber-400/70';
-        else cellCls += 'border-slate-800/60 bg-slate-950/50 text-slate-500 hover:border-slate-600';
+        var cellCls = 'cal-day-btn';
+        if (dayEvs.length) cellCls += ' has-events';
+        if (hasHome) cellCls += ' is-home';
+        if (isSel) cellCls += ' is-selected';
 
         var dots = '';
+        if (hasHome) dots += '<span class="cal-home-tag" title="Home Meet">H</span>';
         if (hasBoys) dots += '<span class="h-2 w-2 rounded-full bg-red-500" title="Boys Varsity"></span>';
         if (hasJv) dots += '<span class="h-2 w-2 rounded-full bg-amber-400" title="Boys JV"></span>';
         if (hasGirls) dots += '<span class="h-2 w-2 rounded-full bg-sky-400" title="Girls Co-Op"></span>';
 
+        var extraBadge = dayEvs.length > 1
+          ? '<span class="cal-more-tag">+' + (dayEvs.length - 1) + '</span>'
+          : '';
         var miniLabel = dayEvs.length
-          ? '<div class="hidden sm:block text-[9px] font-bold leading-tight text-slate-200 truncate w-full">' + escapeHtml(dayEvs[0].title.replace(/^@\s*|^vs\.?\s*/i, '')) + '</div>'
+          ? '<div class="cal-day-mini"><span class="cal-day-mini-text">' + escapeHtml(dayEvs[0].title.replace(/^@\s*|^vs\.?\s*/i, '')) + '</span>' + extraBadge + '</div>'
           : '';
 
         cells.push(
           '<button type="button" data-cal-date="' + key + '" onclick="selectCalendarDay(\'' + key + '\', true)" class="' + cellCls + '" aria-pressed="' + (isSel ? 'true' : 'false') + '">' +
-            '<div class="flex items-center justify-between gap-1 w-full">' +
-              '<span class="text-xs font-extrabold ' + (isToday ? 'rounded bg-red-600 px-1 text-white' : (dayEvs.length ? 'text-white' : 'text-slate-500')) + '">' + d + '</span>' +
-              (dots ? '<span class="flex items-center gap-0.5">' + dots + '</span>' : '') +
+            '<div class="cal-day-top">' +
+              '<span class="text-xs font-extrabold ' + (isToday ? 'rounded bg-red-600 px-1.5 py-0.5 text-white leading-none' : (dayEvs.length ? 'text-white' : 'text-slate-500')) + '">' + d + '</span>' +
+              (dots ? '<span class="cal-day-dots">' + dots + '</span>' : '') +
             '</div>' +
             miniLabel +
           '</button>'
         );
       }
       grid.innerHTML = cells.join('');
-
-      if (!grid.dataset.calBound) {
-        grid.dataset.calBound = '1';
-        grid.addEventListener('click', function (ev) {
-          var btn = ev.target && ev.target.closest ? ev.target.closest('[data-cal-date]') : null;
-          if (!btn) return;
-          var dk = btn.getAttribute('data-cal-date');
-          if (dk && dk !== window.__calSelectedDay) selectCalendarDay(dk, true);
-        });
-      }
 
       // Render Selected Day Spotlight
       var selEvents = selectedKey ? (byDate[selectedKey] || []) : [];
@@ -12675,7 +12670,7 @@ window.downloadVaultExport = downloadVaultExport;
         return;
       }
 
-      var headerDate = selEvents[0].date || selectedKey;
+      var headerDate = formatCalendarDateHeading(selectedKey) || selEvents[0].date || selectedKey;
       detail.innerHTML =
         '<div class="flex items-center justify-between gap-2 border-b border-slate-800 pb-2">' +
           '<div>' +
