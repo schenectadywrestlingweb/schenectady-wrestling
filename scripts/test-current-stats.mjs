@@ -1,4 +1,4 @@
-import fs from 'node:fs';
+﻿import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 
@@ -64,8 +64,8 @@ assert.match(fs.readFileSync(path.join(root, 'README.txt'), 'utf8'), /Girls Co-O
 assert.doesNotMatch(app, /14922162|8223880-thomas-chickanis|2Oydn7VC6PcaQeDI/);
 assert.match(html, /4TH @ Thomas Chickanis \(123\.5 pts\).*JV 4TH @ Niskayuna \(145 pts\)/);
 assert.doesNotMatch(html, /8TH @ Thomas Chickanis \(78 pts|JV 3RD @ Niskayuna \(123\.5 pts/);
-assert.match(html, /Malek Fittahey \(11–1\)/);
-assert.match(serviceWorker, /CACHE_PREFIX}v105/);
+assert.match(html, /Malek Fittahey \(11â€“1\)/);
+assert.match(serviceWorker, /CACHE_PREFIX}v106/);
 assert.match(app, /snapshotDateLabel = hasStamp .* : 'date unavailable'/);
 assert.match(app, /No verified source timestamp is available/);
 

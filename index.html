@@ -665,7 +665,6 @@
     }
   </style>
   <link rel="stylesheet" href="/assets/css/patriots.css" />
-  <link rel="stylesheet" href="/assets/css/patriots-ux.css?v=105" />
 </head>
 <body class="arena-bg min-h-screen flex flex-col selection:bg-red-600 selection:text-white overflow-x-hidden">
 
@@ -704,23 +703,32 @@
         </div>
       </div>
       <nav class="pw-primary-nav" aria-label="Primary navigation">
-        <button type="button" data-nav="scores" onclick="switchTab('scoreboard')" class="nav-btn">Scores</button>
-        <button type="button" data-nav="teams" onclick="switchTab('varsity')" class="nav-btn">Teams</button>
-        <button type="button" data-nav="youth" onclick="switchTab('youth')" class="nav-btn">Youth</button>
-        <button type="button" data-nav="support" onclick="openDonate('boys')" class="nav-btn">Support</button>
-        <button type="button" data-nav="more" onclick="toggleMobileMenu()" class="nav-btn">More</button>
+        <button type="button" data-tab="home" onclick="switchTab('home')" class="nav-btn">Home</button>
+        <button type="button" data-tab="scoreboard" onclick="switchTab('scoreboard')" class="nav-btn">Scores &amp; Schedule</button>
+        <button type="button" data-tab="varsity" onclick="switchTab('varsity')" class="nav-btn">Varsity &amp; JV</button>
+        <button type="button" data-tab="girls" onclick="switchTab('girls')" class="nav-btn">Girls Co-Op</button>
+        <button type="button" data-tab="offseason" onclick="switchTab('offseason')" class="nav-btn">Off-Season</button>
+        <button type="button" data-tab="youth" onclick="switchTab('youth')" class="nav-btn">Youth 1–6</button>
+        <button type="button" data-tab="nutrition" onclick="switchTab('nutrition')" class="nav-btn">Fuel</button>
+        <button type="button" data-tab="strength" onclick="switchTab('strength')" class="nav-btn">Strength</button>
+        <button type="button" data-tab="history" onclick="switchTab('history')" class="nav-btn">Champions</button>
+        <button type="button" data-tab="media" onclick="switchTab('media')" class="nav-btn">Media</button>
+        <button type="button" data-tab="supporters" onclick="openSupportersPage()" class="nav-btn">Supporters</button>
+        <button type="button" data-tab="coaches" onclick="switchTab('coaches')" class="nav-btn">Coaches</button>
       </nav>
       <div id="mobile-quick-tabs" class="pw-mobile-quick" aria-label="Quick navigation">
-        <button type="button" data-nav="scores" onclick="switchTab('scoreboard')" class="mqtab-btn">Scores</button>
-        <button type="button" data-nav="teams" onclick="switchTab('varsity')" class="mqtab-btn">Teams</button>
-        <button type="button" data-nav="youth" onclick="switchTab('youth')" class="mqtab-btn">Youth</button>
-        <button type="button" data-nav="support" onclick="openDonate('boys')" class="mqtab-btn">Support</button>
-        <button type="button" data-nav="more" onclick="toggleMobileMenu()" class="mqtab-btn">More</button>
-      </div>
-      <div id="team-subnav" aria-label="Teams" hidden>
-        <button type="button" data-team="varsity" onclick="switchTab('varsity')">Boys</button>
-        <button type="button" data-team="girls" onclick="switchTab('girls')">Girls</button>
-        <button type="button" data-team="coaches" onclick="switchTab('coaches')">Coaches</button>
+        <button type="button" data-qtab="home" onclick="switchTab('home')" class="mqtab-btn">Home</button>
+        <button type="button" data-qtab="scoreboard" onclick="switchTab('scoreboard')" class="mqtab-btn">Scores</button>
+        <button type="button" data-qtab="varsity" onclick="switchTab('varsity')" class="mqtab-btn">Varsity</button>
+        <button type="button" data-qtab="girls" onclick="switchTab('girls')" class="mqtab-btn">Girls</button>
+        <button type="button" data-qtab="offseason" onclick="switchTab('offseason')" class="mqtab-btn">Off-Season</button>
+        <button type="button" data-qtab="youth" onclick="switchTab('youth')" class="mqtab-btn">Youth</button>
+        <button type="button" data-qtab="nutrition" onclick="switchTab('nutrition')" class="mqtab-btn">Fuel</button>
+        <button type="button" data-qtab="strength" onclick="switchTab('strength')" class="mqtab-btn">Strength</button>
+        <button type="button" data-qtab="history" onclick="switchTab('history')" class="mqtab-btn">Champions</button>
+        <button type="button" data-qtab="media" onclick="switchTab('media')" class="mqtab-btn">Media</button>
+        <button type="button" data-qtab="supporters" onclick="openSupportersPage()" class="mqtab-btn">Supporters</button>
+        <button type="button" data-qtab="coaches" onclick="switchTab('coaches')" class="mqtab-btn">Coaches</button>
       </div>
       <div id="mobile-menu" class="mobile-drawer" aria-label="All site sections">
         <div class="mobile-drawer-inner">
@@ -810,20 +818,6 @@
             <p class="pw-overline">THE OFFICIAL HOME OF PATRIOTS WRESTLING</p>
             <h1 id="home-hero-title">Electric City <em>Grit.</em> <br/>Patriot <span>Legacy.</span></h1>
             <p class="pw-hero-intro">One wrestling community. Every age and every pathway. Follow Schenectady Boys Varsity &amp; JV, the Niskayuna–Schenectady Girls Co-Op, and our <strong>100% free youth program for grades 1–6</strong> — all connected through the Electric City wrestling tradition.</p>
-            <div class="new-here">
-              <h2>New here? Youth wrestling is free</h2>
-              <details id="new-here-details" open><summary>Practice times &amp; where to go</summary>
-              <ul>
-                <li><b>Mon</b> boys: gr. 1–3 6:15–7, gr. 4–6 7–8 PM</li>
-                <li><b>Tue</b> girls, gr. 1–6: 6:45–8 PM</li>
-                <li><b>Thu</b> everyone: gr. 1–3 6:15–7, gr. 4–6 7–8 PM</li>
-                <li><b>Where:</b> Schenectady High wrestling room, Door #26 (park in the rear lot off McClellan St)</li>
-                <li><b>Bring:</b> clean sneakers, shorts, water bottle</li>
-              </ul>
-              </details>
-              <button type="button" onclick="switchTab('youth')">Sign up free →</button>
-            </div>
-            <p class="m-updated">Stats updated Dec 24, 2026 · <a href="mailto:languishc@schenectadyschools.org?subject=Schenectady%20Wrestling%20Data%20Correction">Report a correction</a></p>
             <div class="pw-hero-actions">
               <button type="button" onclick="switchTab('scoreboard')" class="pw-button pw-button-primary">Live Scoreboard <span aria-hidden="true">→</span></button>
               <button type="button" onclick="switchTab('youth')" class="pw-button pw-button-outline">Free Youth (1–6) <span aria-hidden="true">→</span></button>
@@ -4396,12 +4390,29 @@
   <!-- ========================================================= -->
   <!-- STICKY MOBILE BOTTOM APP NAVIGATION BAR                   -->
   <!-- ========================================================= -->
-  <nav id="mobile-bottom-nav" aria-label="Phone navigation">
-    <button type="button" data-nav="home" data-mtab="home" class="mnav-btn" onclick="switchTab('home')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg><span>Home</span></button>
-    <button type="button" data-nav="scores" data-mtab="scoreboard" class="mnav-btn" onclick="switchTab('scoreboard')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v15H4zM4 10h16M8 3v4M16 3v4"/></svg><span>Scores</span></button>
-    <button type="button" data-nav="teams" data-mtab="varsity" class="mnav-btn" onclick="switchTab('varsity')"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6M16 5a3 3 0 010 6M17 14c3 0 4 3 4 6"/></svg><span>Teams</span></button>
-    <button type="button" data-nav="youth" data-mtab="youth" class="mnav-btn" onclick="switchTab('youth')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z"/></svg><span>Youth</span></button>
-    <button type="button" data-nav="more" onclick="toggleMobileMenu()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>More</span></button>
+  <nav id="mobile-bottom-nav" aria-label="Mobile Bottom Navigation" class="lg:hidden fixed bottom-0 inset-x-0 z-40 border-t border-slate-800/95 bg-slate-950/95 backdrop-blur-md mobile-safe-pb">
+    <div class="grid grid-cols-5 text-[10px] font-bold uppercase tracking-wider">
+      <button type="button" data-mtab="home" onclick="switchTab('home')" class="mnav-btn flex flex-col items-center justify-center py-2 gap-0.5 text-red-400">
+        <span class="text-base leading-none">&#8962;</span>
+        <span>Home</span>
+      </button>
+      <button type="button" data-mtab="scoreboard" onclick="switchTab('scoreboard')" class="mnav-btn flex flex-col items-center justify-center py-2 gap-0.5 text-slate-400">
+        <span class="text-base leading-none">&#9733;</span>
+        <span>Scores</span>
+      </button>
+      <button type="button" data-mtab="varsity" onclick="switchTab('varsity')" class="mnav-btn flex flex-col items-center justify-center py-2 gap-0.5 text-slate-400">
+        <span class="text-base leading-none">&#9876;</span>
+        <span>Teams</span>
+      </button>
+      <button type="button" data-mtab="supporters" onclick="openSupportersPage()" class="mnav-btn flex flex-col items-center justify-center py-2 gap-0.5 text-emerald-400">
+        <span class="text-base leading-none">&#127942;</span>
+        <span>Supporters</span>
+      </button>
+      <button type="button" onclick="toggleMobileMenu()" class="flex flex-col items-center justify-center py-2 gap-0.5 text-slate-400 hover:text-white">
+        <span class="text-base leading-none">&#9776;</span>
+        <span>Menu</span>
+      </button>
+    </div>
   </nav>
 
   <!-- Post-Match Share Result Graphic Modal -->
@@ -4513,18 +4524,5 @@
     @media (prefers-reduced-motion: reduce) { .way-card, #mobile-quick-tabs { transition: none; } .way-card:hover { transform: none; } }
   </style>
   <script src="/assets/js/site-shell.js"></script>
-  <script src="/assets/js/patriots-ux.js?v=105"></script>
-
-    <!-- Sticky mobile quick actions (v100) -->
-    <div id="mobile-sticky-actions" class="fixed bottom-0 inset-x-0 z-40 md:hidden pointer-events-none" aria-label="Quick actions">
-      <div class="mx-auto max-w-lg px-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pointer-events-auto">
-        <div class="flex gap-2 rounded-2xl border border-slate-700/80 bg-slate-950/95 backdrop-blur-md p-2 shadow-2xl shadow-black/50">
-          <button type="button" onclick="switchTab('scoreboard')" class="flex-1 rounded-xl bg-red-600/90 py-2.5 text-[10px] font-extrabold uppercase tracking-wider text-white">Next Event</button>
-          <button type="button" onclick="switchTab('scoreboard'); setTimeout(function(){document.getElementById('season-calendar-panel')?.scrollIntoView({behavior:'smooth'});}, 200)" class="flex-1 rounded-xl border border-amber-500/40 bg-amber-500/15 py-2.5 text-[10px] font-extrabold uppercase tracking-wider text-amber-200">Calendar</button>
-          <button type="button" onclick="openDonate('boys')" class="flex-1 rounded-xl bg-gradient-to-r from-emerald-600 to-amber-500 py-2.5 text-[10px] font-extrabold uppercase tracking-wider text-white">Support</button>
-        </div>
-      </div>
-    </div>
-
 </body>
 </html>

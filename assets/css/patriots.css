@@ -935,14 +935,22 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
 }
 
 
-/* v100 — mobile sticky action bar clearance */
+/* Clean mobile bottom-bar clearance & iOS input zoom prevention */
 @media (max-width: 767px) {
   #main-content, main {
-    padding-bottom: 5.5rem;
+    padding-bottom: 5rem;
   }
-  #mobile-sticky-actions {
-    /* already fixed */
+  main input:not([type="checkbox"]):not([type="radio"]),
+  main select,
+  main textarea {
+    font-size: 16px;
   }
+}
+
+#live-sync-status.pw-freshness {
+  max-width: none;
+  overflow: visible;
+  flex: 0 0 auto;
 }
 
 /* Season calendar scrollbar */
