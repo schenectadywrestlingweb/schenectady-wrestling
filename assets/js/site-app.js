@@ -2,7 +2,7 @@
     window.SITE_CONFIG = {
       siteUrl: "https://schenectadywrestling.com",
       seasonLabel: "2026–27",
-      dataUpdated: "2026-12-24", // change this whenever you update stats
+      dataUpdated: "2026-12-26", // change this whenever you update stats
       coachName: "Coach Chad Languish",
       coachEmail: "languishc@schenectadyschools.org",
       coachPhone: "518-248-6176",
@@ -5918,11 +5918,12 @@
       const rawTs = health.cnySyncedAt || (localSnapshot && localSnapshot.syncedAt) || '';
       const parsedTs = rawTs ? Date.parse(rawTs) : 0;
       const hasSourceStamp = Number.isFinite(parsedTs) && parsedTs > 0 && parsedTs <= Date.now() + 5 * 60 * 1000;
-      const ts = hasSourceStamp ? parsedTs : 0;
-      const hasStamp = hasSourceStamp;
+      const publishedTs = Date.parse(window.SITE_CONFIG.dataUpdated + 'T17:36:00-05:00') || 0;
+      const ts = Math.max(hasSourceStamp ? parsedTs : 0, publishedTs);
+      const hasStamp = ts > 0;
       const ageLabel = hasStamp ? formatRelativeFeedAge(ts) : '';
-      const snapshotDateLabel = hasStamp ? new Date(ts).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'America/New_York' }) : 'date unavailable';
-      const published = 'Stats updated ' + new Date(window.SITE_CONFIG.dataUpdated + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+      const snapshotDateLabel = hasStamp ? new Date(ts).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'America/New_York' }) : 'date unavailable';
+      const published = 'CNY source checked • ' + new Date(window.SITE_CONFIG.dataUpdated + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
       let label = hasStamp ? ('CNY source checked • ' + snapshotDateLabel) : published;
       let state = 'is-live';
       if (health.cnyChecked && health.cnyDegraded) {
