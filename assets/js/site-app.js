@@ -6073,6 +6073,7 @@
     }
 
     function renderScoreboard() {
+      try { if (typeof renderSeasonCalendar === 'function') renderSeasonCalendar(); } catch (_) {}
       const feed = document.getElementById('scoreboard-feed');
       if (!feed) return;
       const allEvents = buildScoreboardEvents();
@@ -12395,23 +12396,49 @@ window.downloadVaultExport = downloadVaultExport;
     var CAL_MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
     var CAL_MONTH_MAP = { nov: 10, dec: 11, jan: 0, feb: 1, mar: 2 };
 
-    function parseCalendarDateKey(dateStr) {
+    function parseCalendarDateKeys(dateStr) {
       var s = String(dateStr || '');
-      var m = s.match(/(Nov|Dec|Jan|Feb|Mar)[a-z]*\.?\s+(\d{1,2})/i);
-      if (!m) return null;
-      var mo = CAL_MONTH_MAP[m[1].toLowerCase().slice(0, 3)];
-      if (typeof mo !== 'number') return null;
-      var day = parseInt(m[2], 10);
-      var year = mo >= 9 ? 2026 : 2027;
-      var mm = String(mo + 1).padStart(2, '0');
-      var dd = String(day).padStart(2, '0');
-      return { year: year, month: mo, day: day, key: year + '-' + mm + '-' + dd };
+      var re = /(Nov|Dec|Jan|Feb|Mar)[a-z]*\.?\s+(\d{1,2})/gi;
+      var out = [];
+      var seen = {};
+      var m;
+      while ((m = re.exec(s)) !== null) {
+        var mo = CAL_MONTH_MAP[m[1].toLowerCase().slice(0, 3)];
+        if (typeof mo !== 'number') continue;
+        var day = parseInt(m[2], 10);
+        var year = mo >= 9 ? 2026 : 2027;
+        var mm = String(mo + 1).padStart(2, '0');
+        var dd = String(day).padStart(2, '0');
+        var key = year + '-' + mm + '-' + dd;
+        if (!seen[key]) {
+          seen[key] = true;
+          out.push({ year: year, month: mo, day: day, key: key });
+        }
+      }
+      return out;
+    }
+
+    function parseCalendarDateKey(dateStr) {
+      var list = parseCalendarDateKeys(dateStr);
+      return list.length ? list[0] : null;
+    }
+
+    function formatCalendarDateHeading(dateKey) {
+      var m = String(dateKey || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (!m) return String(dateKey || '');
+      var dt = new Date(parseInt(m[1], 10), parseInt(m[2], 10) - 1, parseInt(m[3], 10));
+      try {
+        return dt.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+      } catch (_) {
+        return CAL_MONTH_NAMES[dt.getMonth()] + ' ' + dt.getDate() + ', ' + dt.getFullYear();
+      }
     }
 
     function filterSeasonCalendar(mode) {
-      window.__calFilter = mode || 'all';
+      var cleanMode = (mode === 'boys' || mode === 'girls') ? mode : 'all';
+      window.__calFilter = cleanMode;
       document.querySelectorAll('.cal-filter-btn').forEach(function (btn) {
-        var active = (btn.id === 'cal-filter-' + mode) || (mode === 'all' && btn.id === 'cal-filter-all');
+        var active = (btn.id === 'cal-filter-' + cleanMode);
         btn.className = active
           ? 'cal-filter-btn rounded-full bg-amber-500/20 border border-amber-400 px-3 py-1.5 text-[11px] font-extrabold uppercase text-amber-200'
           : 'cal-filter-btn rounded-full bg-slate-900 border border-slate-700 px-3 py-1.5 text-[11px] font-bold uppercase text-slate-300';
@@ -12438,25 +12465,45 @@ window.downloadVaultExport = downloadVaultExport;
       setCalendarMonth(y, m);
     }
 
-    function selectCalendarDay(dateKey) {
+    function selectCalendarDay(dateKey, fromTap) {
+      if (!dateKey) return;
+      var m = String(dateKey).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (m) {
+        window.__calYear = parseInt(m[1], 10);
+        window.__calMonth = parseInt(m[2], 10) - 1;
+      }
       window.__calSelectedDay = dateKey;
       renderSeasonCalendar();
+      if (fromTap && window.innerWidth < 1024) {
+        var detailEl = document.getElementById('season-calendar-day-detail');
+        if (detailEl && detailEl.scrollIntoView) {
+          try { detailEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (_) {}
+        }
+      }
     }
 
     function buildCalendarEvents() {
       var events = [];
+      function pushForDates(dateStr, baseObj) {
+        var keys = parseCalendarDateKeys(dateStr);
+        if (!keys.length) {
+          events.push(Object.assign({ dateKey: '' }, baseObj));
+          return;
+        }
+        keys.forEach(function (parsed) {
+          events.push(Object.assign({ dateKey: parsed.key }, baseObj));
+        });
+      }
       if (typeof varsitySchedule !== 'undefined' && Array.isArray(varsitySchedule)) {
         varsitySchedule.forEach(function (e) {
-          var parsed = parseCalendarDateKey(e.date);
-          events.push({
+          pushForDates(e.date, {
             team: 'boys',
             division: 'Boys Varsity',
             date: e.date || '',
-            dateKey: parsed ? parsed.key : '',
             time: e.time || '',
             title: e.opponent || e.event || 'Boys Event',
             venue: e.venue || '',
-            isHome: Boolean(e.home) || /Home|Pat Riley/i.test(String(e.venue || '')),
+            isHome: Boolean(e.home) || /Boys Home|Pat Riley/i.test(String(e.venue || '')),
             type: e.tag || e.type || 'Dual',
             status: (e.status === 'completed' || (e.result && /^[WL]|\d+(st|nd|rd|th)/i.test(String(e.result)))) ? 'completed' : 'upcoming',
             result: e.result || '',
@@ -12466,16 +12513,14 @@ window.downloadVaultExport = downloadVaultExport;
       }
       if (typeof jvSchedule !== 'undefined' && Array.isArray(jvSchedule)) {
         jvSchedule.forEach(function (e) {
-          var parsed = parseCalendarDateKey(e.date);
-          events.push({
+          pushForDates(e.date, {
             team: 'jv',
             division: 'Boys JV',
             date: e.date || '',
-            dateKey: parsed ? parsed.key : '',
             time: e.time || '',
             title: e.opponent || e.event || 'Boys JV Event',
             venue: e.venue || '',
-            isHome: Boolean(e.home) || /Home|Pat Riley/i.test(String(e.venue || '')),
+            isHome: Boolean(e.home) || /Boys Home|Pat Riley/i.test(String(e.venue || '')),
             type: e.tag || e.type || 'JV',
             status: (e.status === 'completed' || (e.result && /^[WL]|\d+\s*-\s*\d+|\d+(st|nd|rd|th)/i.test(String(e.result)))) ? 'completed' : 'upcoming',
             result: e.result || '',
@@ -12485,12 +12530,10 @@ window.downloadVaultExport = downloadVaultExport;
       }
       if (typeof girlsSchedule !== 'undefined' && Array.isArray(girlsSchedule)) {
         girlsSchedule.forEach(function (e) {
-          var parsed = parseCalendarDateKey(e.date);
-          events.push({
+          pushForDates(e.date, {
             team: 'girls',
             division: 'Girls Co-Op',
             date: e.date || '',
-            dateKey: parsed ? parsed.key : '',
             time: e.time || '',
             title: e.event || e.opponent || 'Girls Event',
             venue: e.venue || '',
@@ -12576,11 +12619,11 @@ window.downloadVaultExport = downloadVaultExport;
         var hasJv = dayEvs.some(function (e) { return e.team === 'jv'; });
         var hasGirls = dayEvs.some(function (e) { return e.team === 'girls'; });
 
-        var cellCls = 'h-14 sm:h-16 rounded-lg p-1.5 text-left transition flex flex-col justify-between border ';
+        var cellCls = 'cal-day-btn cursor-pointer h-14 sm:h-16 rounded-lg p-1.5 text-left transition flex flex-col justify-between border ';
         if (isSel) cellCls += 'border-amber-400 bg-amber-500/15 ring-1 ring-amber-400/60';
         else if (hasHome) cellCls += 'border-emerald-500/50 bg-emerald-950/25 hover:border-emerald-400';
         else if (dayEvs.length) cellCls += 'border-slate-700 bg-slate-900/85 hover:border-amber-400/70';
-        else cellCls += 'border-slate-800/60 bg-slate-950/50 text-slate-500';
+        else cellCls += 'border-slate-800/60 bg-slate-950/50 text-slate-500 hover:border-slate-600';
 
         var dots = '';
         if (hasBoys) dots += '<span class="h-2 w-2 rounded-full bg-red-500" title="Boys Varsity"></span>';
@@ -12588,11 +12631,11 @@ window.downloadVaultExport = downloadVaultExport;
         if (hasGirls) dots += '<span class="h-2 w-2 rounded-full bg-sky-400" title="Girls Co-Op"></span>';
 
         var miniLabel = dayEvs.length
-          ? '<div class="hidden sm:block text-[9px] font-bold leading-tight text-slate-200 truncate">' + escapeHtml(dayEvs[0].title.replace(/^@\s*|^vs\.?\s*/i, '')) + '</div>'
+          ? '<div class="hidden sm:block text-[9px] font-bold leading-tight text-slate-200 truncate w-full">' + escapeHtml(dayEvs[0].title.replace(/^@\s*|^vs\.?\s*/i, '')) + '</div>'
           : '';
 
         cells.push(
-          '<button type="button" onclick="selectCalendarDay(\'' + key + '\')" class="' + cellCls + '" aria-pressed="' + (isSel ? 'true' : 'false') + '">' +
+          '<button type="button" data-cal-date="' + key + '" onclick="selectCalendarDay(\'' + key + '\', true)" class="' + cellCls + '" aria-pressed="' + (isSel ? 'true' : 'false') + '">' +
             '<div class="flex items-center justify-between gap-1 w-full">' +
               '<span class="text-xs font-extrabold ' + (isToday ? 'rounded bg-red-600 px-1 text-white' : (dayEvs.length ? 'text-white' : 'text-slate-500')) + '">' + d + '</span>' +
               (dots ? '<span class="flex items-center gap-0.5">' + dots + '</span>' : '') +
@@ -12603,13 +12646,31 @@ window.downloadVaultExport = downloadVaultExport;
       }
       grid.innerHTML = cells.join('');
 
+      if (!grid.dataset.calBound) {
+        grid.dataset.calBound = '1';
+        grid.addEventListener('click', function (ev) {
+          var btn = ev.target && ev.target.closest ? ev.target.closest('[data-cal-date]') : null;
+          if (!btn) return;
+          var dk = btn.getAttribute('data-cal-date');
+          if (dk && dk !== window.__calSelectedDay) selectCalendarDay(dk, true);
+        });
+      }
+
       // Render Selected Day Spotlight
       var selEvents = selectedKey ? (byDate[selectedKey] || []) : [];
       if (!selectedKey || !selEvents.length) {
+        var nextAnyKey = Object.keys(byDate).sort().find(function (k) { return k >= (selectedKey || todayKey); }) || Object.keys(byDate).sort()[0] || '';
+        var jumpBtn = nextAnyKey
+          ? '<button type="button" onclick="selectCalendarDay(\'' + nextAnyKey + '\', true)" class="inline-flex items-center gap-1.5 rounded-lg border border-amber-400/50 bg-amber-500/15 px-3 py-1.5 text-[11px] font-extrabold uppercase text-amber-200 hover:bg-amber-500/25 transition">Jump to Next Event (' + escapeHtml(formatCalendarDateHeading(nextAnyKey)) + ') &rarr;</button>'
+          : '';
         detail.innerHTML =
-          '<div class="space-y-2">' +
-            '<div class="text-[10px] font-extrabold uppercase tracking-widest text-amber-400">Day Details</div>' +
-            '<p class="text-xs text-slate-400">' + (selectedKey ? 'No scheduled matches on ' + selectedKey + '.' : 'No scheduled matches in ' + CAL_MONTH_NAMES[month] + ' for this filter.') + ' Tap any highlighted date on the calendar to inspect times, gyms, and scores.</p>' +
+          '<div class="space-y-3">' +
+            '<div>' +
+              '<div class="text-[10px] font-extrabold uppercase tracking-widest text-amber-400">Selected Date</div>' +
+              '<div class="font-display text-xl font-bold uppercase text-white">' + escapeHtml(selectedKey ? formatCalendarDateHeading(selectedKey) : (CAL_MONTH_NAMES[month] + ' ' + year)) + '</div>' +
+            '</div>' +
+            '<p class="text-xs text-slate-400">' + (selectedKey ? 'No scheduled matches on this date.' : 'No scheduled matches in ' + CAL_MONTH_NAMES[month] + ' for this filter.') + ' Tap any highlighted date on the calendar to inspect times, gyms, and scores.</p>' +
+            jumpBtn +
           '</div>';
         return;
       }
@@ -12752,10 +12813,17 @@ window.downloadVaultExport = downloadVaultExport;
       });
     })();
 
-    // v100 init calendar if scoreboard already active
-    setTimeout(function () {
-      try {
-        if (typeof renderSeasonCalendar === 'function') renderSeasonCalendar();
-        if (typeof filterSeasonCalendar === 'function' && !window.__calFilter) filterSeasonCalendar('upcoming');
-      } catch (_) {}
-    }, 1200);
+    // v108 init Month-at-a-Glance calendar immediately on load
+    (function initSeasonCalendar() {
+      function bootCal() {
+        try {
+          if (typeof filterSeasonCalendar === 'function') filterSeasonCalendar(window.__calFilter || 'all');
+          else if (typeof renderSeasonCalendar === 'function') renderSeasonCalendar();
+        } catch (_) {}
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', bootCal);
+      } else {
+        bootCal();
+      }
+    })();
