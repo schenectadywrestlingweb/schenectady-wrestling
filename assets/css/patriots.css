@@ -86,12 +86,12 @@ body, button, input, select, textarea { font-family: Inter, system-ui, -apple-sy
 
 /* Home page hero / matchday command center */
 #tab-home > .border-b.bg-gradient-to-r { border-color: rgba(173,190,215,.12) !important; background: rgba(9,15,26,.96) !important; }
-#tab-home > .border-b.bg-gradient-to-r > div { width: min(100% - 40px,1280px); padding-top: 9px !important; padding-bottom: 9px !important; }
+#tab-home > .border-b.bg-gradient-to-r > div { width: min(100% - 40px,1280px); max-width: 1280px !important; margin-inline: auto !important; padding-inline: 0 !important; padding-top: 9px !important; padding-bottom: 9px !important; }
 #tab-home .ticker-track button { font-size: 12px; letter-spacing: .025em; }
 .pw-hero { position: relative; isolation: isolate; overflow: hidden; border-bottom: 1px solid var(--pw-line); background: radial-gradient(ellipse 80% 100% at 0% 0%, rgba(180,30,43,.23), transparent 68%), radial-gradient(ellipse 66% 100% at 100% 0%, rgba(34,83,159,.2), transparent 72%), linear-gradient(125deg,#0b1424 0%,#0a1220 52%,#0c1728 100%); }
 .pw-hero::before { position: absolute; z-index: -1; top: -210px; right: -90px; width: 660px; height: 660px; border: 1px solid rgba(255,255,255,.06); border-radius: 50%; box-shadow: 0 0 0 42px rgba(255,255,255,.018),0 0 0 88px rgba(255,255,255,.014),0 0 0 136px rgba(255,255,255,.01); content: ""; }
 .pw-hero::after { position: absolute; z-index: -1; inset: 0; opacity: .18; background-image: linear-gradient(rgba(181,196,218,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(181,196,218,.07) 1px,transparent 1px); background-size: 58px 58px; mask-image: linear-gradient(100deg,transparent 5%,#000 65%); content: ""; }
-.pw-hero-layout { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(340px,.8fr); align-items: center; gap: clamp(28px,5vw,72px); padding-block: clamp(38px,5vw,76px); }
+.pw-hero-layout { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(340px,.85fr); align-items: start; gap: clamp(28px,4vw,56px); padding-block: clamp(32px,4.5vw,60px); }
 .pw-hero-copy { min-width: 0; }
 .pw-hero-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
 .pw-kicker, .pw-record-pill { display: inline-flex; min-height: 27px; align-items: center; gap: 8px; border: 1px solid rgba(226,57,67,.4); border-radius: 99px; background: rgba(217,41,51,.12); color: #ffb4b7; padding: 5px 10px; font-size: 12px; font-weight: 900; letter-spacing: .12em; }
@@ -154,7 +154,7 @@ body, button, input, select, textarea { font-family: Inter, system-ui, -apple-sy
 
 /* Interior page structure: consistent spacing, clear hierarchy and glass surfaces */
 main#main-content { min-height: 55vh; }
-.tab-pane > .mx-auto { width: min(100% - 40px,1280px); max-width: 1280px !important; padding-top: clamp(27px,3vw,46px) !important; padding-bottom: clamp(36px,4vw,58px) !important; }
+.tab-pane > .mx-auto { width: min(100% - 40px,1280px); max-width: 1280px !important; margin-inline: auto !important; padding-inline: 0 !important; padding-top: clamp(27px,3vw,46px) !important; padding-bottom: clamp(36px,4vw,58px) !important; }
 .tab-pane h1 { color: #fff; letter-spacing: .02em; text-wrap: balance; }
 .tab-pane h2 { color: #f5f7fb; letter-spacing: .025em; text-wrap: balance; }
 .tab-pane h3 { text-wrap: balance; }
@@ -175,11 +175,11 @@ main#main-content { min-height: 55vh; }
 .tab-pane .overflow-x-auto { border-radius: 12px; }
 .tab-pane button:focus-visible, .tab-pane a:focus-visible, .pw-header button:focus-visible { outline: 2px solid #f2c45f; outline-offset: 3px; }
 .tab-pane [class*="bg-red-600"]:not([class*="/" ]) { box-shadow: 0 6px 18px rgba(190,26,42,.12); }
-#tab-home > div:nth-of-type(3) { width: min(100% - 40px,1280px); }
+#tab-home > div:nth-of-type(3) { width: min(100% - 40px,1280px); max-width: 1280px !important; margin-inline: auto !important; padding-inline: 0 !important; }
 #tab-home > div:nth-of-type(3) > .glass-card { border-radius: 16px !important; }
 
 footer { border-color: var(--pw-line) !important; background: #060b14 !important; }
-footer > div { width: min(100% - 40px,1280px); }
+footer > div { width: min(100% - 40px,1280px); max-width: 1280px !important; margin-inline: auto !important; padding-inline: 0 !important; }
 footer a, footer button { transition: color .18s ease; }
 #back-to-top-btn { border-color: var(--pw-line-strong) !important; background: #15233a !important; }
 
@@ -190,11 +190,11 @@ footer a, footer button { transition: color .18s ease; }
 #coach-pin-error { border-radius: 9px; background: rgba(220,38,38,.09); padding: 8px 10px; }
 
 @media (min-width: 1440px) {
-  .pw-shell, .tab-pane > .mx-auto, footer > div { width: min(100% - 64px,1320px); }
-  .pw-hero-layout { grid-template-columns: minmax(0,1.18fr) minmax(360px,.82fr); }
+  .pw-shell, #tab-home > .border-b.bg-gradient-to-r > div, .tab-pane > .mx-auto, #tab-home > div:nth-of-type(3), footer > div { width: min(100% - 64px,1280px); max-width: 1280px !important; }
+  .pw-hero-layout { grid-template-columns: minmax(0,1.15fr) minmax(360px,.85fr); }
 }
 @media (max-width: 1050px) {
-  .pw-shell, .tab-pane > .mx-auto, footer > div { width: min(100% - 32px,1280px); }
+  .pw-shell, #tab-home > .border-b.bg-gradient-to-r > div, .tab-pane > .mx-auto, #tab-home > div:nth-of-type(3), footer > div { width: min(100% - 32px,1280px); }
   .pw-primary-nav .nav-btn { padding-inline: 9px !important; font-size: 12px !important; }
   .pw-hero-layout { grid-template-columns: minmax(0,1fr) minmax(320px,.85fr); gap: 26px; }
   .pw-hero h1 { font-size: clamp(55px,7vw,78px); }
@@ -202,7 +202,7 @@ footer a, footer button { transition: color .18s ease; }
 }
 @media (max-width: 767.98px) {
   html { scroll-padding-top: 105px; }
-  .pw-shell, .tab-pane > .mx-auto, footer > div { width: min(100% - 28px,1280px); }
+  .pw-shell, #tab-home > .border-b.bg-gradient-to-r > div, .tab-pane > .mx-auto, #tab-home > div:nth-of-type(3), footer > div { width: min(100% - 24px,1280px); }
   .pw-topline-inner { justify-content: center; min-height: 31px; }
   .pw-top-links { display: none; }
   .pw-topline { font-size: 12px; }

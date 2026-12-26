@@ -484,10 +484,16 @@
 
     let announcements = [
       {
+        tag: "GIRLS CO-OP • W 43–20",
+        date: "Dec 22, 2026",
+        title: "Girls Co-Op Rolls Past Averill Park 43–20 with 6 Pins & 2 Tech Falls",
+        body: "Niskayuna–Schenectady improved to 2–1 in duals behind six pins (Mandeep Riar 0:13, Jade Hanton 0:27, Davia Brown 0:41, Charlotte Blair 0:46, Annabella Pigeon 1:14, Hannah Eggert 1:52) and two 10–0 tech falls (Alexcya Polk, Aaliyah Pigeon). Next up: Mon, Dec 28 Girls JV @ Queensbury (8:00 AM)."
+      },
+      {
         tag: "GIRLS CO-OP • 2ND PLACE",
         date: "Dec 20, 2026",
         title: "Girls Co-Op Takes 2nd at the Amsterdam Varsity Girls Tournament",
-        body: "Niskayuna-Schenectady scored 337.0 points to finish second behind Middletown. CNY Wrestling's active roster records are refreshed through Dec. 21, including the latest Amsterdam results."
+        body: "Niskayuna-Schenectady scored 337.0 points to finish second behind Middletown. CNY Wrestling's active roster records are refreshed through Dec. 24, including the latest Averill Park dual results."
       },
       {
         tag: "BOYS VARSITY • 4TH PLACE",
@@ -3362,7 +3368,6 @@
         p.removeAttribute('tabindex');
       });
       const activePane = document.getElementById('tab-' + tabId);
-      if (tabId === 'offseason' && typeof renderOffseasonLedger === 'function') setTimeout(renderOffseasonLedger, 0);
       if (activePane) {
         activePane.classList.remove('hidden');
         activePane.setAttribute('aria-hidden', 'false');
@@ -6743,7 +6748,7 @@
       const cdEl = document.getElementById('hero-next-countdown');
       if (!cdEl) return;
       const isPendingEvent = function (e) {
-        return e && e.status !== 'completed' && !(e.result && /^[WL]\s/.test(String(e.result)));
+        return e && e.status !== 'completed' && !e.result;
       };
       const candidates = [];
       if (typeof varsitySchedule !== 'undefined' && Array.isArray(varsitySchedule)) {
@@ -6760,11 +6765,26 @@
           });
         });
       }
+      if (typeof jvSchedule !== 'undefined' && Array.isArray(jvSchedule)) {
+        jvSchedule.forEach(function (e) {
+          if (!isPendingEvent(e)) return;
+          candidates.push({
+            division: 'Boys JV',
+            tab: 'varsity',
+            date: e.date || '',
+            time: e.time || '',
+            title: String(e.opponent || e.event || '').replace(/High School/gi, '').trim(),
+            venue: e.venue || '',
+            ts: parseSeasonEventTimestamp(e.date, e.time)
+          });
+        });
+      }
       if (typeof girlsSchedule !== 'undefined' && Array.isArray(girlsSchedule)) {
         girlsSchedule.forEach(function (e) {
           if (!isPendingEvent(e)) return;
+          const isGirlsJv = /\bjv\b/i.test(String(e.type || '') + ' ' + String(e.event || ''));
           candidates.push({
-            division: 'Girls Co-Op',
+            division: isGirlsJv ? 'Girls JV' : 'Girls Co-Op',
             tab: 'girls',
             date: e.date || '',
             time: e.time || '',
@@ -12195,7 +12215,6 @@
 
     function buildCommandPaletteIndex() {
       const list = [
-        { type: 'Tab', title: 'Off-Season Performance Center', sub: 'Freestyle, Greco, Folkstyle leaderboards & published reports', run: function () { switchTab('offseason'); } },
         { type: 'Tab', title: 'Live Scoreboard & Stat Leaders', sub: 'Dual scores, 14-bout box scores, Tale of the Tape', run: function () { switchTab('scoreboard'); } },
         { type: 'Tab', title: 'Boys Varsity Hub (6–2, 3–0 League)', sub: '51 athletes, schedule, 20-year archive', run: function () { switchTab('varsity'); } },
         { type: 'Tab', title: 'Niskayuna–Schenectady Girls Co-Op', sub: '33 athletes, schedule & state medalists', run: function () { switchTab('girls'); } },
@@ -12373,6 +12392,22 @@ window.downloadVaultExport = downloadVaultExport;
     // Youth form fields, profile deep-links polish
     // =========================================================
 
+    var CAL_MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    var CAL_MONTH_MAP = { nov: 10, dec: 11, jan: 0, feb: 1, mar: 2 };
+
+    function parseCalendarDateKey(dateStr) {
+      var s = String(dateStr || '');
+      var m = s.match(/(Nov|Dec|Jan|Feb|Mar)[a-z]*\.?\s+(\d{1,2})/i);
+      if (!m) return null;
+      var mo = CAL_MONTH_MAP[m[1].toLowerCase().slice(0, 3)];
+      if (typeof mo !== 'number') return null;
+      var day = parseInt(m[2], 10);
+      var year = mo >= 9 ? 2026 : 2027;
+      var mm = String(mo + 1).padStart(2, '0');
+      var dd = String(day).padStart(2, '0');
+      return { year: year, month: mo, day: day, key: year + '-' + mm + '-' + dd };
+    }
+
     function filterSeasonCalendar(mode) {
       window.__calFilter = mode || 'all';
       document.querySelectorAll('.cal-filter-btn').forEach(function (btn) {
@@ -12384,18 +12419,65 @@ window.downloadVaultExport = downloadVaultExport;
       renderSeasonCalendar();
     }
 
+    function setCalendarMonth(year, month) {
+      window.__calYear = year;
+      window.__calMonth = month;
+      window.__calSelectedDay = null;
+      renderSeasonCalendar();
+    }
+
+    function shiftCalendarMonth(delta) {
+      var y = typeof window.__calYear === 'number' ? window.__calYear : 2026;
+      var m = typeof window.__calMonth === 'number' ? window.__calMonth : 11;
+      m += delta;
+      if (m < 0) { m = 11; y -= 1; }
+      if (m > 11) { m = 0; y += 1; }
+      // Keep within 2026-27 wrestling season (Nov 2026 - Mar 2027)
+      if (y < 2026 || (y === 2026 && m < 10)) { y = 2026; m = 10; }
+      if (y > 2027 || (y === 2027 && m > 2)) { y = 2027; m = 2; }
+      setCalendarMonth(y, m);
+    }
+
+    function selectCalendarDay(dateKey) {
+      window.__calSelectedDay = dateKey;
+      renderSeasonCalendar();
+    }
+
     function buildCalendarEvents() {
       var events = [];
       if (typeof varsitySchedule !== 'undefined' && Array.isArray(varsitySchedule)) {
         varsitySchedule.forEach(function (e) {
+          var parsed = parseCalendarDateKey(e.date);
           events.push({
             team: 'boys',
+            division: 'Boys Varsity',
             date: e.date || '',
+            dateKey: parsed ? parsed.key : '',
             time: e.time || '',
             title: e.opponent || e.event || 'Boys Event',
             venue: e.venue || '',
+            isHome: Boolean(e.home) || /Home|Pat Riley/i.test(String(e.venue || '')),
             type: e.tag || e.type || 'Dual',
-            status: (e.status === 'completed' || (e.result && /^[WL]/.test(String(e.result)))) ? 'completed' : 'upcoming',
+            status: (e.status === 'completed' || (e.result && /^[WL]|\d+(st|nd|rd|th)/i.test(String(e.result)))) ? 'completed' : 'upcoming',
+            result: e.result || '',
+            url: e.boxScoreUrl || ''
+          });
+        });
+      }
+      if (typeof jvSchedule !== 'undefined' && Array.isArray(jvSchedule)) {
+        jvSchedule.forEach(function (e) {
+          var parsed = parseCalendarDateKey(e.date);
+          events.push({
+            team: 'jv',
+            division: 'Boys JV',
+            date: e.date || '',
+            dateKey: parsed ? parsed.key : '',
+            time: e.time || '',
+            title: e.opponent || e.event || 'Boys JV Event',
+            venue: e.venue || '',
+            isHome: Boolean(e.home) || /Home|Pat Riley/i.test(String(e.venue || '')),
+            type: e.tag || e.type || 'JV',
+            status: (e.status === 'completed' || (e.result && /^[WL]|\d+\s*-\s*\d+|\d+(st|nd|rd|th)/i.test(String(e.result)))) ? 'completed' : 'upcoming',
             result: e.result || '',
             url: e.boxScoreUrl || ''
           });
@@ -12403,14 +12485,18 @@ window.downloadVaultExport = downloadVaultExport;
       }
       if (typeof girlsSchedule !== 'undefined' && Array.isArray(girlsSchedule)) {
         girlsSchedule.forEach(function (e) {
+          var parsed = parseCalendarDateKey(e.date);
           events.push({
             team: 'girls',
+            division: 'Girls Co-Op',
             date: e.date || '',
+            dateKey: parsed ? parsed.key : '',
             time: e.time || '',
             title: e.event || e.opponent || 'Girls Event',
             venue: e.venue || '',
+            isHome: Boolean(e.home) || /Girls Home|Blatnick/i.test(String(e.venue || '')),
             type: e.type || 'Dual',
-            status: (e.status === 'completed' || (e.result && /^[WL]/.test(String(e.result)))) ? 'completed' : 'upcoming',
+            status: (e.status === 'completed' || (e.result && /^[WL]|\d+(st|nd|rd|th)/i.test(String(e.result)))) ? 'completed' : 'upcoming',
             result: e.result || '',
             url: e.boxScoreUrl || ''
           });
@@ -12420,50 +12506,157 @@ window.downloadVaultExport = downloadVaultExport;
     }
 
     function renderSeasonCalendar() {
-      var list = document.getElementById('season-calendar-list');
-      if (!list) return;
-      var mode = window.__calFilter || 'all';
-      var events = buildCalendarEvents();
-      if (mode === 'boys') events = events.filter(function (e) { return e.team === 'boys'; });
-      if (mode === 'girls') events = events.filter(function (e) { return e.team === 'girls'; });
-      if (mode === 'upcoming') events = events.filter(function (e) { return e.status === 'upcoming'; });
+      var grid = document.getElementById('season-calendar-grid');
+      var detail = document.getElementById('season-calendar-day-detail');
+      var titleEl = document.getElementById('cal-month-title');
+      if (!grid || !detail) return;
 
-      if (!events.length) {
-        list.innerHTML = '<p class="text-sm text-slate-400 py-6 text-center">No events match this filter.</p>';
+      var mode = window.__calFilter || 'all';
+      var allEvents = buildCalendarEvents().filter(function (e) { return Boolean(e.dateKey); });
+      var events = allEvents.filter(function (e) {
+        if (mode === 'boys') return e.team === 'boys' || e.team === 'jv';
+        if (mode === 'girls') return e.team === 'girls';
+        return true;
+      });
+
+      var now = new Date();
+      var todayKey = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+
+      if (typeof window.__calYear !== 'number' || typeof window.__calMonth !== 'number') {
+        var defY = now.getFullYear();
+        var defM = now.getMonth();
+        if (defY < 2026 || (defY === 2026 && defM < 10)) { defY = 2026; defM = 11; }
+        if (defY > 2027 || (defY === 2027 && defM > 1)) { defY = 2027; defM = 1; }
+        window.__calYear = defY;
+        window.__calMonth = defM;
+      }
+
+      var year = window.__calYear;
+      var month = window.__calMonth;
+      var monthPrefix = year + '-' + String(month + 1).padStart(2, '0');
+      if (titleEl) titleEl.textContent = CAL_MONTH_NAMES[month] + ' ' + year;
+
+      document.querySelectorAll('.cal-month-pill').forEach(function (btn) {
+        var active = btn.getAttribute('data-calmonth') === monthPrefix;
+        btn.className = active
+          ? 'cal-month-pill rounded-lg border border-amber-400 bg-amber-500/20 px-2.5 py-1 text-[11px] font-extrabold uppercase text-amber-200'
+          : 'cal-month-pill rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 text-[11px] font-bold uppercase text-slate-300 hover:text-white';
+      });
+
+      // Group filtered events by YYYY-MM-DD
+      var byDate = {};
+      events.forEach(function (e) {
+        if (!byDate[e.dateKey]) byDate[e.dateKey] = [];
+        byDate[e.dateKey].push(e);
+      });
+
+      // Pick default selected day inside current month (next upcoming date, else first event in month)
+      var monthKeys = Object.keys(byDate).filter(function (k) { return k.indexOf(monthPrefix + '-') === 0; }).sort();
+      if (!window.__calSelectedDay || window.__calSelectedDay.indexOf(monthPrefix + '-') !== 0) {
+        var nextKey = monthKeys.find(function (k) { return k >= todayKey; }) || monthKeys[0] || '';
+        window.__calSelectedDay = nextKey;
+      }
+      var selectedKey = window.__calSelectedDay;
+
+      var firstDow = new Date(year, month, 1).getDay();
+      var daysInMonth = new Date(year, month + 1, 0).getDate();
+      var cells = [];
+
+      for (var blank = 0; blank < firstDow; blank++) {
+        cells.push('<div class="h-14 sm:h-16 rounded-lg bg-slate-950/30 border border-slate-900/60" aria-hidden="true"></div>');
+      }
+
+      for (var d = 1; d <= daysInMonth; d++) {
+        var key = monthPrefix + '-' + String(d).padStart(2, '0');
+        var dayEvs = byDate[key] || [];
+        var isToday = key === todayKey;
+        var isSel = key === selectedKey;
+        var hasHome = dayEvs.some(function (e) { return e.isHome; });
+        var hasBoys = dayEvs.some(function (e) { return e.team === 'boys'; });
+        var hasJv = dayEvs.some(function (e) { return e.team === 'jv'; });
+        var hasGirls = dayEvs.some(function (e) { return e.team === 'girls'; });
+
+        var cellCls = 'h-14 sm:h-16 rounded-lg p-1.5 text-left transition flex flex-col justify-between border ';
+        if (isSel) cellCls += 'border-amber-400 bg-amber-500/15 ring-1 ring-amber-400/60';
+        else if (hasHome) cellCls += 'border-emerald-500/50 bg-emerald-950/25 hover:border-emerald-400';
+        else if (dayEvs.length) cellCls += 'border-slate-700 bg-slate-900/85 hover:border-amber-400/70';
+        else cellCls += 'border-slate-800/60 bg-slate-950/50 text-slate-500';
+
+        var dots = '';
+        if (hasBoys) dots += '<span class="h-2 w-2 rounded-full bg-red-500" title="Boys Varsity"></span>';
+        if (hasJv) dots += '<span class="h-2 w-2 rounded-full bg-amber-400" title="Boys JV"></span>';
+        if (hasGirls) dots += '<span class="h-2 w-2 rounded-full bg-sky-400" title="Girls Co-Op"></span>';
+
+        var miniLabel = dayEvs.length
+          ? '<div class="hidden sm:block text-[9px] font-bold leading-tight text-slate-200 truncate">' + escapeHtml(dayEvs[0].title.replace(/^@\s*|^vs\.?\s*/i, '')) + '</div>'
+          : '';
+
+        cells.push(
+          '<button type="button" onclick="selectCalendarDay(\'' + key + '\')" class="' + cellCls + '" aria-pressed="' + (isSel ? 'true' : 'false') + '">' +
+            '<div class="flex items-center justify-between gap-1 w-full">' +
+              '<span class="text-xs font-extrabold ' + (isToday ? 'rounded bg-red-600 px-1 text-white' : (dayEvs.length ? 'text-white' : 'text-slate-500')) + '">' + d + '</span>' +
+              (dots ? '<span class="flex items-center gap-0.5">' + dots + '</span>' : '') +
+            '</div>' +
+            miniLabel +
+          '</button>'
+        );
+      }
+      grid.innerHTML = cells.join('');
+
+      // Render Selected Day Spotlight
+      var selEvents = selectedKey ? (byDate[selectedKey] || []) : [];
+      if (!selectedKey || !selEvents.length) {
+        detail.innerHTML =
+          '<div class="space-y-2">' +
+            '<div class="text-[10px] font-extrabold uppercase tracking-widest text-amber-400">Day Details</div>' +
+            '<p class="text-xs text-slate-400">' + (selectedKey ? 'No scheduled matches on ' + selectedKey + '.' : 'No scheduled matches in ' + CAL_MONTH_NAMES[month] + ' for this filter.') + ' Tap any highlighted date on the calendar to inspect times, gyms, and scores.</p>' +
+          '</div>';
         return;
       }
 
-      list.innerHTML = events.map(function (e) {
-        var badge = e.team === 'girls'
-          ? '<span class="rounded bg-sky-500/20 border border-sky-400/40 px-2 py-0.5 text-[10px] font-extrabold uppercase text-sky-300">Girls</span>'
-          : '<span class="rounded bg-red-600/20 border border-red-500/40 px-2 py-0.5 text-[10px] font-extrabold uppercase text-red-300">Boys</span>';
-        var statusBadge = e.status === 'completed'
-          ? '<span class="rounded bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.5 text-[10px] font-bold uppercase text-emerald-300">' + (e.result || 'Final') + '</span>'
-          : '<span class="rounded bg-amber-500/15 border border-amber-400/30 px-2 py-0.5 text-[10px] font-bold uppercase text-amber-200">Upcoming</span>';
-        var link = e.url
-          ? '<a href="' + e.url + '" target="_blank" rel="noopener noreferrer" class="text-[10px] font-bold uppercase text-sky-300 hover:underline">Box score ↗</a>'
-          : '';
-        return '<div class="rounded-xl border border-slate-800 bg-slate-950/70 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2" role="listitem">' +
-          '<div class="space-y-1 min-w-0">' +
-            '<div class="flex flex-wrap items-center gap-2">' + badge + statusBadge +
-              '<span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">' + (e.type || '') + '</span></div>' +
-            '<div class="font-display text-base font-bold uppercase text-white truncate">' + e.title + '</div>' +
-            '<div class="text-[11px] text-slate-400">' + e.date + (e.time ? ' • ' + e.time : '') + (e.venue ? ' • ' + e.venue : '') + '</div>' +
+      var headerDate = selEvents[0].date || selectedKey;
+      detail.innerHTML =
+        '<div class="flex items-center justify-between gap-2 border-b border-slate-800 pb-2">' +
+          '<div>' +
+            '<div class="text-[10px] font-extrabold uppercase tracking-widest text-amber-400">Selected Date</div>' +
+            '<div class="font-display text-xl font-bold uppercase text-white">' + escapeHtml(headerDate) + '</div>' +
           '</div>' +
-          '<div class="shrink-0">' + link + '</div>' +
+          '<span class="rounded-full bg-slate-800 px-2.5 py-0.5 text-[10px] font-bold text-slate-300">' + selEvents.length + (selEvents.length === 1 ? ' Event' : ' Events') + '</span>' +
+        '</div>' +
+        '<div class="space-y-2.5">' +
+        selEvents.map(function (e) {
+          var badgeCls = e.team === 'girls'
+            ? 'bg-sky-500/20 border-sky-400/40 text-sky-300'
+            : (e.team === 'jv' ? 'bg-amber-500/20 border-amber-400/40 text-amber-200' : 'bg-red-600/20 border-red-500/40 text-red-300');
+          var statusBadge = e.status === 'completed'
+            ? '<span class="rounded bg-emerald-500/15 border border-emerald-500/35 px-2 py-0.5 text-[10px] font-bold uppercase text-emerald-300">' + escapeHtml(e.result || 'Final') + '</span>'
+            : '<span class="rounded bg-amber-500/15 border border-amber-400/35 px-2 py-0.5 text-[10px] font-bold uppercase text-amber-200">Upcoming</span>';
+          var homePill = e.isHome ? '<span class="rounded bg-emerald-500/20 border border-emerald-400/40 px-1.5 py-0.5 text-[9px] font-extrabold uppercase text-emerald-200">Home</span>' : '';
+          var link = e.url ? '<a href="' + e.url + '" target="_blank" rel="noopener noreferrer" class="inline-block pt-1 text-[11px] font-bold text-sky-300 hover:underline">View CNY Box Score &nearr;</a>' : '';
+          return '<div class="rounded-lg border border-slate-800 bg-slate-900/75 p-3 space-y-1">' +
+            '<div class="flex flex-wrap items-center gap-1.5">' +
+              '<span class="rounded border px-2 py-0.5 text-[10px] font-extrabold uppercase ' + badgeCls + '">' + escapeHtml(e.division) + '</span>' +
+              statusBadge + homePill +
+            '</div>' +
+            '<div class="font-display text-base font-bold uppercase text-white leading-snug">' + escapeHtml(e.title) + '</div>' +
+            '<div class="text-[11px] text-slate-300">' + escapeHtml((e.time || 'TBD') + (e.venue ? ' • ' + e.venue : '')) + '</div>' +
+            link +
+          '</div>';
+        }).join('') +
         '</div>';
-      }).join('');
     }
 
     function downloadSeasonIcal() {
-      var events = buildCalendarEvents().filter(function (e) { return e.status === 'upcoming'; });
+      var events = buildCalendarEvents().filter(function (e) { return e.status === 'upcoming' && e.dateKey; });
       var lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Schenectady Patriots Wrestling//EN', 'CALSCALE:GREGORIAN'];
       events.forEach(function (e, i) {
-        var uid = 'pat-' + i + '@schenectadywrestling.com';
+        var ymd = e.dateKey.replace(/-/g, '');
+        var uid = 'pat-' + ymd + '-' + i + '@schenectadywrestling.com';
         lines.push('BEGIN:VEVENT');
         lines.push('UID:' + uid);
-        lines.push('SUMMARY:' + (e.team === 'girls' ? '[Girls] ' : '[Boys] ') + e.title);
-        lines.push('DESCRIPTION:' + (e.venue || '') + (e.type ? ' | ' + e.type : ''));
+        lines.push('DTSTART;VALUE=DATE:' + ymd);
+        lines.push('SUMMARY:[' + e.division + '] ' + e.title);
+        lines.push('DESCRIPTION:' + (e.time ? e.time + ' | ' : '') + (e.venue || '') + (e.type ? ' | ' + e.type : ''));
         lines.push('LOCATION:' + (e.venue || 'TBD'));
         lines.push('END:VEVENT');
       });
@@ -12475,6 +12668,11 @@ window.downloadVaultExport = downloadVaultExport;
       a.click();
       URL.revokeObjectURL(a.href);
     }
+    window.filterSeasonCalendar = filterSeasonCalendar;
+    window.setCalendarMonth = setCalendarMonth;
+    window.shiftCalendarMonth = shiftCalendarMonth;
+    window.selectCalendarDay = selectCalendarDay;
+    window.downloadSeasonIcal = downloadSeasonIcal;
 
     function filterMediaGallery(cat) {
       document.querySelectorAll('.media-filter-btn').forEach(function (btn) {

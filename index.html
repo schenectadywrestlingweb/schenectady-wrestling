@@ -571,15 +571,18 @@
       transform: translateY(-6px) rotate(-45deg);
     }
 
-    /* Subtle Tactile Button Hover Lift (Pointer Devices Only) */
+    /* Subtle Tactile Button Hover Lift (Pointer Devices Only — excludes ticker, nav & brand so nothing jitters) */
     @media (hover: hover) {
-      main button:not(:disabled):hover,
-      header button:not(:disabled):hover {
+      main button:not(:disabled):not(.pw-no-lift):hover {
         transform: translateY(-1px);
+      }
+      #tab-home .ticker-track button:hover,
+      header button:hover {
+        transform: none;
       }
       .glass-card-hover:hover {
         border-color: rgba(239, 68, 68, 0.52);
-        transform: translateY(-3px);
+        transform: translateY(-2px);
       }
     }
 
@@ -707,7 +710,6 @@
         <button type="button" data-tab="scoreboard" onclick="switchTab('scoreboard')" class="nav-btn">Scores &amp; Schedule</button>
         <button type="button" data-tab="varsity" onclick="switchTab('varsity')" class="nav-btn">Varsity &amp; JV</button>
         <button type="button" data-tab="girls" onclick="switchTab('girls')" class="nav-btn">Girls Co-Op</button>
-        <button type="button" data-tab="offseason" onclick="switchTab('offseason')" class="nav-btn">Off-Season</button>
         <button type="button" data-tab="youth" onclick="switchTab('youth')" class="nav-btn">Youth 1–6</button>
         <button type="button" data-tab="nutrition" onclick="switchTab('nutrition')" class="nav-btn">Fuel</button>
         <button type="button" data-tab="strength" onclick="switchTab('strength')" class="nav-btn">Strength</button>
@@ -721,7 +723,6 @@
         <button type="button" data-qtab="scoreboard" onclick="switchTab('scoreboard')" class="mqtab-btn">Scores</button>
         <button type="button" data-qtab="varsity" onclick="switchTab('varsity')" class="mqtab-btn">Varsity</button>
         <button type="button" data-qtab="girls" onclick="switchTab('girls')" class="mqtab-btn">Girls</button>
-        <button type="button" data-qtab="offseason" onclick="switchTab('offseason')" class="mqtab-btn">Off-Season</button>
         <button type="button" data-qtab="youth" onclick="switchTab('youth')" class="mqtab-btn">Youth</button>
         <button type="button" data-qtab="nutrition" onclick="switchTab('nutrition')" class="mqtab-btn">Fuel</button>
         <button type="button" data-qtab="strength" onclick="switchTab('strength')" class="mqtab-btn">Strength</button>
@@ -740,7 +741,6 @@
               <button type="button" onclick="switchTab('varsity')">Boys Varsity &amp; JV <span>↗</span></button>
               <button type="button" onclick="switchTab('girls')">Girls Co-Op <span>↗</span></button>
               <button type="button" onclick="switchTab('youth')">Youth 1–6 (Free) <span>↗</span></button>
-<button type="button" onclick="switchTab('offseason')">Off-Season <span>↗</span></button>
               <button type="button" onclick="switchTab('nutrition')">Fuel &amp; Hydration <span>↗</span></button>
               <button type="button" onclick="switchTab('strength')">Strength &amp; Conditioning <span>↗</span></button>
               <button type="button" onclick="switchTab('history')">Champions <span>↗</span></button>
@@ -778,8 +778,8 @@
             <span class="ticker-live-dot" aria-hidden="true"></span>MAT PULSE
           </button>
           <div class="ticker-wrap relative flex-1 overflow-hidden">
-            <div class="ticker-track items-center gap-6 whitespace-nowrap">
-              <div class="flex items-center gap-6 pr-6">
+            <div class="ticker-track items-center whitespace-nowrap">
+              <div class="flex items-center gap-6 pr-6 shrink-0">
                 <button type="button" onclick="switchTab('scoreboard')" class="js-ticker-boys font-bold text-emerald-300 hover:underline">BOYS (6–2, 3–0 Lg): 4TH @ Thomas Chickanis (123.5 pts) • JV 4TH @ Niskayuna (145 pts)</button>
                 <span class="text-slate-400">&#9670;</span>
                 <button type="button" onclick="switchTab('scoreboard')" class="font-bold text-sky-300 hover:underline">GIRLS (2–1): W 43–20 @ Averill Park (6 Pins, 2 TFs • Davia Brown 9–1, Amy Erikson 9–1) • 2ND @ Amsterdam (337 pts) • 1ST @ Holiday Headlocks (227.5 pts)</button>
@@ -790,7 +790,7 @@
                 <span class="text-slate-400">&#9670;</span>
                 <button type="button" onclick="switchTab('scoreboard')" class="font-bold text-sky-200 hover:underline">UPCOMING: Tue, Dec 29 Boys @ Joe Bena County Duals (Niskayuna HS, 9:30 AM) • Wed, Dec 30 Girls Varsity @ Queensbury (10:00 AM)</button>
               </div>
-              <div class="flex items-center gap-6 pr-6" aria-hidden="true">
+              <div class="flex items-center gap-6 pr-6 shrink-0" aria-hidden="true">
                 <button type="button" tabindex="-1" onclick="switchTab('scoreboard')" class="js-ticker-boys font-bold text-emerald-300 hover:underline">BOYS (6–2, 3–0 Lg): 4TH @ Thomas Chickanis (123.5 pts) • JV 4TH @ Niskayuna (145 pts)</button>
                 <span class="text-slate-400">&#9670;</span>
                 <button type="button" tabindex="-1" onclick="switchTab('scoreboard')" class="font-bold text-sky-300 hover:underline">GIRLS (2–1): W 43–20 @ Averill Park (6 Pins, 2 TFs • Davia Brown 9–1, Amy Erikson 9–1) • 2ND @ Amsterdam (337 pts) • 1ST @ Holiday Headlocks (227.5 pts)</button>
@@ -841,9 +841,9 @@
                 <a id="hero-boxscore-link" href="#scoreboard" onclick="switchTab('scoreboard'); return false;" class="pw-panel-link">View match details <span aria-hidden="true">↗</span></a>
               </div>
               <div class="pw-panel-next">
-                <div class="pw-next-top"><span id="hero-next-label" class="pw-panel-label">UP NEXT</span><span id="hero-next-countdown" class="pw-countdown">Schedule</span></div>
-                <div id="hero-next-date" class="pw-next-date">Upcoming event</div>
-                <div id="hero-next-sub" class="pw-next-sub">Check the schedule for venue and start time.</div>
+                <div class="pw-next-top"><span id="hero-next-label" class="pw-panel-label">UP NEXT • GIRLS JV</span><span id="hero-next-countdown" class="pw-countdown">Mon, 8:00 AM</span></div>
+                <div id="hero-next-date" class="pw-next-date">Mon, Dec 28</div>
+                <div id="hero-next-sub" class="pw-next-sub">Queensbury Girls JV Holiday Tournament • 8:00 AM • Queensbury HS</div>
               </div>
               <div class="pw-panel-spotlight"><div class="pw-panel-label">PATRIOT SPOTLIGHT</div><div id="home-spotlight-athletes" class="pw-spotlight-list"><span>Featured athletes load with the season data.</span></div></div>
             </div>
@@ -870,9 +870,9 @@
             <span class="text-xs text-slate-400">Select a program for live rosters, schedules &amp; registration</span>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
             <!-- 01 Youth -->
-            <div class="glass-card glass-card-hover rounded-2xl p-5 flex flex-col justify-between border-t-4 border-t-emerald-400">
+            <div class="h-full glass-card glass-card-hover rounded-2xl p-5 flex flex-col justify-between border-t-4 border-t-emerald-400">
               <div class="space-y-2">
                 <div class="flex items-center justify-between">
                   <span class="font-display text-2xl font-bold text-emerald-400/70">01</span>
@@ -885,7 +885,7 @@
             </div>
 
             <!-- 02 Varsity & JV Hub -->
-            <div class="glass-card glass-card-hover rounded-2xl p-5 flex flex-col justify-between border-t-4 border-t-red-600">
+            <div class="h-full glass-card glass-card-hover rounded-2xl p-5 flex flex-col justify-between border-t-4 border-t-red-600">
               <div class="space-y-2">
                 <div class="flex items-center justify-between">
                   <span class="font-display text-2xl font-bold text-red-500/80">02</span>
@@ -898,7 +898,7 @@
             </div>
 
             <!-- 03 Girls Co-Op -->
-            <div class="glass-card glass-card-hover rounded-2xl p-5 flex flex-col justify-between border-t-4 border-t-sky-400">
+            <div class="h-full glass-card glass-card-hover rounded-2xl p-5 flex flex-col justify-between border-t-4 border-t-sky-400">
               <div class="space-y-2">
                 <div class="flex items-center justify-between">
                   <span class="font-display text-2xl font-bold text-sky-400/80">03</span>
@@ -911,7 +911,7 @@
             </div>
 
             <!-- 04 Hall of Champions -->
-            <div class="glass-card glass-card-hover rounded-2xl p-5 flex flex-col justify-between border-t-4 border-t-amber-400">
+            <div class="h-full glass-card glass-card-hover rounded-2xl p-5 flex flex-col justify-between border-t-4 border-t-amber-400">
               <div class="space-y-2">
                 <div class="flex items-center justify-between">
                   <span class="font-display text-2xl font-bold text-amber-400/80">04</span>
@@ -934,7 +934,7 @@
             </div>
             <button type="button" onclick="switchTab('history')" class="rounded-xl border border-amber-500/40 bg-amber-500/15 px-4 py-2 text-xs font-extrabold uppercase text-amber-300 hover:bg-amber-500/25 transition">Full Hall of Champions &rarr;</button>
           </div>
-          <div id="home-schools-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+          <div id="home-schools-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch"></div>
         </div>
 
         <!-- Live Coach Announcements -->
@@ -945,7 +945,7 @@
               <h2 class="font-display text-3xl font-bold uppercase text-white">Latest Program Announcements</h2>
             </div>
           </div>
-          <div id="announcements-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+          <div id="announcements-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch"></div>
         </div>
 
         <!-- Program Growth Pathway & Community Share Strip -->
@@ -961,25 +961,25 @@
               <button type="button" onclick="switchTab('youth')" class="rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-4 py-2.5 text-xs font-bold uppercase text-emerald-200 hover:bg-emerald-500/30 transition">Free Youth Sign-Up &rarr;</button>
             </div>
           </div>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-xs">
-            <button type="button" onclick="switchTab('youth')" class="text-left rounded-xl border border-emerald-500/30 bg-slate-950/75 p-4 space-y-1.5 hover:border-emerald-400 hover:bg-slate-900 transition">
-              <div class="flex items-center justify-between">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-xs items-stretch">
+            <button type="button" onclick="switchTab('youth')" class="h-full flex flex-col justify-start text-left rounded-xl border border-emerald-500/30 bg-slate-950/75 p-4 space-y-1.5 hover:border-emerald-400 hover:bg-slate-900 transition">
+              <div class="flex items-center justify-between w-full">
                 <span class="rounded bg-emerald-500/20 px-2 py-0.5 text-[10px] font-extrabold uppercase text-emerald-300">Step 1 • Grades 1–6</span>
                 <span class="font-display text-lg font-bold text-emerald-400">$0 FREE</span>
               </div>
               <div class="font-display text-xl font-bold uppercase text-white">Free Youth Wrestling</div>
               <p class="text-slate-400 leading-relaxed">Open to all Schenectady elementary students. 100% free community program—just bring clean sneakers, shorts, and a water bottle.</p>
             </button>
-            <button type="button" onclick="switchTab('varsity')" class="text-left rounded-xl border border-red-500/30 bg-slate-950/75 p-4 space-y-1.5 hover:border-red-400 hover:bg-slate-900 transition">
-              <div class="flex items-center justify-between">
+            <button type="button" onclick="switchTab('varsity')" class="h-full flex flex-col justify-start text-left rounded-xl border border-red-500/30 bg-slate-950/75 p-4 space-y-1.5 hover:border-red-400 hover:bg-slate-900 transition">
+              <div class="flex items-center justify-between w-full">
                 <span class="rounded bg-red-600/20 px-2 py-0.5 text-[10px] font-extrabold uppercase text-red-300">Step 2 • Grades 7–12</span>
                 <span class="font-display text-lg font-bold text-red-400">BOYS HUB</span>
               </div>
               <div class="font-display text-xl font-bold uppercase text-white">Patriots Varsity &amp; JV</div>
               <p class="text-slate-400 leading-relaxed">Compete in Suburban Council duals, Section II Class A, and top invitational tournaments inside Pat Riley Sports Center.</p>
             </button>
-            <button type="button" onclick="switchTab('girls')" class="text-left rounded-xl border border-sky-400/30 bg-slate-950/75 p-4 space-y-1.5 hover:border-sky-400 hover:bg-slate-900 transition">
-              <div class="flex items-center justify-between">
+            <button type="button" onclick="switchTab('girls')" class="h-full flex flex-col justify-start text-left rounded-xl border border-sky-400/30 bg-slate-950/75 p-4 space-y-1.5 hover:border-sky-400 hover:bg-slate-900 transition">
+              <div class="flex items-center justify-between w-full">
                 <span class="rounded bg-sky-500/20 px-2 py-0.5 text-[10px] font-extrabold uppercase text-sky-300">Step 3 • Grades 7–12</span>
                 <span class="font-display text-lg font-bold text-sky-300">TOP-10 IN NY</span>
               </div>
@@ -1078,7 +1078,7 @@
           <div class="space-y-2 max-w-2xl">
             <span class="rounded-full bg-amber-500/20 border border-amber-400/40 px-3 py-0.5 text-[10px] font-extrabold uppercase tracking-widest text-amber-300">Honor the Grind • Fund the Finish</span>
             <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase text-white">From the Last Whistle to the Podium</h2>
-            <p class="text-xs sm:text-sm text-slate-300">The school covers the gear—your support powers the unforgettable finish: our End-of-Season Banquet, Senior Night &amp; 100-Win tributes, Sectionals &amp; States travel, postseason team meals, and summer summer camps.</p>
+            <p class="text-xs sm:text-sm text-slate-300">The school covers the gear—your support powers the unforgettable finish: our End-of-Season Banquet, Senior Night &amp; 100-Win tributes, Sectionals &amp; States travel, postseason team meals, and summer camps.</p>
           </div>
           <button type="button" onclick="openDonate('boys')" class="shrink-0 rounded-xl bg-gradient-to-r from-red-600 to-amber-500 px-6 py-3.5 text-xs font-extrabold uppercase tracking-wider text-white shadow-xl hover:from-red-500 hover:to-amber-400 transition">
             Support Schenectady Wrestling &rarr;
@@ -1117,24 +1117,46 @@
           </div>
         </div>
 
-        <!-- Season Calendar View (v100 improvement) -->
+        <!-- Interactive Monthly Visual Calendar Grid (Zero Duplication with Scoreboard Feed) -->
         <div id="season-calendar-panel" class="glass-card rounded-2xl p-5 sm:p-6 space-y-4 border-t-4 border-t-amber-400">
-          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-            <div>
-              <span class="text-[10px] font-extrabold uppercase tracking-widest text-amber-400">Full Season Slate • Duals, Tournaments &amp; Youth</span>
-              <h2 class="font-display text-2xl sm:text-3xl font-bold uppercase text-white">Season Calendar</h2>
-              <p class="text-xs text-slate-400 mt-1">Filter by team, export to your calendar, or jump to any upcoming event. Home events shown first when possible.</p>
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-3">
+              <div>
+                <span class="text-[10px] font-extrabold uppercase tracking-widest text-amber-400">Month-at-a-Glance • Tap Any Date</span>
+                <div class="flex items-center gap-2 mt-0.5">
+                  <button type="button" onclick="shiftCalendarMonth(-1)" aria-label="Previous month" class="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 text-xs font-bold text-slate-200 hover:border-amber-400 hover:text-white transition">&larr;</button>
+                  <h2 id="cal-month-title" class="font-display text-2xl sm:text-3xl font-bold uppercase text-white min-w-[11rem] text-center">December 2026</h2>
+                  <button type="button" onclick="shiftCalendarMonth(1)" aria-label="Next month" class="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 text-xs font-bold text-slate-200 hover:border-amber-400 hover:text-white transition">&rarr;</button>
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button type="button" data-calmonth="2026-12" onclick="setCalendarMonth(2026, 11)" class="cal-month-pill rounded-lg border border-amber-400 bg-amber-500/20 px-2.5 py-1 text-[11px] font-extrabold uppercase text-amber-200">Dec</button>
+                <button type="button" data-calmonth="2027-01" onclick="setCalendarMonth(2027, 0)" class="cal-month-pill rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 text-[11px] font-bold uppercase text-slate-300 hover:text-white">Jan</button>
+                <button type="button" data-calmonth="2027-02" onclick="setCalendarMonth(2027, 1)" class="cal-month-pill rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 text-[11px] font-bold uppercase text-slate-300 hover:text-white">Feb</button>
+              </div>
             </div>
-            <div class="flex flex-wrap gap-2">
+            <div class="flex flex-wrap items-center gap-2">
               <button type="button" id="cal-filter-all" onclick="filterSeasonCalendar('all')" class="cal-filter-btn rounded-full bg-amber-500/20 border border-amber-400 px-3 py-1.5 text-[11px] font-extrabold uppercase text-amber-200">All</button>
               <button type="button" id="cal-filter-boys" onclick="filterSeasonCalendar('boys')" class="cal-filter-btn rounded-full bg-slate-900 border border-slate-700 px-3 py-1.5 text-[11px] font-bold uppercase text-slate-300">Boys</button>
               <button type="button" id="cal-filter-girls" onclick="filterSeasonCalendar('girls')" class="cal-filter-btn rounded-full bg-slate-900 border border-slate-700 px-3 py-1.5 text-[11px] font-bold uppercase text-slate-300">Girls</button>
-              <button type="button" id="cal-filter-upcoming" onclick="filterSeasonCalendar('upcoming')" class="cal-filter-btn rounded-full bg-slate-900 border border-slate-700 px-3 py-1.5 text-[11px] font-bold uppercase text-slate-300">Upcoming Only</button>
-              <button type="button" onclick="downloadSeasonIcal()" class="rounded-full border border-emerald-500/40 bg-emerald-500/15 px-3 py-1.5 text-[11px] font-extrabold uppercase text-emerald-200 hover:bg-emerald-500/25 transition">↓ Add to Calendar (.ics)</button>
+              <button type="button" onclick="downloadSeasonIcal()" class="rounded-full border border-emerald-500/40 bg-emerald-500/15 px-3 py-1.5 text-[11px] font-extrabold uppercase text-emerald-200 hover:bg-emerald-500/25 transition">&darr; Export .ics</button>
             </div>
           </div>
-          <div id="season-calendar-list" class="space-y-2 max-h-[28rem] overflow-y-auto pr-1" role="list" aria-label="Season calendar events"></div>
-          <p class="text-[11px] text-slate-500">Tip: Tap any event card for details. Schedule is sourced from CNY Wrestling and ScheduleGalaxy; coaches can correct rows via Coach Setup.</p>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+            <div class="lg:col-span-8 space-y-2">
+              <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
+                <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+              </div>
+              <div id="season-calendar-grid" class="grid grid-cols-7 gap-1" role="grid" aria-label="Monthly wrestling calendar"></div>
+              <div class="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 text-[10px] text-slate-400">
+                <span class="inline-flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-red-500"></span>Boys Varsity</span>
+                <span class="inline-flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-amber-400"></span>Boys JV</span>
+                <span class="inline-flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-sky-400"></span>Girls Co-Op</span>
+                <span class="inline-flex items-center gap-1.5"><span class="h-2 w-2 rounded-sm border border-emerald-400 bg-emerald-500/30"></span>Home Meet</span>
+              </div>
+            </div>
+            <div id="season-calendar-day-detail" class="lg:col-span-4 rounded-xl border border-slate-800 bg-slate-950/85 p-4 space-y-3 min-h-[14rem]" aria-live="polite"></div>
+          </div>
         </div>
 
         <!-- Scoreboard Summary Strip -->
@@ -1147,7 +1169,7 @@
           <div class="glass-card rounded-2xl p-4 border-t-2 border-t-sky-400">
             <div class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Girls Co-Op Duals</div>
             <div id="sb-stat-girls-rec" class="font-display text-3xl font-bold text-white mt-1">2–1 (2–1 Lg)</div>
-            <div id="sb-stat-girls-sub" class="text-[11px] font-semibold text-sky-300">W 44–15 @ Bethlehem • L 15–57 vs. Shaker</div>
+            <div id="sb-stat-girls-sub" class="text-[11px] font-semibold text-sky-300">W 43–20 @ Averill Park • W 44–15 @ Bethlehem • L 15–57 vs. Shaker</div>
           </div>
           <div class="glass-card rounded-2xl p-4 border-t-2 border-t-emerald-400">
             <div class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Completed Events</div>
@@ -3018,33 +3040,6 @@
       </div>
     </section>
 
-    <!-- ========================================================= -->
-    <!-- TAB: COACHING STAFF DIRECTORY (BOYS, GIRLS & YOUTH)       -->
-    <!-- ========================================================= -->
-    <section id="tab-offseason" class="tab-pane hidden" role="tabpanel" aria-hidden="true" data-tab-panel="offseason">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 space-y-7">
-        <div class="border-b border-slate-800 pb-6 space-y-2">
-          <span class="rounded-full border border-amber-500/40 bg-amber-500/10 px-3 py-1 text-[11px] font-extrabold uppercase tracking-widest text-amber-200">Year-round athlete development</span>
-          <h1 class="font-display text-4xl sm:text-5xl font-bold uppercase text-white">Off-Season Performance Center</h1>
-          <p class="max-w-3xl text-sm text-slate-400">A verified archive for freestyle, Greco-Roman, and folkstyle events outside the regular season. Results are added through coach-reviewed imports—there are no live feeds.</p>
-        </div>
-        <div class="grid gap-4 md:grid-cols-3">
-          <article class="glass-card rounded-2xl p-5"><p class="text-xs font-bold uppercase tracking-widest text-slate-400">Freestyle</p><p class="mt-2 text-lg font-bold text-white">Style recorded explicitly</p><p class="mt-1 text-xs text-slate-400">Girls' in-season freestyle stays separate from girls' offseason freestyle.</p></article>
-          <article class="glass-card rounded-2xl p-5"><p class="text-xs font-bold uppercase tracking-widest text-slate-400">Greco-Roman</p><p class="mt-2 text-lg font-bold text-white">Event-by-event history</p><p class="mt-1 text-xs text-slate-400">Track placements, bouts, weight classes, and season year.</p></article>
-          <article class="glass-card rounded-2xl p-5"><p class="text-xs font-bold uppercase tracking-widest text-slate-400">Folkstyle</p><p class="mt-2 text-lg font-bold text-white">Offseason competition</p><p class="mt-1 text-xs text-slate-400">Club events and summer tournaments remain distinct from school-season records.</p></article>
-        </div>
-        <div class="glass-card rounded-2xl p-5 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-3"><div><h2 class="font-display text-xl font-bold uppercase text-white">Performance ledger</h2><p class="text-xs text-slate-400">Existing published records appear here when they include explicit season/style metadata.</p></div><span class="rounded-full border border-amber-500/30 px-3 py-1 text-[10px] font-bold uppercase text-amber-200">Coach verified</span></div>
-          <div class="grid gap-3 sm:grid-cols-3">
-            <label class="text-xs text-slate-300">Competition period<select id="offseason-period" class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 p-2 text-sm" onchange="renderOffseasonLedger()"><option value="all">All periods</option><option value="offseason">Offseason only</option><option value="inseason">In-season</option></select></label>
-            <label class="text-xs text-slate-300">Style<select id="offseason-style" class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 p-2 text-sm" onchange="renderOffseasonLedger()"><option value="all">All styles</option><option>Folkstyle</option><option>Freestyle</option><option>Greco-Roman</option></select></label>
-            <label class="text-xs text-slate-300">Division<select id="offseason-division" class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 p-2 text-sm" onchange="renderOffseasonLedger()"><option value="all">All divisions</option><option value="boys">Boys</option><option value="girls">Girls</option><option value="jv">JV</option></select></label>
-          </div>
-          <div id="offseason-ledger" class="space-y-2" aria-live="polite"><p class="text-sm text-slate-400">Loading published competition history…</p></div>
-        </div>
-        <div class="rounded-xl border border-slate-700 bg-slate-900/60 p-4"><h3 class="text-sm font-bold text-white">Data integrity rule</h3><p class="mt-1 text-xs leading-5 text-slate-400">A freestyle result is never automatically classified as offseason. The event period and competition style must be supplied or verified by a coach. Missing metadata stays unclassified.</p></div>
-      </div>
-    </section>
 
     <section id="tab-media" class="tab-pane hidden" role="tabpanel" aria-hidden="true" data-tab-panel="media">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 space-y-8">
