@@ -6,22 +6,15 @@ const root = new URL('../', import.meta.url);
 
 // 1. Manual-Update Architecture & Explicit Backend Endpoint Checks
 const fnFiles = (await fs.readdir(new URL('netlify/functions', root))).filter((f) => f.endsWith('.mjs') || f.endsWith('.js'));
-assert.deepEqual(fnFiles.sort(), ['import-results.mjs','notification-signup.mjs','notification-confirm.mjs','notification-unsubscribe.mjs','youth-registration.mjs'].sort(), 'Only the coach importer and family registration/notification endpoints may exist');
+assert.deepEqual(fnFiles.sort(), ['import-results.mjs','youth-registration.mjs'].sort(), 'Only the coach importer and family registration/notification endpoints may exist');
 assert.equal(existsSync(new URL('.github/workflows', root)), false, 'All auto-update GitHub Actions workflows must remain removed');
 
 const importerSrc = await fs.readFile(new URL('netlify/functions/import-results.mjs', root), 'utf8');
 const youthFn = await fs.readFile(new URL('netlify/functions/youth-registration.mjs', root), 'utf8');
-const notifyFn = await fs.readFile(new URL('netlify/functions/notification-signup.mjs', root), 'utf8');
-const confirmFn = await fs.readFile(new URL('netlify/functions/notification-confirm.mjs', root), 'utf8');
-const unsubscribeFn = await fs.readFile(new URL('netlify/functions/notification-unsubscribe.mjs', root), 'utf8');
 assert.match(youthFn, /SUPABASE_SERVICE_ROLE_KEY/);
 assert.match(youthFn, /TURNSTILE_SECRET_KEY/);
 assert.match(youthFn, /participation_acknowledged/);
 assert.doesNotMatch(youthFn, /medical_notes/);
-assert.match(notifyFn, /SUPABASE_SERVICE_ROLE_KEY/);
-assert.match(notifyFn, /Confirm email subscription/);
-assert.match(confirmFn, /confirmation_token/);
-assert.match(unsubscribeFn, /unsubscribe_token/);
 assert.match(importerSrc, /timingSafeEqual/, 'import-results.mjs must use timingSafeEqual for Coach PIN');
 for (const domain of ['cnywrestling.com', 'flowrestling.org', 'trackwrestling.com', 'usabracketing.com']) {
   assert.match(importerSrc, new RegExp(domain.replace('.', '\\.')), `import-results.mjs must support ${domain}`);
@@ -186,3 +179,8 @@ const backendConfig = await fs.readFile(new URL('backend-config.js', root), 'utf
 assert.doesNotMatch(backendConfig, /service_role|sb_secret/i);
 assert.match(await fs.readFile(new URL('family-photos.html', root), 'utf8'), /signInWithOtp/);
 console.log('Patriots v102 security, registration, photo-review, and archive-import guardrails passed.');
+
+// Classic script check for patriots-gallery.js & Stay Updated removal check
+const gallerySrc = await fs.readFile(new URL('assets/js/patriots-gallery.js', root), 'utf8');
+assert.doesNotMatch(gallerySrc, /^\s*import\s+/m, 'patriots-gallery.js must not use ES module import statements');
+assert.doesNotMatch(indexSource, /stay-updated-panel|handleNotifySignup/, 'Stay Updated panel must stay removed');

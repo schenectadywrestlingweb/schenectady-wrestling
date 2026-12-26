@@ -1,0 +1,11 @@
+1. Copy photos into this folder. Use simple names, e.g. dual-shaker-1.jpg. Resize to about 1600px wide first.
+2. List each one in data/gallery.json:
+
+{
+  "photos": [
+    { "file": "dual-shaker-1.jpg", "caption": "Home dual vs. Shaker", "date": "Jan 6, 2027", "category": "duals" }
+  ]
+}
+
+Categories: duals, tournaments, youth, team, boys-varsity, boys-jv, girls, offseason, team-events
+3. Redeploy. Only post photos with parent/guardian permission for anyone under 18.
