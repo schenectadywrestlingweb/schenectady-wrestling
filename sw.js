@@ -3,7 +3,7 @@
    Skips /api/ so coach on-demand imports never hit cache.
 */
 const CACHE_PREFIX = 'schenectady-wrestling-';
-const CACHE_NAME = `${CACHE_PREFIX}v104`;
+const CACHE_NAME = `${CACHE_PREFIX}v106`;
 const REQUIRED_ASSETS = ['/index.html', '/assets/css/patriots.css', '/assets/js/site-app.js'];
 const CORE_ASSETS = [
   '/',

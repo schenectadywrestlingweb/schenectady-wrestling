@@ -510,7 +510,7 @@
         tag: "YOUTH FREE SIGN-UP",
         date: "Now Open",
         title: "100% FREE Youth Wrestling for Grades 1–6",
-        body: "Open to all Schenectady City School District boys and girls. Zero cost to join—register directly in the Youth 1–6 tab. Pack Pat Riley Sports Center on Dec 29 for the Joe Bena Schenectady County Duals!"
+        body: "Open to all Schenectady City School District boys and girls. Zero cost to join—register directly in the Youth 1–6 tab. Next up: Mon, Dec 28 Girls JV @ Queensbury (8:00 AM), Tue, Dec 29 Boys @ Joe Bena County Duals at Niskayuna HS (9:30 AM), and Wed, Dec 30 Girls Varsity @ Queensbury (10:00 AM)!"
       }
     ];
 
@@ -3252,32 +3252,26 @@
       { eventId: "boys-bspa-r4", date: "Sat, Dec 5", time: "1:30 PM", opponent: "Ravena-Coeymans-Selkirk (Ballston Spa Duals Rd 4)", venue: "Ballston Spa HS • 5th Place (3–2)", type: "tournament", tag: "Ballston Spa Duals", status: "completed", result: "W 54–17", teamScore: "54", oppScore: "17", boxScoreUrl: "https://www.cnywrestling.com/ii/results/dualmeet.php?sid=1116&s=2026" },
       { eventId: "boys-bspa-r5", date: "Sat, Dec 5", time: "3:00 PM", opponent: "Fonda-Johnstown (Ballston Spa Duals Rd 5)", venue: "Ballston Spa HS • 5th Place (3–2)", type: "tournament", tag: "Ballston Spa Duals", status: "completed", result: "W 43–29", teamScore: "43", oppScore: "29", boxScoreUrl: "https://www.cnywrestling.com/ii/results/dualmeet.php?sid=1120&s=2026" },
       { eventId: "boys-cba-1208", date: "Tue, Dec 8", time: "6:00 PM", opponent: "@ Christian Brothers Academy", venue: "Ned McGraw Gym (CBA)", type: "away", tag: "League Dual", status: "completed", result: "W 46–36", teamScore: "46", oppScore: "36", matchKey: "12/08/26", boxScoreUrl: "https://www.cnywrestling.com/ii/results/dualmeet.php?sid=84&s=2026" },
-      { eventId: "boys-saratoga-1210", date: "Thu, Dec 10", time: "6:00 PM", opponent: "Saratoga Springs High School", venue: "Pat Riley Sports Center — Home", type: "home", tag: "Home League Dual", status: "completed", result: "W 46–23", teamScore: "46", oppScore: "23", matchKey: "12/10/26", boxScoreUrl: "https://www.cnywrestling.com/ii/results/dualmeet.php?sid=128&s=2026" },
+      { eventId: "boys-saratoga-1210", date: "Thu, Dec 10", time: "6:00 PM", opponent: "Saratoga Springs High School", venue: "Pat Riley Sports Center — Main Gym (Boys Home)", type: "home", tag: "Boys Home Dual", status: "completed", result: "W 46–23", teamScore: "46", oppScore: "23", matchKey: "12/10/26", boxScoreUrl: "https://www.cnywrestling.com/ii/results/dualmeet.php?sid=128&s=2026" },
       { eventId: "boys-wrangle-1212", date: "Sat, Dec 12", time: "9:00 AM", opponent: "Wrangle on the Plains", venue: "Impact Athletic Center", type: "tournament", tag: "Tournament", status: "completed", result: "11–5 (4 Wrestlers)", summaryNotes: ["Bladge Letlough (144): 3–1 (now 10–2 overall)", "Yazeed Eltayeb (126): 3–1 (now 9–3 overall)", "Eliezer Ventura (215): 3–1 (now 9–3 overall)", "Abdullah Monassar (144): 2–2 (now 9–2 overall)"], boxScoreUrl: "https://www.cnywrestling.com/ii/results/team_results.php?sid=491&tid=0258&s=2026" },
       { eventId: "boys-chickanis-1219", date: "Sat, Dec 19", time: "8:00 AM", opponent: "2026 Thomas Chickanis Tournament", venue: "Hudson Falls HS", type: "tournament", tag: "Tournament", status: "completed", result: "4th Place (123.5 pts)", matchKey: "12/19/26", boxScoreUrl: "https://www.cnywrestling.com/ii/results/tournament.php?s=2026&sid=531", summaryNotes: ["Schenectady finished 4th with 123.5 team points (CNY Wrestling official team score).","22 individual bouts were imported from the public CNY bracket lines: Kelvin Chattergoon (2–1), Ja'son Deere (3–0), Malek Fittahey (3–0), Jahnai Folds (2–1), Oliver Verret (0–2), Immanuel Tolliver (1–2), Javion Briscoe (1–2), and Sean Jenkins (0–2).","Bout rows cover the public quarterfinal, semifinal, final, consolation-final and fifth-place-final results shown on the CNY event page."] },
-      { date: "Tue, Dec 29", time: "9:00 AM", opponent: "Joe Bena Schenectady County Duals", venue: "Schenectady HS — Home", type: "home", tag: "Home County Duals" },
-      { date: "Tue, Dec 29", time: "10:00 AM", opponent: "Queensbury Holiday Tournament", venue: "Queensbury HS", type: "tournament", tag: "Tournament" },
-      { date: "Sat, Jan 2", time: "9:00 AM", opponent: "Jamie Mormile Invitational", venue: "Ravena-Coeymans-Selkirk", type: "tournament", tag: "Invitational" },
-      { date: "Wed, Jan 6", time: "6:00 PM", opponent: "@ Shaker High School", venue: "Shaker HS — H Gym", type: "away", tag: "League Dual" },
-      { date: "Wed, Jan 13", time: "6:00 PM", opponent: "Colonie High School", venue: "Pat Riley Sports Center — Home", type: "home", tag: "Home League Dual" },
-      { date: "Sat, Jan 16", time: "9:00 AM", opponent: "Schenectady Invitational", venue: "Pat Riley Sports Center — Main Gym", type: "home", tag: "Home Invitational" },
-      { date: "Thu, Jan 21", time: "6:00 PM", opponent: "Shenendehowa High School", venue: "Pat Riley Sports Center — Home", type: "home", tag: "Home League Dual" },
-      { date: "Sat, Jan 23", time: "9:00 AM", opponent: "King Bison Invitational", venue: "Shaker HS", type: "tournament", tag: "Invitational" },
-      { date: "Sat, Feb 6", time: "10:00 AM", opponent: "Section 2 Division 1 Class 1", venue: "TBD", type: "tournament", tag: "Postseason" },
+      { date: "Tue, Dec 29", time: "9:30 AM", opponent: "\"The Coach Bena\" Schenectady County Dual Meet", venue: "Niskayuna High School — NHS New Gym", type: "tournament", tag: "County Duals" },
+      { date: "Sat, Jan 2", time: "9:30 AM", opponent: "Jamie Mormile Invitational", venue: "Ravena-Coeymans-Selkirk HS", type: "tournament", tag: "Invitational" },
+      { date: "Wed, Jan 6", time: "6:00 PM", opponent: "@ Shaker High School (Varsity & JV)", venue: "Shaker HS — H Gym", type: "away", tag: "League Dual" },
+      { date: "Wed, Jan 13", time: "6:00 PM", opponent: "Colonie High School (Varsity & JV)", venue: "Pat Riley Sports Center — Main Gym (Boys Home)", type: "home", tag: "Boys Home Dual" },
+      { date: "Sat, Jan 16", time: "9:00 AM", opponent: "Schenectady Invitational", venue: "Pat Riley Sports Center — Main Gym (Boys Home)", type: "home", tag: "Boys Home Invitational" },
+      { date: "Thu, Jan 21", time: "6:00 PM", opponent: "Shenendehowa High School (Varsity & JV)", venue: "Pat Riley Sports Center — Main Gym (Boys Home)", type: "home", tag: "Boys Home Dual" },
+      { date: "Sat, Jan 23", time: "8:00 AM", opponent: "King Bison Invitational", venue: "Shaker HS — H Gym", type: "tournament", tag: "Invitational" },
+      { date: "Sat, Jan 30", time: "7:30 AM", opponent: "Ken Baker Classic @ Stillwater HS", venue: "Stillwater HS (Bus departs SHS 6:45 AM)", type: "tournament", tag: "Invitational" },
+      { date: "Sat, Feb 6", time: "7:30 AM", opponent: "Section 2 Class A Tournament", venue: "Pat Riley Sports Center — Main Gym (Boys Home)", type: "home", tag: "Postseason" },
       { date: "Sat, Feb 13", time: "10:00 AM", opponent: "Section 2 Div I Championships", venue: "Harding Mazzotti Arena", type: "tournament", tag: "Sectionals" }
     ];
 
     // 2026-27 JV Boys Schedule (Suburban Council JV Duals + Section II CNY Wrestling JV Tournament Circuit)
     let jvSchedule = [
-      {"eventId":"jv-albany-1202","date":"Wed, Dec 2","time":"6:00 PM","opponent":"@ Albany High School","venue":"Albany High School","type":"away","tag":"JV League Dual","status":"completed","result":"Completed","boxScoreUrl":"https://www.schedulegalaxy.com/schools/440/teams/164919"},
       {"eventId": "jv-bhbl-1205", "date": "Sat, Dec 5", "time": "9:00 AM", "opponent": "2026 BH-BL JV Tournament", "venue": "Burnt Hills-Ballston Lake High School", "type": "tournament", "tag": "JV Tournament", "status": "completed", "result": "37–26 • 4 Bracket Champs", "summaryNotes": ["17 Patriots competed across 63 recorded bouts (37 wins, 26 losses, 25 pins)", "1st Place Champions: Jonathan Horn (138C, 4–0, 3 pins + TF), Jamelle Ward (150B, 3–0), Jahnai Folds (215A, 3–0), Navier Sutherland (285A, 3–0)", "2nd Place Finishers: Raheem Brown (138A, 4–1), Daniel Gonzalez (175B, 4–1, 4 pins), Davi Mills (144B, 2–1), Cassius Clay (150A, 2–1), Ahzamel Ruise (215A, 1–2), Ahmari Tanner (285B, 1–1)", "3rd Place Finishers: Gamal Sharhan (118B, 3–2, 3 pins), Aaron Thompson (118A, 2–2), Mohammad Davi (103B, 1–2), Randy Gonzalez (144A, 1–2)"], "boxScoreUrl": "https://www.flowrestling.org/events/16459005/results?tab=team&group=14DLLI3UZ84x1EqgiZ"},
-      {"eventId":"jv-cba-1208","date":"Tue, Dec 8","time":"6:00 PM","opponent":"@ Christian Brothers Academy","venue":"Ned McGraw Gymnasium (CBA)","type":"away","tag":"JV League Dual","status":"completed","result":"Completed","boxScoreUrl":"https://www.schedulegalaxy.com/schools/440/teams/164919"},
-      {"eventId":"jv-saratoga-1210","date":"Thu, Dec 10","time":"6:00 PM","opponent":"Saratoga Springs High School","venue":"Pat Riley Sports Center — Main Gym","type":"home","tag":"JV Home Dual","status":"completed","result":"Completed","boxScoreUrl":"https://www.schedulegalaxy.com/schools/440/teams/164919"},
-      {"eventId":"jv-bspa-rr-1212","date":"Sat, Dec 12","time":"9:00 AM","opponent":"Ballston Spa JV Round Robin '26","venue":"Ballston Spa High School Gym","type":"tournament","tag":"JV Tournament","status":"completed","result":"5th Place (217 pts)","summaryNotes":["Official FloWrestling team score: 5th place with 217 points (4 firsts, 6 seconds, 2 thirds, 2 fourths, 1 fifth, 1 sixth).","The current site bout ledger contains 68 entries (43 W, 25 L), while the prior summary reported 62 bouts (39–23). This mismatch is flagged for reconciliation; individual bout rows were not altered in this update."],"boxScoreUrl":"https://www.flowrestling.org/events/16346957-ballston-spa-jv-round-robin-26/results?tab=team&group=14Dd3ykOLdBhy6dpur"},
-      {"eventId":"jv-nisky-1219","date":"Sat, Dec 19","time":"9:00 AM","opponent":"Niskayuna JV Tournament","venue":"Niskayuna High School","type":"tournament","tag":"JV Tournament","status":"completed","result":"4th Place (145 pts)","matchKey":"12/19/26","boxScoreUrl":"https://www.flowrestling.org/events/16623616-niskayuna-jv-tournament/results?tab=team&group=14D939Ecwj2hYtnTFE","summaryNotes":["Schenectady finished 4th with 145 team points: 3 first-place finishes, no second-place finishes, and 4 third-place finishes on FloWrestling's team-score table.","14 verified W/L bout records currently logged for Steven Persaud (2–1), Raheem Brown (3–1), Adavius Mills (2–2), and Navier Sutherland (3–0). Flo's placement table lists Raheem Brown and Adavius Mills in 3rd; the Mills–Carmen Perrotti double forfeit is excluded from W-L totals and both are listed 3rd.","Flo's Statistics tab lists Schenectady fall leaders: Calvin Dillard 4 falls in 2:46 (fastest 0:12); Navier Sutherland 3 in 3:30 (fastest 0:33); Ahmari Tanner 3 in 5:04 (fastest 0:53); Daniel Gonzalez 3 in 6:25 (fastest 1:20); Raheem Brown 2 in 4:16 (fastest 1:57); Adavius Mills 2 in 7:13 (fastest 3:21); and Jonathan Horn 1 in 0:40. These tournament stats are achievement data only, not additional W-L bouts. Individual bout results for the remaining Schenectady entrants are still incomplete."]},
-      {"eventId":"jv-shaker-0106","date":"Wed, Jan 6","time":"6:00 PM","opponent":"@ Shaker High School","venue":"Shaker HS — H Gym","type":"away","tag":"JV League Dual","boxScoreUrl":"https://www.schedulegalaxy.com/schools/440/teams/164919"},
-      {"eventId":"jv-colonie-0113","date":"Wed, Jan 13","time":"6:00 PM","opponent":"Colonie High School","venue":"Pat Riley Sports Center — Main Gym","type":"home","tag":"JV Home Dual","boxScoreUrl":"https://www.schedulegalaxy.com/schools/440/teams/164919"},
-      {"eventId":"jv-shen-0121","date":"Thu, Jan 21","time":"6:00 PM","opponent":"Shenendehowa High School","venue":"Pat Riley Sports Center — Main Gym","type":"home","tag":"JV Home Dual","boxScoreUrl":"https://www.schedulegalaxy.com/schools/440/teams/164919"},
+      {"eventId":"jv-bspa-rr-1212","date":"Sat, Dec 12","time":"9:00 AM","opponent":"Ballston Spa JV Round Robin '26","venue":"Ballston Spa High School Gym","type":"tournament","tag":"JV Tournament","status":"completed","result":"5th Place (217 pts)","summaryNotes":["Official FloWrestling team score: 5th place with 217 points (4 firsts, 6 seconds, 2 thirds, 2 fourths, 1 fifth, 1 sixth).","43–25 across 68 verified logged bouts in the season match ledger."],"boxScoreUrl":"https://www.flowrestling.org/events/16346957-ballston-spa-jv-round-robin-26/results?tab=team&group=14Dd3ykOLdBhy6dpur"},
+      {"eventId":"jv-nisky-1219","date":"Sat, Dec 19","time":"9:00 AM","opponent":"Niskayuna JV Tournament","venue":"Niskayuna High School — NHS New Gym","type":"tournament","tag":"JV Tournament","status":"completed","result":"4th Place (145 pts)","matchKey":"12/19/26","boxScoreUrl":"https://www.flowrestling.org/events/16623616-niskayuna-jv-tournament/results?tab=team&group=14D939Ecwj2hYtnTFE","summaryNotes":["Schenectady finished 4th with 145 team points: 3 first-place finishes, no second-place finishes, and 4 third-place finishes on FloWrestling's team-score table.","14 verified W/L bout records currently logged for Steven Persaud (2–1), Raheem Brown (3–1), Adavius Mills (2–2), and Navier Sutherland (3–0). Flo's placement table lists Raheem Brown and Adavius Mills in 3rd; the Mills–Carmen Perrotti double forfeit is excluded from W-L totals and both are listed 3rd.","Flo's Statistics tab lists Schenectady fall leaders: Calvin Dillard 4 falls in 2:46 (fastest 0:12); Navier Sutherland 3 in 3:30 (fastest 0:33); Ahmari Tanner 3 in 5:04 (fastest 0:53); Daniel Gonzalez 3 in 6:25 (fastest 1:20); Raheem Brown 2 in 4:16 (fastest 1:57); Adavius Mills 2 in 7:13 (fastest 3:21); and Jonathan Horn 1 in 0:40. These tournament stats are achievement data only, not additional W-L bouts."]},
       {"eventId":"jv-bethlehem-0130","date":"Sat, Jan 30","time":"9:00 AM","opponent":"Bethlehem JV Duals","venue":"Bethlehem HS — Gym B (vs. Niskayuna, Averill Park, Guilderland, RCS, Saratoga, Wallkill)","type":"tournament","tag":"JV Dual Meet","boxScoreUrl":"https://www.schedulegalaxy.com/schools/440/teams/164919"}
     ];
 
@@ -3321,24 +3315,25 @@
     // 18 Real 2026-27 Girls Co-Op Schedule Events (CNY Wrestling #0931)
     let girlsSchedule = [
       { eventId: "girls-bethlehem-1202", date: "Wed, Dec 2", time: "6:00 PM", event: "@ Bethlehem", venue: "Bethlehem HS — Gym A", type: "Dual", status: "completed", result: "W 44–15", teamScore: "44", oppScore: "15", matchKey: "12/02/26", boxScoreUrl: "https://www.cnywrestling.com/ii/results/dualmeet.php?sid=237&s=2026" },
-      { eventId: "girls-shaker-1216", date: "Wed, Dec 16", time: "6:00 PM", event: "vs. Shaker (Home)", venue: "NHS Blatnick Gym (Home)", type: "Home Dual", status: "completed", result: "L 15–57", teamScore: "15", oppScore: "57", matchKey: "12/16/26", summaryNotes: ["Varsity Pins: Aaliyah Pigeon (130 lbs, 1:28), Amy Erikson (135 lbs, 0:22)", "Varsity Tech Fall: Davia Brown (145 lbs, 16–1 in 3:09)", "JV Bouts: Alexa Guzewski (140), Mia Chisholm (145), Cheamoni Rawlins (235)"], boxScoreUrl: "https://www.cnywrestling.com/iv/results/dualmeet.php?sid=284&s=2026" },
+      { eventId: "girls-shaker-1216", date: "Wed, Dec 16", time: "6:00 PM", event: "vs. Shaker (Girls Home)", venue: "Niskayuna HS — Blatnick Gym (Girls Home)", type: "Home Dual", status: "completed", result: "L 15–57", teamScore: "15", oppScore: "57", matchKey: "12/16/26", summaryNotes: ["Varsity Pins: Aaliyah Pigeon (130 lbs, 1:28), Amy Erikson (135 lbs, 0:22)", "Varsity Tech Fall: Davia Brown (145 lbs, 16–1 in 3:09)", "JV Bouts: Alexa Guzewski (140), Mia Chisholm (145), Cheamoni Rawlins (235)"], boxScoreUrl: "https://www.cnywrestling.com/iv/results/dualmeet.php?sid=284&s=2026" },
       { eventId: "girls-holiday-headlocks-1218", date: "Fri, Dec 18", time: "5:30 PM", event: "Holiday Headlocks", venue: "Niskayuna HS (New Gym / Blatnick Gym)", type: "Tournament", status: "completed", result: "1st Place (227.5 pts)", matchKey: "12/18/26", summaryNotes: ["1st of 15 Teams — 227.5 pts (108.5 pts ahead of #2 Bethlehem 119.0)", "4 Champions: Charlotte Blair (110, TF 10–0), Alexcya Polk (120, Inj Def), Amy Erikson (135, Pin 0:31), Santika Patrick (235, Pin 1:08)", "3 Runners-Up: Aaliyah Pigeon (130), Davia Brown (140), Jade Hanton (190)", "4 Third-Place: Hannah Eggert (105, Pin 0:33), Karalyn Villalongo (115), Khloe Dalberiste (140, Pin 0:50), Natalie Neil (145, TF 10–0)", "Additional Placers: Annabella Pigeon (115, 4th), Bhavya Pandey (120, 4th), Cheamoni Rawlins (235, 4th), Caitlin Oppong (170, 5th), Maddie Salvi (105, 6th), Alexa Guzewski (140, 6th)"], boxScoreUrl: "https://www.flowrestling.org/events/16421774-holiday-headlocks/results?tab=team&group=14DF40QgvN9Oy32Ykn" },
       { eventId: "girls-amsterdam-1220", date: "Sun, Dec 20", time: "9:30 AM", event: "Amsterdam Girls Tournament", venue: "Amsterdam HS", type: "Tournament", status: "completed", result: "2nd Place (337 pts • 2 Champs)", matchKey: "12/20/26", boxScoreUrl: "https://www.flowrestling.org/events/16459040-amsterdam-varsity-girls-tourney/results?tab=team&group=14DPvsdj1MopNgVJet", summaryNotes: ["2nd Place Team — 337 pts • 38–27 overall bouts (30 pins, 6 tech falls) across 15 competing wrestlers.", "2 Champions: Amy Erikson (135, 5–0, 5 pins in 1:44 total!) & Davia Brown (140, 4–0, 4 pins).", "3 Runners-Up: Hannah Eggert (105, 4–1), Aaliyah Pigeon (130, 3–1), Khloe Dalberiste (140, 3–1) • 3rd Place: Annabella Pigeon (115, 4–1) & Jade Hanton (190, 3–1) • 4th: Bhavya Pandey (120, 3–2)."] },
       { eventId: "girls-averillpark-1222", date: "Tue, Dec 22", time: "6:00 PM", event: "@ Averill Park", venue: "Averill Park HS — Main Gym", type: "Dual", status: "completed", result: "W 43–20", teamScore: "43", oppScore: "20", matchKey: "12/22/26", summaryNotes: ["6 Pins: Mandeep Riar (190, 0:13), Jade Hanton (235, 0:27), Davia Brown (155, 0:41), Charlotte Blair (115, 0:46), Annabella Pigeon (125, 1:14), Hannah Eggert (110, 1:52)", "2 Tech Falls: Alexcya Polk (120, 10–0), Aaliyah Pigeon (135, 10–0) • Forfeit Win: Natalie Neil (145)"], boxScoreUrl: "https://www.cnywrestling.com/ii/results/dualmeet.php?sid=219" },
-      { date: "Wed, Dec 30", time: "9:00 AM", event: "Queensbury / Northern Peaks Girls Holiday Tournament", venue: "Queensbury HS", type: "Tournament" },
-      { date: "Wed, Jan 6", time: "6:00 PM", event: "@ Columbia", venue: "Columbia HS", type: "Dual" },
-      { date: "Sat, Jan 9", time: "8:00 AM", event: "Kristie Stenglein Marano Davis Tournament", venue: "Colonie HS — Main Gym", type: "Tournament" },
-      { date: "Thu, Jan 14", time: "6:00 PM", event: "vs. Shenendehowa (Home)", venue: "NHS Blatnick Gym (Home)", type: "Home Dual" },
-      { date: "Sat, Jan 16", time: "5:00 PM", event: "Hoosick Falls Multi-Meet", venue: "Hoosick Falls", type: "Multi-Meet" },
-      { date: "Sun, Jan 17", time: "9:00 AM", event: "Eastern States Girls Classic", venue: "Impact Athletic Center", type: "Major Classic" },
-      { date: "Thu, Jan 21", time: "6:00 PM", event: "@ Guilderland", venue: "Guilderland HS — East Gym", type: "Dual" },
+      { date: "Mon, Dec 28", time: "8:00 AM", event: "Queensbury Girls JV Holiday Tournament", venue: "Queensbury HS", type: "Girls JV Tournament" },
+      { date: "Wed, Dec 30", time: "10:00 AM", event: "Queensbury Girls Holiday Tournament (Varsity)", venue: "Queensbury HS", type: "Girls Varsity Tournament" },
+      { date: "Wed, Jan 6", time: "6:00 PM", event: "@ Columbia High School", venue: "Columbia HS", type: "Dual" },
+      { date: "Sat, Jan 9", time: "8:00 AM", event: "Kristie Stenglein Marano Davis Tournament", venue: "Colonie HS — Main Gym (MUG)", type: "Tournament" },
+      { date: "Sat, Jan 9", time: "9:30 AM", event: "Dame of Thrones", venue: "Impact Athletic Center", type: "Tournament" },
+      { date: "Thu, Jan 14", time: "6:00 PM", event: "vs. Shenendehowa (Girls Home)", venue: "Niskayuna HS — Blatnick Gym (Girls Home)", type: "Home Dual" },
+      { date: "Sun, Jan 17", time: "TBD", event: "Eastern States Classic Select", venue: "Impact Athletic Center", type: "Major Classic" },
+      { date: "Thu, Jan 21", time: "6:00 PM", event: "@ Guilderland High School", venue: "Guilderland HS — East Gym", type: "Dual" },
       { date: "Sun, Jan 24", time: "8:00 AM", event: "Queen Bison Invitational", venue: "Shaker HS — H Gym", type: "Invitational" },
-      { date: "Mon, Jan 25", time: "6:00 PM", event: "vs. Burnt Hills-Scotia-Ballston Spa", venue: "NHS Blatnick Gym (Home)", type: "Home Dual" },
-      { date: "Thu, Jan 28", time: "6:00 PM", event: "vs. Colonie (Home)", venue: "NHS Blatnick Gym (Home)", type: "Home Dual" },
-      { date: "Sat, Jan 30", time: "6:00 PM", event: "Coxsackie-Athens Girls Scramble", venue: "Coxsackie-Athens", type: "Scramble" },
-      { date: "Sun, Feb 7", time: "10:00 AM", event: "Section 2 Class 1 Girls Qualifier", venue: "Guilderland HS", type: "Postseason" },
-      { date: "Mon, Feb 15", time: "4:30 PM", event: "Section 2 Girls Championship", venue: "Shenendehowa HS", type: "Sectionals" },
-      { date: "Thu, Feb 25", time: "10:00 AM", event: "NYSPHSAA Girls State Championship", venue: "MVP Arena, Albany", type: "States" }
+      { date: "Sun, Jan 24", time: "TBD", event: "NYSPHSAA State Duals", venue: "Union College", type: "Postseason" },
+      { date: "Mon, Jan 25", time: "6:00 PM", event: "vs. Burnt Hills-Ballston Lake (Girls Home)", venue: "Niskayuna HS — Blatnick Gym (Girls Home)", type: "Home Dual" },
+      { date: "Thu, Jan 28", time: "6:00 PM", event: "vs. Colonie (Girls Home)", venue: "Niskayuna HS — Blatnick Gym (Girls Home)", type: "Home Dual" },
+      { date: "Sun, Feb 7", time: "TBD", event: "Section 2 Class 1 Girls Tournament", venue: "Columbia HS", type: "Postseason" },
+      { date: "Mon, Feb 15", time: "TBD", event: "Section 2 Girls Championships", venue: "Shenendehowa HS", type: "Sectionals" },
+      { date: "Fri, Feb 26", time: "TBD", event: "NYSPHSAA Girls State Championships", venue: "MVP Arena, Albany", type: "States" }
     ];
 
     const defaultSupporters = [];
@@ -3359,11 +3354,6 @@
     }
 
     function switchTab(tabId, skipHashUpdate) {
-      let scrollToMediaAfter = false;
-      if (tabId === 'media') {
-        tabId = 'coaches';
-        scrollToMediaAfter = true;
-      }
       // Hide all panes and mark inactive for a11y
       document.querySelectorAll('.tab-pane').forEach(function (p) {
         p.classList.add('hidden');
@@ -3392,24 +3382,30 @@
       document.querySelectorAll('.nav-btn').forEach(function (btn) {
         const isCurrent = btn.dataset.tab === navHighlight;
         btn.setAttribute('aria-current', isCurrent ? 'page' : 'false');
-        btn.classList.toggle('active', isCurrent);
+        if (btn.dataset.tab === 'donate') {
+          btn.className = isCurrent
+            ? 'nav-btn whitespace-nowrap rounded-lg bg-gradient-to-r from-amber-500 to-red-600 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-white ring-2 ring-amber-300 transition'
+            : 'nav-btn whitespace-nowrap rounded-lg bg-gradient-to-r from-red-600 to-amber-500 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-white shadow hover:from-red-500 hover:to-amber-400 transition';
+        } else if (isCurrent) {
+          btn.className = 'nav-btn whitespace-nowrap rounded-lg px-2 xl:px-2.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-white bg-red-600 transition';
+        } else {
+          btn.className = 'nav-btn whitespace-nowrap rounded-lg px-2 xl:px-2.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-300 hover:bg-slate-800/80 hover:text-white transition';
+        }
       });
 
-      document.querySelectorAll('.mnav-btn').forEach(function (mb) {
-        const active = mb.dataset.mtab === navHighlight;
-        mb.setAttribute('aria-current', active ? 'page' : 'false');
-        mb.classList.toggle('active', active);
-        mb.className = active
-          ? 'mnav-btn active flex flex-col items-center justify-center py-2 gap-0.5 text-red-400'
-          : 'mnav-btn flex flex-col items-center justify-center py-2 gap-0.5 text-slate-400 hover:text-white';
-      });
 
       document.querySelectorAll('.mqtab-btn').forEach(function (qb) {
         const active = qb.dataset.qtab === navHighlight;
         qb.setAttribute('aria-current', active ? 'page' : 'false');
-        qb.classList.toggle('active', active);
         if (active) {
+          qb.className = 'mqtab-btn shrink-0 rounded-full px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-wider bg-red-600 text-white shadow transition';
           try { qb.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); } catch (_) {}
+        } else if (qb.dataset.qtab === 'supporters') {
+          qb.className = 'mqtab-btn shrink-0 rounded-full px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-wider bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 transition';
+        } else if (qb.dataset.qtab === 'donate') {
+          qb.className = 'mqtab-btn shrink-0 rounded-full px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-wider bg-amber-500/20 border border-amber-400/50 text-amber-200 transition';
+        } else {
+          qb.className = 'mqtab-btn shrink-0 rounded-full px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider bg-slate-900 border border-slate-800 text-slate-300 transition';
         }
       });
 
@@ -3418,19 +3414,12 @@
       if (!skipHashUpdate && tabId !== 'wrestler' && tabId !== 'school' && window.location && window.location.protocol !== 'about:' && window.location.origin !== 'null') {
         try { window.history.replaceState(null, '', '#' + tabId); } catch (e) {}
       }
-      if (scrollToMediaAfter) {
-        setTimeout(function () {
-          const mediaEl = document.getElementById('coaches-media-section');
-          if (mediaEl) mediaEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }, 80);
-      } else {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
 
       // Announce tab change for screen readers
       var live = document.getElementById('a11y-live-region');
       if (live) {
-        var labels = { home: 'Home', scoreboard: 'Scoreboard', varsity: 'Varsity and JV', youth: 'Youth Grades 1 to 6', girls: 'Girls Co-Op', news: 'News and Alerts', offseason: 'Off-Season', nutrition: 'Fuel and Nutrition', strength: 'Strength and Conditioning', history: 'Hall of Champions', heritage: 'School Heritage', links: 'Official Links', supporters: 'Supporters Wall', donate: 'Support the Program', coaches: 'Coaches and Staff', wrestler: 'Wrestler Profile', school: 'School Heritage' };
+        var labels = { home: 'Home', scoreboard: 'Scoreboard', varsity: 'Varsity and JV', youth: 'Youth Grades 1 to 6', girls: 'Girls Co-Op', nutrition: 'Fuel and Nutrition', strength: 'Strength and Conditioning', history: 'Hall of Champions', supporters: 'Supporters Wall', donate: 'Support the Program', coaches: 'Coaches and Staff', wrestler: 'Wrestler Profile', school: 'School Heritage' };
         live.textContent = 'Viewing ' + (labels[tabId] || tabId);
       }
     }
@@ -6083,10 +6072,22 @@
         return okDiv && okSt;
       });
 
-      // Completed events first, then upcoming events in chronological order
+      // Parse "Mon, Dec 28" / "Sat, Jan 2" into a numeric YYYYMMDD sort key for the 2026-27 season
+      function scoreDateKey(str) {
+        const m = String(str || '').match(/(Nov|Dec|Jan|Feb|Mar)\s+(\d{1,2})/i);
+        if (!m) return 99999999;
+        const monMap = { nov: 11, dec: 12, jan: 1, feb: 2, mar: 3 };
+        const mon = monMap[m[1].toLowerCase()] || 12;
+        const yr = mon >= 11 ? 2026 : 2027;
+        return yr * 10000 + mon * 100 + parseInt(m[2], 10);
+      }
+
+      // Completed events newest-first, then upcoming events strictly chronological (Mon Dec 28 -> Tue Dec 29 -> Wed Dec 30 ...)
       filtered.sort(function (a, b) {
         if (a.status !== b.status) return a.status === 'completed' ? -1 : 1;
-        return 0;
+        const da = scoreDateKey(a.date);
+        const db = scoreDateKey(b.date);
+        return a.status === 'completed' ? (db - da) : (da - db);
       });
 
       if (!filtered.length) {
@@ -6132,7 +6133,7 @@
                 '<div class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300 truncate">' + escapeHtml(ev.date) + '</div>' +
                 '<div class="font-display text-2xl font-bold tabular-nums text-white leading-tight">' + escapeHtml(ev.time) + '</div>' +
               '</div>' +
-              '<button type="button" onclick="downloadMatchIcs(' + JSON.stringify(ev.teamName + ' vs ' + shortOpp).replace(/"/g, '&quot;') + ', ' + JSON.stringify(ev.date).replace(/"/g, '&quot;') + ', ' + JSON.stringify(ev.time || '').replace(/"/g, '&quot;') + ', ' + JSON.stringify(ev.venue || 'Schenectady High School').replace(/"/g, '&quot;') + ')" class="shrink-0 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-[10px] font-extrabold uppercase text-slate-200 hover:border-amber-400 hover:text-amber-300 transition">+ Cal</button>' +
+              '<button type="button" onclick="downloadMatchIcs(' + JSON.stringify(ev.teamName + ' vs ' + shortOpp).replace(/"/g, '&quot;') + ', ' + JSON.stringify(ev.date).replace(/"/g, '&quot;') + ', ' + JSON.stringify(ev.time || '').replace(/"/g, '&quot;') + ', ' + JSON.stringify(ev.venue || (isGirls ? 'Niskayuna High School — Blatnick Gym' : 'Pat Riley Sports Center — Schenectady HS')).replace(/"/g, '&quot;') + ')" class="shrink-0 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-[10px] font-extrabold uppercase text-slate-200 hover:border-amber-400 hover:text-amber-300 transition">+ Cal</button>' +
             '</div>';
 
         let detailsHtml = '';
@@ -10109,15 +10110,29 @@
         .replace(/\s+-\s+.*$/, '')
         .replace(/\s*—\s*.*$/, '')
         .trim();
+      const isNiskyVenue = /nhs|niskayuna/i.test(venueName) || (division === 'girls' && isHome);
       if (!venueName || /^tbd$/i.test(venueName)) {
-        venueName = isHome ? 'Pat Riley Sports Center' : 'Section II Venue';
+        venueName = isNiskyVenue ? 'Niskayuna High School — Blatnick Gym' : (isHome ? 'Pat Riley Sports Center' : 'Section II Venue');
       }
 
-      const isHomeVenue = isHome || /pat riley|schenectady hs|schenectady high|schenectady high school/i.test(venueName);
+      const isBoysHomeVenue = !isNiskyVenue && (isHome || /pat riley|schenectady hs|schenectady high|schenectady high school/i.test(venueName));
 
       // Google Event rich results require location as Place WITH address (PostalAddress).
-      // Always inline a complete Place — do not rely on @id resolution for eligibility.
-      const locationPlace = isHomeVenue
+      // Keep Boys home (Pat Riley Sports Center, Schenectady) separate from Girls home / Niskayuna HS.
+      const locationPlace = isNiskyVenue
+        ? {
+            '@type': 'Place',
+            'name': /new gym/i.test(String(ev.venue || '')) ? 'Niskayuna High School — NHS New Gym' : 'Niskayuna High School — Blatnick Gym',
+            'address': {
+              '@type': 'PostalAddress',
+              'streetAddress': '1626 Balltown Rd',
+              'addressLocality': 'Niskayuna',
+              'addressRegion': 'NY',
+              'postalCode': '12309',
+              'addressCountry': 'US'
+            }
+          }
+        : isBoysHomeVenue
         ? {
             '@type': 'Place',
             'name': 'Pat Riley Sports Center',
@@ -12147,9 +12162,6 @@
 
     function buildCommandPaletteIndex() {
       const list = [
-        { type: 'Tab', title: 'News, Milestones & Email Alerts', sub: 'Active roster news wire, milestone watch & youth alerts', run: function () { switchTab('news'); } },
-        { type: 'Tab', title: 'School Heritage & Program Pipeline', sub: 'Mont Pleasant, Linton, Nott Terrace, Schenectady HS & pathway', run: function () { switchTab('heritage'); } },
-        { type: 'Tab', title: 'Official Links & Family Photos', sub: 'CNY Wrestling, ScheduleGalaxy, SCSD Athletics & Photo Gallery', run: function () { switchTab('links'); } },
         { type: 'Tab', title: 'Off-Season Performance Center', sub: 'Freestyle, Greco, Folkstyle leaderboards & published reports', run: function () { switchTab('offseason'); } },
         { type: 'Tab', title: 'Live Scoreboard & Stat Leaders', sub: 'Dual scores, 14-bout box scores, Tale of the Tape', run: function () { switchTab('scoreboard'); } },
         { type: 'Tab', title: 'Boys Varsity Hub (6–2, 3–0 League)', sub: '51 athletes, schedule, 20-year archive', run: function () { switchTab('varsity'); } },
@@ -12324,112 +12336,9 @@ window.downloadVaultExport = downloadVaultExport;
     }
     window.renderOffseasonLedger = renderOffseasonLedger;
 
-    // v100 SITE IMPROVEMENTS — Calendar, Media, Notifications,
+    // v100 SITE IMPROVEMENTS — Media, Notifications,
     // Youth form fields, profile deep-links polish
     // =========================================================
-
-    function filterSeasonCalendar(mode) {
-      window.__calFilter = mode || 'all';
-      document.querySelectorAll('.cal-filter-btn').forEach(function (btn) {
-        var active = (btn.id === 'cal-filter-' + mode) || (mode === 'all' && btn.id === 'cal-filter-all');
-        btn.className = active
-          ? 'cal-filter-btn rounded-full bg-amber-500/20 border border-amber-400 px-3 py-1.5 text-[11px] font-extrabold uppercase text-amber-200'
-          : 'cal-filter-btn rounded-full bg-slate-900 border border-slate-700 px-3 py-1.5 text-[11px] font-bold uppercase text-slate-300';
-      });
-      renderSeasonCalendar();
-    }
-
-    function buildCalendarEvents() {
-      var events = [];
-      if (typeof varsitySchedule !== 'undefined' && Array.isArray(varsitySchedule)) {
-        varsitySchedule.forEach(function (e) {
-          events.push({
-            team: 'boys',
-            date: e.date || '',
-            time: e.time || '',
-            title: e.opponent || e.event || 'Boys Event',
-            venue: e.venue || '',
-            type: e.tag || e.type || 'Dual',
-            status: (e.status === 'completed' || (e.result && /^[WL]/.test(String(e.result)))) ? 'completed' : 'upcoming',
-            result: e.result || '',
-            url: e.boxScoreUrl || ''
-          });
-        });
-      }
-      if (typeof girlsSchedule !== 'undefined' && Array.isArray(girlsSchedule)) {
-        girlsSchedule.forEach(function (e) {
-          events.push({
-            team: 'girls',
-            date: e.date || '',
-            time: e.time || '',
-            title: e.event || e.opponent || 'Girls Event',
-            venue: e.venue || '',
-            type: e.type || 'Dual',
-            status: (e.status === 'completed' || (e.result && /^[WL]/.test(String(e.result)))) ? 'completed' : 'upcoming',
-            result: e.result || '',
-            url: e.boxScoreUrl || ''
-          });
-        });
-      }
-      return events;
-    }
-
-    function renderSeasonCalendar() {
-      var list = document.getElementById('season-calendar-list');
-      if (!list) return;
-      var mode = window.__calFilter || 'all';
-      var events = buildCalendarEvents();
-      if (mode === 'boys') events = events.filter(function (e) { return e.team === 'boys'; });
-      if (mode === 'girls') events = events.filter(function (e) { return e.team === 'girls'; });
-      if (mode === 'upcoming') events = events.filter(function (e) { return e.status === 'upcoming'; });
-
-      if (!events.length) {
-        list.innerHTML = '<p class="text-sm text-slate-400 py-6 text-center">No events match this filter.</p>';
-        return;
-      }
-
-      list.innerHTML = events.map(function (e) {
-        var badge = e.team === 'girls'
-          ? '<span class="rounded bg-sky-500/20 border border-sky-400/40 px-2 py-0.5 text-[10px] font-extrabold uppercase text-sky-300">Girls</span>'
-          : '<span class="rounded bg-red-600/20 border border-red-500/40 px-2 py-0.5 text-[10px] font-extrabold uppercase text-red-300">Boys</span>';
-        var statusBadge = e.status === 'completed'
-          ? '<span class="rounded bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.5 text-[10px] font-bold uppercase text-emerald-300">' + (e.result || 'Final') + '</span>'
-          : '<span class="rounded bg-amber-500/15 border border-amber-400/30 px-2 py-0.5 text-[10px] font-bold uppercase text-amber-200">Upcoming</span>';
-        var link = e.url
-          ? '<a href="' + e.url + '" target="_blank" rel="noopener noreferrer" class="text-[10px] font-bold uppercase text-sky-300 hover:underline">Box score ↗</a>'
-          : '';
-        return '<div class="rounded-xl border border-slate-800 bg-slate-950/70 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2" role="listitem">' +
-          '<div class="space-y-1 min-w-0">' +
-            '<div class="flex flex-wrap items-center gap-2">' + badge + statusBadge +
-              '<span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">' + (e.type || '') + '</span></div>' +
-            '<div class="font-display text-base font-bold uppercase text-white truncate">' + e.title + '</div>' +
-            '<div class="text-[11px] text-slate-400">' + e.date + (e.time ? ' • ' + e.time : '') + (e.venue ? ' • ' + e.venue : '') + '</div>' +
-          '</div>' +
-          '<div class="shrink-0">' + link + '</div>' +
-        '</div>';
-      }).join('');
-    }
-
-    function downloadSeasonIcal() {
-      var events = buildCalendarEvents().filter(function (e) { return e.status === 'upcoming'; });
-      var lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Schenectady Patriots Wrestling//EN', 'CALSCALE:GREGORIAN'];
-      events.forEach(function (e, i) {
-        var uid = 'pat-' + i + '@schenectadywrestling.com';
-        lines.push('BEGIN:VEVENT');
-        lines.push('UID:' + uid);
-        lines.push('SUMMARY:' + (e.team === 'girls' ? '[Girls] ' : '[Boys] ') + e.title);
-        lines.push('DESCRIPTION:' + (e.venue || '') + (e.type ? ' | ' + e.type : ''));
-        lines.push('LOCATION:' + (e.venue || 'TBD'));
-        lines.push('END:VEVENT');
-      });
-      lines.push('END:VCALENDAR');
-      var blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
-      var a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'schenectady-patriots-2026-27.ics';
-      a.click();
-      URL.revokeObjectURL(a.href);
-    }
 
     function filterMediaGallery(cat) {
       document.querySelectorAll('.media-filter-btn').forEach(function (btn) {
@@ -12444,77 +12353,70 @@ window.downloadVaultExport = downloadVaultExport;
       });
     }
 
-    async function handleNotifySignup(ev) {
-      ev.preventDefault();
-      var email = (document.getElementById('notify-email') || {}).value || '';
-      var youth = !!(document.getElementById('notify-youth') || {}).checked;
-      var consent = !!(document.getElementById('notify-consent') || {}).checked;
-      var status = document.getElementById('notify-status');
-      if (!youth) { if(status){status.textContent='Email subscriptions are currently being activated for Youth Wrestling only. Select Youth 1–6 to subscribe.';status.className='text-[11px] text-amber-300';} return; }
-      if (!consent) return;
-      try {
-        var response = await fetch('/.netlify/functions/notification-signup', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email,consent:consent})});
-        var result = await response.json().catch(function(){return {};});
-        if (!response.ok) throw new Error(result.error || 'Subscription service is not configured.');
-        if(status){status.textContent=result.message || 'Youth email preference saved.';status.className='text-[11px] text-emerald-300';}
-      } catch(err) {
-        if(status){status.textContent='Online subscriptions are not connected yet. Your email was not saved; please check back later.';status.className='text-[11px] text-amber-300';}
-      }
-    }
-
-    function requestBrowserNotifications() {
-      var status = document.getElementById('notify-status');
-      if (!('Notification' in window)) {
-        if (status) { status.textContent = 'This browser does not support notifications.'; status.className = 'text-[11px] text-amber-300'; }
+    // Enhance existing youth registration handler fields if present
+    var _origHandleYouth = typeof handleYouthRegistration === 'function' ? handleYouthRegistration : null;
+    window.handleYouthRegistration = function (event) {
+      if (event && event.preventDefault) event.preventDefault();
+      var athlete = (document.getElementById('yr-athlete') || {}).value || '';
+      var grade = (document.getElementById('yr-grade') || {}).value || '';
+      var school = (document.getElementById('yr-school') || {}).value || '';
+      var exp = (document.getElementById('yr-exp') || {}).value || '';
+      var parent = (document.getElementById('yr-parent') || {}).value || '';
+      var contact = (document.getElementById('yr-contact') || {}).value || '';
+      var notes = (document.getElementById('yr-notes') || {}).value || '';
+      var emergency = (document.getElementById('yr-emergency') || {}).value || '';
+      var dob = (document.getElementById('yr-dob') || {}).value || '';
+      var waiver = (document.getElementById('yr-waiver') || {}).checked;
+      if (!waiver) {
+        alert('Please acknowledge the participation statement before submitting.');
         return;
       }
-      Notification.requestPermission().then(function (perm) {
-        if (status) {
-          if (perm === 'granted') {
-            status.textContent = 'Browser notifications enabled. You can still refine email preferences above.';
-            status.className = 'text-[11px] text-emerald-300';
-            try {
-              new Notification('Schenectady Patriots Wrestling', {
-                body: 'You will receive result and event alerts when the program enables push payloads.',
-                icon: '/icon-192.png'
-              });
-            } catch (_) {}
-          } else {
-            status.textContent = 'Notification permission: ' + perm + '. You can still save email preferences.';
-            status.className = 'text-[11px] text-amber-300';
-          }
-        }
+      var summary =
+        'SCHENECTADY FREE YOUTH WRESTLING REGISTRATION\n' +
+        '=============================================\n' +
+        'Athlete: ' + athlete + '\n' +
+        'Grade: ' + grade + '\n' +
+        'School: ' + school + '\n' +
+        'Weight / Experience: ' + exp + '\n' +
+        'DOB: ' + (dob || 'n/a') + '\n' +
+        'Parent/Guardian: ' + parent + '\n' +
+        'Parent Contact: ' + contact + '\n' +
+        'Emergency Contact: ' + emergency + '\n' +
+        'Medical / Notes: ' + (notes || 'None') + '\n' +
+        'Waiver acknowledged: Yes\n' +
+        'Submitted: ' + new Date().toLocaleString();
+      var out = document.getElementById('youth-reg-output');
+      var pre = document.getElementById('youth-reg-text');
+      if (pre) pre.textContent = summary;
+      if (out) out.classList.remove('hidden');
+      var mail = document.getElementById('youth-mailto-link');
+      if (mail) {
+        mail.href = 'mailto:languishc@schenectadyschools.org?subject=' +
+          encodeURIComponent('Free Youth Registration — ' + athlete) +
+          '&body=' + encodeURIComponent(summary);
+      }
+      try { out.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (_) {}
+    };
+
+    window.copyYouthRegSummary = function () {
+      var pre = document.getElementById('youth-reg-text');
+      if (!pre) return;
+      navigator.clipboard.writeText(pre.textContent || '').then(function () {
+        alert('Registration summary copied.');
+      }).catch(function () {
+        alert('Copy failed — select the text manually.');
       });
-    }
+    };
 
-    // (v103: Preserving primary Supabase handleYouthRegistration & copyYouthRegSummary)
-
-    // Hook calendar render into existing scoreboard render if possible
-    var _origRenderScoreboard = typeof renderScoreboard === 'function' ? renderScoreboard : null;
-    if (_origRenderScoreboard) {
-      window.renderScoreboard = function () {
-        _origRenderScoreboard.apply(this, arguments);
-        try { renderSeasonCalendar(); } catch (_) {}
-      };
-    }
-
-    // Deep-link helper: #wrestler/slug or #calendar
+    // Deep-link helper: #wrestler/slug or #schedule
     (function enhanceHashRouting() {
       function applyHash() {
         var h = (location.hash || '').replace(/^#/, '');
         if (!h) return;
         if (h === 'calendar' || h === 'schedule') {
           if (typeof switchTab === 'function') switchTab('scoreboard');
-          setTimeout(function () {
-            document.getElementById('season-calendar-panel')?.scrollIntoView({ behavior: 'smooth' });
-          }, 250);
         } else if (h === 'media') {
           if (typeof switchTab === 'function') switchTab('media');
-        } else if (h === 'notify' || h === 'alerts') {
-          if (typeof switchTab === 'function') switchTab('home');
-          setTimeout(function () {
-            document.getElementById('stay-updated-panel')?.scrollIntoView({ behavior: 'smooth' });
-          }, 250);
         } else if (h.indexOf('wrestler/') === 0) {
           // Existing wrestler routing may already handle; leave as soft enhancement
         }
@@ -12526,18 +12428,6 @@ window.downloadVaultExport = downloadVaultExport;
         setTimeout(applyHash, 600);
       }
     })();
-
-    // Restore notify prefs
-    try {
-      var saved = JSON.parse(localStorage.getItem('pat-notify-prefs') || 'null');
-      if (saved && saved.email) {
-        var em = document.getElementById('notify-email');
-        if (em) em.value = saved.email;
-        if (document.getElementById('notify-boys')) document.getElementById('notify-boys').checked = !!saved.boys;
-        if (document.getElementById('notify-girls')) document.getElementById('notify-girls').checked = !!saved.girls;
-        if (document.getElementById('notify-youth')) document.getElementById('notify-youth').checked = !!saved.youth;
-      }
-    } catch (_) {}
 
 
 (function () {
@@ -12575,10 +12465,4 @@ window.downloadVaultExport = downloadVaultExport;
 })();
 
 
-    // v100 init calendar if scoreboard already active
-    setTimeout(function () {
-      try {
-        if (typeof renderSeasonCalendar === 'function') renderSeasonCalendar();
-        if (typeof filterSeasonCalendar === 'function' && !window.__calFilter) filterSeasonCalendar('upcoming');
-      } catch (_) {}
-    }, 1200);
+

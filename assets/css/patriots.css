@@ -934,21 +934,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
 }
 
 
-/* v100 — mobile sticky action bar clearance */
-@media (max-width: 767px) {
-  #main-content, main {
-    padding-bottom: 5.5rem;
-  }
-  #mobile-sticky-actions {
-    /* already fixed */
-  }
-}
-
-/* Season calendar scrollbar */
-#season-calendar-list {
-  scrollbar-width: thin;
-  scrollbar-color: #475569 transparent;
-}
 
 /* =====================================================================
    v103 PATRIOTS VISUAL SPICE & BUG-FIX POLISH LAYER
@@ -1045,12 +1030,7 @@ textarea:focus-visible {
   outline-offset: 2px;
 }
 
-/* Prevent fixed mobile bottom nav from overlapping footer or last card */
-@media (max-width: 1023.98px) {
-  body {
-    padding-bottom: calc(4.25rem + env(safe-area-inset-bottom));
-  }
-}
+
 
 /* Subtle dark scrollbars */
 ::-webkit-scrollbar { width: 8px; height: 8px; }
