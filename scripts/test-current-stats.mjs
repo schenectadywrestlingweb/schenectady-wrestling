@@ -42,6 +42,9 @@ assert.equal(eventBoutCount('girls-amsterdam-1220'), 65, 'Amsterdam girls should
 assert.equal(eventBoutCount('girls-holiday-headlocks-1218'), 65, 'Holiday Headlocks should retain 65 bout rows');
 assert.equal(eventBoutCount('jv-bspa-rr-1212'), 68, 'Ballston Spa JV should retain 68 bout rows');
 assert.equal(eventBoutCount('girls-averillpark-1222'), 12, 'Averill Park girls dual should contain 12 verified bout rows');
+assert.equal(eventBoutCount('girls-queensbury-jv-1228'), 55, 'Queensbury Girls JV should contain 55 verified bout rows');
+assert.equal(eventBoutCount('jv-queensbury-1228'), 30, 'Queensbury Boys JV should contain 30 verified bout rows');
+assert.equal(eventBoutCount('boys-bena-r'), 80, 'Coach Bena County Duals should contain 80 verified bout rows');
 
 assert.equal(snapshot.verifiedOn, '2026-12-24');
 assert.equal(snapshot.boysRoster.length, 51);
@@ -62,7 +65,7 @@ assert.match(app, /LOG PIN/);
 assert.match(app, /Pin counts are from bout rows currently logged on this site/);
 assert.match(fs.readFileSync(path.join(root, 'README.txt'), 'utf8'), /Girls Co-Op.*period.*in-season.*off-season/is);
 assert.doesNotMatch(app, /14922162|8223880-thomas-chickanis|2Oydn7VC6PcaQeDI/);
-assert.match(html, /1ST @ Coach Bena County Duals \(6–0, W 39–31 vs\. Niskayuna\).*JV 6TH @ Queensbury \(149\.5 pts, 2 Champs\)/);
+assert.match(html, /FIRST-EVER Coach Bena County Duals Title \(6–0, W 39–31 vs\. Niskayuna\).*JV 6TH @ Queensbury \(149\.5 pts, 2 Champs\)/);
 assert.doesNotMatch(html, /8TH @ Thomas Chickanis \(78 pts|JV 3RD @ Niskayuna \(123\.5 pts/);
 assert.match(html, /Malek Fittahey \(17–1\)/);
 assert.match(serviceWorker, /CACHE_PREFIX}v111/);
