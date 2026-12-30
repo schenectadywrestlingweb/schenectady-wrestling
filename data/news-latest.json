@@ -1,8 +1,8 @@
 {
   "ok": true,
-  "source": "verified-news-sync-2026-12-26",
+  "source": "verified-news-sync-2026-12-29",
   "wrestlingOnly": true,
-  "syncedAt": "2026-12-26T17:36:00-05:00",
+  "syncedAt": "2026-12-29T22:00:00-05:00",
   "ttlSeconds": 36000,
   "achievementsByWrestler": {
     "amy-erikson": [
@@ -27,6 +27,42 @@
     ]
   },
   "articles": [
+    {
+      "team": "boys",
+      "matchedWrestler": "Malek Fittahey",
+      "achievement": {
+        "label": "1st-Ever Title (6–0 • 12–2 Overall)",
+        "category": "Tournament Title"
+      },
+      "title": "History Made: Schenectady Boys Go 6–0 to Win \"The Coach Bena\" Schenectady County Duals for the First Time Ever, Clinching 39–31 Over Niskayuna",
+      "source": "FloWrestling Event Results",
+      "date": "Dec 29, 2026",
+      "url": "https://www.flowrestling.org/events/16703513/results"
+    },
+    {
+      "team": "girls",
+      "matchedWrestler": "Charlotte Blair",
+      "achievement": {
+        "label": "3 Champions • 12 Placers",
+        "category": "JV Tournament"
+      },
+      "title": "Niskayuna–Schenectady Girls Claim 3 Individual Titles (Charlotte Blair, Annabella Pigeon, Natalie Neil) at Queensbury Girls JV Holiday Tournament",
+      "source": "FloWrestling Event Results",
+      "date": "Dec 28, 2026",
+      "url": "https://www.flowrestling.org/events/16220531/team-scores?team=14aX7tsWCdaHYDqTR&teamTab=bouts"
+    },
+    {
+      "team": "boys",
+      "matchedWrestler": "Raheem Brown",
+      "achievement": {
+        "label": "6th Place (149.5 pts • 2 Champs)",
+        "category": "JV Tournament"
+      },
+      "title": "Schenectady Boys JV Takes 6th at Queensbury JV Holiday Tournament Behind Champions Raheem Brown (138) & Jahnai Folds (215)",
+      "source": "FloWrestling Event Results",
+      "date": "Dec 28, 2026",
+      "url": "https://www.flowrestling.org/events/16184184/team-scores?team=14riRwjtJ0TSZ8POh"
+    },
     {
       "team": "girls",
       "matchedWrestler": "Davia Brown",

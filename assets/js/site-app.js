@@ -473,20 +473,38 @@
     // =========================================================
     const currentRosterStatsMeta = {
       season: "2026–27",
-      verifiedOn: "2026-12-26",
-      lastUpdatedLabel: "Dec 26, 2026",
-      source: "CNY Wrestling active team roster pages",
+      verifiedOn: "2026-12-29",
+      lastUpdatedLabel: "Dec 29, 2026",
+      source: "CNY Wrestling active team roster pages + FloWrestling Dec 28–29 verified results",
       boysUrl: "https://www.cnywrestling.com/ii/teams/?id=0258",
       girlsUrl: "https://www.cnywrestling.com/ii/teams/?id=0931",
-      boysTeamRecord: "6-2",
+      boysTeamRecord: "12-2",
       boysLeagueRecord: "3-0",
       girlsDualRecord: "2-1",
       boysRosterCount: 51,
       girlsRosterCount: 33,
-      note: "Current boys W-L values are CNY varsity roster records plus verified imported JV bouts. Girls W-L values are CNY co-op roster records. Pins, tech falls, majors and decisions are counts from bout rows currently imported into the match ledger."
+      note: "Current boys W-L values are CNY varsity roster records updated with Dec. 29 Coach Bena County Duals varsity bouts plus verified imported JV bouts. Girls W-L values are CNY co-op varsity roster records (Queensbury Girls JV bouts logged separately in the match ledger). Pins, tech falls, majors and decisions are counts from bout rows currently imported into the match ledger."
     };
 
     let announcements = [
+      {
+        tag: "BOYS VARSITY • FIRST-EVER TITLE (6–0)",
+        date: "Dec 29, 2026",
+        title: "History Made: Patriots Go 6–0 to Win \"The Coach Bena\" Schenectady County Duals for the First Time Ever!",
+        body: "For the first time in program history, Schenectady captured \"The Coach Bena\" Schenectady County Duals title—sweeping all six duals at Niskayuna HS to move to 12–2 overall (3–0 Suburban Council): Guilderland 66–9, Mohonasen 78–6, Schalmont 70–6, Scotia Glenville 75–0, Duanesburg-Schoharie 66–18, and a 39–31 championship thriller over Niskayuna. Seven Patriots went undefeated (6–0): Yazeed Eltayeb, Abdullah Monassar, Bladge Letlough, Immanuel Tolliver, Malek Fittahey (17–1), Eliezer Ventura, and Sean Jenkins."
+      },
+      {
+        tag: "GIRLS CO-OP • 3 CHAMPIONS",
+        date: "Dec 28, 2026",
+        title: "Girls Co-Op Claims 3 Titles & 12 Placers at Queensbury Girls JV Holiday Tournament",
+        body: "Thirteen Niskayuna–Schenectady wrestlers went 30–25 across 55 bouts at Queensbury HS, led by three undefeated champions: Charlotte Blair (110A, 5–0), Annabella Pigeon (115A, 4–0), and Natalie Neil (145A, 4–0). Third-place medals went to Alexcya Polk (120A, 4–2), Mia Chisholm (140A, 3–1), and Maddie Salvi (100A). Next up: Wed, Dec 30 Girls Varsity Holiday Tournament @ Queensbury HS (10:00 AM)."
+      },
+      {
+        tag: "BOYS JV • 6TH PLACE (149.5 PTS)",
+        date: "Dec 28, 2026",
+        title: "Boys JV Captures 2 Titles & 15 Falls at Queensbury JV Holiday Tournament",
+        body: "Schenectady finished 6th of 12 teams (149.5 pts, 15 falls) behind undefeated champions Raheem Brown (138 lbs, 6–0) and Jahnai Folds (215 lbs, 4–0). Adavius Mills took 3rd at 144 lbs (4–1, 4 falls, 0:15 fastest fall), Jonathan Horn placed 4th (132 lbs, 3–2), Gamal Sharhan 6th (118 lbs, 2–3), and Ethan Sookraj 7th (118 lbs, 2–3)."
+      },
       {
         tag: "GIRLS CO-OP • W 43–20",
         date: "Dec 22, 2026",
@@ -521,47 +539,47 @@
         tag: "YOUTH FREE SIGN-UP",
         date: "Now Open",
         title: "100% FREE Youth Wrestling for Grades 1–6",
-        body: "Open to all Schenectady City School District boys and girls. Zero cost to join—register directly in the Youth 1–6 tab. Next up: Mon, Dec 28 Girls JV @ Queensbury (8:00 AM), Tue, Dec 29 Boys @ Joe Bena County Duals at Niskayuna HS (9:30 AM), and Wed, Dec 30 Girls Varsity @ Queensbury (10:00 AM)!"
+        body: "Open to all Schenectady City School District boys and girls. Zero cost to join—register directly in the Youth 1–6 tab. Next up: Wed, Dec 30 Girls Varsity Holiday Tournament @ Queensbury HS (10:00 AM) and Sat, Jan 2 Boys @ Jamie Mormile Invitational (RCS, 9:30 AM)!"
       }
     ];
 
-    // 51 active 2026-27 Schenectady boys (CNY Wrestling #0258 — roster records verified Dec. 21, 2026)
+    // 51 active 2026-27 Schenectady boys (CNY Wrestling #0258 + Dec. 29 Coach Bena County Duals)
     let varsityRoster = [
       { name: "Baker, Jayvion", grade: 11, weight: "—", record: "0-0" },
       { name: "Briscoe, Javion", grade: 10, weight: "285", record: "4-6" },
       { name: "Brown, Kazier", grade: 11, weight: "—", record: "0-0" },
-      { name: "Brown, Raheem", grade: 12, weight: "138", record: "1-1" },
-      { name: "Chattergoon, Kelvin", grade: 11, weight: "118", record: "8-3" },
+      { name: "Brown, Raheem", grade: 12, weight: "138", record: "1-1", honors: "2026 Queensbury JV Champion (138, 6–0)" },
+      { name: "Chattergoon, Kelvin", grade: 11, weight: "118", record: "12-4" },
       { name: "Christmas, Kaimar", grade: 10, weight: "—", record: "0-0" },
-      { name: "Clay, Cassius", grade: 11, weight: "157", record: "1-0" },
+      { name: "Clay, Cassius", grade: 11, weight: "157", record: "5-1" },
       { name: "Davi, Mohammad", grade: 11, weight: "103", record: "0-0" },
       { name: "Dearaujo, Syquel", grade: 12, weight: "157", record: "0-0" },
-      { name: "Deere, Ja'son", grade: 12, weight: "165", record: "7-4", honors: "Niskayuna JV Champion (157, 4–0, 4 Pins)", cnyUrl: "https://www.cnywrestling.com/x/results/wrestler.php?id=439023" },
+      { name: "Deere, Ja'son", grade: 12, weight: "165", record: "11-6", honors: "Niskayuna JV Champion (157, 4–0, 4 Pins)", cnyUrl: "https://www.cnywrestling.com/x/results/wrestler.php?id=439023" },
       { name: "Dillard, Calvin", grade: 12, weight: "285", record: "0-0" },
       { name: "Downs, Dakota", grade: 10, weight: "—", record: "0-0" },
       { name: "Drepaul, Javier", grade: 10, weight: "144", record: "0-0" },
-      { name: "Eltayeb, Yazeed", grade: 11, weight: "126", record: "9-3" },
+      { name: "Eltayeb, Yazeed", grade: 11, weight: "126", record: "15-3", honors: "2026 Coach Bena County Duals Undefeated (6–0)" },
       { name: "Epperson, Joseph", grade: 10, weight: "132", record: "0-0" },
-      { name: "Fittahey, Malek", grade: 12, weight: "175", record: "11-1", honors: "Fastest 2026–27 Patriot Pin (0:22 @ Albany)" },
-      { name: "Folds, Jahnai", grade: 11, weight: "215", record: "3-1", honors: "Niskayuna JV Runner-Up (215, 3–1)" },
+      { name: "Fittahey, Malek", grade: 12, weight: "175", record: "17-1", honors: "17–1 Varsity Start • 2026 Coach Bena County Duals Undefeated (6–0) • 0:22 Pin" },
+      { name: "Folds, Jahnai", grade: 11, weight: "215", record: "3-1", honors: "2026 Queensbury JV Champion (215, 4–0) • Niskayuna JV Runner-Up" },
       { name: "Gonzalez, Daniel", grade: 9, weight: "175", record: "0-0" },
       { name: "Gonzalez, Randy", grade: 12, weight: "150", record: "0-0" },
       { name: "Horn, Jonathan", grade: 10, weight: "144", record: "0-0" },
-      { name: "Jenkins, Sean", grade: 11, weight: "285", record: "3-3" },
+      { name: "Jenkins, Sean", grade: 11, weight: "285", record: "9-3", honors: "2026 Coach Bena County Duals Undefeated (6–0)" },
       { name: "Jones, Cheyshawn", grade: 11, weight: "—", record: "0-0" },
       { name: "Jones, Xzavion", grade: 11, weight: "—", record: "0-0" },
       { name: "Kinne, Michael", grade: 10, weight: "190", record: "0-0" },
       { name: "Lalman, Ritesh", grade: 11, weight: "103", record: "1-2" },
       { name: "Legreaux, Jhorwan", grade: 11, weight: "—", record: "0-0" },
-      { name: "Letlough, Bladge", grade: 10, weight: "144", record: "10-2", cnyUrl: "https://www.cnywrestling.com/ii/results/wrestler.php?id=445518" },
+      { name: "Letlough, Bladge", grade: 10, weight: "144", record: "16-2", honors: "2026 Coach Bena County Duals Undefeated (6–0)", cnyUrl: "https://www.cnywrestling.com/ii/results/wrestler.php?id=445518" },
       { name: "Mercier, Michael", grade: 12, weight: "157", record: "1-1", cnyUrl: "https://www.cnywrestling.com/ii/results/wrestler.php?id=432826" },
-      { name: "Mills, Davi", grade: 9, weight: "150", record: "0-0" },
-      { name: "Monassar, Abdullah", grade: 11, weight: "144", record: "9-2", honors: "9–2 Varsity Start • 2026 Wrangle on the Plains" },
+      { name: "Mills, Davi", grade: 9, weight: "150", record: "0-0", honors: "2026 Queensbury JV 3rd Place (144, 4–1, 4 Falls, 0:15)" },
+      { name: "Monassar, Abdullah", grade: 11, weight: "144", record: "15-2", honors: "15–2 Varsity Start • 2026 Coach Bena County Duals Undefeated (6–0)" },
       { name: "Moore, Joseph", grade: 12, weight: "285", record: "0-0" },
       { name: "Myers, Kevin", grade: 10, weight: "157", record: "0-0" },
       { name: "Omarao, Sachin", grade: 9, weight: "—", record: "0-0" },
       { name: "Ortega, Josue", grade: 10, weight: "—", record: "0-0" },
-      { name: "Persaud, Steven", grade: 10, weight: "118", record: "0-1" },
+      { name: "Persaud, Steven", grade: 10, weight: "118", record: "3-1" },
       { name: "Rahman, Modasir", grade: 11, weight: "132", record: "0-0" },
       { name: "Ramkissoon, Vivek", grade: 12, weight: "118", record: "0-0" },
       { name: "Ramos, Leandro", grade: 12, weight: "—", record: "0-0" },
@@ -572,11 +590,11 @@
       { name: "Sookraj, Ethan", grade: 11, weight: "118", record: "0-0" },
       { name: "Sutherland, Navier", grade: 11, weight: "285", record: "0-0" },
       { name: "Tanner, Ahmari", grade: 11, weight: "285", record: "0-0" },
-      { name: "Thompson, Aaron", grade: 9, weight: "110", record: "1-0" },
-      { name: "Tolliver, Immanuel", grade: 11, weight: "175", record: "6-5", cnyUrl: "https://www.cnywrestling.com/x/results/wrestler.php?id=439034" },
-      { name: "Ventura, Eliezer", grade: 11, weight: "215", record: "9-3", cnyUrl: "https://www.cnywrestling.com/x/results/wrestler.php?id=439029" },
-      { name: "Verret, Oliver", grade: 11, weight: "132", record: "7-6" },
-      { name: "Ward, Jamelle", grade: 11, weight: "165", record: "0-1" },
+      { name: "Thompson, Aaron", grade: 9, weight: "110", record: "4-3" },
+      { name: "Tolliver, Immanuel", grade: 11, weight: "175", record: "12-5", honors: "2026 Coach Bena County Duals Undefeated (6–0)", cnyUrl: "https://www.cnywrestling.com/x/results/wrestler.php?id=439034" },
+      { name: "Ventura, Eliezer", grade: 11, weight: "215", record: "15-3", honors: "2026 Coach Bena County Duals Undefeated (6–0)", cnyUrl: "https://www.cnywrestling.com/x/results/wrestler.php?id=439029" },
+      { name: "Verret, Oliver", grade: 11, weight: "132", record: "12-7" },
+      { name: "Ward, Jamelle", grade: 11, weight: "165", record: "5-3" },
       { name: "White, Darious", grade: 12, weight: "157", record: "0-0" }
     ];
 
@@ -3266,7 +3284,12 @@
       { eventId: "boys-saratoga-1210", date: "Thu, Dec 10", time: "6:00 PM", opponent: "Saratoga Springs High School", venue: "Pat Riley Sports Center — Main Gym (Boys Home)", type: "home", tag: "Boys Home Dual", status: "completed", result: "W 46–23", teamScore: "46", oppScore: "23", matchKey: "12/10/26", boxScoreUrl: "https://www.cnywrestling.com/ii/results/dualmeet.php?sid=128&s=2026" },
       { eventId: "boys-wrangle-1212", date: "Sat, Dec 12", time: "9:00 AM", opponent: "Wrangle on the Plains", venue: "Impact Athletic Center", type: "tournament", tag: "Tournament", status: "completed", result: "11–5 (4 Wrestlers)", summaryNotes: ["Bladge Letlough (144): 3–1 (now 10–2 overall)", "Yazeed Eltayeb (126): 3–1 (now 9–3 overall)", "Eliezer Ventura (215): 3–1 (now 9–3 overall)", "Abdullah Monassar (144): 2–2 (now 9–2 overall)"], boxScoreUrl: "https://www.cnywrestling.com/ii/results/team_results.php?sid=491&tid=0258&s=2026" },
       { eventId: "boys-chickanis-1219", date: "Sat, Dec 19", time: "8:00 AM", opponent: "2026 Thomas Chickanis Tournament", venue: "Hudson Falls HS", type: "tournament", tag: "Tournament", status: "completed", result: "4th Place (123.5 pts)", matchKey: "12/19/26", boxScoreUrl: "https://www.cnywrestling.com/ii/results/tournament.php?s=2026&sid=531", summaryNotes: ["Schenectady finished 4th with 123.5 team points (CNY Wrestling official team score).","22 individual bouts were imported from the public CNY bracket lines: Kelvin Chattergoon (2–1), Ja'son Deere (3–0), Malek Fittahey (3–0), Jahnai Folds (2–1), Oliver Verret (0–2), Immanuel Tolliver (1–2), Javion Briscoe (1–2), and Sean Jenkins (0–2).","Bout rows cover the public quarterfinal, semifinal, final, consolation-final and fifth-place-final results shown on the CNY event page."] },
-      { date: "Tue, Dec 29", time: "9:30 AM", opponent: "\"The Coach Bena\" Schenectady County Dual Meet", venue: "Niskayuna High School — NHS New Gym", type: "tournament", tag: "County Duals" },
+      { eventId: "boys-bena-r1", date: "Tue, Dec 29", time: "9:30 AM", opponent: "Guilderland (Coach Bena County Duals Rd 1)", venue: "Niskayuna HS — NHS New Gym • 1st Place (6–0)", type: "tournament", tag: "County Duals", status: "completed", result: "W 66–9", teamScore: "66", oppScore: "9", matchKey: "12/29/26", boxScoreUrl: "https://www.flowrestling.org/events/16703513/results" },
+      { eventId: "boys-bena-r2", date: "Tue, Dec 29", time: "10:45 AM", opponent: "Mohonasen (Coach Bena County Duals Rd 2)", venue: "Niskayuna HS — NHS New Gym • 1st Place (6–0)", type: "tournament", tag: "County Duals", status: "completed", result: "W 78–6", teamScore: "78", oppScore: "6", matchKey: "12/29/26", boxScoreUrl: "https://www.flowrestling.org/events/16703513/results" },
+      { eventId: "boys-bena-r3", date: "Tue, Dec 29", time: "12:00 PM", opponent: "Schalmont (Coach Bena County Duals Rd 3)", venue: "Niskayuna HS — NHS New Gym • 1st Place (6–0)", type: "tournament", tag: "County Duals", status: "completed", result: "W 70–6", teamScore: "70", oppScore: "6", matchKey: "12/29/26", boxScoreUrl: "https://www.flowrestling.org/events/16703513/results" },
+      { eventId: "boys-bena-r4", date: "Tue, Dec 29", time: "1:15 PM", opponent: "Scotia Glenville (Coach Bena County Duals Rd 4)", venue: "Niskayuna HS — NHS New Gym • 1st Place (6–0)", type: "tournament", tag: "County Duals", status: "completed", result: "W 75–0", teamScore: "75", oppScore: "0", matchKey: "12/29/26", boxScoreUrl: "https://www.flowrestling.org/events/16703513/results" },
+      { eventId: "boys-bena-r5", date: "Tue, Dec 29", time: "2:30 PM", opponent: "Duanesburg-Schoharie (Coach Bena County Duals Rd 5)", venue: "Niskayuna HS — NHS New Gym • 1st Place (6–0)", type: "tournament", tag: "County Duals", status: "completed", result: "W 66–18", teamScore: "66", oppScore: "18", matchKey: "12/29/26", boxScoreUrl: "https://www.flowrestling.org/events/16703513/results" },
+      { eventId: "boys-bena-r6", date: "Tue, Dec 29", time: "3:45 PM", opponent: "Niskayuna (Coach Bena County Duals Rd 6 — Title)", venue: "Niskayuna HS — NHS New Gym • 1st-Ever Title (6–0)", type: "tournament", tag: "County Duals", status: "completed", result: "W 39–31", teamScore: "39", oppScore: "31", matchKey: "12/29/26", summaryNotes: ["PROGRAM HISTORY: Schenectady won \"The Coach Bena\" Schenectady County Duals for the first time ever (6–0), clinching the championship 39–31 over host Niskayuna.", "7 Undefeated Patriots (6–0): Yazeed Eltayeb (126), Abdullah Monassar (138), Bladge Letlough (144), Immanuel Tolliver (175), Malek Fittahey (190), Eliezer Ventura (215), and Sean Jenkins (285).", "Steven Persaud also went 3–0 (MD vs. Schalmont + 2 extra-bout falls in 0:25 & 0:43)."], boxScoreUrl: "https://www.flowrestling.org/events/16703513/results" },
       { date: "Sat, Jan 2", time: "9:30 AM", opponent: "Jamie Mormile Invitational", venue: "Ravena-Coeymans-Selkirk HS", type: "tournament", tag: "Invitational" },
       { date: "Wed, Jan 6", time: "6:00 PM", opponent: "@ Shaker High School (Varsity & JV)", venue: "Shaker HS — H Gym", type: "away", tag: "League Dual" },
       { date: "Wed, Jan 13", time: "6:00 PM", opponent: "Colonie High School (Varsity & JV)", venue: "Pat Riley Sports Center — Main Gym (Boys Home)", type: "home", tag: "Boys Home Dual" },
@@ -3283,15 +3306,16 @@
       {"eventId": "jv-bhbl-1205", "date": "Sat, Dec 5", "time": "9:00 AM", "opponent": "2026 BH-BL JV Tournament", "venue": "Burnt Hills-Ballston Lake High School", "type": "tournament", "tag": "JV Tournament", "status": "completed", "result": "37–26 • 4 Bracket Champs", "summaryNotes": ["17 Patriots competed across 63 recorded bouts (37 wins, 26 losses, 25 pins)", "1st Place Champions: Jonathan Horn (138C, 4–0, 3 pins + TF), Jamelle Ward (150B, 3–0), Jahnai Folds (215A, 3–0), Navier Sutherland (285A, 3–0)", "2nd Place Finishers: Raheem Brown (138A, 4–1), Daniel Gonzalez (175B, 4–1, 4 pins), Davi Mills (144B, 2–1), Cassius Clay (150A, 2–1), Ahzamel Ruise (215A, 1–2), Ahmari Tanner (285B, 1–1)", "3rd Place Finishers: Gamal Sharhan (118B, 3–2, 3 pins), Aaron Thompson (118A, 2–2), Mohammad Davi (103B, 1–2), Randy Gonzalez (144A, 1–2)"], "boxScoreUrl": "https://www.flowrestling.org/events/16459005/results?tab=team&group=14DLLI3UZ84x1EqgiZ"},
       {"eventId":"jv-bspa-rr-1212","date":"Sat, Dec 12","time":"9:00 AM","opponent":"Ballston Spa JV Round Robin '26","venue":"Ballston Spa High School Gym","type":"tournament","tag":"JV Tournament","status":"completed","result":"5th Place (217 pts)","summaryNotes":["Official FloWrestling team score: 5th place with 217 points (4 firsts, 6 seconds, 2 thirds, 2 fourths, 1 fifth, 1 sixth).","43–25 across 68 verified logged bouts in the season match ledger."],"boxScoreUrl":"https://www.flowrestling.org/events/16346957-ballston-spa-jv-round-robin-26/results?tab=team&group=14Dd3ykOLdBhy6dpur"},
       {"eventId":"jv-nisky-1219","date":"Sat, Dec 19","time":"9:00 AM","opponent":"Niskayuna JV Tournament","venue":"Niskayuna High School — NHS New Gym","type":"tournament","tag":"JV Tournament","status":"completed","result":"4th Place (145 pts)","matchKey":"12/19/26","boxScoreUrl":"https://www.flowrestling.org/events/16623616-niskayuna-jv-tournament/results?tab=team&group=14D939Ecwj2hYtnTFE","summaryNotes":["Schenectady finished 4th with 145 team points: 3 first-place finishes, no second-place finishes, and 4 third-place finishes on FloWrestling's team-score table.","14 verified W/L bout records currently logged for Steven Persaud (2–1), Raheem Brown (3–1), Adavius Mills (2–2), and Navier Sutherland (3–0). Flo's placement table lists Raheem Brown and Adavius Mills in 3rd; the Mills–Carmen Perrotti double forfeit is excluded from W-L totals and both are listed 3rd.","Flo's Statistics tab lists Schenectady fall leaders: Calvin Dillard 4 falls in 2:46 (fastest 0:12); Navier Sutherland 3 in 3:30 (fastest 0:33); Ahmari Tanner 3 in 5:04 (fastest 0:53); Daniel Gonzalez 3 in 6:25 (fastest 1:20); Raheem Brown 2 in 4:16 (fastest 1:57); Adavius Mills 2 in 7:13 (fastest 3:21); and Jonathan Horn 1 in 0:40. These tournament stats are achievement data only, not additional W-L bouts."]},
+      {"eventId":"jv-queensbury-1228","date":"Mon, Dec 28","time":"8:00 AM","opponent":"2026 Queensbury JV Holiday Tournament","venue":"Queensbury High School","type":"tournament","tag":"JV Tournament","status":"completed","result":"6th Place (149.5 pts • 2 Champs)","matchKey":"12/28/26","boxScoreUrl":"https://www.flowrestling.org/events/16184184/team-scores?team=14riRwjtJ0TSZ8POh","summaryNotes":["Schenectady finished 6th of 12 teams with 149.5 team points, 15 falls, and a 0:15 fastest fall (21–9 across 30 bouts).","2 Champions: Raheem Brown (138 lbs, 6–0, 3 falls + 17–0 TF) & Jahnai Folds (215 lbs, 4–0, 3 falls).","Additional Placers: Adavius Mills (144 lbs, 3rd, 4–1, 4 falls, 0:15 fastest pin), Jonathan Horn (132 lbs, 4th, 3–2), Gamal Sharhan (118 lbs, 6th, 2–3), Ethan Sookraj (118 lbs, 7th, 2–3)."]},
       {"eventId":"jv-bethlehem-0130","date":"Sat, Jan 30","time":"9:00 AM","opponent":"Bethlehem JV Duals","venue":"Bethlehem HS — Gym B (vs. Niskayuna, Averill Park, Guilderland, RCS, Saratoga, Wallkill)","type":"tournament","tag":"JV Dual Meet","boxScoreUrl":"https://www.schedulegalaxy.com/schools/440/teams/164919"}
     ];
 
     // 33 Real 2026-27 Girls Wrestling Co-Op Athletes (CNY Wrestling #0931)
     let girlsRoster = [
       { name: "Baez, Leilani", grade: 12, weight: "170", record: "0-0", cnyUrl: "https://www.cnywrestling.com/ii/results/wrestler.php?id=445414" },
-      { name: "Blair, Charlotte", grade: 8, weight: "110", record: "5-1" },
+      { name: "Blair, Charlotte", grade: 8, weight: "110", record: "5-1", honors: "2026 Queensbury Girls JV Champion (110A, 5–0) • Holiday Headlocks Champion" },
       { name: "Brown, Davia", grade: 12, weight: "140", record: "9-1", honors: "2026 Amsterdam Girls Champion (140, 4 Pins) • Holiday Headlocks Runner-Up" },
-      { name: "Chisholm, Mia", grade: 10, weight: "145", record: "0-0" },
+      { name: "Chisholm, Mia", grade: 10, weight: "145", record: "0-0", honors: "2026 Queensbury Girls JV 3rd Place (140A, 3–1)" },
       { name: "Cross, Iliana", grade: 12, weight: "125", record: "0-0" },
       { name: "Cuevas, Emillie", grade: 9, weight: "155", record: "0-0" },
       { name: "Dalberiste, Khloe", grade: 11, weight: "135", record: "6-3", honors: "2026 Amsterdam Girls Runner-Up (140) • Holiday Headlocks 3rd" },
@@ -3305,20 +3329,20 @@
       { name: "Kumar, Akshara", grade: 10, weight: "115", record: "0-0" },
       { name: "Meshkov, Eva", grade: 12, weight: "135", record: "0-0" },
       { name: "Montimore, Anaiece", grade: 9, weight: "190", record: "0-2" },
-      { name: "Neil, Natalie", grade: 10, weight: "145", record: "5-2" },
+      { name: "Neil, Natalie", grade: 10, weight: "145", record: "5-2", honors: "2026 Queensbury Girls JV Champion (145A, 4–0) • Holiday Headlocks 3rd" },
       { name: "Ngoto Waldo, Blessie", grade: 11, weight: "145", record: "1-5" },
       { name: "Oppong, Caitlin", grade: 7, weight: "170", record: "1-4" },
       { name: "Pandey, Bhavya", grade: 10, weight: "120", record: "5-6", honors: "2026 Amsterdam Girls 4th Place (120)" },
       { name: "Patrick, Santika", grade: 10, weight: "235", record: "3-0" },
       { name: "Pigeon, Aaliyah", grade: 8, weight: "130", record: "8-2", honors: "2026 Amsterdam Girls Runner-Up (130) • Holiday Headlocks Runner-Up" },
-      { name: "Pigeon, Annabella", grade: 9, weight: "115", record: "8-3", honors: "2026 Amsterdam Girls 3rd Place (115)" },
-      { name: "Polk, Alexcya", grade: 8, weight: "120", record: "6-4", honors: "2026 Holiday Headlocks Champion (120)" },
+      { name: "Pigeon, Annabella", grade: 9, weight: "115", record: "8-3", honors: "2026 Queensbury Girls JV Champion (115A, 4–0) • Amsterdam Girls 3rd" },
+      { name: "Polk, Alexcya", grade: 8, weight: "120", record: "6-4", honors: "2026 Holiday Headlocks Champion (120) • Queensbury Girls JV 3rd (4–2)" },
       { name: "Rawlins, Cheamoni", grade: 8, weight: "235", record: "1-2" },
       { name: "Riar, Mandeep", grade: 10, weight: "170", record: "5-5", cnyUrl: "https://www.cnywrestling.com/x/results/wrestler.php?id=439252" },
       { name: "Salvi, Maddie", grade: 8, weight: "100", record: "0-7" },
       { name: "Santiago, Natalie", grade: 9, weight: "170", record: "0-1" },
       { name: "Sturdivant, Va'jahnay", grade: 9, weight: "235", record: "0-0" },
-      { name: "Villalongo, Karalyn", grade: 9, weight: "115", record: "5-4", honors: "2026 Holiday Headlocks 3rd Place (115)" },
+      { name: "Villalongo, Karalyn", grade: 9, weight: "115", record: "5-4", honors: "2026 Holiday Headlocks 3rd Place (115) • Queensbury Girls JV 5th (3–1)" },
       { name: "West, Aniyah", grade: 9, weight: "—", record: "0-0" },
       { name: "Woods, Ni'yelli", grade: 9, weight: "135", record: "0-0" }
     ];
@@ -3330,7 +3354,7 @@
       { eventId: "girls-holiday-headlocks-1218", date: "Fri, Dec 18", time: "5:30 PM", event: "Holiday Headlocks", venue: "Niskayuna HS (New Gym / Blatnick Gym)", type: "Tournament", status: "completed", result: "1st Place (227.5 pts)", matchKey: "12/18/26", summaryNotes: ["1st of 15 Teams — 227.5 pts (108.5 pts ahead of #2 Bethlehem 119.0)", "4 Champions: Charlotte Blair (110, TF 10–0), Alexcya Polk (120, Inj Def), Amy Erikson (135, Pin 0:31), Santika Patrick (235, Pin 1:08)", "3 Runners-Up: Aaliyah Pigeon (130), Davia Brown (140), Jade Hanton (190)", "4 Third-Place: Hannah Eggert (105, Pin 0:33), Karalyn Villalongo (115), Khloe Dalberiste (140, Pin 0:50), Natalie Neil (145, TF 10–0)", "Additional Placers: Annabella Pigeon (115, 4th), Bhavya Pandey (120, 4th), Cheamoni Rawlins (235, 4th), Caitlin Oppong (170, 5th), Maddie Salvi (105, 6th), Alexa Guzewski (140, 6th)"], boxScoreUrl: "https://www.flowrestling.org/events/16421774-holiday-headlocks/results?tab=team&group=14DF40QgvN9Oy32Ykn" },
       { eventId: "girls-amsterdam-1220", date: "Sun, Dec 20", time: "9:30 AM", event: "Amsterdam Girls Tournament", venue: "Amsterdam HS", type: "Tournament", status: "completed", result: "2nd Place (337 pts • 2 Champs)", matchKey: "12/20/26", boxScoreUrl: "https://www.flowrestling.org/events/16459040-amsterdam-varsity-girls-tourney/results?tab=team&group=14DPvsdj1MopNgVJet", summaryNotes: ["2nd Place Team — 337 pts • 38–27 overall bouts (30 pins, 6 tech falls) across 15 competing wrestlers.", "2 Champions: Amy Erikson (135, 5–0, 5 pins in 1:44 total!) & Davia Brown (140, 4–0, 4 pins).", "3 Runners-Up: Hannah Eggert (105, 4–1), Aaliyah Pigeon (130, 3–1), Khloe Dalberiste (140, 3–1) • 3rd Place: Annabella Pigeon (115, 4–1) & Jade Hanton (190, 3–1) • 4th: Bhavya Pandey (120, 3–2)."] },
       { eventId: "girls-averillpark-1222", date: "Tue, Dec 22", time: "6:00 PM", event: "@ Averill Park", venue: "Averill Park HS — Main Gym", type: "Dual", status: "completed", result: "W 43–20", teamScore: "43", oppScore: "20", matchKey: "12/22/26", summaryNotes: ["6 Pins: Mandeep Riar (190, 0:13), Jade Hanton (235, 0:27), Davia Brown (155, 0:41), Charlotte Blair (115, 0:46), Annabella Pigeon (125, 1:14), Hannah Eggert (110, 1:52)", "2 Tech Falls: Alexcya Polk (120, 10–0), Aaliyah Pigeon (135, 10–0) • Forfeit Win: Natalie Neil (145)"], boxScoreUrl: "https://www.cnywrestling.com/ii/results/dualmeet.php?sid=219" },
-      { date: "Mon, Dec 28", time: "8:00 AM", event: "Queensbury Girls JV Holiday Tournament", venue: "Queensbury HS", type: "Girls JV Tournament" },
+      { eventId: "girls-queensbury-jv-1228", date: "Mon, Dec 28", time: "8:00 AM", event: "Queensbury Girls JV Holiday Tournament", venue: "Queensbury HS", type: "Girls JV Tournament", status: "completed", result: "3 Champions • 12 Placers (30–25)", matchKey: "12/28/26", summaryNotes: ["13 Niskayuna–Schenectady Girls JV wrestlers went 30–25 across 55 bouts (no team scoring tracked).", "3 Undefeated Champions: Charlotte Blair (110A, 5–0, 4 Falls + TF), Annabella Pigeon (115A, 4–0, 3 Falls + 10–0 TF in final), Natalie Neil (145A, 4–0, 3 Falls + TF).", "3rd Place: Alexcya Polk (120A, 4–2), Mia Chisholm (140A, 3–1), Maddie Salvi (100A) • 5th Place: Karalyn Villalongo (115A, 3–1), Bhavya Pandey (120A, 2–3), Anaya Figueroa (135A, 1–2), Blessie Ngoto Waldo (145A, 2–2) • 6th Place: Alexa Guzewski (140A, 1–4), Emillie Cuevas (155A, 1–4)."], boxScoreUrl: "https://www.flowrestling.org/events/16220531/team-scores?team=14aX7tsWCdaHYDqTR&teamTab=bouts" },
       { date: "Wed, Dec 30", time: "10:00 AM", event: "Queensbury Girls Holiday Tournament (Varsity)", venue: "Queensbury HS", type: "Girls Varsity Tournament" },
       { date: "Wed, Jan 6", time: "6:00 PM", event: "@ Columbia High School", venue: "Columbia HS", type: "Dual" },
       { date: "Sat, Jan 9", time: "8:00 AM", event: "Kristie Stenglein Marano Davis Tournament", venue: "Colonie HS — Main Gym (MUG)", type: "Tournament" },

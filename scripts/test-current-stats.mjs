@@ -26,9 +26,9 @@ assert.equal(boys.length, 51, 'Boys active roster count should be 51');
 assert.equal(girls.length, 33, 'Girls active roster count should be 33');
 
 const findRecord = (rows, name) => rows.find(r => r.name === name);
-assert.equal(findRecord(boys, 'Chattergoon, Kelvin')?.record, '8-3');
-assert.equal(findRecord(boys, "Deere, Ja'son")?.record, '7-4');
-assert.equal(findRecord(boys, 'Fittahey, Malek')?.record, '11-1');
+assert.equal(findRecord(boys, 'Chattergoon, Kelvin')?.record, '12-4');
+assert.equal(findRecord(boys, "Deere, Ja'son")?.record, '11-6');
+assert.equal(findRecord(boys, 'Fittahey, Malek')?.record, '17-1');
 assert.equal(findRecord(girls, 'Erikson, Amy')?.record, '9-1');
 assert.equal(findRecord(girls, 'Brown, Davia')?.record, '9-1');
 assert.equal(findRecord(girls, 'Chisholm, Mia')?.weight, '145');
@@ -62,10 +62,10 @@ assert.match(app, /LOG PIN/);
 assert.match(app, /Pin counts are from bout rows currently logged on this site/);
 assert.match(fs.readFileSync(path.join(root, 'README.txt'), 'utf8'), /Girls Co-Op.*period.*in-season.*off-season/is);
 assert.doesNotMatch(app, /14922162|8223880-thomas-chickanis|2Oydn7VC6PcaQeDI/);
-assert.match(html, /4TH @ Thomas Chickanis \(123\.5 pts\).*JV 4TH @ Niskayuna \(145 pts\)/);
+assert.match(html, /1ST @ Coach Bena County Duals \(6–0, W 39–31 vs\. Niskayuna\).*JV 6TH @ Queensbury \(149\.5 pts, 2 Champs\)/);
 assert.doesNotMatch(html, /8TH @ Thomas Chickanis \(78 pts|JV 3RD @ Niskayuna \(123\.5 pts/);
-assert.match(html, /Malek Fittahey \(11â€“1\)/);
-assert.match(serviceWorker, /CACHE_PREFIX}v110/);
+assert.match(html, /Malek Fittahey \(17–1\)/);
+assert.match(serviceWorker, /CACHE_PREFIX}v111/);
 assert.match(app, /snapshotDateLabel = hasStamp .* : 'date unavailable'/);
 assert.match(app, /No verified source timestamp is available/);
 
