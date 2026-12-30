@@ -7,12 +7,12 @@
   "achievementsByWrestler": {
     "amy-erikson": [
       {
-        "label": "2026–27 NYS #3 Ranked at 135 lbs (Grappler Gold, Dec. 11, 2026)",
-        "category": "State Place"
+        "label": "2026–27 National #30 at 135 lbs (Sports Illustrated / Legacy Wrestling, Dec. 24, 2026)",
+        "category": "National Place"
       },
       {
-        "label": "2026–27 Sports Illustrated Girls HS National Rankings (Dec. 3, 2026)",
-        "category": "National Place"
+        "label": "2026–27 NYS #3 Ranked at 135 lbs (Grappler Gold, Dec. 24, 2026)",
+        "category": "State Place"
       },
       {
         "label": "NY Girls Class of 2027 Big Board — #16 Overall (Nov. 2026)",
@@ -31,13 +31,25 @@
       "team": "boys",
       "matchedWrestler": "Malek Fittahey",
       "achievement": {
-        "label": "1st-Ever Title (6–0 • 12–2 Overall)",
+        "label": "1st-Ever Title (Upset NYS #20 Niskayuna)",
         "category": "Tournament Title"
       },
-      "title": "History Made: Schenectady Boys Go 6–0 to Win \"The Coach Bena\" Schenectady County Duals for the First Time Ever, Clinching 39–31 Over Niskayuna",
-      "source": "FloWrestling Event Results",
+      "title": "History Made: Schenectady Boys Go 6–0 to Win \"The Coach Bena\" Schenectady County Duals for the First Time Ever, Upsetting NYS #20 Niskayuna 39–31",
+      "source": "FloWrestling / Grappler Gold",
       "date": "Dec 29, 2026",
       "url": "https://www.flowrestling.org/events/16703513/results"
+    },
+    {
+      "team": "boys",
+      "matchedWrestler": "Bladge Letlough",
+      "achievement": {
+        "label": "Upset NYS #6 at 144 lbs (9–8)",
+        "category": "Signature Win"
+      },
+      "title": "Bladge Letlough Upsets NYS D1 #6 Connor Helwig (Niskayuna) 9–8 at 144 lbs to Fuel Schenectady's Title-Clinching Dual Victory",
+      "source": "FloWrestling / Grappler Gold",
+      "date": "Dec 29, 2026",
+      "url": "https://grapplergold.com/featured/updated-individual-rankings-12-24/"
     },
     {
       "team": "girls",
@@ -62,6 +74,30 @@
       "source": "FloWrestling Event Results",
       "date": "Dec 28, 2026",
       "url": "https://www.flowrestling.org/events/16184184/team-scores?team=14riRwjtJ0TSZ8POh"
+    },
+    {
+      "team": "girls",
+      "matchedWrestler": "Amy Erikson",
+      "achievement": {
+        "label": "National #30 (135 lbs • Dec 24)",
+        "category": "National Place"
+      },
+      "title": "Amy Kate Erikson Breaks Into National Top 30 at #30 (135 lbs) in Sports Illustrated / Legacy Wrestling Dec. 24 Girls Rankings",
+      "source": "Sports Illustrated / Legacy Wrestling",
+      "date": "Dec 24, 2026",
+      "url": "https://www.si.com/high-school/2026-27-girls-high-school-wrestling-national-rankings-dec-24-2026-01mam3vwm075"
+    },
+    {
+      "team": "girls",
+      "matchedWrestler": "Amy Erikson",
+      "achievement": {
+        "label": "NYS #3 Ranked (135 lbs • Dec 24)",
+        "category": "State Rankings"
+      },
+      "title": "Amy Erikson Holds #3 New York State Girls Ranking at 135 lbs in Grappler Gold Dec. 24 Updated Individual Rankings",
+      "source": "Grappler Gold (NY Wrestling News)",
+      "date": "Dec 24, 2026",
+      "url": "https://grapplergold.com/featured/updated-individual-rankings-12-24/"
     },
     {
       "team": "girls",

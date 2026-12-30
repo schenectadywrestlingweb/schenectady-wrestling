@@ -491,7 +491,7 @@
         tag: "BOYS VARSITY • FIRST-EVER TITLE (6–0)",
         date: "Dec 29, 2026",
         title: "History Made: Patriots Go 6–0 to Win \"The Coach Bena\" Schenectady County Duals for the First Time Ever!",
-        body: "For the first time in program history, Schenectady captured \"The Coach Bena\" Schenectady County Duals title—sweeping all six duals at Niskayuna HS to move to 12–2 overall (3–0 Suburban Council): Guilderland 66–9, Mohonasen 78–6, Schalmont 70–6, Scotia Glenville 75–0, Duanesburg-Schoharie 66–18, and a 39–31 championship thriller over Niskayuna. Seven Patriots went undefeated (6–0): Yazeed Eltayeb, Abdullah Monassar, Bladge Letlough, Immanuel Tolliver, Malek Fittahey (17–1), Eliezer Ventura, and Sean Jenkins."
+        body: "For the first time in program history, Schenectady captured \"The Coach Bena\" Schenectady County Duals title—sweeping all six duals at Niskayuna HS to move to 12–2 overall (3–0 Suburban Council): Guilderland 66–9, Mohonasen 78–6, Schalmont 70–6, Scotia Glenville 75–0, Duanesburg-Schoharie 66–18, and a 39–31 upset over NYS #20 Niskayuna. Bladge Letlough highlighted the clincher with a 9–8 upset over NYS #6 Connor Helwig (144 lbs), as seven Patriots went 6–0: Yazeed Eltayeb, Abdullah Monassar, Letlough, Immanuel Tolliver, Malek Fittahey (17–1), Eliezer Ventura, and Sean Jenkins."
       },
       {
         tag: "GIRLS CO-OP • 3 CHAMPIONS",
@@ -504,6 +504,12 @@
         date: "Dec 28, 2026",
         title: "Boys JV Captures 2 Titles & 15 Falls at Queensbury JV Holiday Tournament",
         body: "Schenectady finished 6th of 12 teams (149.5 pts, 15 falls) behind undefeated champions Raheem Brown (138 lbs, 6–0) and Jahnai Folds (215 lbs, 4–0). Adavius Mills took 3rd at 144 lbs (4–1, 4 falls, 0:15 fastest fall), Jonathan Horn placed 4th (132 lbs, 3–2), Gamal Sharhan 6th (118 lbs, 2–3), and Ethan Sookraj 7th (118 lbs, 2–3)."
+      },
+      {
+        tag: "GIRLS CO-OP • NATIONAL #30 & NYS #3",
+        date: "Dec 24, 2026",
+        title: "Amy Erikson Breaks Into National Top 30 (#30 at 135 lbs) & Holds NYS #3",
+        body: "Senior Amy Kate Erikson climbed from Honorable Mention into the National Top 30 at #30 (135 lbs) in the Dec. 24 Sports Illustrated / Legacy Wrestling Girls National Rankings, while holding her #3 New York State ranking at 135 lbs in Grappler Gold's Dec. 24 Updated Individual Rankings."
       },
       {
         tag: "GIRLS CO-OP • W 43–20",
@@ -3457,7 +3463,7 @@
       { eventId: "boys-bena-r3", date: "Tue, Dec 29", time: "12:00 PM", opponent: "Schalmont (Coach Bena County Duals Rd 3)", venue: "Niskayuna HS — NHS New Gym • 1st Place (6–0)", type: "tournament", tag: "County Duals", status: "completed", result: "W 70–6", teamScore: "70", oppScore: "6", matchKey: "12/29/26", boxScoreUrl: "https://www.flowrestling.org/events/16703513/results" },
       { eventId: "boys-bena-r4", date: "Tue, Dec 29", time: "1:15 PM", opponent: "Scotia Glenville (Coach Bena County Duals Rd 4)", venue: "Niskayuna HS — NHS New Gym • 1st Place (6–0)", type: "tournament", tag: "County Duals", status: "completed", result: "W 75–0", teamScore: "75", oppScore: "0", matchKey: "12/29/26", boxScoreUrl: "https://www.flowrestling.org/events/16703513/results" },
       { eventId: "boys-bena-r5", date: "Tue, Dec 29", time: "2:30 PM", opponent: "Duanesburg-Schoharie (Coach Bena County Duals Rd 5)", venue: "Niskayuna HS — NHS New Gym • 1st Place (6–0)", type: "tournament", tag: "County Duals", status: "completed", result: "W 66–18", teamScore: "66", oppScore: "18", matchKey: "12/29/26", boxScoreUrl: "https://www.flowrestling.org/events/16703513/results" },
-      { eventId: "boys-bena-r6", date: "Tue, Dec 29", time: "3:45 PM", opponent: "Niskayuna (Coach Bena County Duals Rd 6 — Title)", venue: "Niskayuna HS — NHS New Gym • 1st-Ever Title (6–0)", type: "tournament", tag: "County Duals", status: "completed", result: "W 39–31", teamScore: "39", oppScore: "31", matchKey: "12/29/26", summaryNotes: ["PROGRAM HISTORY: Schenectady won \"The Coach Bena\" Schenectady County Duals for the first time ever (6–0), clinching the championship 39–31 over host Niskayuna.", "7 Undefeated Patriots (6–0): Yazeed Eltayeb (126), Abdullah Monassar (138), Bladge Letlough (144), Immanuel Tolliver (175), Malek Fittahey (190), Eliezer Ventura (215), and Sean Jenkins (285).", "Steven Persaud also went 3–0 (MD vs. Schalmont + 2 extra-bout falls in 0:25 & 0:43)."], boxScoreUrl: "https://www.flowrestling.org/events/16703513/results" },
+      { eventId: "boys-bena-r6", date: "Tue, Dec 29", time: "3:45 PM", opponent: "Niskayuna (Coach Bena County Duals Rd 6 — Title)", venue: "Niskayuna HS — NHS New Gym • 1st-Ever Title (6–0)", type: "tournament", tag: "County Duals", status: "completed", result: "W 39–31", teamScore: "39", oppScore: "31", matchKey: "12/29/26", summaryNotes: ["PROGRAM HISTORY: Schenectady won \"The Coach Bena\" Schenectady County Duals for the first time ever (6–0), upsetting NYS #20 Niskayuna 39–31 in the finale.", "SIGNATURE UPSET: Bladge Letlough (144) defeated NYS D1 #6 Connor Helwig (Niskayuna) 9–8 in the title-clinching dual.", "7 Undefeated Patriots (6–0): Yazeed Eltayeb (126), Abdullah Monassar (138), Bladge Letlough (144), Immanuel Tolliver (175), Malek Fittahey (190), Eliezer Ventura (215), and Sean Jenkins (285).", "Steven Persaud also went 3–0 (MD vs. Schalmont + 2 extra-bout falls in 0:25 & 0:43)."], boxScoreUrl: "https://www.flowrestling.org/events/16703513/results" },
       { date: "Sat, Jan 2", time: "9:30 AM", opponent: "Jamie Mormile Invitational", venue: "Ravena-Coeymans-Selkirk HS", type: "tournament", tag: "Invitational" },
       { date: "Wed, Jan 6", time: "6:00 PM", opponent: "@ Shaker High School (Varsity & JV)", venue: "Shaker HS — H Gym", type: "away", tag: "League Dual" },
       { date: "Wed, Jan 13", time: "6:00 PM", opponent: "Colonie High School (Varsity & JV)", venue: "Pat Riley Sports Center — Main Gym (Boys Home)", type: "home", tag: "Boys Home Dual" },
@@ -3489,7 +3495,7 @@
       { name: "Dalberiste, Khloe", grade: 11, weight: "135", record: "6-3", honors: "2026 Amsterdam Girls Runner-Up (140) • Holiday Headlocks 3rd" },
       { name: "Davila, Josmary", grade: 12, weight: "—", record: "0-0" },
       { name: "Eggert, Hannah", grade: 12, weight: "105", record: "7-4", honors: "2026 Amsterdam Girls Runner-Up (105) • Holiday Headlocks 3rd" },
-      { name: "Erikson, Amy", grade: 12, weight: "135", record: "9-1", cnyUrl: "https://www.cnywrestling.com/ii/results/wrestler.php?id=428621", honors: "2024 NYSPHSAA State Qualifier • 2025 Section II Champion • 4th Place NYSPHSAA States (2026) • 2026 Holiday Headlocks & Amsterdam Champion (5 Pins in 1:44)" },
+      { name: "Erikson, Amy", grade: 12, weight: "135", record: "9-1", cnyUrl: "https://www.cnywrestling.com/ii/results/wrestler.php?id=428621", honors: "2026–27 National #30 (SI/Legacy Dec. 24) & NYS #3 (135 lbs) • 4th Place NYSPHSAA States (2026) • 2025 Section II Champion • 2026 Holiday Headlocks & Amsterdam Champion (5 Pins in 1:44)" },
       { name: "Figueroa, Anaya", grade: 10, weight: "130", record: "2-9", honors: "2026 Queensbury Girls JV 5th Place (135A)" },
       { name: "Guzewski, Alexa", grade: 9, weight: "140", record: "3-10", honors: "2026 Queensbury Girls JV 6th Place (140A, 0:11 Pin)" },
       { name: "Guzman, Lydia", grade: 12, weight: "235", record: "0-0" },
