@@ -26,12 +26,17 @@ assert.equal(boys.length, 51, 'Boys active roster count should be 51');
 assert.equal(girls.length, 33, 'Girls active roster count should be 33');
 
 const findRecord = (rows, name) => rows.find(r => r.name === name);
-assert.equal(findRecord(boys, 'Chattergoon, Kelvin')?.record, '12-4');
+assert.equal(findRecord(boys, 'Chattergoon, Kelvin')?.record, '11-4');
+assert.equal(findRecord(boys, 'Clay, Cassius')?.record, '6-1');
+assert.equal(findRecord(boys, 'Ward, Jamelle')?.record, '4-3');
+assert.equal(findRecord(boys, 'Persaud, Steven')?.record, '2-1');
 assert.equal(findRecord(boys, "Deere, Ja'son")?.record, '11-6');
 assert.equal(findRecord(boys, 'Fittahey, Malek')?.record, '17-1');
-assert.equal(findRecord(girls, 'Erikson, Amy')?.record, '9-1');
-assert.equal(findRecord(girls, 'Brown, Davia')?.record, '9-1');
-assert.equal(findRecord(girls, 'Chisholm, Mia')?.weight, '145');
+assert.equal(findRecord(girls, 'Erikson, Amy')?.record, '14-1');
+assert.equal(findRecord(girls, 'Brown, Davia')?.record, '13-2');
+assert.equal(findRecord(girls, 'Pigeon, Annabella')?.record, '13-3');
+assert.equal(findRecord(girls, 'Hanton, Jade')?.record, '11-3');
+assert.equal(findRecord(girls, 'Chisholm, Mia')?.weight, '140');
 
 function eventBoutCount(id) {
   return app.split(/\r?\n/).filter(line => line.includes(id) && /wrestler\s*:|[\"']wrestler[\"']\s*:/.test(line)).length;
@@ -45,6 +50,7 @@ assert.equal(eventBoutCount('girls-averillpark-1222'), 12, 'Averill Park girls d
 assert.equal(eventBoutCount('girls-queensbury-jv-1228'), 55, 'Queensbury Girls JV should contain 55 verified bout rows');
 assert.equal(eventBoutCount('jv-queensbury-1228'), 30, 'Queensbury Boys JV should contain 30 verified bout rows');
 assert.equal(eventBoutCount('boys-bena-r'), 80, 'Coach Bena County Duals should contain 80 verified bout rows');
+assert.equal(eventBoutCount('girls-northern-peaks-1230'), 81, 'Northern Peaks Holiday Tournament should contain 81 verified bout rows');
 
 assert.equal(snapshot.verifiedOn, '2026-12-24');
 assert.equal(snapshot.boysRoster.length, 51);
@@ -65,10 +71,11 @@ assert.match(app, /LOG PIN/);
 assert.match(app, /Pin counts are from bout rows currently logged on this site/);
 assert.match(fs.readFileSync(path.join(root, 'README.txt'), 'utf8'), /Girls Co-Op.*period.*in-season.*off-season/is);
 assert.doesNotMatch(app, /14922162|8223880-thomas-chickanis|2Oydn7VC6PcaQeDI/);
-assert.match(html, /FIRST-EVER Coach Bena County Duals Title \(6–0, W 39–31 vs\. Niskayuna\).*JV 6TH @ Queensbury \(149\.5 pts, 2 Champs\)/);
+assert.match(html, /FIRST-EVER Coach Bena County Duals Title \(6–0, Upset NYS #20 Niskayuna 39–31; Letlough tops NYS #6\).*JV 6TH @ Queensbury \(149\.5 pts\)/);
+assert.match(html, /1ST @ Northern Peaks Holiday Tourney \(250\.0 pts, 3 Champs: Erikson 14–1, A\. Pigeon 13–3, Hanton 11–3\)/);
 assert.doesNotMatch(html, /8TH @ Thomas Chickanis \(78 pts|JV 3RD @ Niskayuna \(123\.5 pts/);
 assert.match(html, /Malek Fittahey \(17–1\)/);
-assert.match(serviceWorker, /CACHE_PREFIX}v111/);
+assert.match(serviceWorker, /CACHE_PREFIX}v112/);
 assert.match(app, /snapshotDateLabel = hasStamp .* : 'date unavailable'/);
 assert.match(app, /No verified source timestamp is available/);
 

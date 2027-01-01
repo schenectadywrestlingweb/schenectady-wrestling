@@ -1,8 +1,8 @@
 {
   "ok": true,
-  "source": "verified-news-sync-2026-12-29",
+  "source": "verified-news-sync-2027-01-01",
   "wrestlingOnly": true,
-  "syncedAt": "2026-12-29T22:00:00-05:00",
+  "syncedAt": "2027-01-01T11:10:00-05:00",
   "ttlSeconds": 36000,
   "achievementsByWrestler": {
     "amy-erikson": [
@@ -27,6 +27,18 @@
     ]
   },
   "articles": [
+    {
+      "team": "girls",
+      "matchedWrestler": "Amy Erikson",
+      "achievement": {
+        "label": "1st of 29 Teams (250.0 pts • 3 Champs)",
+        "category": "Tournament Title"
+      },
+      "title": "Niskayuna–Schenectady Girls Capture Northern Peaks Holiday Tournament Crown (250.0 pts) Behind Champions Amy Erikson (135), Annabella Pigeon (115) & Jade Hanton (190)",
+      "source": "CNY Wrestling Tournament Results",
+      "date": "Dec 30, 2026",
+      "url": "https://www.cnywrestling.com/iii/results/tournament.php?sid=704"
+    },
     {
       "team": "boys",
       "matchedWrestler": "Malek Fittahey",
